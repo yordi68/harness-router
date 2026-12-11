@@ -473,3 +473,11 @@ latency observations, compaction accounting, lifecycle recovery and bounded
 provider attempts. Physical-model accounting, provider/SDK-internal retries
 and portable packaging remain open; see
 [SUBMISSION_STATUS.md](SUBMISSION_STATUS.md).
+
+
+Offline evaluation preparation is available through `eval/run_evaluation.py`.
+It snapshots inputs and generates A/B/Best Harbor configurations without starting
+jobs. The evaluation adapter now applies an HTTP budget gate to all conditions.
+See [evaluation setup](eval/README.md) and
+[boundary evidence](verification/EVALUATION_HTTP_BUDGET.md). Live/Harbor execution
+remains paused; the held-out selection and final metrics pipeline is incomplete.

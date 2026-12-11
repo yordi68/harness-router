@@ -119,3 +119,17 @@ This is an incomplete development build, not the final assignment submission.
   not recovered. MEMO.md is a development recommendation, not benchmark
   evidence. The old handoff and tutorial examples are not evidence that this
   rebuild has measured results.
+
+
+The evaluation adapter now wraps model fetches for A/B/Best with a separate
+persistent budget/request gate (eval/transport-policy.json). Five real-Pi
+offline scenarios and guarded Best/B startup pass. It uses Pi 1.8.0's source CLI,
+not its bundled executable, and does not cover tool-shell/other HTTP clients.
+Live acceptance, child/compaction integration and complete Harbor execution are
+unverified. Its quota pause is not yet connected to `/route resume`. The normal
+plugin's physical-selection gap remains. These evaluation estimates and the
+router ledger cover the same work and must never be summed as spending.
+Evaluation plans can be snapshotted and verified offline; development engine
+comparison, held-out selection, automatic full-matrix collection and final
+metric aggregation remain incomplete. No engine is declared best from held-out
+outcomes or from these scripted fixtures.

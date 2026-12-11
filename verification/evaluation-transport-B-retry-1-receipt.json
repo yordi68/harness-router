@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "condition": "B",
+  "policyVersion": "1.0.0",
+  "basis": "independent HTTP catalog-estimate gate; do not sum with router ledger; not a bill",
+  "taskId": "eval-B-retry:transport",
+  "limitUsd": 0.5,
+  "usedUsd": 0.060372706000000005,
+  "retainedUsd": 0.060358656000000004,
+  "requests": 2,
+  "maxRequests": 3,
+  "sensitive": false,
+  "sensitiveMinimumEffort": null,
+  "pause": null,
+  "entries": [
+    {
+      "type": "custom",
+      "customType": "routed-harness-budget-reserved",
+      "data": {
+        "decisionId": "486592ce-ff3d-4dda-8dab-1c3b2c8e8ca3",
+        "usd": 0.060358656000000004
+      }
+    },
+    {
+      "type": "custom",
+      "customType": "routed-harness-budget-reserved",
+      "data": {
+        "decisionId": "8d17638d-8204-4803-9690-a9a71c0fec94",
+        "usd": 0.060358656000000004
+      }
+    },
+    {
+      "type": "custom",
+      "customType": "routed-harness-budget-settled",
+      "data": {
+        "decisionId": "8d17638d-8204-4803-9690-a9a71c0fec94",
+        "usd": 1.4050000000000001e-05
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "preparedOnly": true,
+  "purpose": "development",
+  "engine": "rules",
+  "taskIds": [
+    "ASPP__pelita-875"
+  ],
+  "runtimeFiles": 51,
+  "harborVersion": "0.28.0",
+  "harborSchemaValid": [
+    "A",
+    "B",
+    "Best"
+  ],
+  "executionPaused": true,
+  "startedJobs": 0,
+  "providerRequests": 0,
+  "taskHashesVerified": true
+}

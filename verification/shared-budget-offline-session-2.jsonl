@@ -1,3 +1,3 @@
 {"kind": "assistant", "provider": "routed-harness", "model": "auto", "stopReason": "error", "text": "", "signatureError": false}
 {"kind": "fixture_settled", "attempts": 0, "googleRequests": 0}
-{"kind": "export", "message": "Routing evidence exported: /tmp/offline-export/route-Ic6GhC (decisions.jsonl, events.jsonl, receipt.json). Outcome is reported, not independently verified."}
+{"kind": "export", "message": "Routing evidence exported: /tmp/offline-export/route-TkzacH (decisions.jsonl, events.jsonl, receipt.json). Outcome is reported, not independently verified."}

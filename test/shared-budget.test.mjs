@@ -75,3 +75,19 @@ test('atomic reservations recheck a floor raised after another session planned c
  stale.reserve('safe',0.01,'stale',false,{kind:'coding',tier:'higher',effort:'medium'});
  other.raiseSensitiveFloor('low');assert.equal(stale.snapshot().sensitiveMinimumEffort,'medium');
 });
+
+test('receipt publication holds the task lock and cannot mutate durable state',t=>{
+  const dir=setup(t);const ledger=new SharedBudget(dir,'task',0.5);
+  ledger.reserve('call',0.1,'session');
+  ledger.pauseForQuota('google','fixture',null,1);
+  const other=new SharedBudget(dir,'task',0.5);
+  ledger.snapshot(snapshot=>{
+    assert.throws(()=>other.snapshot(),/ledger_locked/);
+    snapshot.pause.provider='changed';
+    snapshot.entries[0].data.usd=0;
+  });
+  assert.equal(other.snapshot().pause.provider,'google');
+  assert.equal(other.snapshot().usedUsd,0.1);
+  assert.throws(()=>ledger.snapshot(()=>{throw new Error('publisher failed');}),/publisher failed/);
+  assert.equal(other.snapshot().usedUsd,0.1);
+});

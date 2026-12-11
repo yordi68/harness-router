@@ -262,14 +262,14 @@ LITELLM_LOCAL_MODEL_COST_MAP=true eval/.venv/bin/python -m unittest eval.test_ha
 python3 eval/check_heldout_loader.py
 ```
 
-The first command passes 14 adapter tests. The second uses the existing Pi
+The first command passes 15 adapter tests. The second uses the existing Pi
 1.8.0 image, dummy credentials, no inference prompt and Docker networking disabled.
 It confirms Best's virtual-model selection, rejects a missing router extension,
 and checks pinned B's physical GLM registration, account endpoint and unmanaged
 effort mapping. These are bootstrap checks, not task results. Both loaders read
 a private Cloudflare JSON file inside the container; invalid/missing credentials
 fail with sanitized errors. Pinned B uploads only the provider and credential
-loaders; it does not load the router or a decision engine. Pinned A forbids an
+loaders plus the shared HTTP budget boundary; it does not load the router or a decision engine. Pinned A forbids an
 effort override so it retains the model's default. B explicitly selects off.
 
 `harbor-google-credentials.compose.yaml` mounts a separately staged Google auth
@@ -278,8 +278,10 @@ store at `/run/router-credentials/auth.json`; the Cloudflare overlay mounts
 only for B, and both for Best in Harbor's `extra_docker_compose` array. These
 external volumes must be staged before use. Neither existed in the latest
 volume inventory; no real credential files were read or staged by these tests.
-Baseline budget enforcement and the evaluation runner still need completion
-before inference runs.
+The evaluation HTTP budget boundary now covers all three conditions offline.
+The runner prepares and verifies snapshots; execution remains paused and the
+held-out engine-selection workflow is unfinished. See
+verification/EVALUATION_HTTP_BUDGET.md for its exact scope and evidence.
 
 The user-started `heldout-oracle-01` job is terminal: all five trials failed
 during Docker image setup with registry DNS/TLS errors. No agent or verifier
@@ -315,7 +317,32 @@ Held-out collection additionally checks official task membership and the matchin
 adapter/model/effort configuration. This records provenance; it does not prove
 that a labelled Best run has complete router coverage.
 
-`python3 -m unittest eval.test_collect_run` passes nine synthetic collection
+`python3 -m unittest eval.test_collect_run` passes eleven synthetic collection
 regressions. The actual development collection has independent reward 0 and
 `bestReceiptMissing: true`; it remains under verification/, outside RESULTS.md.
 Combined live Best export/collection and final metric aggregation remain unverified.
+
+
+Offline evaluation preparation (creates no job or provider request):
+
+```sh
+python3 eval/run_evaluation.py prepare \
+  --task-list eval/DEVELOPMENT_TASKS.md --task-root .cache/harbor-dev \
+  --output .cache/evaluation/development-rules-03 --purpose development --engine rules
+python3 eval/run_evaluation.py verify .cache/evaluation/development-rules-03
+```
+
+Use a new output path. Six plan regressions cover task/engine separation,
+input/config/task-byte hashes, invalid IDs and the execution pause. All three
+generated development configs passed Harbor 0.28.0 schema validation. Actual
+execution is deliberately blocked before spawning Harbor:
+`python3 eval/run_evaluation.py run PLAN --configuration Best`.
+The adapter invokes Pi 1.8.0's shipped source CLI with an HTTP guard installed
+after native HTTP initialization; model/effort/prompt serialization stays native.
+The gate supplies a separate transport receipt and audit in `agent/router-budget`.
+Do not add its estimates to the router ledger: they bound the same requests.
+The collector now preserves both and validates their trial/condition identity.
+
+The collector also archives the selected transport ledger and reconciles its
+terminal totals against the last exported receipt. A crash-stale receipt is
+flagged, with retained allowances preserved in the derived ledger summary.

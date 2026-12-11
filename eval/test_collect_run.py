@@ -110,6 +110,35 @@ class CollectionChecks(unittest.TestCase):
         self.assertEqual(manifest['purpose'], 'heldout')
         self.assertEqual(manifest['condition'], 'B')
 
+    def test_transport_accounting_is_separate_and_identity_checked(self):
+        directory = self.trial / 'agent/router-budget'
+        directory.mkdir(parents=True)
+        path = directory / 'transport-receipt.json'
+        transport = {'condition': 'B', 'taskId': 'synthetic-task__fixture:transport', 'usedUsd': 0.36}
+        path.write_text(json.dumps(transport))
+        with self.assertRaisesRegex(ValueError, 'Transport accounting'):
+            self.collect()
+        transport['condition'] = 'Best'
+        path.write_text(json.dumps(transport))
+        manifest = self.collect()
+        self.assertEqual(manifest['transportAccounting']['usedUsd'], 0.36)
+        self.assertFalse(manifest['transportReceiptMissing'])
+        self.assertIsNone(manifest['billedUsd'])
+
+    def test_a_stale_receipt_cannot_hide_a_crash_retained_allowance(self):
+        directory = self.trial / 'agent/router-budget'
+        directory.mkdir(parents=True)
+        identity = 'synthetic-task__fixture:transport'
+        ledger = {'version': 1, 'taskId': identity, 'limitUsd': 0.5, 'maxRequests': 200,
+                  'calls': [{'id': 'retained', 'sessionId': 'fixture-session', 'request': True, 'reservedUsd': 0.36}]}
+        ledger_path = directory / (hashlib.sha256(identity.encode()).hexdigest()+'.json')
+        ledger_path.write_text(json.dumps(ledger))
+        (directory/'transport-receipt.json').write_text(json.dumps({'condition':'Best','taskId':identity,'usedUsd':0,'retainedUsd':0,'requests':0,'limitUsd':0.5,'maxRequests':200}))
+        manifest = self.collect()
+        self.assertFalse(manifest['transportReceiptReconciled'])
+        self.assertEqual(manifest['transportLedger']['retainedUsd'],0.36)
+        self.assertEqual((self.destination/'raw'/ledger_path.relative_to(self.trial)).read_bytes(),ledger_path.read_bytes())
+
     def test_symlink_evidence_is_rejected(self):
         directory = self.trial / 'agent/pi'
         directory.mkdir(parents=True)

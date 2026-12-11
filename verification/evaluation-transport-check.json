@@ -1,0 +1,47 @@
+{
+  "piVersion": "1.8.0",
+  "evidence": "actual Pi source CLI, serializers and tools; loopback HTTP; synthetic responses",
+  "network": "none",
+  "realCredentialsLoaded": false,
+  "liveProviderRequests": 0,
+  "fixtureHttpLimit": 3,
+  "scenarios": [
+    {
+      "mode": "B-retry",
+      "session": 1,
+      "loopbackRequests": 2,
+      "initialEffort": "off",
+      "passed": true
+    },
+    {
+      "mode": "A-budget",
+      "session": 1,
+      "loopbackRequests": 1,
+      "initialEffort": "medium",
+      "passed": true
+    },
+    {
+      "mode": "A-budget",
+      "session": 2,
+      "loopbackRequests": 0,
+      "initialEffort": "medium",
+      "passed": true
+    },
+    {
+      "mode": "B-cap",
+      "session": 1,
+      "loopbackRequests": 3,
+      "initialEffort": "off",
+      "passed": true
+    },
+    {
+      "mode": "B-cap",
+      "session": 2,
+      "loopbackRequests": 0,
+      "initialEffort": "off",
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "evaluationHttpLimit": 200
+}

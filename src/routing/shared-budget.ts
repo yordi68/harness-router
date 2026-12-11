@@ -8,6 +8,11 @@ export interface TaskPause { id: string; reason: "quota_or_rate_limit"; provider
 export type BudgetFloorCheck = { kind: "coding"; tier: "economy" | "higher"; effort: string } | { kind: "decision-engine" };
 const efforts = ["off", "minimal", "low", "medium", "high", "xhigh", "max"];
 interface State { version: 1; taskId: string; limitUsd: number; maxRequests: number | null; calls: Call[]; safety?: { sensitive: boolean; minimumEffort?: string; pause?: TaskPause } }
+export interface SharedBudgetSnapshot {
+  taskId: string; limitUsd: number; usedUsd: number; retainedUsd: number;
+  requests: number; maxRequests: number | null; sensitive: boolean;
+  sensitiveMinimumEffort: string | null; pause: TaskPause | null; entries: BudgetEntry[];
+}
 export class SharedBudgetError extends Error {
   readonly code: string;
   constructor(code: string) { super(`Shared budget paused (${code}).`); this.code = code; }
@@ -73,15 +78,22 @@ export class SharedBudget {
       rmSync(lock, { recursive: true });
     }
   }
-  snapshot() {
-    return this.transaction((s) => ({ taskId: s.taskId, limitUsd: s.limitUsd, usedUsd: total(s),
+  snapshot(publish?: (snapshot: SharedBudgetSnapshot) => void): SharedBudgetSnapshot {
+    return this.transaction((s) => {
+      const snapshot: SharedBudgetSnapshot = { taskId: s.taskId, limitUsd: s.limitUsd, usedUsd: total(s),
       retainedUsd: s.calls.filter(c => c.settledUsd === undefined).reduce((sum, c) => sum + c.reservedUsd, 0),
       requests: s.calls.filter(c => c.request).length, maxRequests: s.maxRequests,
-      sensitive: s.safety!.sensitive, sensitiveMinimumEffort: s.safety!.minimumEffort ?? null, pause: s.safety!.pause ?? null,
+      sensitive: s.safety!.sensitive, sensitiveMinimumEffort: s.safety!.minimumEffort ?? null, pause: s.safety!.pause ? { ...s.safety!.pause } : null,
       entries: s.calls.flatMap(c => [
         { type: "custom", customType: "routed-harness-budget-reserved", data: { decisionId: c.id, usd: c.reservedUsd } },
         ...(c.settledUsd === undefined ? [] : [{ type: "custom", customType: "routed-harness-budget-settled", data: { decisionId: c.id, usd: c.settledUsd } }]),
-      ]) }));
+      ]) };
+      // A receipt publisher runs under the same cross-process lock. A delayed
+      // writer cannot overwrite a newer snapshot after releasing that lock.
+      // All nested values here are copies, not mutable references into state.
+      publish?.(snapshot);
+      return snapshot;
+    });
   }
   reserve(id: string, usd: number, sessionId: string, request = false, floor?: BudgetFloorCheck) {
     if (!id || !sessionId || !validUsd(usd)) fail("invalid_reservation");

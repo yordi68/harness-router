@@ -7,6 +7,7 @@ import argparse
 from datetime import datetime
 import hashlib
 import json
+import math
 from pathlib import Path
 import shutil
 import tempfile
@@ -48,6 +49,32 @@ def reject_symlink(trial, path):
         current = current / part
         if current.is_symlink():
             raise ValueError("Refusing a symlink in collected evidence")
+
+
+def transport_ledger_summary(path, task_id):
+    try:
+        ledger = read_json(path)
+        calls = ledger['calls']
+        valid_amount = lambda value: type(value) in (int, float) and math.isfinite(value) and value >= 0
+        if ledger.get('version') != 1 or ledger.get('taskId') != task_id or not isinstance(calls, list):
+            return None
+        ids = set()
+        for call in calls:
+            if not isinstance(call.get('id'), str) or not call['id'] or call['id'] in ids or not isinstance(call.get('sessionId'), str) or not call['sessionId'] or type(call.get('request')) is not bool or not valid_amount(call.get('reservedUsd')):
+                return None
+            ids.add(call['id'])
+            if 'settledUsd' in call and not valid_amount(call['settledUsd']):
+                return None
+        if not valid_amount(ledger.get('limitUsd')) or type(ledger.get('maxRequests')) is not int or ledger['maxRequests'] < 1:
+            return None
+        if not valid_amount(sum(call.get('settledUsd', call['reservedUsd']) for call in calls)):
+            return None
+        return {'taskId': task_id, 'limitUsd': ledger['limitUsd'], 'maxRequests': ledger['maxRequests'],
+                'usedUsd': sum(call.get('settledUsd', call['reservedUsd']) for call in calls),
+                'retainedUsd': sum(call['reservedUsd'] for call in calls if 'settledUsd' not in call),
+                'requests': sum(call['request'] for call in calls)}
+    except (ValueError, KeyError, TypeError, AttributeError):
+        return None
 
 
 def latest_bundles(trial):
@@ -111,6 +138,21 @@ def collect(trial, destination, *, condition, task_id, purpose, heldout=ROOT / "
             decisions.add(decision)
             traces.append({**row, "evaluation": {"taskId": task_id, "condition": condition, "purpose": purpose},
                            "verifierOutcome": outcome, "verifierResultSha256": sha256(trial / "result.json")})
+    transport_path = trial / "agent/router-budget/transport-receipt.json"
+    transport = None
+    if transport_path.exists():
+        reject_symlink(trial, transport_path)
+        transport = read_json(transport_path)
+        if transport.get("condition") != condition or transport.get("taskId") != str(result.get("trial_name")) + ":transport":
+            raise ValueError("Transport accounting does not match the trial/condition")
+    transport_id = str(result.get("trial_name")) + ":transport"
+    transport_relative = "agent/router-budget/" + hashlib.sha256(transport_id.encode()).hexdigest() + ".json"
+    ledger_path = trial / transport_relative
+    ledger_summary = None
+    if ledger_path.exists():
+        reject_symlink(trial, ledger_path)
+        ledger_summary = transport_ledger_summary(ledger_path, transport_id)
+    receipt_reconciled = ledger_summary is not None and transport is not None and all(transport.get(key) == value for key, value in ledger_summary.items())
     agent = result.get("agent_result") or {}
     timing = result.get("agent_execution") or {}
     manifest = {"schemaVersion": 1, "taskId": task_id, "condition": condition, "purpose": purpose,
@@ -118,6 +160,8 @@ def collect(trial, destination, *, condition, task_id, purpose, heldout=ROOT / "
                 "usage": {key: agent.get(key) for key in ("n_input_tokens", "n_cache_tokens", "n_output_tokens")},
                 "harborReportedCostUsd": agent.get("cost_usd"), "billedUsd": None,
                 "costBasis": "Harbor/Pi catalog estimate; not a verified provider bill",
+                "transportAccounting": transport, "transportReceiptMissing": transport is None,
+                "transportLedger": ledger_summary, "transportReceiptReconciled": receipt_reconciled,
                 "taskWallClockMs": elapsed_ms(result.get("started_at"), result.get("finished_at")),
                 "agentWallClockMs": elapsed_ms(timing.get("started_at"), timing.get("finished_at")),
                 "traceCoverage": {"sessionsExported": len(receipts), "decisions": len(traces),
@@ -127,8 +171,9 @@ def collect(trial, destination, *, condition, task_id, purpose, heldout=ROOT / "
     with tempfile.TemporaryDirectory(prefix=".collect-", dir=destination.parent) as temporary:
         pending = Path(temporary) / "run"
         pending.mkdir()
-        # Never copy auth stores, the task's reference solution, or budget state.
-        for relative in ["result.json", "agent/pi", "agent/router-inputs", "agent/router-budget/evidence", "verifier"]:
+        # Copy only the selected transport ledger for crash reconciliation. Never
+        # copy auth stores, reference solutions or the router/checkpoint store.
+        for relative in ["result.json", "agent/pi", "agent/router-inputs", "agent/router-budget/evidence", "agent/router-budget/transport-receipt.json", "agent/router-budget/http-events.jsonl", transport_relative, "verifier"]:
             source = trial / relative
             if not source.exists():
                 continue

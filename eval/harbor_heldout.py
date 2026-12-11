@@ -97,10 +97,12 @@ class HeldoutPi(Pi):
         isolated = {"PI_CODING_AGENT_DIR": CONFIG_DIR}
         if self.options.routing or self._provider == "cloudflare-workers-ai":
             isolated["ROUTER_CLOUDFLARE_CREDENTIALS"] = f"{CONFIG_DIR}/cloudflare.json"
+        isolated["ROUTER_TASK_ID"] = self.logs_dir.parent.name
+        isolated["ROUTER_BUDGET_DIR"] = f"{self.environment_logs_dir}/router-budget"
+        isolated["ROUTER_EVAL_CONDITION"] = "Best" if self.options.routing else "B" if self._provider == "cloudflare-workers-ai" else "A"
         if self.options.routing:
-            isolated["ROUTER_TASK_ID"] = self.logs_dir.parent.name
-            isolated["ROUTER_BUDGET_DIR"] = f"{self.environment_logs_dir}/router-budget"
             isolated["ROUTER_HARBOR_INITIAL_EFFORT"] = self._initial_effort()
+        command = command.replace("pi --print --mode json ", f"node {REMOTE}/eval/guarded-pi.mjs --print --mode json ", 1)
         return await super().exec_as_agent(
             environment, command, env={**(env or {}), **isolated}, **kwargs,
         )
@@ -155,6 +157,15 @@ class HeldoutPi(Pi):
                 "decision-engine.json", "signals.json", "reporting.json",
             ):
                 shutil.copyfile(ROOT / "config" / name, snapshot_dir / name)
+        await self.exec_as_agent(environment, command=f"mkdir -p {REMOTE}/eval {REMOTE}/src/routing")
+        for name in ("guarded-pi.mjs", "transport-guard.mjs", "transport-policy.json"):
+            await environment.upload_file(ROOT / "eval" / name, f"{REMOTE}/eval/{name}")
+        if not self.options.routing:
+            for name in ("shared-budget.ts", "budget.ts"):
+                await environment.upload_file(ROOT / "src/routing" / name, f"{REMOTE}/src/routing/{name}")
+        snapshot_dir = self.logs_dir / "router-inputs"
+        snapshot_dir.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT / "eval/transport-policy.json", snapshot_dir / "transport-policy.json")
         installed = await self._detect_version(environment)
         if installed != "1.8.0":
             raise RuntimeError("Held-out runs require a verified Pi 1.8.0 installation.")

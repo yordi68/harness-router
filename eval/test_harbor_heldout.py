@@ -95,11 +95,14 @@ class HeldoutAdapterChecks(unittest.IsolatedAsyncioTestCase):
             str(ROOT / "eval/harbor-credentials.ts"),
             str(ROOT / "eval/harbor-cloudflare.ts"),
             str(ROOT / "src/providers/cloudflare-coding.ts"),
+            *[str(ROOT / "eval" / name) for name in ("guarded-pi.mjs", "transport-guard.mjs", "transport-policy.json")],
+            *[str(ROOT / "src/routing" / name) for name in ("shared-budget.ts", "budget.ts")],
         })
         commands = [c.kwargs["command"] for c in agent.exec_as_agent.await_args_list]
         self.assertTrue(any("/run/router-cloudflare/cloudflare.json" in c for c in commands))
         self.assertFalse(any("auth.json" in c for c in commands))
-        self.assertFalse((self.logs / "router-inputs").exists())
+        self.assertTrue((self.logs / "router-inputs/transport-policy.json").exists())
+        self.assertFalse((self.logs / "router-inputs/policy.json").exists())
 
     async def test_inherited_run_uses_pinned_provider_and_router_extension(self):
         agent = HeldoutPi(logs_dir=self.logs, model_name=CHEAPEST_MODEL, reasoning_effort="off")
@@ -135,6 +138,15 @@ class HeldoutAdapterChecks(unittest.IsolatedAsyncioTestCase):
             await agent.configure(environment)
         environment.upload_dir.assert_not_awaited()
         self.assertFalse((self.logs / "router-inputs").exists())
+
+    async def test_all_conditions_execute_the_guarded_launcher(self):
+        for model, routing, condition in [(BEST_OUTER_MODEL, False, "A"), (CHEAPEST_MODEL, False, "B"), (BEST_OUTER_MODEL, True, "Best")]:
+            agent = HeldoutPi(logs_dir=self.logs, model_name=model, routing=routing)
+            with patch.object(Pi, "exec_as_agent", new_callable=AsyncMock) as inherited:
+                await agent.exec_as_agent(AsyncMock(), "pi --print --mode json --model fixture")
+            self.assertIn(f"node {REMOTE}/eval/guarded-pi.mjs --print --mode json", inherited.call_args.args[1])
+            self.assertEqual(inherited.call_args.kwargs["env"]["ROUTER_EVAL_CONDITION"], condition)
+            self.assertEqual(inherited.call_args.kwargs["env"]["ROUTER_TASK_ID"], self.logs.parent.name)
 
     async def test_exec_adds_isolated_config_and_router_identity(self):
         agent = HeldoutPi(logs_dir=self.logs, model_name=BEST_OUTER_MODEL, routing=True)

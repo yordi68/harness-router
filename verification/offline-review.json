@@ -1,9 +1,9 @@
 {
   "checkedOn": "2026-12-11",
   "piVersion": "1.8.0",
-  "unitTests": 181,
+  "unitTests": 192,
   "httpGuardTests": 1,
-  "adapterTests": 14,
+  "adapterTests": 15,
   "sharedBudgetPiScenarios": 4,
   "googleContinuationPiScenarios": 2,
   "heldoutLoaderChecks": [
@@ -18,13 +18,18 @@
     "shared-budget-offline-check.json",
     "google-tool-continuation-offline-check.json",
     "heldout-loader-check.json",
-    "collected-smoke-03/run.json"
+    "collected-smoke-03/run.json",
+    "evaluation-transport-check.json",
+    "evaluation-plan-check.json",
+    "heldout-plan-check.json"
   ],
   "limitations": [
     "Scripted providers do not establish live acceptance or task quality.",
     "HTTP guard is explicit check instrumentation, not a universal production firewall.",
     "Held-out adapter remains incomplete; see eval/README.md."
   ],
-  "collectorTests": 9,
-  "realCredentialsLoaded": false
+  "collectorTests": 11,
+  "realCredentialsLoaded": false,
+  "evaluationPlanTests": 6,
+  "evaluationTransportPiScenarios": 5
 }

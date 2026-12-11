@@ -183,3 +183,21 @@ real-Pi, network-disabled probe then produced three provider requests, three
 decisions and one `provider_attempt_limit` boundary event; the fourth attempt
 was never dispatched. This is offline scripted evidence, not a live-provider or
 Harbor run. See verification/retry-boundary-check.json.
+
+## F9: evaluation stream cancellation raced accounting
+
+During offline development of the baseline HTTP gate, the real SDK cancelled its
+reader after the SSE terminal marker. The first wrapper logged cancellation,
+then an in-flight pull settled usage and tried to close the cancelled stream,
+producing an accounting/stream exception and contradictory audit events. This
+was a new guard bug, not a provider failure or a held-out outcome. No external
+provider was reachable. Initial intermediate logs were superseded by the fixed
+fixture run; the regression and current audit are preserved.
+
+The fix distinguishes complete protocol termination from user abort/truncation,
+settles at most once, and prevents a cancelled pull from settling afterwards.
+Receipts are also published under the shared ledger lock so an older writer
+cannot replace a newer snapshot. Ten transport tests and the five real-Pi
+loopback scenarios pass; see verification/EVALUATION_HTTP_BUDGET.md and
+verification/evaluation-transport-check.json. No match or Brier score is claimed:
+the original interim predictions are still unavailable.

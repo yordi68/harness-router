@@ -29,3 +29,9 @@ Pi 1.8.0 without inference (verification/heldout-loader-check.json). The saved
 Harbor collector preserves raw bytes, hashes sources and joins verifier outcomes
 without relabelling user reports (eval/test_collect_run.py). Confidence is high
 for these offline contracts; complete live held-out collection remains unverified.
+
+The evaluation launcher additionally enforces an independent per-HTTP estimate
+and request count across baseline processes (high confidence offline;
+verification/evaluation-transport-check.json). Five real-Pi scenarios pass,
+including failed Google retention and request-cap restart. This does not close
+the normal plugin's physical-model bypass or establish a production firewall.

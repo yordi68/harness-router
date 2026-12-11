@@ -1,0 +1,24 @@
+{"atMs": 1797016142711, "kind": "guard_ready", "condition": "B", "policyVersion": "1.0.0", "maxRequests": 3, "limitUsd": 0.5}
+{"atMs": 1797016143866, "kind": "http_admitted", "requestId": "486592ce-ff3d-4dda-8dab-1c3b2c8e8ca3", "model": "glm", "reservedUsd": 0.060358656000000004}
+{"atMs": 1797016143891, "kind": "http_status", "requestId": "486592ce-ff3d-4dda-8dab-1c3b2c8e8ca3", "status": 503}
+{"atMs": 1797016145916, "kind": "http_admitted", "requestId": "8d17638d-8204-4803-9690-a9a71c0fec94", "model": "glm", "reservedUsd": 0.060358656000000004}
+{"atMs": 1797016145925, "kind": "http_status", "requestId": "8d17638d-8204-4803-9690-a9a71c0fec94", "status": 200}
+{"atMs": 1797016145936, "kind": "http_settled", "requestId": "8d17638d-8204-4803-9690-a9a71c0fec94", "usage": {"input": 100, "output": 20, "cache": 0}, "estimatedUsd": 1.4050000000000001e-05}
+{"atMs": 1797016146877, "kind": "guard_ready", "condition": "A", "policyVersion": "1.0.0", "maxRequests": 3, "limitUsd": 0.5}
+{"atMs": 1797016147749, "kind": "http_admitted", "requestId": "5ca3f38e-df06-4ed9-b653-973146e2b36e", "model": "google", "reservedUsd": 0.360448}
+{"atMs": 1797016147770, "kind": "http_status", "requestId": "5ca3f38e-df06-4ed9-b653-973146e2b36e", "status": 503}
+{"atMs": 1797016148298, "kind": "guard_ready", "condition": "A", "policyVersion": "1.0.0", "maxRequests": 3, "limitUsd": 0.5}
+{"atMs": 1797016148972, "kind": "http_denied", "reason": "task_budget_limit"}
+{"atMs": 1797016149578, "kind": "guard_ready", "condition": "B", "policyVersion": "1.0.0", "maxRequests": 3, "limitUsd": 0.5}
+{"atMs": 1797016150548, "kind": "http_admitted", "requestId": "6183e37b-82e0-4e4c-a8eb-225607a72f32", "model": "glm", "reservedUsd": 0.060358656000000004}
+{"atMs": 1797016150574, "kind": "http_status", "requestId": "6183e37b-82e0-4e4c-a8eb-225607a72f32", "status": 200}
+{"atMs": 1797016150586, "kind": "http_settled", "requestId": "6183e37b-82e0-4e4c-a8eb-225607a72f32", "usage": {"input": 100, "output": 20, "cache": 0}, "estimatedUsd": 1.4050000000000001e-05}
+{"atMs": 1797016150605, "kind": "http_admitted", "requestId": "ef72f179-b701-41bc-987e-ae8d0998743b", "model": "glm", "reservedUsd": 0.060358656000000004}
+{"atMs": 1797016150611, "kind": "http_status", "requestId": "ef72f179-b701-41bc-987e-ae8d0998743b", "status": 200}
+{"atMs": 1797016150620, "kind": "http_settled", "requestId": "ef72f179-b701-41bc-987e-ae8d0998743b", "usage": {"input": 100, "output": 20, "cache": 0}, "estimatedUsd": 1.4050000000000001e-05}
+{"atMs": 1797016150631, "kind": "http_admitted", "requestId": "dedbad9f-2fa7-4dea-8837-1e724b6a0649", "model": "glm", "reservedUsd": 0.060358656000000004}
+{"atMs": 1797016150636, "kind": "http_status", "requestId": "dedbad9f-2fa7-4dea-8837-1e724b6a0649", "status": 200}
+{"atMs": 1797016150643, "kind": "http_settled", "requestId": "dedbad9f-2fa7-4dea-8837-1e724b6a0649", "usage": {"input": 100, "output": 20, "cache": 0}, "estimatedUsd": 1.4050000000000001e-05}
+{"atMs": 1797016150651, "kind": "http_denied", "reason": "http_request_limit"}
+{"atMs": 1797016151251, "kind": "guard_ready", "condition": "B", "policyVersion": "1.0.0", "maxRequests": 3, "limitUsd": 0.5}
+{"atMs": 1797016152275, "kind": "http_denied", "reason": "http_request_limit"}

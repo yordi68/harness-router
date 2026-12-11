@@ -21,6 +21,8 @@ def check_loader(mode):
                "-e", "ROUTER_TASK_ID=offline-heldout-loader",
                "-e", "ROUTER_BUDGET_DIR=/tmp/pi-loader-budget",
                "-e", "ROUTER_HARBOR_INITIAL_EFFORT=off",
+               "-e", "ROUTER_PI_ENTRY=/workspace/node_modules/.bin/pi",
+               "-e", f"ROUTER_EVAL_CONDITION={mode}",
                "-e", "ROUTER_CLOUDFLARE_CREDENTIALS=/tmp/pi-loader-check/cloudflare.json"]
     for folder in ["src", "config", "eval"]:
         command += ["-v", f"{ROOT / folder}:/learning/{folder}:ro"]
@@ -28,7 +30,7 @@ def check_loader(mode):
 mkdir -p /tmp/pi-loader-check /tmp/pi-loader-work
 node -e 'const fs=require("fs");fs.writeFileSync("/tmp/pi-loader-check/cloudflare.json",JSON.stringify({accountId:"0".repeat(32),apiToken:"offline-placeholder"}),{mode:0o600})'
 cd /tmp/pi-loader-work
-exec /workspace/node_modules/.bin/pi --offline --mode rpc --no-session \\
+exec node /learning/eval/guarded-pi.mjs --offline --mode rpc --no-session \\
   --no-extensions --no-skills --no-mcp --no-context-files --no-themes \\
   --no-prompt-templates --provider PROVIDER --model MODEL \\
   --thinking off -e /learning/eval/EXTENSION
@@ -67,7 +69,7 @@ exec /workspace/node_modules/.bin/pi --offline --mode rpc --no-session \\
         child.stdin.close()
         subprocess.run(["docker", "stop", "--time", "1", name], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         child.wait(timeout=10)
-    result = {"condition": mode, "selectedModel": f"{provider}/{model}", "effort": "off", "inferenceRequests": 0, "network": "none", "passed": True}
+    result = {"condition": mode, "selectedModel": f"{provider}/{model}", "effort": "off", "inferenceRequests": 0, "network": "none", "passed": True, "guardedLauncher": True}
     if best:
         negative_command = command.copy()
         negative_command[negative_command.index(name)] = name + "-missing"

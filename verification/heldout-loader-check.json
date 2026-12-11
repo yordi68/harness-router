@@ -9,6 +9,7 @@
       "inferenceRequests": 0,
       "network": "none",
       "passed": true,
+      "guardedLauncher": true,
       "missingExtensionRejected": true
     },
     {
@@ -17,7 +18,8 @@
       "effort": "off",
       "inferenceRequests": 0,
       "network": "none",
-      "passed": true
+      "passed": true,
+      "guardedLauncher": true
     }
   ],
   "passed": true
