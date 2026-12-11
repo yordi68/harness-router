@@ -9,12 +9,14 @@ from .provenance import canonical_digest
 PROFILE=json.loads((Path(__file__).parent/'transport-policy.json').read_text())
 
 
-def synthetic_run(root,condition='Best',task='development-fixture',engine='rules',passed=True,latencies=(10,),cache_reported=True,cached=0,purpose='development',native=True,settled=True,provenance=None):
+def synthetic_run(root,condition='Best',task='development-fixture',engine='rules',passed=True,latencies=(10,),cache_reported=True,cached=0,purpose='development',native=True,settled=True,provenance=None,selection_id=None):
     root=Path(root)/uuid.uuid4().hex
     trial=root/'trial';trial.mkdir(parents=True)
     identity=task+'__synthetic-'+uuid.uuid4().hex[:6]
     model='cloudflare-workers-ai/@cf/zai-org/glm-4.7-flash' if condition=='B' else 'google/gemini-3.1-flash-lite'
     kwargs={'evaluation_purpose':purpose,**({'routing':True} if condition=='Best' else {})}
+    if selection_id is not None:kwargs['selection_id']=selection_id
+    kwargs['version']='1.8.0'
     if condition=='B':kwargs['reasoning_effort']='off'
     result={'task_name':'swe-rebench/'+task,'trial_name':identity,'task_checksum':hashlib.sha256(task.encode()).hexdigest(),
             'started_at':'2026-12-11T10:00:00Z','finished_at':'2026-12-11T10:00:02Z',
@@ -30,8 +32,9 @@ def synthetic_run(root,condition='Best',task='development-fixture',engine='rules
     source['eval/transport-policy.json']=hashlib.sha256(profile_bytes).hexdigest()
     runtime={'schemaVersion':1,'condition':condition,'purpose':purpose,'engine':engine,'sourceSha256':source,'comparableSha256':source,'runtimeFingerprint':canonical_digest(source)}
     if provenance is not None:runtime={**provenance,'condition':condition,'purpose':purpose,'engine':engine}
+    runtime['selectionId']=selection_id
     (inputs/'runtime-manifest.json').write_text(json.dumps(runtime))
-    events=[{'kind':'guard_ready','condition':condition,'purpose':purpose,'evidenceKind':'provider' if native else 'scripted-offline'}]
+    events=[{'kind':'guard_ready','condition':condition,'purpose':purpose,'evidenceKind':'provider' if native else 'scripted-offline','selectionId':selection_id}]
     calls=[];messages=[];decisions=[];cursor=10000
     for index,latency in enumerate(latencies):
         key='google' if condition=='A' else 'glm'

@@ -99,9 +99,10 @@ plan preparation can attach that unchanged record; runtime changes after the
 comparison are rejected. The frozen runtime is verified again before execution.
 Editing the live worktree does not change an already snapshotted plan. The
 explicit execution pause is checked before spawning any process and remains on.
-The final report names the executed engine; its report command does not itself
-verify a development freeze. Automatic whole-plan collection and binding the
-selection ID through the final publication remain unfinished.
+Held-out aggregation verifies the development freeze and requires its selection
+ID in executed runtime and transport evidence. Whole-plan collection and portable
+publication are implemented and tested offline; actual runs remain paused. See
+[EVALUATION_PUBLICATION.md](EVALUATION_PUBLICATION.md).
 
 ```sh
 # One saved run; output must be a new file.
@@ -127,11 +128,11 @@ matrices must not populate RESULTS.md. Existing output files are never replaced.
 
 ## Verification
 
-194 Node unit tests, the separate HTTP-guard test and 54 Python tests pass;
+194 Node unit tests, the separate HTTP-guard test and 75 Python tests pass;
 strict Pi 1.8.0 typechecking and guarded Best/B bootstrap checks pass.
 Nine metric tests cover weighted latency, all-task cost denominators, cache
 omission, unknown cached prices, source tampering, duplicate/missing matrices,
-zero passes and copied/ambiguous sessions. Eight selection tests cover both
+zero passes and copied/ambiguous sessions. Nine selection tests cover both
 engines/baselines, quality before cost, uncertain ties, zero solves and freeze
 verification against the actual runtime. The provenance test isolates selection
 from tuning changes. Plan/collector tests cover bound purposes and child records.

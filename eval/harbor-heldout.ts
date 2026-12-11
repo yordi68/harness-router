@@ -17,6 +17,7 @@ export default function (pi: ExtensionAPI) {
     if (effort) pi.setThinkingLevel(effort as any);
     pi.appendEntry("routed-harness-harbor-run", {
       purpose: process.env.ROUTER_EVALUATION_PURPOSE ?? "development",
+      selectionId: process.env.ROUTER_SELECTION_ID ?? null,
       piVersionRequired: "1.8.0",
       selectedProvider: model.provider,
       selectedModel: model.id,

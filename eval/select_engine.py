@@ -22,6 +22,8 @@ def selection_data(baselines, candidates, *, root=ROOT):
     for role,paths in [('baseline',baselines),*sorted(candidates.items())]:
         for path in paths:
             path=Path(path).resolve()
+            if not path.is_relative_to(root) or any(part in {'.cache','.venv','node_modules','.git'} for part in path.relative_to(root).parts):
+                raise ValueError('Selection evidence must be archived inside the repository outside runtime caches')
             metric=derive(path)
             if metric['purpose']!='development' or not metric['selectionEligible']:
                 raise ValueError('Engine selection requires native, purpose-bound development evidence with matching trace/runtime provenance')

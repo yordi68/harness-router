@@ -9,6 +9,7 @@ No provider request happens during import, construction or configure().
 """
 import json
 import shutil
+import re
 from pathlib import Path
 from typing import Literal
 
@@ -31,6 +32,7 @@ class HeldoutOptions(PiOptions):
     version: Literal["1.8.0"] = "1.8.0"
     routing: bool = False
     evaluation_purpose: Literal["development", "heldout"] | None = None
+    selection_id: str | None = None
 
 
 class HeldoutPi(Pi):
@@ -52,6 +54,8 @@ class HeldoutPi(Pi):
             raise ValueError("Pinned A must use the model's default effort.")
         if provider == "cloudflare-workers-ai" and self.options.reasoning_effort is None:
             self.options.reasoning_effort = "off"
+        if self.options.selection_id is not None and not re.fullmatch(r"[a-f0-9]{64}", self.options.selection_id):
+            raise ValueError("Invalid development selection ID.")
         self._provider = provider
         self._model_id = model
 
@@ -100,6 +104,8 @@ class HeldoutPi(Pi):
         if self.options.routing or self._provider == "cloudflare-workers-ai":
             isolated["ROUTER_CLOUDFLARE_CREDENTIALS"] = f"{CONFIG_DIR}/cloudflare.json"
         isolated["ROUTER_EVALUATION_PURPOSE"] = self.options.evaluation_purpose or "development"
+        if self.options.selection_id is not None:
+            isolated["ROUTER_SELECTION_ID"] = self.options.selection_id
         isolated["ROUTER_TASK_ID"] = self.logs_dir.parent.name
         isolated["ROUTER_BUDGET_DIR"] = f"{self.environment_logs_dir}/router-budget"
         isolated["ROUTER_EVAL_CONDITION"] = "Best" if self.options.routing else "B" if self._provider == "cloudflare-workers-ai" else "A"
@@ -171,6 +177,7 @@ class HeldoutPi(Pi):
         shutil.copyfile(ROOT / "eval/transport-policy.json", snapshot_dir / "transport-policy.json")
         metadata = runtime_manifest(ROOT, condition="Best" if self.options.routing else "B" if self._provider == "cloudflare-workers-ai" else "A",
                                     purpose=self.options.evaluation_purpose or "development")
+        metadata["selectionId"] = self.options.selection_id
         (snapshot_dir / "runtime-manifest.json").write_text(json.dumps(metadata, indent=2) + "\n")
         installed = await self._detect_version(environment)
         if installed != "1.8.0":

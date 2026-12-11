@@ -114,9 +114,9 @@ This is an incomplete development build, not the final assignment submission.
   task completion remain unverified. See verification/abort-boundary-check.json,
   verification/retry-boundary-check.json and FAILURES.md F3–F5.
   The five official held-out IDs are saved verbatim in HELDOUT.md.
-  There are no A/B/Best runs, results tables or task outcomes, and the failure
-  prediction reconciliation is impossible because the interim predictions were
-  not recovered. MEMO.md is a development recommendation, not benchmark
+  There are no A/B/Best runs, results tables or task outcomes, and final failure
+  prediction scoring awaits the complete evaluation window. Original interim
+  predictions have been recovered unchanged. MEMO.md is a development recommendation, not benchmark
   evidence. The old handoff and tutorial examples are not evidence that this
   rebuild has measured results.
 
@@ -130,8 +130,8 @@ unverified. Its quota pause is not yet connected to `/route resume`. The normal
 plugin's physical-selection gap remains. These evaluation estimates and the
 router ledger cover the same work and must never be summed as spending.
 Evaluation plans can be snapshotted and verified offline; development engine
-comparison, automatic full-matrix collection and final publication remain
-incomplete. Metrics and selection/freeze mechanisms are tested offline; no
+comparison and actual final publication remain incomplete. Automatic full-matrix
+collection and portable publication are tested offline; no
 real comparison or chosen engine record exists. Paid-price inputs are not yet
 available/integrated, so paid costs remain unknown. Logical Pi latency is
 unknown if time/model correlation to actual admitted requests is ambiguous.

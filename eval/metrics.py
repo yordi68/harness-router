@@ -72,6 +72,8 @@ def derive(directory):
     identity_path = 'agent/router-inputs/runtime-manifest.json'
     runtime = json.loads(checked(identity_path).read_text()) if identity_path in hashes else None
     if runtime:
+        if runtime.get('selectionId')!=kwargs.get('selection_id'):
+            raise ValueError('Runtime selection ID differs from the executed configuration')
         required={'src/index.ts','config/policy.json','config/request-routing.json','config/models.json',
                   'config/decision-engine.json','eval/transport-policy.json','eval/harbor_heldout.py','eval/guarded-pi.mjs'}
         maps=[runtime.get(key) for key in ('sourceSha256','comparableSha256')]
@@ -108,7 +110,7 @@ def derive(directory):
         raise ValueError('HTTP admission violates the labelled pinned condition')
     if not admissions:
         issues.append('no admitted model requests recorded')
-    if not starts or any(event.get('condition')!=condition or event.get('purpose')!=purpose or event.get('evidenceKind')!='provider' for event in starts):
+    if not starts or any(event.get('condition')!=condition or event.get('purpose')!=purpose or event.get('evidenceKind')!='provider' or event.get('selectionId')!=kwargs.get('selection_id') for event in starts):
         issues.append('native provider evidence is missing or scripted')
     ledger_relative='agent/router-budget/'+hashlib.sha256((str(result.get('trial_name'))+':transport').encode()).hexdigest()+'.json'
     ledger=None; calls={}
@@ -195,8 +197,8 @@ def derive(directory):
     if outcome['status']=='unknown':issues.append('independent verifier outcome is unknown')
     if condition=='Best' and engine not in ('rules','clef-flash'):issues.append('Best engine is unbound')
     timing=result.get('agent_execution') or {}
-    return {'schemaVersion':1,'derivationVersion':'1.0.0','taskId':task,'condition':condition,'purpose':purpose,'engine':engine,
-            'verifierOutcome':outcome,'runtimeFingerprint':runtime.get('runtimeFingerprint') if runtime else None,
+    return {'schemaVersion':1,'derivationVersion':'1.0.0','taskId':task,'condition':condition,'purpose':purpose,'engine':engine,'selectionId':kwargs.get('selection_id'),
+            'verifierOutcome':outcome,'agentExecutionStarted':bool(timing.get('started_at')),'runtimeFingerprint':runtime.get('runtimeFingerprint') if runtime else None,
             'harborReportedUsage':{key:(result.get('agent_result') or {}).get(key) for key in ('n_input_tokens','n_cache_tokens','n_output_tokens')},
             'harborCatalogEstimateUsd':(result.get('agent_result') or {}).get('cost_usd'),
             'usage':{'knownInputTokens':sum(u['input'] for u in valid_usages.values()),'knownOutputTokens':sum(u['output'] for u in valid_usages.values()),
@@ -222,7 +224,7 @@ def derive(directory):
             'provenance':{'collectedRunSha256':sha256(directory/'run.json'),'rawResultSha256':hashes['result.json'],'taskChecksum':result.get('task_checksum'),'rawSourceSha256':hashes}}
 
 
-def aggregate(runs, *, purpose, task_ids, heldout=Path(__file__).resolve().parents[1]/"HELDOUT.md"):
+def aggregate(runs, *, purpose, task_ids, heldout=Path(__file__).resolve().parents[1]/"HELDOUT.md", selection=None, root=Path(__file__).resolve().parents[1]):
     if purpose not in ('development','heldout') or not task_ids or len(task_ids)!=len(set(task_ids)):
         raise ValueError('Explicit purpose and unique task IDs required')
     official=[line.split(':',1)[0].strip() for line in Path(heldout).read_text().splitlines() if line.strip()]
@@ -230,15 +232,44 @@ def aggregate(runs, *, purpose, task_ids, heldout=Path(__file__).resolve().paren
         raise ValueError('Held-out report must cover the unchanged official task list in order')
     if purpose=='development' and set(task_ids)&set(official):
         raise ValueError('Development data cannot include an official held-out ID')
+    selected=None
+    if purpose=='heldout':
+        if selection is None:raise ValueError('Held-out reporting requires a verified development selection record')
+        try:
+            from .select_engine import verify_selection
+        except ImportError:
+            from select_engine import verify_selection
+        selected=verify_selection(selection,root=root)
+    elif selection is not None:raise ValueError('Development reporting cannot use a held-out freeze')
     matrix={}
     for path in runs:
         metric=derive(path)
+        if selected:
+            if metric['selectionId']!=selected['selectionId']:
+                raise ValueError('Held-out run was not bound to the chosen development selection')
+            if metric['runtimeFingerprint'] is not None and metric['runtimeFingerprint']!=selected['runtimeFingerprint']:
+                raise ValueError('Held-out runtime changed after development selection')
+            if metric['runtimeFingerprint'] is None and metric['agentExecutionStarted']:
+                raise ValueError('Executed held-out run is missing its runtime provenance')
+            if 'run is not the pinned evaluation configuration' in metric['eligibilityIssues'] or 'run purpose was not bound at execution' in metric['eligibilityIssues']:
+                raise ValueError('Held-out run does not match the purpose-bound pinned condition')
+            if metric['usage']['admittedHttpCalls'] and 'native provider evidence is missing or scripted' in metric['eligibilityIssues']:
+                raise ValueError('Scripted or unbound provider evidence cannot be published as held-out evaluation')
+            if metric['condition']=='Best' and metric['usage']['admittedHttpCalls'] and not metric['switches']['complete']:
+                raise ValueError('Dispatched Best requests are missing their required decision traces')
+            if metric['condition']=='Best' and metric['engine'] not in (None,selected['selectedEngine']):
+                raise ValueError('Held-out Best engine differs from development selection')
         key=(metric['condition'],metric['taskId'])
         if metric['purpose']!=purpose or metric['taskId'] not in task_ids or key in matrix:
             raise ValueError('Duplicate, extra or mixed-purpose evaluation run')
         matrix[key]=metric
     expected={(condition,task) for condition in ('A','B','Best') for task in task_ids}
     if set(matrix)!=expected:raise ValueError('Every task requires exactly one A, B and Best run')
+    if purpose=='heldout':
+        for task in task_ids:
+            checksums={matrix[condition,task]['provenance']['taskChecksum'] for condition in ('A','B','Best')}
+            if len(checksums)!=1 or None in checksums or '' in checksums:
+                raise ValueError('Held-out conditions used different or missing task checksums')
     rows=[]
     for condition in ('A','B','Best'):
         items=[matrix[condition,task] for task in task_ids]
@@ -269,11 +300,12 @@ def aggregate(runs, *, purpose, task_ids, heldout=Path(__file__).resolve().paren
     if len(engines)>1:raise ValueError('Best changed engine between evaluated tasks')
     worse=[task for task in task_ids if matrix['A',task]['verifierOutcome']['status']=='passed' and matrix['Best',task]['verifierOutcome']['status']=='failed']
     unknown=[task for task in task_ids if matrix['A',task]['verifierOutcome']['status']=='passed' and matrix['Best',task]['verifierOutcome']['status']=='unknown']
-    return {'schemaVersion':1,'purpose':purpose,'taskIds':task_ids,'rows':rows,'bestFailedWhereAPassed':worse,'bestUnknownWhereAPassed':unknown,'bestEngine':next(iter(engines)) if engines else None,
+    return {'schemaVersion':1,'purpose':purpose,'taskIds':task_ids,'rows':rows,'bestFailedWhereAPassed':worse,'bestUnknownWhereAPassed':unknown,'bestEngine':selected['selectedEngine'] if selected else next(iter(engines)) if engines else None,
+            'selectionId':selected['selectionId'] if selected else None,'developmentFreezeVerified':selected is not None,
             'runs':[matrix[condition,task] for condition in ('A','B','Best') for task in task_ids],
             'limitations':['Paid prices/costs are unknown; catalog estimates and retained allowances are not bills.',
                            'Cache hit rate is unknown when any coding call omits a cache counter or usage.',
-                           'This report names the executed engine; verify the development selection record separately.',
+                           'Held-out figures are bound to the verified development selection and frozen runtime.' if selected else 'Development figures do not declare a measured held-out winner.',
                            'Coding-call latency uses Pi durations with unique time/model correlation; ambiguous or absent correlations make the full median unknown.',
                            'HTTP latency is also pooled across observed attempts, including retries/hosted decisions; unknown attempts are counted separately.']}
 
@@ -301,11 +333,12 @@ def main():
     parser.add_argument('--output-md',type=Path,help='Write a complete A/B/Best matrix table')
     parser.add_argument('--purpose',choices=['development','heldout'])
     parser.add_argument('--task-list',type=Path)
+    parser.add_argument('--selection',type=Path,help='Verified development selection required for held-out reporting')
     args=parser.parse_args()
     if args.purpose:
         if not args.task_list:parser.error('--task-list is required for a matrix report')
         ids=[line.split(':',1)[0].strip() for line in args.task_list.read_text().splitlines() if line.strip()]
-        metric=aggregate(args.run,purpose=args.purpose,task_ids=ids)
+        metric=aggregate(args.run,purpose=args.purpose,task_ids=ids,selection=args.selection)
     else:
         if len(args.run)!=1 or args.output_md:parser.error('Use --purpose and --task-list for matrix reporting')
         metric=derive(args.run[0])

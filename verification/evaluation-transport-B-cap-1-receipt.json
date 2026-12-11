@@ -1,8 +1,9 @@
 {
   "schemaVersion": 1,
   "condition": "B",
-  "purpose": "development",
+  "purpose": "heldout",
   "evidenceKind": "scripted-offline",
+  "selectionId": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
   "policyVersion": "1.0.0",
   "basis": "independent HTTP catalog-estimate gate; do not sum with router ledger; not a bill",
   "taskId": "eval-B-cap:transport",
@@ -19,7 +20,7 @@
       "type": "custom",
       "customType": "routed-harness-budget-reserved",
       "data": {
-        "decisionId": "8515b85b-130f-4e64-9f65-f25cf99cf001",
+        "decisionId": "940ae684-4006-49ef-8e33-b7951be72b4c",
         "usd": 0.060358656000000004
       }
     },
@@ -27,7 +28,7 @@
       "type": "custom",
       "customType": "routed-harness-budget-settled",
       "data": {
-        "decisionId": "8515b85b-130f-4e64-9f65-f25cf99cf001",
+        "decisionId": "940ae684-4006-49ef-8e33-b7951be72b4c",
         "usd": 1.4050000000000001e-05
       }
     },
@@ -35,7 +36,7 @@
       "type": "custom",
       "customType": "routed-harness-budget-reserved",
       "data": {
-        "decisionId": "9f1e8a2a-4d8e-4057-a5a5-dd8112007a7b",
+        "decisionId": "b0a0c729-1d8b-4251-bb0a-fa191a6cb6d5",
         "usd": 0.060358656000000004
       }
     },
@@ -43,7 +44,7 @@
       "type": "custom",
       "customType": "routed-harness-budget-settled",
       "data": {
-        "decisionId": "9f1e8a2a-4d8e-4057-a5a5-dd8112007a7b",
+        "decisionId": "b0a0c729-1d8b-4251-bb0a-fa191a6cb6d5",
         "usd": 1.4050000000000001e-05
       }
     },
@@ -51,7 +52,7 @@
       "type": "custom",
       "customType": "routed-harness-budget-reserved",
       "data": {
-        "decisionId": "4470f7b2-48c6-4330-ac5a-3e7439b0c747",
+        "decisionId": "0aec91eb-3848-455b-aa04-54e4c21e48e0",
         "usd": 0.060358656000000004
       }
     },
@@ -59,7 +60,7 @@
       "type": "custom",
       "customType": "routed-harness-budget-settled",
       "data": {
-        "decisionId": "4470f7b2-48c6-4330-ac5a-3e7439b0c747",
+        "decisionId": "0aec91eb-3848-455b-aa04-54e4c21e48e0",
         "usd": 1.4050000000000001e-05
       }
     }

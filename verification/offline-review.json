@@ -3,7 +3,7 @@
   "piVersion": "1.8.0",
   "unitTests": 194,
   "httpGuardTests": 1,
-  "adapterTests": 15,
+  "adapterTests": 16,
   "sharedBudgetPiScenarios": 4,
   "googleContinuationPiScenarios": 2,
   "heldoutLoaderChecks": [
@@ -23,19 +23,24 @@
     "evaluation-plan-check.json",
     "heldout-plan-check.json",
     "metrics-selection-offline-check.json",
-    "historical-smoke-metrics.json"
+    "historical-smoke-metrics.json",
+    "publication-offline-check.json",
+    "prediction-score.json"
   ],
   "limitations": [
     "Scripted providers do not establish live acceptance or task quality.",
     "The evaluation launcher guards model fetches; normal plugin physical selection and other HTTP clients are not universally covered.",
-    "Held-out adapter remains incomplete; see eval/README.md."
+    "Actual development comparison and held-out execution/publication remain paused; offline publication fixtures do not establish task quality."
   ],
   "collectorTests": 13,
   "realCredentialsLoaded": false,
-  "evaluationPlanTests": 8,
+  "evaluationPlanTests": 9,
   "evaluationTransportPiScenarios": 5,
   "metricsTests": 9,
-  "selectionTests": 8,
+  "selectionTests": 9,
   "provenanceTests": 1,
-  "totalPythonTests": 54
+  "totalPythonTests": 75,
+  "publicationTests": 13,
+  "predictionTests": 5,
+  "runtimeFingerprint": "5ef2a39ff7881842beb22d650bd64415ee625bc48ac5121e1502a694e3c3eeb8"
 }

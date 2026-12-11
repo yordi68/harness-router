@@ -1,5 +1,6 @@
 """Selection rule checks; synthetic evidence stays in temporary test folders."""
 import json
+import subprocess
 from pathlib import Path
 import tempfile
 import unittest
@@ -46,6 +47,10 @@ class SelectionChecks(unittest.TestCase):
         self.baselines=self.baselines[:1]
         with self.assertRaisesRegex(ValueError,'Every development task'):self.choose()
 
+    def test_a_freeze_cannot_reference_ignored_runtime_cache_artifacts(self):
+        self.candidates['rules']=[synthetic_run(self.root/'.cache',engine='rules')]
+        with self.assertRaisesRegex(ValueError,'outside runtime caches'):self.choose()
+
     def test_zero_solves_is_not_a_proven_pipeline(self):
         self.candidates={engine:[synthetic_run(self.root,engine=engine,passed=False)] for engine in ('rules','clef-flash')}
         with self.assertRaisesRegex(ValueError,'No routed engine has solved'):self.choose()
@@ -74,8 +79,9 @@ class SelectionChecks(unittest.TestCase):
         self.assertEqual(plan['engine'],'rules')
         self.assertIn('selectionSha256',verify_plan(output,root=project))
         with patch('eval.run_evaluation.EXECUTION_PAUSED',False),patch('eval.run_evaluation.subprocess.run') as process:
-            run(output,'Best',root=project,harbor=project/'never-executed-harbor')
-            process.assert_called_once()
+            process.side_effect=[subprocess.CompletedProcess([],0,stdout='Harbor 0.28.0'),subprocess.CompletedProcess([],0)]
+            run(output,'Best',root=project,harbor=project/'never-executed-harbor',collect_after=False)
+            self.assertEqual(process.call_count,2)
             self.assertEqual(process.call_args.kwargs['cwd'],(output/'snapshot').resolve())
         (project/'src/index.ts').write_text('retuned source')
         self.assertIn('selectionSha256',verify_plan(output,root=project))

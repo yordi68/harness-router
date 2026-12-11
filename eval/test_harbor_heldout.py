@@ -60,6 +60,10 @@ class HeldoutAdapterChecks(unittest.IsolatedAsyncioTestCase):
                 logs_dir=self.logs, model_name=CHEAPEST_MODEL, reasoning_effort="high",
             )
 
+    def test_selection_identity_is_validated_and_forwarded_with_the_purpose(self):
+        with self.assertRaisesRegex(ValueError,'selection ID'):
+            HeldoutPi(logs_dir=self.logs,model_name=BEST_OUTER_MODEL,selection_id='not-a-freeze')
+
     def test_baseline_effort_defaults_are_enforced(self):
         with self.assertRaisesRegex(ValueError, "default effort"):
             HeldoutPi(logs_dir=self.logs, model_name=BEST_OUTER_MODEL, reasoning_effort="high")
@@ -141,11 +145,13 @@ class HeldoutAdapterChecks(unittest.IsolatedAsyncioTestCase):
 
     async def test_all_conditions_execute_the_guarded_launcher(self):
         for model, routing, condition in [(BEST_OUTER_MODEL, False, "A"), (CHEAPEST_MODEL, False, "B"), (BEST_OUTER_MODEL, True, "Best")]:
-            agent = HeldoutPi(logs_dir=self.logs, model_name=model, routing=routing)
+            agent = HeldoutPi(logs_dir=self.logs, model_name=model, routing=routing,evaluation_purpose='heldout',selection_id='f'*64)
             with patch.object(Pi, "exec_as_agent", new_callable=AsyncMock) as inherited:
                 await agent.exec_as_agent(AsyncMock(), "pi --print --mode json --model fixture")
             self.assertIn(f"node {REMOTE}/eval/guarded-pi.mjs --print --mode json", inherited.call_args.args[1])
             self.assertEqual(inherited.call_args.kwargs["env"]["ROUTER_EVAL_CONDITION"], condition)
+            self.assertEqual(inherited.call_args.kwargs["env"]["ROUTER_EVALUATION_PURPOSE"], "heldout")
+            self.assertEqual(inherited.call_args.kwargs["env"]["ROUTER_SELECTION_ID"], "f"*64)
             self.assertEqual(inherited.call_args.kwargs["env"]["ROUTER_TASK_ID"], self.logs.parent.name)
 
     async def test_exec_adds_isolated_config_and_router_identity(self):

@@ -19,8 +19,9 @@ export function validateTransportPolicy(policy) {
 
 // A second, independent upper-bound gate. Its allowances are NOT summed with
 // the router ledger, which accounts for the same work at a different boundary.
-export function createTransportGuard({directory, taskId, condition, policy, purpose = 'development', evidenceKind = 'scripted-offline', fetchImpl = globalThis.fetch, auditPath, accountId = () => process.env.CLOUDFLARE_ACCOUNT_ID}) {
+export function createTransportGuard({directory, taskId, condition, policy, purpose = 'development', evidenceKind = 'scripted-offline', selectionId = null, fetchImpl = globalThis.fetch, auditPath, accountId = () => process.env.CLOUDFLARE_ACCOUNT_ID}) {
   validateTransportPolicy(policy);
+  if (selectionId !== null && !/^[a-f0-9]{64}$/.test(selectionId)) throw new Error('Invalid transport selection identity.');
   if (!['development', 'heldout'].includes(purpose) || !['scripted-offline', 'provider'].includes(evidenceKind) || !['A', 'B', 'Best'].includes(condition) || typeof fetchImpl !== 'function' || !auditPath) throw new Error('Evaluation transport identity is missing.');
   const ledger = new SharedBudget(directory, taskId + ':transport', policy.estimatedTaskLimitUsd, policy.maxHttpRequests);
   const sessionId = randomUUID();
@@ -29,7 +30,7 @@ export function createTransportGuard({directory, taskId, condition, policy, purp
     const pending = join(directory, '.transport-receipt-' + randomUUID() + '.json');
     try {
       ledger.snapshot(snapshot => {
-        writeFileSync(pending, JSON.stringify({schemaVersion: 1, condition, purpose, evidenceKind, policyVersion: policy.version,
+        writeFileSync(pending, JSON.stringify({schemaVersion: 1, condition, purpose, evidenceKind, selectionId, policyVersion: policy.version,
           basis: 'independent HTTP catalog-estimate gate; do not sum with router ledger; not a bill',
           ...snapshot}) + '\n', {mode: 0o600, flag: 'wx'});
         renameSync(pending, join(directory, 'transport-receipt.json'));
@@ -44,7 +45,7 @@ export function createTransportGuard({directory, taskId, condition, policy, purp
   };
   // Validate storage now: a launcher startup failure is fatal before Pi runs.
   ledger.snapshot();
-  audit({kind: 'guard_ready', condition, purpose, evidenceKind, policyVersion: policy.version, maxRequests: policy.maxHttpRequests, limitUsd: policy.estimatedTaskLimitUsd});
+  audit({kind: 'guard_ready', condition, purpose, evidenceKind, selectionId, policyVersion: policy.version, maxRequests: policy.maxHttpRequests, limitUsd: policy.estimatedTaskLimitUsd});
   async function guardedFetch(input, init) {
     const request = new Request(input, init);
     if (request.signal.aborted) return denied('request_aborted');

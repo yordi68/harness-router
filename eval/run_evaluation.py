@@ -100,6 +100,7 @@ def prepare(task_list, task_root, destination, *, purpose, engine=None, selectio
         jobs = {}
         for condition, model in MODELS.items():
             kwargs = {'version': '1.8.0', 'evaluation_purpose': purpose}
+            if selection_record is not None:kwargs['selection_id']=selection_record['selectionId']
             if condition == 'B':
                 kwargs['reasoning_effort'] = 'off'
             if condition == 'Best':
@@ -141,6 +142,8 @@ def verify_plan(directory, *, root=ROOT):
     plan = json.loads((directory / 'plan.json').read_text())
     if digest(directory/'TASKS.md') != plan['taskListSha256'] or task_ids(directory/'TASKS.md') != plan['taskIds']:
         raise ValueError('Prepared task list changed')
+    observed={str(path.relative_to(directory/'snapshot')) for path in (directory/'snapshot').rglob('*') if path.is_file() and '__pycache__' not in path.relative_to(directory/'snapshot').parts}
+    if observed!=set(plan['snapshotSha256']):raise ValueError('Runtime snapshot gained or lost files')
     for relative, expected in plan['snapshotSha256'].items():
         path = (directory / 'snapshot' / relative).resolve()
         if not path.is_relative_to(directory/'snapshot') or digest(path) != expected:
@@ -168,7 +171,7 @@ def verify_plan(directory, *, root=ROOT):
     return plan
 
 
-def run(directory, condition, *, harbor=ROOT/'eval/.venv/bin/harbor', root=ROOT):
+def run(directory, condition, *, harbor=ROOT/'eval/.venv/bin/harbor', root=ROOT, collect_after=True, destination=None):
     # This gate is intentionally first. No subprocess, image build, Docker
     # process or provider request is started while the explicit pause holds.
     if EXECUTION_PAUSED:
@@ -179,10 +182,33 @@ def run(directory, condition, *, harbor=ROOT/'eval/.venv/bin/harbor', root=ROOT)
         raise ValueError('Choose A, B or Best')
     if plan['purpose'] == 'heldout' and not plan.get('selectionSha256'):
         raise RuntimeError('Held-out execution additionally requires a completed development comparison and engine selection record.')
+    job=json.loads((directory/f'{condition}.job.json').read_text())
+    if (Path(job['jobs_dir'])/job['job_name']).exists():raise FileExistsError('Job already exists; inspect or collect it instead of restarting')
+    output=None
+    if collect_after:
+        try:
+            from .outputs import collection_destination
+        except ImportError:
+            from outputs import collection_destination
+        output=Path(destination) if destination else Path(root)/'verification/evaluations'/(plan['purpose']+'-'+digest(directory/'plan.json')[:12])/condition
+        output=collection_destination(directory,output,plan['purpose'],root)
     environment = {**os.environ, 'HARBOR_TELEMETRY': '0', 'LITELLM_LOCAL_MODEL_COST_MAP': 'true',
                    'DOCKER_DEFAULT_PLATFORM': 'linux/amd64', 'PYTHONPATH': str(directory/'snapshot')}
-    return subprocess.run([str(Path(harbor).resolve()), 'run', '--config', str(directory/f'{condition}.job.json')],
-                          cwd=directory/'snapshot', env=environment, check=True)
+    version=subprocess.run([str(Path(harbor).resolve()),'--version'],env=environment,capture_output=True,text=True,check=False)
+    if version.returncode or re.search(r'(?:^|\s)0\.28\.0\s*$',version.stdout) is None:
+        raise RuntimeError('Evaluation requires Harbor 0.28.0 before any job is started')
+    process=subprocess.run([str(Path(harbor).resolve()), 'run', '--config', str(directory/f'{condition}.job.json')],
+                           cwd=directory/'snapshot',env=environment,check=False)
+    collected=None
+    if collect_after:
+        try:
+            from .outputs import collect_plan
+        except ImportError:
+            from outputs import collect_plan
+        collected=collect_plan(directory,output,conditions=[condition],root=root)
+    return {'harborExitCode':process.returncode,'collectionId':collected['contentId'] if collected else None,
+            'taskSuccessInferredFromExitCode':False}
+
 
 
 def main():
@@ -200,6 +226,7 @@ def main():
     execute = commands.add_parser('run')
     execute.add_argument('plan', type=Path)
     execute.add_argument('--configuration', choices=['A','B','Best'], required=True)
+    execute.add_argument('--collection-output',type=Path)
     args = parser.parse_args()
     if args.action == 'prepare':
         plan = prepare(args.task_list,args.task_root,args.output,purpose=args.purpose,engine=args.engine,selection=args.selection)
@@ -208,7 +235,7 @@ def main():
         plan = verify_plan(args.plan)
         print(json.dumps({'planVerified': True, 'purpose': plan['purpose'], 'taskIds': plan['taskIds'], 'engine': plan['engine'], 'executionPaused': EXECUTION_PAUSED}))
     else:
-        run(args.plan,args.configuration)
+        print(json.dumps(run(args.plan,args.configuration,destination=args.collection_output)))
 
 
 if __name__ == '__main__':

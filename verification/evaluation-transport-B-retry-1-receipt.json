@@ -1,8 +1,9 @@
 {
   "schemaVersion": 1,
   "condition": "B",
-  "purpose": "development",
+  "purpose": "heldout",
   "evidenceKind": "scripted-offline",
+  "selectionId": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
   "policyVersion": "1.0.0",
   "basis": "independent HTTP catalog-estimate gate; do not sum with router ledger; not a bill",
   "taskId": "eval-B-retry:transport",
@@ -19,7 +20,7 @@
       "type": "custom",
       "customType": "routed-harness-budget-reserved",
       "data": {
-        "decisionId": "0fd7920f-ce30-4eb4-abff-ea1b723c0f58",
+        "decisionId": "43d53070-efed-44b4-acb0-449d97e884fd",
         "usd": 0.060358656000000004
       }
     },
@@ -27,7 +28,7 @@
       "type": "custom",
       "customType": "routed-harness-budget-reserved",
       "data": {
-        "decisionId": "056c7473-cb8d-4787-b20a-478adf2965b4",
+        "decisionId": "170195a2-e051-4579-bd28-75efa5a5b903",
         "usd": 0.060358656000000004
       }
     },
@@ -35,7 +36,7 @@
       "type": "custom",
       "customType": "routed-harness-budget-settled",
       "data": {
-        "decisionId": "056c7473-cb8d-4787-b20a-478adf2965b4",
+        "decisionId": "170195a2-e051-4579-bd28-75efa5a5b903",
         "usd": 1.4050000000000001e-05
       }
     }

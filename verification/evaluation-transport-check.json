@@ -8,11 +8,12 @@
   "evaluationHttpLimit": 200,
   "cacheCounterOmissionVerified": true,
   "latencyCoverageVerified": true,
+  "syntheticSelectionIdForwardingVerified": true,
   "scenarios": [
     {
       "codingCallLatenciesMs": [
-        143,
-        92
+        47,
+        47
       ],
       "unmatchedCodingHttpAttempts": 0,
       "mode": "B-retry",
@@ -23,7 +24,7 @@
     },
     {
       "codingCallLatenciesMs": [
-        48
+        52
       ],
       "unmatchedCodingHttpAttempts": 0,
       "mode": "A-budget",
@@ -34,7 +35,7 @@
     },
     {
       "codingCallLatenciesMs": [
-        48
+        52
       ],
       "unmatchedCodingHttpAttempts": 0,
       "mode": "A-budget",
@@ -45,8 +46,8 @@
     },
     {
       "codingCallLatenciesMs": [
-        54,
-        23,
+        58,
+        24,
         20
       ],
       "unmatchedCodingHttpAttempts": 0,
@@ -58,8 +59,8 @@
     },
     {
       "codingCallLatenciesMs": [
-        54,
-        23,
+        58,
+        24,
         20
       ],
       "unmatchedCodingHttpAttempts": 0,

@@ -1,8 +1,9 @@
 {
   "schemaVersion": 1,
   "condition": "A",
-  "purpose": "development",
+  "purpose": "heldout",
   "evidenceKind": "scripted-offline",
+  "selectionId": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
   "policyVersion": "1.0.0",
   "basis": "independent HTTP catalog-estimate gate; do not sum with router ledger; not a bill",
   "taskId": "eval-A-budget:transport",
@@ -19,7 +20,7 @@
       "type": "custom",
       "customType": "routed-harness-budget-reserved",
       "data": {
-        "decisionId": "05809f60-84d9-4748-a6ee-3dfe325c035b",
+        "decisionId": "b8e8c9f0-7c01-4865-96ce-cd3c17ad07df",
         "usd": 0.360448
       }
     }

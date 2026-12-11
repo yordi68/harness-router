@@ -34,6 +34,7 @@ exec node /learning/verification/evaluation-transport-fixture.mjs --offline --mo
         command=['docker','run','--rm','--pull','never','-i','--network','none','--name',name,
                  '-e','PI_CODING_AGENT_DIR=/tmp/pi-eval','-e','ROUTER_PI_ENTRY=/workspace/node_modules/.bin/pi',
                  '-e','ROUTER_CLOUDFLARE_CREDENTIALS=/tmp/pi-eval/cloudflare.json','-e','GEMINI_API_KEY=offline-placeholder',
+                 '-e','ROUTER_EVALUATION_PURPOSE=heldout','-e','ROUTER_SELECTION_ID='+'f'*64,
                  '-e',f'ROUTER_EVAL_CONDITION={condition}','-e',f'ROUTER_TASK_ID=eval-{mode}','-e','ROUTER_BUDGET_DIR=/shared',
                  '-e',f'EVAL_FIXTURE_MODE={mode}','-e',f'EVAL_FIXTURE_SESSION={session}', '-v',f'{store}:/shared']
         for folder in ['src','config','eval','verification']:
@@ -92,6 +93,7 @@ exec node /learning/verification/evaluation-transport-fixture.mjs --offline --mo
                 if row.get('type')=='message' and row.get('message',{}).get('role')=='assistant':
                     assistants[row['id']]=row['message']
             receipt=json.loads((store/'transport-receipt.json').read_text())
+            assert receipt['selectionId']=='f'*64 and receipt['purpose']=='heldout',receipt
             assert receipt['requests']==(2 if mode=='B-retry' else 1 if mode=='A-budget' else 3),receipt
             if mode=='A-budget': assert receipt['usedUsd']==0.360448 and receipt['retainedUsd']==0.360448,receipt
             if mode=='B-cap': assert receipt['retainedUsd']==0,receipt
@@ -113,10 +115,11 @@ exec node /learning/verification/evaluation-transport-fixture.mjs --offline --mo
     assert any(row.get('kind')=='http_settled' for row in audit),audit
     assert sum(row.get('kind')=='http_end' for row in audit)==sum(row.get('kind')=='http_admitted' for row in audit),audit
     assert all(row['usage']['cacheReported'] is False for row in audit if row.get('kind')=='http_usage'),audit
+    assert all(row.get('selectionId')=='f'*64 and row.get('purpose')=='heldout' for row in audit if row.get('kind')=='guard_ready'),audit
     assert all(row.get('evidenceKind')=='scripted-offline' for row in audit if row.get('kind')=='guard_ready'),audit
     assert any(row.get('reason')=='http_request_limit' for row in audit),audit
     assert any(row.get('reason')=='task_budget_limit' for row in audit),audit
     (ROOT/'verification/evaluation-transport-audit.jsonl').write_text(''.join(json.dumps(row)+'\n' for row in audit))
-summary={'piVersion':'1.8.0','evidence':'actual Pi source CLI, serializers and tools; loopback HTTP; synthetic responses','network':'none','realCredentialsLoaded':False,'liveProviderRequests':0,'fixtureHttpLimit':3,'evaluationHttpLimit':200,'cacheCounterOmissionVerified':True,'latencyCoverageVerified':True,'scenarios':results,'passed':True}
+summary={'piVersion':'1.8.0','evidence':'actual Pi source CLI, serializers and tools; loopback HTTP; synthetic responses','network':'none','realCredentialsLoaded':False,'liveProviderRequests':0,'fixtureHttpLimit':3,'evaluationHttpLimit':200,'cacheCounterOmissionVerified':True,'latencyCoverageVerified':True,'syntheticSelectionIdForwardingVerified':True,'scenarios':results,'passed':True}
 (ROOT/'verification/evaluation-transport-check.json').write_text(json.dumps(summary,indent=2)+'\n')
 print(json.dumps(summary))

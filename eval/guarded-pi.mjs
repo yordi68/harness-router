@@ -20,7 +20,7 @@ export async function runGuardedPi({transport, policy: testPolicy, args = proces
   if (!directory || !taskId) throw new Error('Evaluation requires durable task budget identity.');
   const policy = testPolicy ?? JSON.parse(readFileSync(new URL('./transport-policy.json', import.meta.url), 'utf8'));
   const guard = createTransportGuard({directory, taskId, condition: process.env.ROUTER_EVAL_CONDITION,
-    policy, purpose: process.env.ROUTER_EVALUATION_PURPOSE ?? 'development', evidenceKind: transport ? 'scripted-offline' : 'provider', auditPath: join(directory, 'http-events.jsonl'), fetchImpl: transport ?? globalThis.fetch});
+    policy, selectionId: process.env.ROUTER_SELECTION_ID ?? null, purpose: process.env.ROUTER_EVALUATION_PURPOSE ?? 'development', evidenceKind: transport ? 'scripted-offline' : 'provider', auditPath: join(directory, 'http-events.jsonl'), fetchImpl: transport ?? globalThis.fetch});
   // Known evaluation loaders do not replace fetch. A later replacement must
   // fail visibly rather than bypass this gate. Other HTTP clients/tool shells
   // are outside this model-transport boundary.

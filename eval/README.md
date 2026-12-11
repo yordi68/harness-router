@@ -333,7 +333,7 @@ python3 eval/run_evaluation.py prepare \
 python3 eval/run_evaluation.py verify .cache/evaluation/development-rules-03
 ```
 
-Use a new output path. Eight plan regressions cover task/engine separation,
+Use a new output path. Nine plan regressions cover task/engine separation,
 input/config/task-byte hashes, invalid IDs and the execution pause. All three
 generated development configs passed Harbor 0.28.0 schema validation. Actual
 execution is deliberately blocked before spawning Harbor:
@@ -357,3 +357,15 @@ real development A/B and both routed engines; it cannot use scripted or held-out
 runs. An attached selection record freezes the runtime used for held-out plans.
 No real selection record exists yet. See verification/EVALUATION_METRICS.md for
 commands, definitions, evidence and remaining publication/billing gaps.
+
+
+Terminal planned jobs can now be collected and published using the filesystem-only
+`outputs.py` commands described in
+[the publication guide](../verification/EVALUATION_PUBLICATION.md). After an
+explicit future execution resume, `run_evaluation.py run` automatically collects
+the terminal condition under `verification/evaluations/` (or a new
+`--collection-output` destination). An existing job or collection is refused;
+Harbor 0.28.0 is checked before execution. The current execution pause stays on.
+The portable bundle binds all A/B/Best task revisions to the development freeze
+and can be verified after relocation without Docker or the original task cache.
+No actual development winner or held-out bundle has been produced.

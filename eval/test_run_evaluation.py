@@ -60,6 +60,11 @@ class EvaluationPlanChecks(unittest.TestCase):
         (self.destination/'B.job.json').write_text('{}')
         with self.assertRaisesRegex(ValueError,'configuration changed'):verify_plan(self.destination)
 
+    def test_new_runtime_files_cannot_be_injected_after_freezing(self):
+        self.prepare()
+        (self.destination/'snapshot/eval/__init__.py').write_text('unexpected injected initialization')
+        with self.assertRaisesRegex(ValueError,'gained or lost'):verify_plan(self.destination)
+
     def test_task_bytes_are_verified_without_running_a_task(self):
         self.prepare()
         (self.tasks/'development-task/task.toml').write_text('changed metadata')

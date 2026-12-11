@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "checkedOn": "2026-12-11",
+  "evidence": "13 offline publication regressions; synthetic temporary run records and mocked runner processes",
+  "publicationTests": 13,
+  "fullMatrixRoundTripVerified": true,
+  "relocatedStandaloneVerificationPassed": true,
+  "originalTaskCacheRemovedDuringVerification": true,
+  "selectionIdBindingVerified": true,
+  "taskRevisionBindingVerified": true,
+  "scriptedHeldoutEvidenceRejected": true,
+  "existingJobAndCollectionRefusedBeforeExecution": true,
+  "harborVersionMismatchRejected": true,
+  "independentVerifierOutcomePreserved": true,
+  "unknownMetricsDisclosed": true,
+  "actualPublished": false,
+  "actualDevelopmentComparisonComplete": false,
+  "selectedEngine": null,
+  "heldoutFiguresWritten": false,
+  "liveProviderRequests": 0,
+  "harborJobsStarted": 0,
+  "executionPaused": true
+}

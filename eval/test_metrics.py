@@ -95,8 +95,8 @@ class MetricChecks(unittest.TestCase):
     def test_heldout_requires_exact_official_ids_and_bound_purpose(self):
         official=self.root/'HELDOUT.md';official.write_text('official: https://example.invalid/task\n')
         runs=[synthetic_run(self.root,condition=condition,task='official',purpose='heldout') for condition in ('A','B','Best')]
-        report=aggregate(runs,purpose='heldout',task_ids=['official'],heldout=official)
-        self.assertEqual(report['purpose'],'heldout')
+        with self.assertRaisesRegex(ValueError,'verified development selection'):
+            aggregate(runs,purpose='heldout',task_ids=['official'],heldout=official)
         with self.assertRaisesRegex(ValueError,'official task list'):
             aggregate(runs,purpose='heldout',task_ids=['other'],heldout=official)
         with self.assertRaisesRegex(ValueError,'Development data'):

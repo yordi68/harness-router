@@ -16,7 +16,7 @@ current instruction. Live provider calls also remain paused.
 | README install/run commands | README.md | Commands and local image path are documented; clean image build is still paused. |
 | DESIGN.md (two pages) | DESIGN.md | Refreshed for policy 0.12.0, lifecycle and retry boundaries. |
 | HELDOUT.md unchanged | Five IDs and links supplied by the user; saved verbatim | No runs requested. |
-| runs/, traces/, RESULTS.md | Evaluation paused; metrics/selection code tested offline | Native development comparison, paid-price evidence, automatic full-matrix collection and final publication remain. |
+| runs/, traces/, RESULTS.md | Evaluation paused; metrics/selection code tested offline | Collection and portable publication pass offline regressions. Actual development comparison, held-out runs, paid-price evidence and final publication remain. |
 | FAILURES.md / original PREDICTIONS.md | Original forecasts and 17 interim artifacts restored unchanged from pre-deadline local commit 0224464; byte/Git proof saved | Strict event reconciliation is recorded. Evaluation window is open; occurrence labels and final Brier score remain pending. |
 | CLAIMS.md / KNOWN_GAPS.md | CLAIMS.md confidence table; KNOWN_GAPS.md refreshed | Keep both aligned with final evidence. |
 | MEMO.md (one page) | MEMO.md written | Development recommendation; no savings claim. |
@@ -28,11 +28,14 @@ handoff. Original interim artifacts are now recovered for final reconciliation; 
 probabilities were written. Official upload/commit identity is not independently
 confirmed beyond the local Git record.
 
-Latest checks: 194 unit tests, one explicit HTTP-guard check and 54 Python tests
-(15 adapter, 13 collector, eight plan, nine metrics, eight selection and one provenance) and strict Pi 1.8.0
+Latest checks: 194 unit tests, one explicit HTTP-guard check and 75 Python tests
+(16 adapter, 13 collector, nine plan, nine metrics, nine selection, one provenance,
+13 publication and five prediction) and strict Pi 1.8.0
 type checking pass. Real-Pi offline evidence covers lifecycle/quota, abort
 boundaries, the bounded retry boundary, shared budget/HTTP cap, sub-tasks,
 compaction and scripted model switching. See `verification/offline-review.json` and `verification/heldout-loader-check.json`
 for the latest focused snapshots; submission-checks.json is an earlier audit. The goal remains active: portable packaging and a clean
 image build are incomplete. Live calls, SWE rebench, Harbor and image builds
 stay paused until explicitly resumed.
+
+Local commits are prepared for the user to push. No remote or push is required by this workflow.
