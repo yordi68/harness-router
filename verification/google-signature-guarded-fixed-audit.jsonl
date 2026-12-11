@@ -1,0 +1,16 @@
+{"atMs": 1797021242620, "kind": "guard_ready", "condition": "Best", "purpose": "development", "evidenceKind": "scripted-offline", "selectionId": null, "policyVersion": "1.0.0", "maxRequests": 3, "limitUsd": 0.5}
+{"atMs": 1797021243872, "kind": "http_admitted", "requestId": "52ab77c7-86ce-4b11-8188-95ced9466741", "model": "glm", "reservedUsd": 0.060358656000000004}
+{"atMs": 1797021243895, "kind": "http_status", "requestId": "52ab77c7-86ce-4b11-8188-95ced9466741", "status": 200}
+{"atMs": 1797021243903, "kind": "http_end", "requestId": "52ab77c7-86ce-4b11-8188-95ced9466741", "model": "glm", "reason": "completed", "status": 200, "elapsedMs": 31}
+{"atMs": 1797021243906, "kind": "http_usage", "requestId": "52ab77c7-86ce-4b11-8188-95ced9466741", "model": "glm", "usage": {"input": 333, "output": 51, "cache": 0, "cacheReported": false}}
+{"atMs": 1797021243912, "kind": "http_settled", "requestId": "52ab77c7-86ce-4b11-8188-95ced9466741", "usage": {"input": 333, "output": 51, "cache": 0, "cacheReported": false}, "estimatedUsd": 4.05465e-05}
+{"atMs": 1797021244013, "kind": "http_admitted", "requestId": "4eed7b9a-30a8-42d4-99a3-d2ab0d40c26b", "model": "google", "reservedUsd": 0.360448}
+{"atMs": 1797021244021, "kind": "http_status", "requestId": "4eed7b9a-30a8-42d4-99a3-d2ab0d40c26b", "status": 200}
+{"atMs": 1797021244027, "kind": "http_end", "requestId": "4eed7b9a-30a8-42d4-99a3-d2ab0d40c26b", "model": "google", "reason": "completed", "status": 200, "elapsedMs": 14}
+{"atMs": 1797021244031, "kind": "http_usage", "requestId": "4eed7b9a-30a8-42d4-99a3-d2ab0d40c26b", "model": "google", "usage": {"input": 450, "output": 20, "cache": 0, "cacheReported": false}}
+{"atMs": 1797021244036, "kind": "http_settled", "requestId": "4eed7b9a-30a8-42d4-99a3-d2ab0d40c26b", "usage": {"input": 450, "output": 20, "cache": 0, "cacheReported": false}, "estimatedUsd": 0.0001425}
+{"atMs": 1797021244074, "kind": "http_admitted", "requestId": "7b4d81f2-d881-4c54-86b0-14a10147ef89", "model": "google", "reservedUsd": 0.360448}
+{"atMs": 1797021244079, "kind": "http_status", "requestId": "7b4d81f2-d881-4c54-86b0-14a10147ef89", "status": 200}
+{"atMs": 1797021244083, "kind": "http_end", "requestId": "7b4d81f2-d881-4c54-86b0-14a10147ef89", "model": "google", "reason": "completed", "status": 200, "elapsedMs": 9}
+{"atMs": 1797021244086, "kind": "http_usage", "requestId": "7b4d81f2-d881-4c54-86b0-14a10147ef89", "model": "google", "usage": {"input": 450, "output": 20, "cache": 0, "cacheReported": false}}
+{"atMs": 1797021244091, "kind": "http_settled", "requestId": "7b4d81f2-d881-4c54-86b0-14a10147ef89", "usage": {"input": 450, "output": 20, "cache": 0, "cacheReported": false}, "estimatedUsd": 0.0001425}

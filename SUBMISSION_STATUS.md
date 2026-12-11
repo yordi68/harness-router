@@ -33,7 +33,8 @@ Latest checks: 194 unit tests, one explicit HTTP-guard check and 75 Python tests
 13 publication and five prediction) and strict Pi 1.8.0
 type checking pass. Real-Pi offline evidence covers lifecycle/quota, abort
 boundaries, the bounded retry boundary, shared budget/HTTP cap, sub-tasks,
-compaction and scripted model switching. See `verification/offline-review.json` and `verification/heldout-loader-check.json`
+compaction and scripted model switching. Both signature controls also pass
+through the guarded evaluation launcher with raw Pi sessions and HTTP receipts. See `verification/offline-review.json` and `verification/heldout-loader-check.json`
 for the latest focused snapshots; submission-checks.json is an earlier audit. The goal remains active: portable packaging and a clean
 image build are incomplete. Live calls, SWE rebench, Harbor and image builds
 stay paused until explicitly resumed.

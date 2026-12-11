@@ -3,17 +3,20 @@
   "googleSdkVersion": "3.6.1",
   "evidence": "scripted-offline; actual Pi loop and provider serializers; synthetic HTTP contract responses",
   "dockerNetwork": "none",
+  "guardedLauncher": false,
   "realCredentialsLoaded": false,
   "liveProviderRequests": 0,
   "scenarios": [
     {
       "scenario": "baseline",
       "mockHttpRequests": 2,
+      "guardedLauncher": false,
       "passed": true
     },
     {
       "scenario": "fixed",
       "mockHttpRequests": 3,
+      "guardedLauncher": false,
       "passed": true
     }
   ],

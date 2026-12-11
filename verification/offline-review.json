@@ -25,7 +25,8 @@
     "metrics-selection-offline-check.json",
     "historical-smoke-metrics.json",
     "publication-offline-check.json",
-    "prediction-score.json"
+    "prediction-score.json",
+    "google-tool-continuation-guarded-check.json"
   ],
   "limitations": [
     "Scripted providers do not establish live acceptance or task quality.",
@@ -42,5 +43,6 @@
   "totalPythonTests": 75,
   "publicationTests": 13,
   "predictionTests": 5,
-  "runtimeFingerprint": "5ef2a39ff7881842beb22d650bd64415ee625bc48ac5121e1502a694e3c3eeb8"
+  "runtimeFingerprint": "5ef2a39ff7881842beb22d650bd64415ee625bc48ac5121e1502a694e3c3eeb8",
+  "guardedGoogleContinuationPiScenarios": 2
 }

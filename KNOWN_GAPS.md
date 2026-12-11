@@ -125,6 +125,8 @@ The evaluation adapter now wraps model fetches for A/B/Best with a separate
 persistent budget/request gate (eval/transport-policy.json). Five real-Pi
 offline scenarios and guarded Best/B startup pass. It uses Pi 1.8.0's source CLI,
 not its bundled executable, and does not cover tool-shell/other HTTP clients.
+Guarded GLM-to-Google tool continuations now pass both synthetic signature
+controls in real Pi; see verification/GOOGLE_TOOL_CONTINUATION.md.
 Live acceptance, child/compaction integration and complete Harbor execution are
 unverified. Its quota pause is not yet connected to `/route resume`. The normal
 plugin's physical-selection gap remains. These evaluation estimates and the

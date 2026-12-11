@@ -62,7 +62,8 @@ remain untouched and the live driver stays blocked.
 
 Four new unit tests cover payload/transcript immutability, native signed and
 unsigned history, strict provenance/argument matching, rejected targets and
-normalization collisions. All 146 unit tests pass.
+normalization collisions. At the original repair, all 146 unit tests passed; current suite counts are
+recorded in offline-review.json.
 
 ```sh
 node --experimental-strip-types --test test/*.test.mjs
@@ -73,3 +74,41 @@ Strict checks use the existing Pi image and include src/index.ts and
 verification/google-continuation-fixture.ts; strict checking passed. Both existing
 rules switching scenarios (ordinary and sensitive) also passed. The test fixture is explicitly
 loaded only by the offline check; production does not install its mock fetch.
+
+
+## Guarded evaluation launcher integration
+
+The same negative and fixed contracts now also pass through
+`eval/guarded-pi.mjs` and its independent HTTP budget boundary. Run:
+
+```sh
+python3 verification/google-tool-continuation-offline-check.py --guarded
+```
+
+Both cases run actual Pi 1.8.0 with `--network none`, dummy credentials and a
+loopback HTTP server. The fixture no longer replaces locked fetch in a Pi
+extension; it injects the synthetic transport through the launcher's explicit
+test interface. Its three-request fixture cap is stricter than the evaluation
+policy's 200-request cap. The model serializers, signature adapter, policy,
+file reads, SDK and transport accounting all remain real.
+
+The fixed case admits GLM, Google, Google, exactly matching the server's three
+requests. Both successful Google requests settle from their synthetic reported
+usage. The final transport estimate is $0.0003255465 with no retained allowance.
+The negative control admits GLM then Google, retains Google's $0.360448
+allowance after the synthetic 400, and ends at $0.3604885465 including the
+settled GLM estimate. These are synthetic catalog estimates, not bills or live
+provider measurements. Router and transport estimates bound the same work and
+must not be added together.
+
+Saved raw Pi session histories confirm that the imported GLM tool call does
+not acquire the wire-only validator marker, while the Google tool call retains
+its native signature. Separate server observations, transport audits and
+receipts are preserved under `google-signature-guarded-{baseline,fixed}*`.
+Summary: [google-tool-continuation-guarded-check.json](google-tool-continuation-guarded-check.json).
+The unguarded original controls also pass after extracting their common
+synthetic contract into signature-transport.ts. Strict Pi typechecking passes.
+
+This closes guarded-launcher continuation coverage. Live acceptance, guarded
+child/compaction integration, and transport-quota recovery through `/route
+resume` remain separate unverified or incomplete work.

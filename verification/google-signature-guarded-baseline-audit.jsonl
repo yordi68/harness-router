@@ -1,0 +1,10 @@
+{"atMs": 1797021240414, "kind": "guard_ready", "condition": "Best", "purpose": "development", "evidenceKind": "scripted-offline", "selectionId": null, "policyVersion": "1.0.0", "maxRequests": 3, "limitUsd": 0.5}
+{"atMs": 1797021241880, "kind": "http_admitted", "requestId": "c1f8717c-0d17-4475-b47e-7ce9fe6ceac7", "model": "glm", "reservedUsd": 0.060358656000000004}
+{"atMs": 1797021241906, "kind": "http_status", "requestId": "c1f8717c-0d17-4475-b47e-7ce9fe6ceac7", "status": 200}
+{"atMs": 1797021241914, "kind": "http_end", "requestId": "c1f8717c-0d17-4475-b47e-7ce9fe6ceac7", "model": "glm", "reason": "completed", "status": 200, "elapsedMs": 34}
+{"atMs": 1797021241916, "kind": "http_usage", "requestId": "c1f8717c-0d17-4475-b47e-7ce9fe6ceac7", "model": "glm", "usage": {"input": 333, "output": 51, "cache": 0, "cacheReported": false}}
+{"atMs": 1797021241920, "kind": "http_settled", "requestId": "c1f8717c-0d17-4475-b47e-7ce9fe6ceac7", "usage": {"input": 333, "output": 51, "cache": 0, "cacheReported": false}, "estimatedUsd": 4.05465e-05}
+{"atMs": 1797021242060, "kind": "http_admitted", "requestId": "9c1b20a1-cda7-4168-8ea8-079199ccfc3f", "model": "google", "reservedUsd": 0.360448}
+{"atMs": 1797021242068, "kind": "http_status", "requestId": "9c1b20a1-cda7-4168-8ea8-079199ccfc3f", "status": 400}
+{"atMs": 1797021242073, "kind": "http_end", "requestId": "9c1b20a1-cda7-4168-8ea8-079199ccfc3f", "model": "google", "reason": "error_response", "status": 400, "elapsedMs": 13}
+{"atMs": 1797021242077, "kind": "http_unsettled", "requestId": "9c1b20a1-cda7-4168-8ea8-079199ccfc3f", "reason": "http_error"}

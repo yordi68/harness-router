@@ -262,7 +262,7 @@ LITELLM_LOCAL_MODEL_COST_MAP=true eval/.venv/bin/python -m unittest eval.test_ha
 python3 eval/check_heldout_loader.py
 ```
 
-The first command passes 15 adapter tests. The second uses the existing Pi
+The first command passes 16 adapter tests. The second uses the existing Pi
 1.8.0 image, dummy credentials, no inference prompt and Docker networking disabled.
 It confirms Best's virtual-model selection, rejects a missing router extension,
 and checks pinned B's physical GLM registration, account endpoint and unmanaged
@@ -369,3 +369,10 @@ Harbor 0.28.0 is checked before execution. The current execution pause stays on.
 The portable bundle binds all A/B/Best task revisions to the development freeze
 and can be verified after relocation without Docker or the original task cache.
 No actual development winner or held-out bundle has been produced.
+
+
+The guarded launcher also passes both GLM-to-Google signature continuation
+controls in actual Pi offline, including two real read-tool executions in the
+fixed flow and per-request accounting. See
+[the signature regression evidence](../verification/GOOGLE_TOOL_CONTINUATION.md).
+This does not establish live Google acceptance or guarded child/compaction flow.
