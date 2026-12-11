@@ -833,7 +833,7 @@ export default function (pi: ExtensionAPI) {
         pendingDecisionId = undefined;
         ctx.ui.notify(command === "on"
           ? "Model/effort routing enabled. Engine and policy will run before the next request."
-          : "Routing off. Pi is pinned to the latest routed physical model.", "info");
+          : "Routing off. Pi is pinned to the latest routed physical model; routed budget accounting is bypassed.", "info");
         return;
       }
       if (lastBoundaryDecision) {

@@ -18,7 +18,8 @@ pause dispatch instead of violating a floor or silently using another model.
   when available; a new task uses the configured starting effort.
 - /route: show signals, engine advice, policy result, and latest committed choice.
 - /route off: pin the latest routed physical model and effort, respecting
-  the sensitive-work minimum.
+  the sensitive-work minimum. Routed budget accounting is bypassed; a paused
+  or over-estimate shared task records a warning only.
 - /route receipt: show the current session/task receipt.
 - /route outcome passed|failed|aborted|unknown: record your reported outcome.
 - /route export [directory]: save a new JSONL/receipt bundle locally.
