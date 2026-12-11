@@ -163,7 +163,7 @@ to force a decrease. Original engine advice remains separate in the record.
 Unit checks include an overeager engine requesting high to minimal: dispatch
 stays high without recovery evidence and chooses medium once eligible. Other
 checks cover stale/failed/missing test evidence; malformed/missing turn counts;
-a configurable five-turn threshold in policy and both engines; unresolved
+a configurable success threshold in policy and both engines; unresolved
 capabilities; the minimum effort; a prohibited model downgrade; disguised
 lower effort targets; failure escalation priority; and sensitive floors.
 Existing observer tests cover edit/write invalidation, fresh test recovery,

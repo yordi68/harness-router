@@ -89,8 +89,10 @@ are user-reported until independently verified. The pinned-A cost reprices the
 same observed tokens; it is not a measured baseline. Tests prove that a mid-run
 model choice takes effect on the next call in real Pi with scripted providers.
 Live Google continuation and benchmark quality remain unverified. Physical
-model selection still bypasses routed accounting. Provider/SDK-internal retries
-and portable packaging remain open. See SUBMISSION_STATUS.md and KNOWN_GAPS.md.
+model selection still bypasses routed accounting; a paused/over-budget task
+records a warning but cannot block that selection. Provider/SDK-internal
+retries and portable packaging remain open. See SUBMISSION_STATUS.md and
+KNOWN_GAPS.md.
 
 Evidence: verification/{MODEL_SWITCHING,GOOGLE_TOOL_CONTINUATION,
 SHARED_BUDGET_HTTP_CAP,SUBTASK_ROUTING,CACHE_SWITCH_POLICY}.md,

@@ -95,12 +95,13 @@ is released only after valid aggregate usage arrives. The direct decision
 and aggregate response remain joined in decisions.jsonl. Its receipt has
 three observed latency-target calls; the summary is outside that target.
 
-This is a per-attempt compaction allowance. General SDK/outer retry and
-physical-selection request-boundary enforcement remain open and are disclosed
-in KNOWN_GAPS.md; the two-summary bound does not claim to cover unbounded
-retries. The fixture disables automatic retry and compaction before invoking
-manual compact. No live provider cache, effort-retention or server eviction
-behavior has been inferred from it.
+This is a per-attempt compaction allowance. Pi-level retries are now bounded
+by the three-attempt policy; provider/SDK-internal retries and physical-
+selection budget enforcement remain open and are disclosed in KNOWN_GAPS.md.
+The two-summary bound does not claim to cover unbounded SDK retries. The
+fixture disables automatic retry and compaction before invoking manual
+compact. No live provider cache, effort-retention or server eviction behavior
+has been inferred from it.
 
 ## Evidence
 

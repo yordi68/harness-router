@@ -543,7 +543,27 @@ export default function (pi: ExtensionAPI) {
     restoreLatestChoice(ctx); shared(ctx);
     resetCache("session_tree_navigation");
   });
-  pi.on("model_select", () => resetCache("manual_model_selection"));
+  pi.on("model_select", (event, ctx) => {
+    resetCache("manual_model_selection");
+    // Physical selection bypasses routed accounting. Record a warning when the
+    // shared task is already paused or over its estimate; do not pretend this
+    // observation blocks the request.
+    const physical = event.model;
+    if (!physical || (physical.provider === "routed-harness" && physical.id === "auto")) return;
+    try {
+      const snap = shared(ctx)?.snapshot();
+      if (!snap) return;
+      const paused = !!snap.pause;
+      const overBudget = snap.usedUsd >= snap.limitUsd;
+      if (paused || overBudget) pi.appendEntry("routed-harness-physical-selection", {
+        provider: physical.provider, model: physical.id, source: event.source,
+        sharedPaused: paused, overBudget, usedUsd: snap.usedUsd, limitUsd: snap.limitUsd,
+        enforcement: "none; physical selection bypasses routed accounting", atMs: Date.now(),
+      });
+    } catch {
+      // A broken ledger must not crash model selection; routed dispatch blocks itself.
+    }
+  });
 
   pi.on("tool_execution_start", (event, ctx) => {
     if (["edit", "write"].includes(event.toolName)) { mutationEpoch++; latestTestPassed = undefined; testRevision = null; successfulTurns = 0; }

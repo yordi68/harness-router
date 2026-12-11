@@ -175,8 +175,10 @@ disclosed limit.
 `/route engine rules` and `/route engine clef-flash` swap advisers.
 `/route on` enables virtual routing. `/route off` pins the last chosen physical
 model while preserving the observed floor; it also prevents child delegation.
-The physical selection currently bypasses routed accounting. It is not a
-safe way to continue when the shared task budget is exhausted.
+The physical selection currently bypasses routed accounting. Selecting a
+physical model while the shared task is paused or over its estimate records a
+warning entry, but does not block the request. It is not a safe way to continue
+when the shared task budget is exhausted.
 
 `/route receipt`, `/route outcome passed|failed|aborted|unknown` and
 `/route export [directory]` provide snapshots, user-reported outcomes and

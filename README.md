@@ -338,8 +338,10 @@ are offline boundary checks, not live-provider acceptance or a rerun of the
 saved Harbor trace. See verification/lifecycle-offline-check.json,
 verification/abort-boundary-check.json and verification/retry-boundary-check.json.
 
-Physical-model selection still bypasses routed accounting. Provider/SDK-internal
-retries are separate settings and are not a universal HTTP cap.
+Physical-model selection still bypasses routed accounting. Selecting a physical
+model while the shared task is paused or over its estimate records a warning
+entry, but it is not blocked. Provider/SDK-internal retries are separate
+settings and are not a universal HTTP cap.
 
 
 

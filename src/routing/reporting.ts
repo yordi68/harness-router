@@ -18,7 +18,7 @@ const validUsage = (value: unknown) => ["input", "output", "cacheRead", "cacheWr
 const money = (value: number) => validUsd(value) ? value : null;
 const eventTypes = new Set([
   "decision", "response", "engine", "budget-reserved", "budget-settled", "cache-reset",
-  "signals", "quota-observed", "quota-pause", "quota-resume", "checkpoint", "compaction", "auto-export", "subtask", "shared-budget", "sensitive-floor", "effort-increased", "engine-selection", "engine-pause", "outcome", "task-metadata", "configuration", "request-boundary",
+  "signals", "quota-observed", "quota-pause", "quota-resume", "checkpoint", "compaction", "auto-export", "subtask", "shared-budget", "sensitive-floor", "effort-increased", "engine-selection", "engine-pause", "outcome", "task-metadata", "configuration", "request-boundary", "physical-selection",
 ].map((type) => `routed-harness-${type}`));
 
 export interface ReportingSettings { baselineModel: ModelRef; receiptOnAgentSettled: boolean; autoExport?: boolean }

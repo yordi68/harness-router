@@ -236,6 +236,11 @@ strict at-most-three-decision check therefore fails; successful routing is
 verified separately from the unresolved stop-boundary behavior. See
 FAILURES.md F5 and verification/harbor-smoke/smoke-summary-03.json.
 
+A later real-Pi offline reproduction reproduced the post-abort callback and
+now blocks it before engine, budget or provider work (verification/
+abort-boundary-check.json). This does not rewrite the saved Harbor trace or
+prove a clean Harbor run; that rerun remains paused.
+
 Harbor recorded reward 0 and no trial exception. The target test remained
 failing, with nine regression checks passing; no code fix was produced in
 the short run. This is integration evidence, not quality or savings evidence.

@@ -35,7 +35,9 @@ This is an incomplete development build, not the final assignment submission.
   pool-check HTTP guard now has a persistent three-request cap verified with
   real Pi and a network-isolated loopback server. It is not a production-wide
   HTTP firewall. See verification/SHARED_BUDGET_HTTP_CAP.md. Physical model
-  selection (including /route off) bypasses this callback/budget gate.
+  selection (including /route off) bypasses this callback/budget gate. A
+  paused/over-budget shared task now records a physical-selection warning, but
+  the request is not blocked.
   Optional cache-switch economics and a recorded 30-second latency target are
   implemented. The target is not a hard deadline or SLA. Pi-level automatic
   retries now re-enter the route callback and are bounded to three provider
@@ -109,6 +111,8 @@ This is an incomplete development build, not the final assignment submission.
   task completion remain unverified. See verification/abort-boundary-check.json,
   verification/retry-boundary-check.json and FAILURES.md F3–F5.
   The five official held-out IDs are saved verbatim in HELDOUT.md.
-  There are no A/B/Best runs, results, task outcomes, final claims, failure
-  prediction reconciliation, or recommendation memo. The old handoff and
-  tutorial examples are not evidence that this rebuild has those artifacts.
+  There are no A/B/Best runs, results tables or task outcomes, and the failure
+  prediction reconciliation is impossible because the interim predictions were
+  not recovered. MEMO.md is a development recommendation, not benchmark
+  evidence. The old handoff and tutorial examples are not evidence that this
+  rebuild has measured results.
