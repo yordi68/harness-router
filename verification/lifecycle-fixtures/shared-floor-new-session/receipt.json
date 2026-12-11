@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "taskId": "01a265d9-839b-774a-bfa0-24bda1805902",
-  "generatedAtMs": 1797005084346,
+  "taskId": "01a265e5-5c42-73e5-a799-3b05bdf47413",
+  "generatedAtMs": 1797005860612,
   "evidenceKind": "scripted-offline",
   "scope": "all branches of one Pi session; routed requests only",
   "outcome": {
@@ -55,7 +55,7 @@
     "measuredCalls": 0,
     "missingCalls": 0,
     "latencyBasis": "routing choice to correlated message_end; includes provider preparation and compaction",
-    "sessionWallClockMs": 49,
+    "sessionWallClockMs": 27,
     "wallClockBasis": "first recorded routing attempt to reported outcome or snapshot; includes idle/wait time"
   },
   "pinnedBaseline": {
@@ -85,11 +85,11 @@
     "retainedUsd": 0.360448,
     "sensitiveFloor": true,
     "pause": {
-      "id": "2f921c7a-594a-488e-aa48-d193d2391868",
+      "id": "cfdf68e5-bd32-49f8-bdf7-b593b9f8a5c4",
       "reason": "quota_or_rate_limit",
       "provider": "google",
       "model": "gemini-3.1-flash-lite",
-      "atMs": 1797005082621,
+      "atMs": 1797005859239,
       "nextCheckAtMs": null
     },
     "basis": "all participating sessions; published/catalog estimates, not a bill"

@@ -197,7 +197,7 @@ quota/rate, parse and timeout failures pause the selected engine; no automatic
 request retry or silent engine fallback occurs. A pause persists on reload.
 Explicit engine selection clears it; resolve availability/access first.
 
-Current verification: 179 unit checks, one HTTP-guard check and strict Pi 1.8.0
+Current verification: 180 unit checks, one HTTP-guard check and strict Pi 1.8.0
 type checking pass. Latest evidence: verification/CACHE_SWITCH_POLICY.md.
 The following reporting scenarios also have historical scripted evidence.
 Eight normal Pi scenarios and one decision-engine rejection scenario passed

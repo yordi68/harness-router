@@ -163,11 +163,11 @@ blocked before the engine, budget or provider call and is recorded as a
 `provider_attempt_limit` request-boundary event. Direct compaction attempts are
 bounded by the same count.
 
-The counter resets only after a successful correlated response or a fresh user
-request. A reload starts a new counter; saved attempt counts are not reused.
-Provider/SDK-internal retry settings remain separate and are not a universal
-HTTP cap. Automatic coding retry with no router decision is therefore still a
-disclosed limit.
+The counter resets on a fresh non-retry request, a session start/reload, a new
+compaction attempt, or a successful correlated response. Saved attempt counts
+are not reused across reload. Provider/SDK-internal retry settings remain
+separate and are not a universal HTTP cap. Automatic coding retry with no
+router decision is therefore still a disclosed limit.
 
 ## Engineer control and records
 

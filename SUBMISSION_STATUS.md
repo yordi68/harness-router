@@ -17,20 +17,20 @@ current instruction. Live provider calls also remain paused.
 | DESIGN.md (two pages) | DESIGN.md | Refreshed for policy 0.12.0, lifecycle and retry boundaries. |
 | HELDOUT.md unchanged | Five IDs and links supplied by the user; saved verbatim | No runs requested. |
 | runs/, traces/, RESULTS.md | Evaluation excluded | Honest empty scaffold exists; no fabricated runs or metrics. |
-| FAILURES.md / original PREDICTIONS.md | Failure log updated through F8; interim artifact missing | Original interim predictions remain unrecovered; do not backdate. |
-| CLAIMS.md / KNOWN_GAPS.md | KNOWN_GAPS.md refreshed; CLAIMS.md pending | Evidence-backed confidence table. |
-| MEMO.md (one page) | Missing | Recommendation grounded in development evidence; no savings claim. |
-| Repository and commit | Source-control files prepared | Initialize git and commit after excluding credentials/cache/artifact bulk. |
+| FAILURES.md / original PREDICTIONS.md | Failure log updated through F8; PREDICTIONS.md honestly marks the original missing | Original interim predictions remain unrecovered; do not backdate. |
+| CLAIMS.md / KNOWN_GAPS.md | CLAIMS.md confidence table; KNOWN_GAPS.md refreshed | Keep both aligned with final evidence. |
+| MEMO.md (one page) | MEMO.md written | Development recommendation; no savings claim. |
+| Repository and commit | Git initialized; verified work committed | Keep credentials, caches and run bulk out of history. |
 | Interview ownership and explanation | STUDY_NOTES.md | Refreshed against final code and saved decision examples. |
 
 The interim Sim Hours submission is outside the Saturday scope, per the local
 handoff. Existing interim artifacts may be recovered for final reconciliation;
 new predictions after observing failures would not count as interim evidence.
 
-Latest checks: 179 unit tests, one explicit HTTP-guard check and strict Pi 1.8.0
+Latest checks: 180 unit tests, one explicit HTTP-guard check and strict Pi 1.8.0
 type checking pass. Real-Pi offline evidence covers lifecycle/quota, abort
 boundaries, the bounded retry boundary, shared budget/HTTP cap, sub-tasks,
 compaction and scripted model switching. Run `verification/submission-checks.json`
-for the saved snapshot. The goal remains active: packaging, claims, memo and
-source control are incomplete. Live calls, SWE rebench, Harbor and image builds
+for the saved snapshot. The goal remains active: portable packaging and a clean
+image build are incomplete. Live calls, SWE rebench, Harbor and image builds
 stay paused until explicitly resumed.

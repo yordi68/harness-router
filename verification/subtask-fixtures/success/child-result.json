@@ -1,10 +1,10 @@
 {
-  "childId": "e5e7028a-1995-4924-8f49-51914265ab8f",
+  "childId": "04ed68ec-f3bf-4f7d-bbf7-d07f30247b6c",
   "status": "completed_unverified",
   "stopReason": "stop",
   "answer": "SUBTASK_OK_61",
-  "specPath": "/tmp/budget/subtasks/e5e7028a-1995-4924-8f49-51914265ab8f/spec.json",
-  "artifactDirectory": "/tmp/budget/subtasks/e5e7028a-1995-4924-8f49-51914265ab8f/artifacts/route-aO2y64",
+  "specPath": "/tmp/budget/subtasks/04ed68ec-f3bf-4f7d-bbf7-d07f30247b6c/spec.json",
+  "artifactDirectory": "/tmp/budget/subtasks/04ed68ec-f3bf-4f7d-bbf7-d07f30247b6c/artifacts/route-yu1m5j",
   "accounting": {
     "basis": "published/catalog estimates; not a verified bill",
     "ledgerValid": true,

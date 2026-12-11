@@ -105,7 +105,7 @@ has been inferred from it.
 
 ## Evidence
 
-179 unit checks plus the HTTP-guard test pass, with strict pinned-Pi type
+180 unit checks plus the HTTP-guard test pass, with strict pinned-Pi type
 checks. New tests cover warm/cold economics, unknown prices, output
 forecasts, TTL/reset effects, mandatory floors and budget precedence, ratio
 validation, latency boundaries, known write premiums, unknown-price retention,

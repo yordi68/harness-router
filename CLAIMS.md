@@ -11,7 +11,7 @@ of benchmark improvement, savings or model superiority is made.
 | 2 | Rules and Clef share one engine contract; policy applies after advice. | src/routing/{decision-engine,run-engine,policy}.ts; unit tests | High | Clef live acceptance limited to one synthetic decision |
 | 3 | Ordinary work starts on GLM; failures/sensitive paths select Google. | Real-Pi scripted switching checks | Medium | Live cross-provider continuation not completed |
 | 4 | Sensitive floors persist for the shared task and cannot be lowered. | Unit tests; verification/lifecycle-offline-check.json | High offline | Detector sees path arguments only |
-| 5 | The shared ledger reserves before dispatch and survives sessions. | Unit tests; verification/shared-budget-offline-check.json | High | Physical selection bypasses it |
+| 5 | The shared ledger reserves before dispatch and survives sessions. | Unit tests; verification/shared-budget-offline-check.json | High | Physical selection bypasses it; a paused/over-budget task records a warning only |
 | 6 | A logical decision stops after three provider attempts. | Real-Pi scripted retry probe; policy validation | High offline | Provider/SDK-internal retries are separate |
 | 7 | An aborted run cannot create an extra routed decision. | verification/abort-boundary-check.json | High offline | Saved Harbor trace was not rerun |
 | 8 | Cache forecasts gate discretionary switches. | Unit tests; cache-switch evidence | Medium | GLM cache metadata and live calibration unknown |

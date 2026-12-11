@@ -2,9 +2,9 @@
   "checkedOn": "2026-12-11",
   "piVersion": "1.8.0",
   "policyVersion": "0.12.0",
-  "unitTests": 179,
+  "unitTests": 180,
   "httpGuardTests": 1,
-  "totalTests": 180,
+  "totalTests": 181,
   "strictPiTypecheckPassed": true,
   "offlinePiScenarios": {
     "realCompaction": 1,

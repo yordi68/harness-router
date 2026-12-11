@@ -44,6 +44,8 @@ also appears in events.jsonl. These are estimates, not provider bills.
 This enforces routed coding/direct calls and hosted decisions through this
 plugin. Physical-model selection that bypasses the virtual router remains a
 known production gap; this change does not claim a universal provider firewall.
+Such a selection records a warning entry when the shared task is paused or over
+its estimate, but it is not blocked.
 
 ## HTTP cap across Pi processes
 

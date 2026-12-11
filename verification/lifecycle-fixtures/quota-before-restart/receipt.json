@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "taskId": "01a265d9-6722-76b8-a249-10aec4daf92b",
-  "generatedAtMs": 1797005078035,
+  "taskId": "01a265e5-4acd-7793-8953-ba4dcfb60671",
+  "generatedAtMs": 1797005856287,
   "evidenceKind": "scripted-offline",
   "scope": "all branches of one Pi session; routed requests only",
   "outcome": {
@@ -70,11 +70,11 @@
     "basis": "routing start to correlated message_end; record-only target, not a deadline or SLA"
   },
   "timing": {
-    "medianCallLatencyMs": 172,
+    "medianCallLatencyMs": 62,
     "measuredCalls": 1,
     "missingCalls": 0,
     "latencyBasis": "routing choice to correlated message_end; includes provider preparation and compaction",
-    "sessionWallClockMs": 283,
+    "sessionWallClockMs": 116,
     "wallClockBasis": "first recorded routing attempt to reported outcome or snapshot; includes idle/wait time"
   },
   "pinnedBaseline": {
@@ -104,12 +104,12 @@
     "retainedUsd": 0.060358656000000004,
     "sensitiveFloor": false,
     "pause": {
-      "id": "e67c2c79-d7cf-47b2-98e0-85a7eb67bfe7",
+      "id": "4dc1baa4-23bd-4223-a0c4-8207015b46db",
       "reason": "quota_or_rate_limit",
       "provider": "cloudflare-workers-ai",
       "model": "@cf/zai-org/glm-4.7-flash",
-      "atMs": 1797005077894,
-      "nextCheckAtMs": 1797005077885
+      "atMs": 1797005856224,
+      "nextCheckAtMs": 1797005856220
     },
     "basis": "all participating sessions; published/catalog estimates, not a bill"
   }

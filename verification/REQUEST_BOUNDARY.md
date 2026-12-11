@@ -110,7 +110,9 @@ live provider call was started for this change.
 
 Budget reservations and settlements are custom session entries. See POLICY.md
 for the conservative full-capacity reservation, uncorrelated direct calls,
-errors, all-branch accounting and physical-selection bypass limitation.
+errors, all-branch accounting and physical-selection bypass limitation. A
+paused/over-budget shared task records a physical-selection warning entry, but
+manual physical selection is not blocked.
 
 
 ## Clef-flash engine wiring (policy 0.6.0)

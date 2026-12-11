@@ -1,10 +1,10 @@
 {
-  "childId": "631cbc7e-b463-4391-a970-829aea48a98e",
+  "childId": "c3f75ae6-a17f-4263-b4a1-ae05be80bbb6",
   "status": "failed_or_paused",
   "stopReason": "aborted",
   "answer": "",
-  "specPath": "/tmp/budget/subtasks/631cbc7e-b463-4391-a970-829aea48a98e/spec.json",
-  "artifactDirectory": "/tmp/budget/subtasks/631cbc7e-b463-4391-a970-829aea48a98e/artifacts/route-C1fEpy",
+  "specPath": "/tmp/budget/subtasks/c3f75ae6-a17f-4263-b4a1-ae05be80bbb6/spec.json",
+  "artifactDirectory": "/tmp/budget/subtasks/c3f75ae6-a17f-4263-b4a1-ae05be80bbb6/artifacts/route-UfLZ2O",
   "accounting": {
     "basis": "published/catalog estimates; not a verified bill",
     "ledgerValid": true,
@@ -25,11 +25,11 @@
     "retainedUsd": 0.360448,
     "sensitiveFloor": true,
     "pause": {
-      "id": "363ae6b5-7259-4e61-bb34-8af56dba6b04",
+      "id": "29a32666-d9eb-49ec-a7ce-397484efd8cd",
       "reason": "quota_or_rate_limit",
       "provider": "google",
       "model": "gemini-3.1-flash-lite",
-      "atMs": 1797005079817,
+      "atMs": 1797005876818,
       "nextCheckAtMs": null
     },
     "basis": "all participating sessions; published/catalog estimates, not a bill"

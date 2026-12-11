@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import register from "../src/index.ts";
+import { SharedBudget } from "../src/routing/shared-budget.ts";
 
 // Node strips the type-only Pi import. These checks do not run Pi on the host.
 
@@ -37,7 +41,7 @@ function observer() {
     touch: (path) => handlers.get("tool_call")({ toolName: "read", input: { path } }, ctx),
     compact: (reason = "manual") => handlers.get("session_compact")({ reason, willRetry: false, fromExtension: false, compactionEntry: { summary: "Synthetic checkpoint", firstKeptEntryId: "fixture", tokensBefore: 200 } }, ctx),
     navigate: () => handlers.get("session_tree")({}, ctx),
-    selectModel: () => handlers.get("model_select")({}, ctx),
+    selectModel: (model, source = "user") => handlers.get("model_select")(model ? { model, source } : {}, ctx),
     startTurn: () => handlers.get("turn_start")({}, ctx),
     endTurn: (outcome = "completed") => handlers.get("turn_end")({ outcome }, ctx),
     changeEffort: (previousLevel, level) => handlers.get("thinking_level_select")(
@@ -355,6 +359,42 @@ test("compaction, branch navigation and manual selection record cache resets wit
   assert.deepEqual(resets.map((e) => e.data.generation), [1, 2, 3, 4]);
   assert.ok(plugin.entries.some((e) => e.customType === "routed-harness-sensitive-floor"));
   assert.ok(plugin.entries.some((e) => e.customType === "routed-harness-budget-reserved"));
+});
+
+test("manual physical selection warns when the shared task is paused or over budget", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "router-physical-select-"));
+  const previous = { task: process.env.ROUTER_TASK_ID, directory: process.env.ROUTER_BUDGET_DIR };
+  t.after(() => {
+    for (const [key, value] of [["ROUTER_TASK_ID", previous.task], ["ROUTER_BUDGET_DIR", previous.directory]]) {
+      if (value === undefined) delete process.env[key]; else process.env[key] = value;
+    }
+    rmSync(dir, { recursive: true, force: true });
+  });
+  process.env.ROUTER_TASK_ID = "physical-selection-paused";
+  process.env.ROUTER_BUDGET_DIR = dir;
+  const ledger = new SharedBudget(dir, "physical-selection-paused", 0.5);
+  ledger.pauseForQuota("cloudflare-workers-ai", "@cf/zai-org/glm-4.7-flash", null, 1000);
+  const paused = observer();
+  paused.start();
+  paused.selectModel({ provider: "google", id: "gemini-3.1-flash-lite" });
+  const warning = paused.entries.find((e) => e.customType === "routed-harness-physical-selection");
+  assert.equal(warning.data.sharedPaused, true);
+  assert.equal(warning.data.overBudget, false);
+  assert.match(warning.data.enforcement, /bypasses routed accounting/);
+  // Selecting the virtual model itself is not a manual physical selection.
+  paused.selectModel({ provider: "routed-harness", id: "auto" });
+  assert.equal(paused.entries.filter((e) => e.customType === "routed-harness-physical-selection").length, 1);
+
+  process.env.ROUTER_TASK_ID = "physical-selection-over";
+  const spent = new SharedBudget(dir, "physical-selection-over", 0.5);
+  spent.reserve("existing", 0.5, "session-a");
+  const over = observer();
+  over.start();
+  over.selectModel({ provider: "cloudflare-workers-ai", id: "@cf/zai-org/glm-4.7-flash" });
+  const budgetWarning = over.entries.find((e) => e.customType === "routed-harness-physical-selection");
+  assert.equal(budgetWarning.data.sharedPaused, false);
+  assert.equal(budgetWarning.data.overBudget, true);
+  assert.equal(budgetWarning.data.usedUsd, 0.5);
 });
 
 test("receipt and outcome commands are local, preserve the ledger and retain user-reported status across reload", async () => {

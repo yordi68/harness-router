@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "taskId": "01a265d9-4b12-742e-822c-8eecd5115ef8",
-  "generatedAtMs": 1797005072350,
+  "taskId": "01a265e5-36e8-70b6-85e8-2c0009adb47e",
+  "generatedAtMs": 1797005853101,
   "evidenceKind": "scripted-offline",
   "scope": "all branches of one Pi session; routed requests only",
   "outcome": {
@@ -88,11 +88,11 @@
     "basis": "routing start to correlated message_end; record-only target, not a deadline or SLA"
   },
   "timing": {
-    "medianCallLatencyMs": 39,
+    "medianCallLatencyMs": 27,
     "measuredCalls": 7,
     "missingCalls": 0,
     "latencyBasis": "routing choice to correlated message_end; includes provider preparation and compaction",
-    "sessionWallClockMs": 1592,
+    "sessionWallClockMs": 1239,
     "wallClockBasis": "first recorded routing attempt to reported outcome or snapshot; includes idle/wait time"
   },
   "pinnedBaseline": {
