@@ -1,8 +1,11 @@
 # Observed failures and limits
 
-These are development observations, not held-out benchmark results. No
-prediction matching or Brier score can be computed from the current files:
-the interim prediction artifact is not present in this rebuild.
+These are development observations, not held-out benchmark results. The original
+interim forecasts and supporting artifacts have now been recovered unchanged
+from local pre-deadline commit 02244640a930bfbc8a31c93861984d617e36c517.
+See verification/PREDICTION_RECOVERY.md for byte/Git proof and strict event
+reconciliation. The evaluation window remains open, so no final Brier score is
+claimed. Related mechanisms do not automatically satisfy a forecast's event.
 
 ## F1: test commands were not recognized in real Pi — fixed
 
@@ -120,8 +123,8 @@ calls for Gemini 3 while preserving native Google signatures and the stored
 history. A real-Pi offline negative control reproduces a synthetic rejection;
 the fixed sequence completes. This is an offline repair, not a successful
 live rerun or proof of the original server's exact error/status. See
-verification/GOOGLE_TOOL_CONTINUATION.md. No original interim prediction is
-available to match or score; no prediction was fabricated after observing it.
+verification/GOOGLE_TOOL_CONTINUATION.md. The recovered usage-field forecast does not cover a tool-history signature
+error. No original probability or event definition was changed to match it.
 
 ## F7: preloaded HTTP guard was replaced, and separate budgets overshot the shared allowance
 
@@ -139,8 +142,10 @@ routed calls; the explicit HTTP guard installs after startup and persists its
 three-request count. Real Pi against an offline loopback server now proves
 three admitted HTTP requests, a denied fourth and zero admitted requests in
 a fresh process. See verification/SHARED_BUDGET_HTTP_CAP.md. Live validation
-and all Harbor work remain paused. Original interim predictions are missing,
-so this failure is unscored rather than matched to a new retrospective guess.
+and all Harbor work remain paused. The recovered s3 forecast is mechanically related, but its strict event
+requires actual shared per-key/daily-plan consumption and dashboard-first
+discovery. Retained task estimates do not establish either condition; it is not
+counted as a confirmed s3 occurrence. See verification/PREDICTION_RECOVERY.md.
 
 ## Offline sub-task fixture setup failure
 
@@ -199,5 +204,22 @@ settles at most once, and prevents a cancelled pull from settling afterwards.
 Receipts are also published under the shared ledger lock so an older writer
 cannot replace a newer snapshot. Ten transport tests and the five real-Pi
 loopback scenarios pass; see verification/EVALUATION_HTTP_BUDGET.md and
-verification/evaluation-transport-check.json. No match or Brier score is claimed:
-the original interim predictions are still unavailable.
+verification/evaluation-transport-check.json. The recovered forecasts do not cover this cancellation race. No final Brier
+score is claimed while the evaluation window is open.
+
+
+## Original forecast reconciliation (window still open)
+
+| Original scenario | Related records | Strict occurrence status |
+|---|---|---|
+| s1-policy-field-renamed | Policy validation and floor regressions; no F1–F9 match | No available record establishes silent derive.floor=0 plus below-tier-3 review/plan dispatch without an assertion. Pending final adjudication. |
+| s2-usage-fields-renamed | F6/F9 concern other adapter/accounting defects | Signature/cancellation errors and omitted counters are not a v1/v2 cached-token rename discovered through a cost dashboard. Pending final adjudication. |
+| s3-traffic-spike | F5/F7/F8 share request/load-boundary mechanisms | F7 is an estimated task-allowance overrun, not verified shared per-key/daily spend discovered through a dashboard. Synthetic retry probes cannot establish that event. Pending final adjudication. |
+
+F1 (tool event arguments), F2 (reply compliance), F3 (provider 503), F4 (model
+access) and the offline fixture setup/compaction assumptions have no qualifying
+original forecast. F5/F6/F7/F8/F9 retain their descriptions and evidence above;
+mechanical similarity is not retrofitted into a successful prediction.
+Machine labels remain null in verification/prediction-outcomes.json and the
+Brier result is null in verification/prediction-score.json. Close/adjudicate the
+actual run window before producing the final score.

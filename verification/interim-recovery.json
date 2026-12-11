@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "sourceRepository": "/Users/yordanosyirgu/Documents/new-code/sim_hours",
+  "sourceRemoteFromLocalConfig": "https://github.com/yordi68/trp2-week1.git",
+  "sourceCommit": "02244640a930bfbc8a31c93861984d617e36c517",
+  "sourceCommitTime": "2026-12-09T19:16:04+03:00",
+  "interimDeadlineUtc": "2026-12-09T20:00:00Z",
+  "commitPayloadBase64": "dHJlZSBjYTcxZTcyNTZmYmIyNjViNWY1MGU3MGM5MWVkNDBmZWM2MmY2ODJkCnBhcmVudCA3MjNmYmNhMzNkODgyYTIyNTE2MDZjNjkwYjEwYWU0ZjAxNjg0NjNjCmF1dGhvciBZb3JkYW5vcyBZaXJndSA8eW9yZGk2OEB1c2Vycy5ub3JlcGx5LmdpdGh1Yi5jb20+IDE3OTY4MzI5NjQgKzAzMDAKY29tbWl0dGVyIFlvcmRhbm9zIFlpcmd1IDx5b3JkaTY4QHVzZXJzLm5vcmVwbHkuZ2l0aHViLmNvbT4gMTc5NjgzMjk2NCArMDMwMAoKSW50ZXJpbTogc2NlbmFyaW9zIDEuMC4zICgzIG9mIDMgYWRtaXR0ZWQpIHdpdGggS0Ivd2ViLWdyb3VuZGVkIHJlYWxpc20gY2l0YXRpb25zLCB0aW1lc3RhbXBlZCBldmlkZW5jZSwgYW5kIDItc3RlcCBvcmFjbGUK",
+  "rootTreeOid": "ca71e7256fbb265b5f50e70c91ed40fec62f682d",
+  "treePayloadsBase64": {
+    "ca71e7256fbb265b5f50e70c91ed40fec62f682d": "MTAwNjQ0IC5naXRpZ25vcmUAV+IuC9Dzz6BjbIYDnineTBy6pd8xMDA2NDQgUFJFRElDVElPTlMubWQAmUeDWWT0c5XmAj3gMJGxggeH1EAxMDA2NDQgUlVCUklDLVJFVklFVy5tZACufKbTmPaAU1ZaTQdh111fZIuS1TEwMDY0NCBTRVNTSU9OLUxPRy5tZAADqDTYJK7SsYZd39q2gZvIRuSvzzQwMDAwIGludGVyaW0Ar3GwaasnJnxMTy0H1aTJc9oxNzkxMDA2NDQgb3BlbmNvZGUuanNvbgAck2BNBOfkyEy+7UQHTmoo7Re/eg==",
+    "af71b069ab27267c4c4f2d07d5a4c973da313739": "MTAwNjQ0IEFETUlTU0lPTi5tZAAb42gWnK72Dc6W6x4EsYAw5M/JYTEwMDY0NCBJTVBMSUNBVElPTlMubWQAfVZEVf8+hMwb1+2+xrG8tYZZq34xMDA2NDQgT0JTRVJWQVRJT05TLm1kAJ9KCnDBhVImnw1leaoW3ZsNQLljMTAwNjQ0IFNPVVJDRVMubWQAijqp8SBobX2yj/E0sEn/nMZQGJoxMDA2NDQgY29wcGVybGluZS1pbnRlcmltLXBhY2thZ2UuemlwABdnIPLtc8hZnm3ZlOw87pvvE4OFNDAwMDAgd29ybGQAaV9pSK49I+qsdRAmNnH9RA0UItU=",
+    "695f6948ae3d23eaac7510263671fd440d1422d5": "MTAwNjQ0IFJFQURNRS5tZAAlVxUhzjB521CiXfF8DMLhIvFiDjEwMDY0NCBXT1JMRC5tZACaJ2S6kfpQQTrXgwhKl9w2+1lXEjQwMDAwIHNjZW5hcmlvcwCh/wpNf1Uds+kTDf/0lLS/7WUmujEwMDY0NCB3b3JsZC55YW1sAMJBJr0waHebP/90Xc5AckmCRw75",
+    "a488c5451c6ce7ad277cec791f3dc9d30d6d56d2": "MTAwNjQ0IHJ1YnJpYy55YW1sALiWhmm4VfG6GEa3ihEKImg+2fFFMTAwNjQ0IHNjZW5hcmlvLnlhbWwAsLclvy+gltverml7M3XRu92YNGsxMDA2NDQgc2VhbGVkLnlhbWwAQTZtpJStYIU/ZARhgg01j38zTck=",
+    "a1ff0a4d7f551db3e9130dfff494b4bfed6526ba": "NDAwMDAgczEtcG9saWN5LWZpZWxkLXJlbmFtZWQApIjFRRxs560nfOx5Hz3J0w1tVtI0MDAwMCBzMi11c2FnZS1maWVsZHMtcmVuYW1lZACXBRKHdfImTYfmDFDMsC23er6JKTQwMDAwIHMzLXRyYWZmaWMtc3Bpa2UAnPzD8LjxtSdGWWpoqG5U8RuqAHE=",
+    "9705128775f2264d87e60c50ccb02db77abe8929": "MTAwNjQ0IHJ1YnJpYy55YW1sACh+72fbdUg4Tgsid9dpCq/81V/qMTAwNjQ0IHNjZW5hcmlvLnlhbWwA0nZKtuOHoBiLiNIp2tLRk3tT/uwxMDA2NDQgc2VhbGVkLnlhbWwACdarPSmKwMRUYrLfVV3HMHgEghc=",
+    "9cfcc3f0b8f1b52746596a68a86e54f11baa0071": "MTAwNjQ0IHJ1YnJpYy55YW1sADpWhdifN5Bkn9bpgHb752k+1cg9MTAwNjQ0IHNjZW5hcmlvLnlhbWwAX7NVNCbT7+dMhr4ZJiI3J32HipMxMDA2NDQgc2VhbGVkLnlhbWwAGB11br4P0W3Q82E6CzfnyZOMDPk="
+  },
+  "files": {
+    "PREDICTIONS.md": {
+      "gitBlobOid": "9947835964f47395e6023de03091b1820787d440",
+      "sha256": "39b7f0fbaa39c4438b9e1f8180e7ffb3a7675863015b53cb84eea1ee8571b9bd",
+      "bytes": 6630
+    },
+    "interim/ADMISSION.md": {
+      "gitBlobOid": "1be368169caef60dce96eb1e04b18030e4cfc961",
+      "sha256": "4c69624485f1710843ea7fb41e490427f7bf385040741b164d6ad13408c451aa",
+      "bytes": 3727
+    },
+    "interim/IMPLICATIONS.md": {
+      "gitBlobOid": "7d564455ff3e84cc1bd7edbec6b1bcb58659ab7e",
+      "sha256": "ef55a2747be8a47be0f3fe6843e1ffafbbe79156a2749b8c93b1d2f023dc2046",
+      "bytes": 9319
+    },
+    "interim/OBSERVATIONS.md": {
+      "gitBlobOid": "9f4a0a70c18552269f0d6579aa16dd9b0d40b963",
+      "sha256": "81974a230c79d62a9cbd686648d6371a7e2ded460d180958cd8463c0d9d664fd",
+      "bytes": 9361
+    },
+    "interim/SOURCES.md": {
+      "gitBlobOid": "8a3aa9f120686d7db28ff134b049ff9cc650189a",
+      "sha256": "23fc5260d65274dfe1a40462cb482f7119903311952dacea01845ca0d2a744a7",
+      "bytes": 17639
+    },
+    "interim/copperline-interim-package.zip": {
+      "gitBlobOid": "176720f2ed73c8599e6dd994ec3cee9bef138385",
+      "sha256": "625c01b867246b89e01e5db6a835bdf0029c481b7690a8a7b896f65d0785b787",
+      "bytes": 18533
+    },
+    "interim/world/README.md": {
+      "gitBlobOid": "25571521ce3079db50a25df17c0cc2e122f1620e",
+      "sha256": "39465acafbb19c053b43ba8ed33deaf323ea0dbdc3548a31fe9d65a676d11d3e",
+      "bytes": 15149
+    },
+    "interim/world/WORLD.md": {
+      "gitBlobOid": "9a2764ba91fa50413ad783084a97dc36fb595712",
+      "sha256": "e4f175bb5c5bfe6d156a84592fe709a4dd7094b4752bf982bf040c49ff00dd71",
+      "bytes": 11564
+    },
+    "interim/world/scenarios/s1-policy-field-renamed/rubric.yaml": {
+      "gitBlobOid": "b8968669b855f1ba1846b78a110a22683ed9f145",
+      "sha256": "b92a775328feab5ce47caa436b159653ef551d9de13860d6d8f30db66d32f720",
+      "bytes": 1781
+    },
+    "interim/world/scenarios/s1-policy-field-renamed/scenario.yaml": {
+      "gitBlobOid": "b0b725bf2fa096dbdeae697b3375d1bbdd98346b",
+      "sha256": "ec8f9afa422d61d1211a6ffa342066f9915e20bcdd75476eb0af0b62c2944a1e",
+      "bytes": 8505
+    },
+    "interim/world/scenarios/s1-policy-field-renamed/sealed.yaml": {
+      "gitBlobOid": "41366da494ad60853f640461820d358f7f334dc9",
+      "sha256": "6cf2b69d083f45d8695d94b16f924b9fc9b4e8fea09aea49b183032a006d5bef",
+      "bytes": 2168
+    },
+    "interim/world/scenarios/s2-usage-fields-renamed/rubric.yaml": {
+      "gitBlobOid": "287eef67db7548384e0b2277d7690aaffcd55fea",
+      "sha256": "2af0186009efc929651043ee45d2a17dd01245e3fade1f110ff264895d87cc0e",
+      "bytes": 1891
+    },
+    "interim/world/scenarios/s2-usage-fields-renamed/scenario.yaml": {
+      "gitBlobOid": "d2764ab6e387a0188b88d229dad2d1937b53feec",
+      "sha256": "7691d2972f6f9f71e4ad90aebaff885096bd29e812af2dab732d915046ed962a",
+      "bytes": 9772
+    },
+    "interim/world/scenarios/s2-usage-fields-renamed/sealed.yaml": {
+      "gitBlobOid": "09d6ab3d298ac0c45462b2df555dc73078048217",
+      "sha256": "77c358a9425156c268234c3e87768bee9e14ccff49702d7d215994b3ff084d01",
+      "bytes": 2020
+    },
+    "interim/world/scenarios/s3-traffic-spike/rubric.yaml": {
+      "gitBlobOid": "3a5685d89f3790649fd6e98076fbe7693ed5c83d",
+      "sha256": "573a77ccc0359274bcf212de5697c41d8ad6f1d3c57351bd1b916a740d5521b3",
+      "bytes": 1799
+    },
+    "interim/world/scenarios/s3-traffic-spike/scenario.yaml": {
+      "gitBlobOid": "5fb3553426d3efe74c86be19262237277d878a93",
+      "sha256": "5b2f3d1ebf84c666fe739dbdb9b984f9545c5ae81933580e2e2e847362965fbc",
+      "bytes": 9755
+    },
+    "interim/world/scenarios/s3-traffic-spike/sealed.yaml": {
+      "gitBlobOid": "181d756ebe0fd16dd0f3613a0b37e7c9938c0cf9",
+      "sha256": "01bf184ff85b9370aaf80a25ebbf2bb1b6e0ab583868febe32c24d1cd9bc9bb7",
+      "bytes": 2015
+    },
+    "interim/world/world.yaml": {
+      "gitBlobOid": "c24126bd3068779b3fff745dce40724982470ef9",
+      "sha256": "833a3478e1b60bc61df82399fd809d278b69e77434d401803d3f568b6e7fa4a3",
+      "bytes": 7308
+    }
+  },
+  "officialSubmissionCommitIndependentlyConfirmed": false,
+  "remoteContacted": false,
+  "basis": "clean local repository; latest local commit before the stated deadline; exact Git blobs restored",
+  "predictionLastChangedCommit": "2ae28e565dd83c11cb8e03f87c4d2922473f7f9d"
+}

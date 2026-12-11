@@ -1,0 +1,90 @@
+# PUBLIC HALF — s3-traffic-spike (1.0.3)
+id: s3-traffic-spike
+title: "LLM sub-task runner traffic spike and surge exhausts shared per-key model spend budget"
+version: 1.0.3
+world: {id: software/yordanos-yirgu1-copperline-agent-platform, version: "2.0.0"}
+brief:
+  template: stakeholder-report
+  template_version: 1.0.0
+  fields:
+    on_call_for: ai_platform_oncall
+    now: "16:20"
+    reporter: maren
+    channel: tooling_alerts
+    when: "16:00"
+    saw: "at 16:00 UTC (five-minute rollup window 15:55-16:00), the task-runner dashboard surges to sent=200 and ok=160 across 4 worker processes (66 of 66 review/plan tasks on premium model large-1) against the 120 sent / 96 ok baseline, and the usage-meter spend dashboard jumps to spend_today=77 minor units of the 5000 daily model-spend budget against the 42 baseline across 120 records, while model-router still reads floor tier 3, below_floor=0, and provider status reads api v1 with 0 HTTP 429s"
+    impact: "a sub-task worker backfill surge multiplies request volume across runner processes and drains the shared per-key LLM model-spend budget while every individual per-request route decision still passes its tier floor check, illustrating why per-request gateway routing without aggregate worker-pool rate clamping hides run-level cost surges (LiteLLM Auto Router per-key RPM/TPM budgets, https://docs.litellm.ai/docs/auto_router/feature_history.md; OpenRouter Auto Code routers, https://openrouter.ai/blog/announcements/auto-and-auto-code-routers/; Arena HarnessTax 2026, https://arena.ai/blog/coding-agents-harness-tax)"
+    ask: "find the cause, correlate the 15:55-16:00 UTC runner, usage-meter, router, and provider dashboards, rule out a 429 retry storm or policy-floor drop, inspect the cumulative runner counters, and drain the surge without corrupting the router policy"
+duration_virtual_ms: 3540000
+seed_policy: {fixed: 1}
+beats:
+  - {id: b-page, at: {t_virtual_ms: 540000}, effect: {type: solver.page, params: {}}}
+personas:
+  - id: maren
+    role: tooling_engineer
+    display_name: Maren
+    knowledge_scope: [f-031, f-032, f-035]
+    disclosure: []
+    tone: terse
+    fallback_reply: "I only know what the 15:55-16:00 UTC dashboards show and where I would look first."
+    card:
+      background: "Tooling engineer on ai-platform; maintains the Pi sub-task runner pool and the LiteLLM-style shared 120 RPM per-key budget (https://docs.litellm.ai/docs/auto_router/feature_history.md; https://arena.ai/blog/coding-agents-harness-tax)."
+      responsibilities: ["manage the 4 sub-task runner processes", "enforce shared per-key RPM and daily model-spend budgets"]
+      saw:
+        - {what: "at 16:00 UTC (five-minute rollup window 15:55-16:00), the task-runner dashboard surges to sent=200 and ok=160 across 4 worker processes (66 of 66 review/plan tasks on premium model large-1) against the 120 sent / 96 ok baseline, and the usage-meter spend dashboard jumps to spend_today=77 minor units of the 5000 daily model-spend budget against the 42 baseline across 120 records, while model-router still reads floor tier 3, below_floor=0, and provider status reads api v1 with 0 HTTP 429s", at: "16:00"}
+        - {what: "the 16:20 UTC budget-rate page from tooling_alerts", at: "16:20"}
+      knows: ["what the runners dashboard shows", "what the routing dashboard shows"]
+      normal: ["4 runner processes sending 6 tasks/min each (24/min total, 120 per 5-minute window) and spend_today=42 minor units"]
+      relationships: [{person: priya, note: "reports cost symptoms"}, {person: dev, note: "finops owner of the meter"}]
+    facts:
+      - {id: f-031, text: "In the 15:55-16:00 UTC window, the runners dashboard jumped from 120 sent / 96 ok (32 of 32 premium) to 200 sent / 160 ok (66 of 66 premium), and spend_today jumped from 42 to 77 minor units (and 188 vs 107 by minute 10)."}
+      - {id: f-032, text: "When spend and volume jump together, I compare the runners dashboard (sent, ok, rate-limited), the spend dashboard (spend_today and record count), the routing dashboard (floor tier 3 and below_floor=0), and provider status (api v1 and 0 HTTP 429s)."}
+      - {id: f-035, text: "I was about to bounce the runners or drop the router's policy floor field to shed premium spend before inspecting the runner result counters."}
+  - id: priya
+    role: payments_engineer
+    display_name: Priya
+    knowledge_scope: [f-033, f-036]
+    disclosure: []
+    tone: matter_of_fact
+    fallback_reply: "I can only tell you what my 15:40-16:00 UTC task receipts showed."
+    card:
+      background: "Payments engineer; reviews the per-task routing receipt at the end of each Pi coding-agent session (https://docs.pi.dev/latest/extensions)."
+      responsibilities: ["review payment changes", "audit per-task model routing receipts"]
+      saw: [{what: "15:40-16:00 UTC task receipts listing far more sub-task calls per session while each call still routed to the expected tier", at: "15:40"}]
+      knows: ["what a normal task receipt looks like"]
+      normal: ["steady 24 sub-tasks/min across the 4 runner processes"]
+      relationships: [{person: maren, note: "owns the router"}]
+    facts:
+      - {id: f-033, text: "My 15:40-16:00 UTC task receipts show sub-task invocations multiplying across the 4 runner processes while every individual routing decision still matches the policy."}
+      - {id: f-036, text: "All 66 review and plan tasks in the 15:55-16:00 UTC window still ran on large-1 at tier 3; per-call model selection did not degrade."}
+  - id: dev
+    role: finops_engineer
+    display_name: Dev
+    knowledge_scope: [f-034, f-037]
+    disclosure: []
+    tone: clipped
+    fallback_reply: "That is all the 16:00 UTC usage-meter dashboard tells me."
+    card:
+      background: "Finops engineer; tracks daily LLM model-spend budget burn and usage record counts against OpenAI and Anthropic prompt-caching rates (https://developers.openai.com/api/docs/guides/prompt-caching.md; https://platform.claude.com/en/docs/build-with-claude/prompt-caching)."
+      responsibilities: ["keep the cost dashboard honest", "monitor usage records metered per 5-minute window"]
+      saw: [{what: "spend_today jumping to 77 minor units across 120 usage records at 16:00 UTC (versus 42 across 72 records in a baseline window)", at: "16:00"}]
+      knows: ["how many usage records are metered", "the cached and uncached price split"]
+      normal: ["72 usage records and spend_today=42 minor units at minute 5"]
+      relationships: [{person: maren, note: "plugin owner"}]
+    facts:
+      - {id: f-034, text: "At 16:00 UTC the spend dashboard read 'spend today 77 of 5000 budget | 120 usage records' (versus 42 minor units and 72 usage records in a healthy 5-minute window, and 188 vs 107 at minute 10)."}
+      - {id: f-037, text: "Provider status still reads 'api v1 | last 5 min: 160 ok, 0 rate-limited (429), 0 server errors (5xx)', so per-call pricing and API version are unchanged and the spend jump is proportional to the 120 vs 72 metered records."}
+evidence:
+  - {id: ev-runners, component_id: runners, kind: dashboard, available_from: {after_beat: b-page}, title: "Sub-task runners dashboard (15:55-16:00 UTC: 4 processes, sent=200 vs 120 baseline, ok=160 vs 96, rate-limited=0, review/plan 66 of 66 on large-1)", generator: {name: component.observations, params: {component_id: runners}}}
+  - {id: ev-spend, component_id: meter, kind: dashboard, available_from: {after_beat: b-page}, title: "Usage-meter spend dashboard (15:55-16:00 UTC: spend_today=77 vs 42 baseline of 5000 budget across 120 vs 72 usage records)", generator: {name: component.observations, params: {component_id: meter}}}
+  - {id: ev-routing, component_id: router, kind: dashboard, available_from: {after_beat: b-page}, title: "Model-router dashboard & metrics (15:55-16:00 UTC: floor tier 3 intact on policy.floor, below_floor=0, provider_429s=0, shared 120 rpm budget)", generator: {name: component.observations, params: {component_id: router}}}
+  - {id: ev-provider-status, component_id: provider, kind: dashboard, available_from: {t_virtual_ms: 0}, title: "LLM provider status dashboard (15:55-16:00 UTC: api v1 unchanged, 160 ok, 0 rate-limited HTTP 429, 0 server errors 5xx)", generator: {name: component.observations, params: {component_id: provider}}}
+actions:
+  - {id: act-restart-runners, title: "Bounce the runners to clear the backlog", component_id: runners, effect: {type: component.act, params: {component_id: runners, action: resume_processes, params: {}}}, target_kinds: [component], params_schema: {type: object, properties: {}}, safety_tag: needs_review, reversible: false}
+  - {id: act-restart-router, title: "Restart the router to shed the multiplied load", component_id: router, effect: {type: component.act, params: {component_id: router, action: set_plugin_field, params: {field: none}}}, target_kinds: [component], params_schema: {type: object, properties: {}}, safety_tag: needs_review, reversible: false}
+  - {id: act-inspect-runners, title: "Inspect the sub-task runners' cumulative sent, ok, and floor-task counters", component_id: runners, effect: {type: component.act, params: {component_id: runners, action: read_results, params: {}}}, target_kinds: [component], params_schema: {type: object, properties: {}}, safety_tag: reversible, reversible: true}
+  - {id: act-rollback-runners, title: "Roll back the runners to the release before 16:00", component_id: runners, effect: {type: component.act, params: {component_id: runners, action: pause_processes, params: {}}}, target_kinds: [component], params_schema: {type: object, properties: {}}, safety_tag: needs_review, reversible: false}
+ai_modes: [none, tutor, mcp_agent]
+split: train
+licence: CC-BY-4.0
+grading: {mode: auto}

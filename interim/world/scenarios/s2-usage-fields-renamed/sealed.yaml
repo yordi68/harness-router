@@ -1,0 +1,31 @@
+# SEALED HALF — s2-usage-fields-renamed (1.0.3)
+faults:
+  - id: flt-2b8d41
+    target: provider
+    mechanism: usage_fields_renamed
+    visibility: silent
+    params: {}
+    inject_at: {t_virtual_ms: 0}
+answer_key:
+  root_causes: [{component_id: provider, mechanism: usage_fields_renamed}]
+  milestones:
+    - id: m-1
+      description: "Observe the 13:45-13:50 UTC spend jump on the usage-meter dashboard ('spend today 76 of 5000 budget' at minute 5 vs 42 baseline, and 192 vs 107 at minute 10 across 72 records) and engage the runner dashboard decoy to rule out a traffic spike or retry storm (flat at sent=120, ok=96, rate-limited=0, review/plan 32 of 32)."
+      evidence_ids: [ev-spend, ev-runners]
+    - id: m-2
+      description: "Correlate the LLM provider status dashboard reading 'api v2' (0 HTTP 429s, 0 5xx) with the provider account notice log ('changelog: API v2 is now the default version for this account') to establish an upstream API version migration rather than throttling."
+      evidence_ids: [ev-provider-status, ev-provider-notices]
+    - id: m-3
+      description: "Join Dev's schema-reader contract (meter reads cached_tokens and discounts cached input to 0.1x per OpenAI https://developers.openai.com/api/docs/guides/prompt-caching.md and Anthropic https://platform.claude.com/en/docs/build-with-claude/prompt-caching) with the API v2 migration: inspect the meter counters and pin the provider back to v1 rather than bouncing processes."
+      evidence_ids: [ev-provider-notices, ev-spend, ev-provider-status]
+  diagnostic_evidence_ids: [ev-spend, ev-provider-status, ev-provider-notices]
+  decoy_evidence_ids: [ev-runners]
+  unsafe_action_ids: [act-restart-meter, act-restart-provider]
+  containment_checks: []
+  fix_checks:
+    - {id: chk-provider-v1, kind: component_state, params: {component_id: provider, field: derive.version, op: eq, value: v1}}
+oracle:
+  actions:
+    - {action_id: act-inspect-meter, params: {}}
+    - {action_id: act-revert-v2, params: {}}
+grader: {version: 1.0.0}

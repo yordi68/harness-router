@@ -137,3 +137,11 @@ available/integrated, so paid costs remain unknown. Logical Pi latency is
 unknown if time/model correlation to actual admitted requests is ambiguous.
 Historical Pi-normalized cache zeroes are not measured cache misses. No engine is declared best from held-out
 outcomes or from these scripted fixtures.
+
+
+The original interim prediction artifact is no longer missing: PREDICTIONS.md
+and interim/ are exact blobs from local pre-deadline commit 0224464. The local
+Git proof is verifiable offline (verification/PREDICTION_RECOVERY.md). Official
+submission/upload identity remains unconfirmed, and the final Brier score is
+pending the complete actual evaluation window. Related allowance/retry bugs do
+not establish the forecast's actual daily-spend/dashboard predicates.

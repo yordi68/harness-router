@@ -17,15 +17,16 @@ current instruction. Live provider calls also remain paused.
 | DESIGN.md (two pages) | DESIGN.md | Refreshed for policy 0.12.0, lifecycle and retry boundaries. |
 | HELDOUT.md unchanged | Five IDs and links supplied by the user; saved verbatim | No runs requested. |
 | runs/, traces/, RESULTS.md | Evaluation paused; metrics/selection code tested offline | Native development comparison, paid-price evidence, automatic full-matrix collection and final publication remain. |
-| FAILURES.md / original PREDICTIONS.md | Failure log updated through F9; PREDICTIONS.md honestly marks the original missing | Original interim predictions remain unrecovered; do not backdate. |
+| FAILURES.md / original PREDICTIONS.md | Original forecasts and 17 interim artifacts restored unchanged from pre-deadline local commit 0224464; byte/Git proof saved | Strict event reconciliation is recorded. Evaluation window is open; occurrence labels and final Brier score remain pending. |
 | CLAIMS.md / KNOWN_GAPS.md | CLAIMS.md confidence table; KNOWN_GAPS.md refreshed | Keep both aligned with final evidence. |
 | MEMO.md (one page) | MEMO.md written | Development recommendation; no savings claim. |
 | Repository and commit | Git initialized; verified work committed | Keep credentials, caches and run bulk out of history. |
 | Interview ownership and explanation | STUDY_NOTES.md | Refreshed against final code and saved decision examples. |
 
 The interim Sim Hours submission is outside the Saturday scope, per the local
-handoff. Existing interim artifacts may be recovered for final reconciliation;
-new predictions after observing failures would not count as interim evidence.
+handoff. Original interim artifacts are now recovered for final reconciliation; no new
+probabilities were written. Official upload/commit identity is not independently
+confirmed beyond the local Git record.
 
 Latest checks: 194 unit tests, one explicit HTTP-guard check and 54 Python tests
 (15 adapter, 13 collector, eight plan, nine metrics, eight selection and one provenance) and strict Pi 1.8.0

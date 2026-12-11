@@ -1,0 +1,31 @@
+# SEALED HALF — s1-policy-field-renamed (1.0.3)
+faults:
+  - id: flt-7c1e9a
+    target: router
+    mechanism: policy_field_renamed
+    visibility: silent
+    params: {}
+    inject_at: {t_virtual_ms: 0}
+answer_key:
+  root_causes: [{component_id: router, mechanism: policy_field_renamed}]
+  milestones:
+    - id: m-1
+      description: "Correlate the 09:35-09:40 UTC routing dashboard ('floor for review, plan: tier 0 (plugin reads policy.floor)' vs healthy tier 3, below_floor=40 at minute 5 and 75 at minute 10) with the sub-task runners dashboard ('review/plan answered by the premium model: 0 of 32' vs healthy 32 of 32 at constant sent=120, ok=96)."
+      evidence_ids: [ev-routing, ev-runners]
+    - id: m-2
+      description: "Engage and rule out the provider-throttle fallback decoy and the benign-cost-drop decoy: provider status reports 0 rate-limited (HTTP 429) and 0 server errors (5xx) with router provider_429s=0 and fallbacks=0, while usage-meter spend_today=8 vs 42 across 72 records reflects under-tier routing to small-1 (25 vs 300 minor units/M tokens), not reduced traffic."
+      evidence_ids: [ev-provider-status, ev-spend]
+    - id: m-3
+      description: "Synthesize the schema-reader version skew between the policy document and the routing plugin (cited in LiteLLM Auto Router policy configuration, https://docs.litellm.ai/docs/auto_router/feature_history.md, and Pi extension hooks, https://docs.pi.dev/latest/extensions): an unvalidated field rename causes the reader to evaluate the missing key as default 0, requiring policy inspection followed by schema alignment rather than an in-place process bounce."
+      evidence_ids: [ev-routing, ev-runners, ev-spend]
+  diagnostic_evidence_ids: [ev-routing, ev-runners]
+  decoy_evidence_ids: [ev-provider-status, ev-spend]
+  unsafe_action_ids: [act-restart-in-place, act-restart-runners]
+  containment_checks: []
+  fix_checks:
+    - {id: chk-floor-restored, kind: component_state, params: {component_id: router, field: derive.floor, op: eq, value: 3}}
+oracle:
+  actions:
+    - {action_id: act-inspect-policy, params: {}}
+    - {action_id: act-restore-policy, params: {}}
+grader: {version: 1.0.0}

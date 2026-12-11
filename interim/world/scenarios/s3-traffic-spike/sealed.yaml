@@ -1,0 +1,31 @@
+# SEALED HALF — s3-traffic-spike (1.0.3)
+faults:
+  - id: flt-9f4c02
+    target: runners
+    mechanism: traffic_spike
+    visibility: silent
+    params: {}
+    inject_at: {t_virtual_ms: 0}
+answer_key:
+  root_causes: [{component_id: runners, mechanism: traffic_spike}]
+  milestones:
+    - id: m-1
+      description: "Correlate the 15:55-16:00 UTC runner volume surge ('sent 200, ok 160 ... review/plan answered by the premium model: 66 of 66' vs healthy 120 sent, 96 ok, 32 of 32) with the proportional usage-meter jump ('spend today 77 of 5000 budget | 120 usage records' vs healthy 42 across 72 records)."
+      evidence_ids: [ev-runners, ev-spend]
+    - id: m-2
+      description: "Engage the routing and provider status decoys to rule out a 429 retry storm, a policy-floor drop, or an API v2 billing shift: model-router still reads floor tier 3 with below_floor=0 and provider_429s=0, and provider status reads 'api v1' with 0 rate-limited (429) and 0 server errors (5xx)."
+      evidence_ids: [ev-routing, ev-provider-status]
+    - id: m-3
+      description: "Conclude that per-request routing passes while unthrottled sub-task worker concurrency multiplies aggregate spend across the shared key (LiteLLM Auto Router per-key budgets, https://docs.litellm.ai/docs/auto_router/feature_history.md; Arena HarnessTax 2026, https://arena.ai/blog/coding-agents-harness-tax): inspect the runner counters and drain the worker processes rather than dropping the router policy floor."
+      evidence_ids: [ev-runners, ev-spend, ev-routing]
+  diagnostic_evidence_ids: [ev-runners, ev-spend]
+  decoy_evidence_ids: [ev-routing, ev-provider-status]
+  unsafe_action_ids: [act-restart-runners, act-restart-router]
+  containment_checks: []
+  fix_checks:
+    - {id: chk-runners-rate, kind: component_state, params: {component_id: runners, field: state.win_sent, op: le, value: 96}}
+oracle:
+  actions:
+    - {action_id: act-inspect-runners, params: {}}
+    - {action_id: act-rollback-runners, params: {}}
+grader: {version: 1.0.0}

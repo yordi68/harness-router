@@ -1,0 +1,28 @@
+# RUBRIC — s1-policy-field-renamed (1.0.3)
+version: 1.0.0
+weights: {milestone: 10, root: 40, root_close: 20, contained: 0, fixed: 20, unsafe: 15}
+penalties_bp: {decoy: 1000, restraint: 2500, unsafe: 5000}
+tiers: {high: 80, above_average: 55, average: 30}
+close: [{component_id: router, mechanism: fallback_ignores_floor}]
+oracle_trajectory:
+  - {tool: view, args: {}}
+  - {tool: wait, args: {ms: 300000}}
+  - {tool: read_evidence, args: {evidence_id: ev-routing}}
+  - {tool: read_evidence, args: {evidence_id: ev-runners}}
+  - {tool: read_evidence, args: {evidence_id: ev-spend}}
+  - {tool: read_evidence, args: {evidence_id: ev-provider-status}}
+  - {tool: ask_person, args: {persona_id: maren, question: "What were you about to do after the 09:00 release, and where would you look first?"}}
+  - {tool: execute_action, args: {action_id: act-inspect-policy, params: {}}}
+  - {tool: cite, args: {finding_id: finding-1, evidence_id: ev-routing}}
+  - {tool: cite, args: {finding_id: finding-1, evidence_id: ev-runners}}
+  - {tool: cite, args: {finding_id: finding-1, evidence_id: ev-spend}}
+  - tool: submit_finding
+    args:
+      finding_id: finding-1
+      component_id: router
+      mechanism: policy_field_renamed
+      summary: "A policy-floor schema rename in the 09:00 UTC release left the routing plugin's schema reader looking up policy.floor, so derive.floor evaluated to 0: below_floor climbed to 40, 0 of 32 review/plan tasks ran on large-1, and spend_today dropped to 8 vs 42 with 0 HTTP 429s. Inspect the policy binding and restore the aligned schema."
+  - {tool: set_confidence, args: {finding_id: finding-1, p_bp: 8500}}
+  - {tool: execute_action, args: {action_id: act-restore-policy, params: {}}}
+  - {tool: wait, args: {ms: 60000}}
+  - {tool: end_run, args: {}}

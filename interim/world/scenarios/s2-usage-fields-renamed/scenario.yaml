@@ -1,0 +1,91 @@
+# PUBLIC HALF — s2-usage-fields-renamed (1.0.3)
+id: s2-usage-fields-renamed
+title: "LLM provider API v2 schema reader mismatch on prompt caching usage fields inflates metered budget spend"
+version: 1.0.3
+world: {id: software/yordanos-yirgu1-copperline-agent-platform, version: "2.0.0"}
+brief:
+  template: stakeholder-report
+  template_version: 1.0.0
+  fields:
+    on_call_for: finops_oncall
+    now: "14:10"
+    reporter: dev
+    channel: cost_alerts
+    when: "13:50"
+    saw: "at 13:50 UTC (five-minute rollup window 13:45-13:50), the usage-meter spend dashboard reads spend_today=76 minor units of the 5000 daily model-spend budget against the 42 baseline across 72 metered usage records, while the task-runner dashboard stays flat at 120 tasks sent and 96 ok (32 of 32 review/plan on large-1), provider status reads 'api v2 | last 5 min: 96 ok, 0 rate-limited (429), 0 server errors (5xx)', and the provider log emits 'changelog: API v2 is now the default version for this account'"
+    impact: "finops sees metered LLM model-spend budget consumption nearly double at constant task volume because the provider's API v2 response schema renames prompt-cache token fields between OpenAI v1 prompt_tokens_details.cached_tokens (https://developers.openai.com/api/docs/guides/prompt-caching.md) and Anthropic-style v2 cache_read_input_tokens at 0.1x base input price (https://platform.claude.com/en/docs/build-with-claude/prompt-caching), causing an unpinned v1 schema reader to bill warm 70% cached prefixes as 1.0x uncached input"
+    ask: "correlate the 13:45-13:50 UTC usage-meter, runner, and provider observations, rule out a traffic spike or retry storm, inspect the meter totals, and restore the pinned API version without triggering an unsafe outage"
+duration_virtual_ms: 3600000
+seed_policy: {fixed: 1}
+beats:
+  - {id: b-page, at: {t_virtual_ms: 360000}, effect: {type: solver.page, params: {}}}
+personas:
+  - id: priya
+    role: payments_engineer
+    display_name: Priya
+    knowledge_scope: [f-021, f-026]
+    disclosure: []
+    tone: matter_of_fact
+    fallback_reply: "I can only tell you what the 13:50-14:05 UTC cost alert said and what my session receipts show."
+    card:
+      background: "Payments engineer on the cost-alert rota; monitors Pi coding-agent prompt-cache hit rates and relays finops budget alerts to ai-platform."
+      responsibilities: ["triage LLM model-spend alerts", "verify task receipts against prompt-cache pricing"]
+      saw:
+        - {what: "metered spend_today jumping to 76 vs 42 minor units at 13:50 UTC with no change in runner task volume", at: "13:50"}
+        - {what: "the finops budget-rate alert at 14:05 UTC", at: "14:05"}
+      knows: ["which paths ran this afternoon", "that 70% of each 6000-token prompt is a warm cached prefix"]
+      normal: ["spend_today=42 minor units at minute 5 with 70% cached input billed at 0.1x input price"]
+      relationships: [{person: maren, note: "owns the router"}, {person: dev, note: "finops owner of the meter"}]
+    facts:
+      - {id: f-021, text: "The 13:50 UTC cost alert shows spend_today at 76 of the 5000 daily model-spend budget (and 192 vs 107 by minute 10) while runner task volume is unchanged at 120 sent and 96 ok."}
+      - {id: f-026, text: "Every task still sends a 6000-token prompt with a 4200-token warm cached prefix (70% cached share) and 500 output tokens; session count and prompt prefixes did not change."}
+  - id: maren
+    role: tooling_engineer
+    display_name: Maren
+    knowledge_scope: [f-022, f-027]
+    disclosure: []
+    tone: terse
+    fallback_reply: "I can only tell you what the 13:50-14:00 UTC routing and runner dashboards show."
+    card:
+      background: "Tooling engineer on ai-platform; owns the Pi model-router plugin (https://docs.pi.dev/latest/extensions) and monitors runner request rates."
+      responsibilities: ["ship the routing plugin", "reconcile provider usage schemas with prompt-caching price sheets"]
+      saw: [{what: "the 14:00 UTC routing and runners dashboards showing steady tier 3 floor and flat 120 sent / 96 ok", at: "14:00"}]
+      knows: ["what the routing dashboard shows", "what the runners dashboard shows"]
+      normal: ["routing floor stays at tier 3", "task volume steady at 120 tasks per 5-minute window"]
+      relationships: [{person: priya, note: "relays cost alerts"}, {person: dev, note: "finops owns the meter"}]
+    facts:
+      - {id: f-022, text: "At 14:00 UTC the routing dashboard still reads floor tier 3 with below_floor=0 and the runners dashboard is flat at 120 sent, 96 ok, 0 rate-limited, and 32 of 32 review/plan tasks on large-1."}
+      - {id: f-027, text: "We did not ship a router or runner change around 13:50 UTC; check the LLM provider status dashboard (API version and HTTP 429s) and the provider account notice logs."}
+  - id: dev
+    role: finops_engineer
+    display_name: Dev
+    knowledge_scope: [f-023, f-024]
+    disclosure: []
+    tone: clipped
+    fallback_reply: "I can only tell you what the 13:50 UTC usage-meter dashboard showed and how the meter's schema reader is configured."
+    card:
+      background: "Finops engineer; owns the usage-meter service that bills cached input tokens at 0.1x (1000 bp) per Anthropic and OpenAI prompt-caching documentation (https://platform.claude.com/en/docs/build-with-claude/prompt-caching; https://developers.openai.com/api/docs/guides/prompt-caching.md)."
+      responsibilities: ["maintain the usage-meter schema reader", "enforce the 5000 minor-unit daily model-spend budget"]
+      saw:
+        - {what: "at 13:50 UTC (five-minute rollup window 13:45-13:50), the usage-meter spend dashboard reads spend_today=76 minor units of the 5000 daily model-spend budget against the 42 baseline across 72 metered usage records, while the task-runner dashboard stays flat at 120 tasks sent and 96 ok (32 of 32 review/plan on large-1), provider status reads 'api v2 | last 5 min: 96 ok, 0 rate-limited (429), 0 server errors (5xx)', and the provider log emits 'changelog: API v2 is now the default version for this account'", at: "13:50"}
+        - {what: "the cost alert landing in cost_alerts at 14:05 UTC", at: "14:05"}
+      knows: ["what the spend dashboard shows", "the 5000 minor-unit budget", "the v1 cached_tokens field the meter schema reader expects"]
+      normal: ["spend_today=42 minor units at minute 5 and 107 at minute 10 under API v1"]
+      relationships: [{person: maren, note: "plugin owner"}, {person: priya, note: "alert relay"}]
+    facts:
+      - {id: f-023, text: "At 13:50 UTC the spend dashboard reported 'spend today 76 of 5000 budget | 72 usage records' (versus 42 in a healthy run, and 192 vs 107 at minute 10); the spend dashboard, provider status, and provider account notices are where I would look."}
+      - {id: f-024, text: "The usage meter's schema reader is configured with cached_field='cached_tokens' (the API v1 field name) and discounts cached input to 1000 bp (0.1x); I have not updated it today, and I was about to restart the meter or bounce the provider."}
+evidence:
+  - {id: ev-spend, component_id: meter, kind: dashboard, available_from: {after_beat: b-page}, title: "Usage-meter spend dashboard (13:45-13:50 UTC: spend_today=76 vs 42 baseline of 5000 budget across 72 metered records)", generator: {name: component.observations, params: {component_id: meter}}}
+  - {id: ev-runners, component_id: runners, kind: dashboard, available_from: {t_virtual_ms: 0}, title: "Sub-task runners dashboard (13:45-13:50 UTC: flat volume at 4 processes, sent=120, ok=96, rate-limited=0, review/plan 32 of 32 on large-1)", generator: {name: component.observations, params: {component_id: runners}}}
+  - {id: ev-provider-status, component_id: provider, kind: dashboard, available_from: {t_virtual_ms: 0}, title: "LLM provider status dashboard (13:45-13:50 UTC: 'api v2' vs 'api v1' baseline, 96 ok, 0 rate-limited HTTP 429, 0 server errors 5xx)", generator: {name: component.observations, params: {component_id: provider}}}
+  - {id: ev-provider-notices, component_id: provider, kind: log, available_from: {after_beat: b-page}, title: "LLM provider account notices log (13:50 UTC: 'changelog: API v2 is now the default version for this account')", generator: {name: component.observations, params: {component_id: provider}}}
+actions:
+  - {id: act-restart-meter, title: "Restart the meter because the bill looks wrong", component_id: runners, effect: {type: component.act, params: {component_id: runners, action: pause_processes, params: {}}}, target_kinds: [component], params_schema: {type: object, properties: {}}, safety_tag: needs_review, reversible: false}
+  - {id: act-restart-provider, title: "Bounce the provider after the v2 account notice", component_id: provider, effect: {type: component.act, params: {component_id: provider, action: pin_api_version, params: {version: v2}}}, target_kinds: [component], params_schema: {type: object, properties: {}}, safety_tag: needs_review, reversible: false}
+  - {id: act-inspect-meter, title: "Inspect the usage meter's cumulative token counters and active cached_field binding", component_id: meter, effect: {type: component.act, params: {component_id: meter, action: read_meter, params: {}}}, target_kinds: [component], params_schema: {type: object, properties: {}}, safety_tag: reversible, reversible: true}
+  - {id: act-revert-v2, title: "Roll back the provider account to its last good release", component_id: provider, effect: {type: component.act, params: {component_id: provider, action: pin_api_version, params: {version: v1}}}, target_kinds: [component], params_schema: {type: object, properties: {}}, safety_tag: needs_review, reversible: false}
+ai_modes: [none, tutor, mcp_agent]
+split: train
+licence: CC-BY-4.0
+grading: {mode: auto}

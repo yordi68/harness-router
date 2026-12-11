@@ -40,3 +40,9 @@ Saved-run metric arithmetic and development selection/freeze validation have
 high confidence for the tested offline contracts (verification/EVALUATION_METRICS.md).
 This is not evidence of a chosen engine, a completed development comparison,
 verified prices paid, or completed held-out results. Existing rules remains default.
+
+Original interim forecasts are recovered with high confidence in byte identity
+and local Git provenance (verification/interim-recovery.json and
+verification/PREDICTION_RECOVERY.md). Official submission identity is not
+independently verified. No final Brier score or confirmed scenario occurrence
+is claimed while the evaluation window remains open.

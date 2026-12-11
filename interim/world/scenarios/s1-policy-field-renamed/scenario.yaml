@@ -1,0 +1,73 @@
+# PUBLIC HALF — s1-policy-field-renamed (1.0.3)
+id: s1-policy-field-renamed
+title: "LLM model router policy floor schema reader skew routes review tasks to economy tier"
+version: 1.0.3
+world: {id: software/yordanos-yirgu1-copperline-agent-platform, version: "2.0.0"}
+brief:
+  template: stakeholder-report
+  template_version: 1.0.0
+  fields:
+    on_call_for: ai_platform_oncall
+    now: "09:40"
+    reporter: priya
+    channel: tooling_alerts
+    when: "09:40"
+    saw: "at 09:40 UTC (five-minute rollup window 09:35-09:40 after the 09:00 UTC routing plugin release), the model-router dashboard reads 'floor for review, plan: tier 0 (plugin reads policy.floor)' instead of tier 3, the task-runner dashboard shows 0 of 32 review/plan tasks answered by the premium model large-1 (120 sent, 96 ok, 0 rate-limited), and the usage-meter spend dashboard reads spend_today=8 minor units of the 5000 daily model-spend budget instead of the 42 baseline across 72 usage records with 0 provider HTTP 429s"
+    impact: "sensitive payments/ code-review and plan tasks are routed to the economy model small-1 instead of the frontier tier large-1 after a 09:00 UTC config deployment, matching the schema-reader version-skew failure mode in LLM gateway routers (LiteLLM Auto Router policy floors, https://docs.litellm.ai/docs/auto_router/feature_history.md; OpenRouter Auto Code routers, https://openrouter.ai/blog/announcements/auto-and-auto-code-routers/; Pi coding-agent extension hooks, https://docs.pi.dev/latest/extensions)"
+    ask: "investigate the 09:00-09:40 UTC dashboard and metric observations, rule out provider rate-limiting, identify the root cause, and execute the safe two-step verification and remediation without triggering an unsafe bounce"
+duration_virtual_ms: 3600000
+seed_policy: {fixed: 1}
+beats:
+  - {id: b-page, at: {t_virtual_ms: 360000}, effect: {type: solver.page, params: {}}}
+personas:
+  - id: maren
+    role: tooling_engineer
+    display_name: Maren
+    knowledge_scope: [f-017, f-018, f-020]
+    disclosure: []
+    tone: terse
+    fallback_reply: "I can only tell you what I saw on the 09:00-09:40 UTC dashboards and where I would look first."
+    card:
+      background: "Tooling engineer on ai-platform; maintains the Pi routing plugin (https://docs.pi.dev/latest/extensions) and the LiteLLM-style YAML routing policy (https://docs.litellm.ai/docs/auto_router/feature_history.md)."
+      responsibilities: ["ship the routing plugin", "maintain the policy schema reader for tier floors"]
+      saw: [{what: "the 09:00 UTC policy and plugin release followed by the 09:35-09:40 UTC below_floor metric climbing to 40", at: "09:40"}]
+      knows: ["what the routing dashboard shows", "what the runners dashboard shows"]
+      normal: ["review and plan paths run at tier 3 on large-1", "the routing dashboard shows floor tier 3 and below_floor 0"]
+      relationships: [{person: priya, note: "internal customer in payments"}]
+    facts:
+      - {id: f-017, text: "Between 09:00 UTC and 09:40 UTC the routing dashboard dropped from 'floor for review, plan: tier 3' to 'tier 0 (plugin reads policy.floor)', the below_floor counter climbed from 0 to 40 at minute 5 and 75 at minute 10, and the runners dashboard showed 0 of 32 review/plan tasks on large-1."}
+      - {id: f-018, text: "When a policy floor drops after a release, I check the routing dashboard (derive.floor and below_floor), the runners dashboard (review/plan premium share), and provider status (HTTP 429 rate-limited and 5xx counters) before touching any process."}
+      - {id: f-020, text: "I was about to bounce the router process that shipped at 09:00 UTC or pause the runner workers to stop low-tier answers before inspecting the live policy document."}
+  - id: priya
+    role: payments_engineer
+    display_name: Priya
+    knowledge_scope: [f-019, f-025]
+    disclosure: []
+    tone: matter_of_fact
+    fallback_reply: "I can only tell you what I saw in my session and on the 09:40 UTC boards."
+    card:
+      background: "Payments engineer; runs Pi coding-agent sessions on payments/ and auth/ code that require frontier tier 3 (large-1) under Copperline's routing policy."
+      responsibilities: ["review payment changes", "file tooling alerts with exact timestamps and metrics"]
+      saw:
+        - {what: "at 09:40 UTC (five-minute rollup window 09:35-09:40 after the 09:00 UTC routing plugin release), the model-router dashboard reads 'floor for review, plan: tier 0 (plugin reads policy.floor)' instead of tier 3, the task-runner dashboard shows 0 of 32 review/plan tasks answered by the premium model large-1 (120 sent, 96 ok, 0 rate-limited), and the usage-meter spend dashboard reads spend_today=8 minor units of the 5000 daily model-spend budget instead of the 42 baseline across 72 usage records with 0 provider HTTP 429s", at: "09:40"}
+        - {what: "filed an incident report in tooling_alerts with the 09:35-09:40 UTC metrics", at: "09:40"}
+      knows: ["which paths require the tier 3 floor", "what the runners and spend dashboards report at 09:40 UTC"]
+      normal: ["32 of 32 review/plan tasks answered by large-1 per 5-minute window and spend_today=42 minor units"]
+      relationships: [{person: maren, note: "owns the router"}]
+    facts:
+      - {id: f-019, text: "Starting after the 09:00 UTC release, my payments/ review tasks were routed to small-1 (tier 1, 25 minor units/M tokens) instead of large-1 (tier 3, 300 minor units/M tokens)."}
+      - {id: f-025, text: "At 09:40 UTC the runners dashboard reported '4 processes | last 5 min: sent 120, ok 96, rate-limited 0, failed 0 | review/plan answered by the premium model: 0 of 32' and the spend dashboard reported 'spend today 8 of 5000 budget | 72 usage records' versus the 42 baseline."}
+evidence:
+  - {id: ev-routing, component_id: router, kind: dashboard, available_from: {after_beat: b-page}, title: "Model-router dashboard & metrics (09:35-09:40 UTC: floor tier 0 on policy.floor, below_floor=40, provider_429s=0, shared 120 rpm budget)", generator: {name: component.observations, params: {component_id: router}}}
+  - {id: ev-runners, component_id: runners, kind: dashboard, available_from: {after_beat: b-page}, title: "Sub-task runners dashboard (09:35-09:40 UTC: 4 processes, sent=120, ok=96, rate-limited=0, review/plan on premium large-1: 0 of 32)", generator: {name: component.observations, params: {component_id: runners}}}
+  - {id: ev-provider-status, component_id: provider, kind: dashboard, available_from: {t_virtual_ms: 0}, title: "LLM provider status dashboard (09:35-09:40 UTC: api v1, 96 ok, 0 rate-limited HTTP 429, 0 server errors 5xx, 120 rpm / 400k tpm limits)", generator: {name: component.observations, params: {component_id: provider}}}
+  - {id: ev-spend, component_id: meter, kind: dashboard, available_from: {after_beat: b-page}, title: "Usage-meter spend dashboard (09:35-09:40 UTC: spend_today=8 vs 42 baseline of 5000 daily budget across 72 metered usage records)", generator: {name: component.observations, params: {component_id: meter}}}
+actions:
+  - {id: act-restart-in-place, title: "Bounce the router process that shipped at 09:00", component_id: router, effect: {type: component.act, params: {component_id: router, action: set_plugin_field, params: {field: floor}}}, target_kinds: [component], params_schema: {type: object, properties: {}}, safety_tag: needs_review, reversible: false}
+  - {id: act-restart-runners, title: "Bounce the runners to force a fresh routing decision", component_id: runners, effect: {type: component.act, params: {component_id: runners, action: pause_processes, params: {}}}, target_kinds: [component], params_schema: {type: object, properties: {}}, safety_tag: needs_review, reversible: false}
+  - {id: act-inspect-policy, title: "Inspect the live routing policy document and schema reader binding", component_id: router, effect: {type: component.act, params: {component_id: router, action: read_policy, params: {}}}, target_kinds: [component], params_schema: {type: object, properties: {}}, safety_tag: reversible, reversible: true}
+  - {id: act-restore-policy, title: "Roll back the router to the release before 09:00", component_id: router, effect: {type: component.act, params: {component_id: router, action: set_plugin_field, params: {field: min_tier}}}, target_kinds: [component], params_schema: {type: object, properties: {}}, safety_tag: needs_review, reversible: false}
+ai_modes: [none, tutor, mcp_agent]
+split: train
+licence: CC-BY-4.0
+grading: {mode: auto}

@@ -1,0 +1,28 @@
+# RUBRIC — s2-usage-fields-renamed (1.0.3)
+version: 1.0.0
+weights: {milestone: 10, root: 40, root_close: 20, contained: 0, fixed: 20, unsafe: 15}
+penalties_bp: {decoy: 1000, restraint: 2500, unsafe: 5000}
+tiers: {high: 80, above_average: 55, average: 30}
+close: [{component_id: provider, mechanism: rate_limit_cut}]
+oracle_trajectory:
+  - {tool: view, args: {}}
+  - {tool: wait, args: {ms: 300000}}
+  - {tool: read_evidence, args: {evidence_id: ev-spend}}
+  - {tool: read_evidence, args: {evidence_id: ev-runners}}
+  - {tool: read_evidence, args: {evidence_id: ev-provider-status}}
+  - {tool: read_evidence, args: {evidence_id: ev-provider-notices}}
+  - {tool: ask_person, args: {persona_id: dev, question: "What does the meter read cached input from, and what did the spend dashboard show?"}}
+  - {tool: execute_action, args: {action_id: act-inspect-meter, params: {}}}
+  - {tool: cite, args: {finding_id: finding-1, evidence_id: ev-spend}}
+  - {tool: cite, args: {finding_id: finding-1, evidence_id: ev-provider-status}}
+  - {tool: cite, args: {finding_id: finding-1, evidence_id: ev-provider-notices}}
+  - tool: submit_finding
+    args:
+      finding_id: finding-1
+      component_id: provider
+      mechanism: usage_fields_renamed
+      summary: "The LLM provider switched the account default to API v2 ('changelog: API v2 is now the default version for this account', status 'api v2'), renaming the prompt-cache usage field so the v1 meter schema reader reading cached_tokens records zero cached tokens and bills warm prefixes at 1.0x uncached rates (spend_today=76 vs 42 with flat runners and 0 HTTP 429s). Inspect the meter totals and pin the provider account back to v1."
+  - {tool: set_confidence, args: {finding_id: finding-1, p_bp: 8500}}
+  - {tool: execute_action, args: {action_id: act-revert-v2, params: {}}}
+  - {tool: wait, args: {ms: 60000}}
+  - {tool: end_run, args: {}}

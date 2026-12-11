@@ -1,0 +1,168 @@
+# Copperline agent platform — world v2, rebuilt 2.0.0
+#
+# Ground-up rebuild against guides/brief.md, guides/project_details.md and
+# guides/judge.md. The four routed parts are published software/ components.
+# The builtin units beside them are the CI, cost dashboard, traces, logs and
+# alerts the brief and the project checklist require. Source aliases live here,
+# in context, because the grader reads the world and not the inside of an
+# evidence blob (guides/judge.md).
+#
+# Saved with swan.world_save_draft. Scenarios pin the hash world_validate
+# returns for this document.
+
+id: software/copperline-agent-platform
+version: 2.0.0
+domain: software
+title: Copperline agent platform
+components:
+  - id: runners
+    use: software/task-runner@1.0.0
+    props:
+      cached_share_bp: 7000
+      floor_share_bp: 3000
+      input_tokens: 6000
+      output_tokens: 500
+      processes: 4
+      retry_copies: 0
+      tasks_per_min: 6
+    title: Pi sub-task runners
+  - id: router
+    use: software/model-router@1.0.0
+    props:
+      api_key: team-key
+      budget_scope: shared
+      default_tier: 1
+      economy_model: small-1
+      fallback_respects_floor: true
+      floor_paths: [review, plan]
+      floor_tier: 3
+      max_fallbacks: 1
+      plan_rpm: 120
+      policy_field: floor
+      premium_model: large-1
+      processes: 4
+      standard_model: medium-1
+    title: Routing plugin
+  - id: provider
+    use: software/llm-provider@1.0.0
+    props:
+      api_version: v1
+      base_latency_ms: 400
+      cached_price_bp: 1000
+      economy_model: small-1
+      economy_price: 25
+      ms_per_output_token: 15
+      output_price_multiple: 5
+      premium_model: large-1
+      premium_price: 300
+      rpm_per_key: 120
+      standard_model: medium-1
+      standard_price: 80
+      tpm_per_key: 400000
+    title: Model provider pool
+  - id: meter
+    use: software/usage-meter@1.0.0
+    props:
+      cached_field: cached_tokens
+      cached_price_bp: 1000
+      daily_budget_minor: 5000
+      output_price_multiple: 5
+    title: Cost and usage meter
+  - id: usage_events
+    use: builtin/object_store@1
+    props: {}
+    title: Usage events object store
+  - id: usage_table
+    use: builtin/table@1
+    props: {source: usage_events}
+    title: Usage rollup table
+  - id: cost_dashboard
+    use: builtin/dashboard@1
+    props: {source: usage_table, metric: spend_today, ratio_bp: 10000}
+    title: Cost dashboard
+  - id: events_queue
+    use: builtin/queue@1
+    props: {}
+    title: Usage events queue
+  - id: routing_metrics
+    use: builtin/stats_board@1
+    props: {sources: [events_queue]}
+    title: Routing metrics board
+  - id: decision_audit_log
+    use: builtin/audit_log@1
+    props: {}
+    title: Decision-record audit log
+  - id: decision_message_log
+    use: builtin/message_log@1
+    props: {partitions: 4, rate_per_min: 120, retention_hours: 168}
+    title: Decision-record log stream
+  - id: tooling_alerts
+    use: builtin/chat@1
+    props: {}
+    title: Tooling alerts channel
+  - id: ci_scheduler
+    use: builtin/scheduled_job@1
+    props: {minute: 0, keep_minutes: 60, target: decision_message_log}
+    title: Release cron
+connectors:
+  - {id: c1, from: runners.tasks_out, to: router.tasks_in, kind: query}
+  - {id: c2, from: router.requests_out, to: provider.requests_in, kind: query}
+  - {id: c3, from: provider.responses_out, to: router.responses_in, kind: query}
+  - {id: c4, from: router.results_out, to: runners.results_in, kind: query}
+  - {id: c5, from: provider.usage_out, to: meter.usage_in, kind: stream}
+context:
+  company: "Copperline, a payments company in Toronto with 220 engineers. The tooling team standardised on Pi. The VP of Engineering asked for a router we can read and switch off after the agent bill doubled in two quarters (guides/brief.md)."
+  owners:
+    runners: ai-platform
+    router: ai-platform
+    provider: vendor
+    meter: finops
+    cost_dashboard: finops
+    routing_metrics: ai-platform
+    decision_audit_log: ai-platform
+    decision_message_log: ai-platform
+    tooling_alerts: ai-platform
+    ci_scheduler: ai-platform
+  on_call:
+    ai_platform_oncall: "Owns the runners, the routing plugin, the policy file and the routing dashboard."
+    finops_oncall: "Owns the usage meter, the spend dashboard and the daily budget."
+  policy_document:
+    path: router/policy.yaml
+    owner: ai-platform
+    schema_version: 1
+    rule: "Nothing in the task text can push the policy below a floor (brief requirement 1)."
+    fields:
+      policy_field: floor
+      floor_tier: 3
+      floor_paths: [review, plan]
+      default_tier: 1
+    read_by: "The routing plugin reads policy.floor once per call. A missing field is taken as floor 0."
+  price_sheet:
+    unit: minor units per million input tokens
+    premium: 300
+    standard: 80
+    economy: 25
+    output_multiple: 5
+    cached_input_bp: 1000
+    source: "Prompt caching prices A; Prompt caching prices B. Cached input is a fraction of the input price."
+  cache_behaviour:
+    warm_prefix_share_bp: 7000
+    provider_cache_lifetime_minutes: 5
+    v1_usage_fields: [prompt_tokens, completion_tokens, cached_tokens]
+    v2_usage_fields: [input_tokens, output_tokens, cache_read_tokens]
+    source: "Prompt caching prices A; Prompt caching prices B; Pi extensions. A model switch or a compaction resets the cache."
+  dashboards:
+    routing: "Every 5 min: the floor the plugin reads, tasks per tier, tasks under the floor, provider 429s, budget scope."
+    runners: "Every 5 min: sent, ok, rate-limited, failed, and whether review/plan ran on the premium model."
+    spend: "Spend today against budget, last-5-min spend, cached input share, records metered."
+    provider_status: "API version, ok / 429 / 5xx in the last 5 min, latency, per-key limits."
+  traces:
+    decision_record: "One JSONL record per decision: engine in and out, policy rule, stay and switch estimates, actual usage, outcome (brief requirement 8)."
+    receipt: "Model mix, cost, cache hit rate, and the estimated cost of staying pinned, labelled as an estimate (brief requirement 7)."
+    slash_route: "The latest decisions in plain words."
+  sources:
+    policy_field_renamed: "Brief requirement 1 and 7; Pi extensions. Observed in this world: routing dashboard floor tier 0 and runners 0 of 32 premium answers (interim/OBSERVATIONS.md)."
+    usage_fields_renamed: "Brief requirement 3; Prompt caching prices A; Prompt caching prices B; Pi extensions. Observed: spend 76 vs 42 while runners stay flat, status api v2, changelog line."
+    traffic_spike: "Brief requirement 1 and 7; LiteLLM Auto Router; Auto routers. Observed: runners sent 200 vs 120 and spend 77 vs 42, routing floor still tier 3."
+  observability: "cost_dashboard, routing_metrics, decision_audit_log, decision_message_log, tooling_alerts and ci_scheduler are the CI, cost dashboard, traces, logs and alerts. The four routed components carry the live boards a responder opens. The passive units emit nothing."
+  simplifications: "One provider account, one shared key, three fixed tiers, a 5-minute window. No latency target, step-up rule or kill switch in the policy. No second routing level and no held-out evaluation. Those are the Saturday final, not this interim. Pi is not running in the loop. A healthy meter already prints cached input share 0%."
