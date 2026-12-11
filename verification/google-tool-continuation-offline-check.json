@@ -1,0 +1,21 @@
+{
+  "piVersion": "1.8.0",
+  "googleSdkVersion": "3.6.1",
+  "evidence": "scripted-offline; actual Pi loop and provider serializers; synthetic HTTP contract responses",
+  "dockerNetwork": "none",
+  "realCredentialsLoaded": false,
+  "liveProviderRequests": 0,
+  "scenarios": [
+    {
+      "scenario": "baseline",
+      "mockHttpRequests": 2,
+      "passed": true
+    },
+    {
+      "scenario": "fixed",
+      "mockHttpRequests": 3,
+      "passed": true
+    }
+  ],
+  "passed": true
+}

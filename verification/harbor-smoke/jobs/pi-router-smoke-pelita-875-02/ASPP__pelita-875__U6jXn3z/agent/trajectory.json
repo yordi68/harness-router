@@ -1,0 +1,60 @@
+{
+  "schema_version": "ATIF-v1.7",
+  "session_id": "01a26499-c4ff-75b6-9e9a-5847dc53380a",
+  "agent": {
+    "name": "pi",
+    "version": "1.8.0",
+    "model_name": "routed-harness/auto"
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "timestamp": "2026-12-11T10:15:29.604Z",
+      "source": "user",
+      "message": "run_background_game breaks when layout= is passed\n```\ndef test_run_background_game_with_layout():\n    test_layout = (\n    \"\"\" ##################\n        #a#.  .  # .     #\n        #b#####    #####x#\n        #     . #  .  .#y#\n        ################## \"\"\")\n    result = utils.run_background_game(blue_move=stopping_player, red_move=stopping_player, layout=test_layout)\n```\n\n```\n        if layout is None:\n            layout_dict = generate_maze(rng=rng)\n        else:\n>           layout_dict = parse_layout(layout, food=food, bots=bots)\nE           NameError: name 'food' is not defined\n\npelita/utils.py:104: NameError\n```",
+      "extra": {
+        "pi_event_id": "277133ab",
+        "pi_parent_id": "4daf38c3"
+      }
+    },
+    {
+      "step_id": 2,
+      "timestamp": "2026-12-11T10:15:30.967Z",
+      "source": "agent",
+      "model_name": "routed-harness/auto",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "5072b039",
+        "pi_parent_id": "4f39c68b",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    }
+  ],
+  "final_metrics": {
+    "total_prompt_tokens": 0,
+    "total_completion_tokens": 0,
+    "total_cached_tokens": 0,
+    "total_steps": 2,
+    "extra": {
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 0,
+      "pi_total_tokens": 0
+    }
+  }
+}

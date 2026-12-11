@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "taskId": "01a265d9-7b10-71b9-9b26-5bbf792cd80f",
+  "generatedAtMs": 1797005082690,
+  "evidenceKind": "scripted-offline",
+  "scope": "all branches of one Pi session; routed requests only",
+  "outcome": {
+    "status": "unknown",
+    "source": "not_reported",
+    "atMs": null
+  },
+  "decisions": {
+    "total": 2,
+    "dispatched": 2,
+    "dispatchCountBasis": "unblocked routing choices; not verified HTTP requests",
+    "blocked": 0,
+    "committedModelSwitches": 1,
+    "successfulModelSwitches": 0
+  },
+  "modelMix": [
+    {
+      "provider": "cloudflare-workers-ai",
+      "id": "@cf/zai-org/glm-4.7-flash",
+      "requests": 1,
+      "successfulResponses": 1,
+      "errorResponses": 0,
+      "abortedResponses": 0,
+      "missingOrAmbiguousResponses": 0,
+      "efforts": {
+        "off": 1
+      },
+      "input": 400,
+      "output": 30,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "settledEstimatedUsd": 0.000036200000000000006,
+      "retainedAllowanceUsd": 0
+    },
+    {
+      "provider": "google",
+      "id": "gemini-3.1-flash-lite",
+      "requests": 1,
+      "successfulResponses": 0,
+      "errorResponses": 0,
+      "abortedResponses": 1,
+      "missingOrAmbiguousResponses": 0,
+      "efforts": {
+        "medium": 1
+      },
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "settledEstimatedUsd": 0,
+      "retainedAllowanceUsd": 0.360448
+    }
+  ],
+  "decisionModelMix": [],
+  "accounting": {
+    "basis": "published/catalog estimates; not a verified bill",
+    "ledgerValid": true,
+    "routedLedgerReconciled": false,
+    "settledEstimatedUsd": 0.000036200000000000006,
+    "knownSettledSubtotalUsd": 0.000036200000000000006,
+    "codingSettledEstimatedUsd": 0.000036200000000000006,
+    "hostedDecisionSettledEstimatedUsd": 0,
+    "retainedAllowanceUsd": 0.360448,
+    "knownRetainedSubtotalUsd": 0.360448,
+    "retainedCalls": 1,
+    "ledgerTotalUsd": 0.3604842
+  },
+  "usage": {
+    "input": 400,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "output": 30,
+    "missingOrUntrustedCalls": 1,
+    "totalsValid": true,
+    "cacheHitRate": null,
+    "basis": "successful Pi-normalized usage; zero fields may mean provider omission"
+  },
+  "latencyTarget": {
+    "targetMs": 30000,
+    "observedCalls": 2,
+    "metCalls": 2,
+    "missedCalls": 0,
+    "unknownCalls": 0,
+    "basis": "routing start to correlated message_end; record-only target, not a deadline or SLA"
+  },
+  "timing": {
+    "medianCallLatencyMs": 67.5,
+    "measuredCalls": 2,
+    "missingCalls": 0,
+    "latencyBasis": "routing choice to correlated message_end; includes provider preparation and compaction",
+    "sessionWallClockMs": 211,
+    "wallClockBasis": "first recorded routing attempt to reported outcome or snapshot; includes idle/wait time"
+  },
+  "pinnedBaseline": {
+    "model": {
+      "provider": "google",
+      "id": "gemini-3.1-flash-lite"
+    },
+    "estimatedUsd": null,
+    "knownSubtotalEstimatedUsd": 0.000145,
+    "missingCalls": 1,
+    "basis": "same successful observed token counts at the pinned model's recorded catalog rates; all input at base input price; estimate only",
+    "limitations": "not a pinned-model run; ignores changed behavior, reasoning length, cache reuse and task success"
+  },
+  "coverage": {
+    "assistantMessagesInSession": 2,
+    "correlatedResponseRecords": 2,
+    "possiblyUntrackedAssistantMessages": 0,
+    "configurationRecords": 1,
+    "hostedCallsMissingParent": 0,
+    "orphanEngineRecords": 0,
+    "note": "physical selection (/route off) bypasses routed accounting; direct calls may retain uncorrelated allowances"
+  },
+  "sharedBudget": {
+    "taskId": "lifecycle-sensitive",
+    "limitUsd": 0.5,
+    "usedUsd": 0.3604842,
+    "retainedUsd": 0.360448,
+    "sensitiveFloor": true,
+    "pause": {
+      "id": "2f921c7a-594a-488e-aa48-d193d2391868",
+      "reason": "quota_or_rate_limit",
+      "provider": "google",
+      "model": "gemini-3.1-flash-lite",
+      "atMs": 1797005082621,
+      "nextCheckAtMs": null
+    },
+    "basis": "all participating sessions; published/catalog estimates, not a bill"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "purpose": "Development integration smoke check; not a task-quality benchmark",
+  "job": "pi-router-smoke-pelita-875-01",
+  "trial": "ASPP__pelita-875__joM7z45",
+  "finishedAtUtc": "2026-12-11T10:05:53.087750Z",
+  "agent": {
+    "name": "pi",
+    "version": "1.8.0",
+    "model_info": {
+      "name": "google/gemini-3.1-flash-lite",
+      "provider": "google"
+    }
+  },
+  "exceptionType": null,
+  "verifierReward": {
+    "reward": 0.0
+  },
+  "sessionFiles": [
+    "ASPP__pelita-875__joM7z45/agent/pi/sessions/2026-12-11T10-05-30-783Z_01a26490-a51a-73fc-9206-fa83c8df02be.jsonl"
+  ],
+  "startupEntries": 1,
+  "routingDecisions": 1,
+  "responseRecords": 1,
+  "assistantMessages": 1,
+  "efforts": [
+    "low"
+  ],
+  "providerErrors": [
+    {
+      "code": 503,
+      "status": "Service Unavailable"
+    }
+  ],
+  "stopReasons": [
+    "error"
+  ],
+  "usage": [
+    {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "totalTokens": 0,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0
+      }
+    }
+  ],
+  "costLabel": "Pi catalog estimates, not a verified bill; access uses the existing free-tier credential",
+  "integrationPassed": false
+}

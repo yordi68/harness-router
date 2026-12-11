@@ -1,0 +1,47 @@
+{
+  "piVersion": "1.8.0",
+  "evidence": "scripted-offline; real Pi, real serializers, loopback HTTP for cap cases",
+  "network": "none",
+  "liveCalls": 0,
+  "realCredentialsLoaded": false,
+  "scenarios": [
+    {
+      "mode": "budget",
+      "session": 1,
+      "passed": true
+    },
+    {
+      "mode": "budget",
+      "session": 2,
+      "passed": true
+    },
+    {
+      "mode": "http",
+      "session": 1,
+      "passed": true
+    },
+    {
+      "mode": "http",
+      "session": 2,
+      "passed": true
+    }
+  ],
+  "totals": [
+    {
+      "task": "offline-http:http",
+      "usedUsd": 0.183,
+      "httpRequests": 3
+    },
+    {
+      "task": "offline-http",
+      "usedUsd": 0.120840837,
+      "httpRequests": 0
+    },
+    {
+      "task": "offline-budget",
+      "usedUsd": 0.3604885465,
+      "httpRequests": 0
+    }
+  ],
+  "passed": true
+}

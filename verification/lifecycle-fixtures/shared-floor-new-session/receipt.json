@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "taskId": "01a265d9-839b-774a-bfa0-24bda1805902",
+  "generatedAtMs": 1797005084346,
+  "evidenceKind": "scripted-offline",
+  "scope": "all branches of one Pi session; routed requests only",
+  "outcome": {
+    "status": "unknown",
+    "source": "not_reported",
+    "atMs": null
+  },
+  "decisions": {
+    "total": 1,
+    "dispatched": 0,
+    "dispatchCountBasis": "unblocked routing choices; not verified HTTP requests",
+    "blocked": 1,
+    "committedModelSwitches": 0,
+    "successfulModelSwitches": 0
+  },
+  "modelMix": [],
+  "decisionModelMix": [],
+  "accounting": {
+    "basis": "published/catalog estimates; not a verified bill",
+    "ledgerValid": true,
+    "routedLedgerReconciled": true,
+    "settledEstimatedUsd": 0,
+    "knownSettledSubtotalUsd": 0,
+    "codingSettledEstimatedUsd": 0,
+    "hostedDecisionSettledEstimatedUsd": 0,
+    "retainedAllowanceUsd": 0,
+    "knownRetainedSubtotalUsd": 0,
+    "retainedCalls": 0,
+    "ledgerTotalUsd": 0
+  },
+  "usage": {
+    "input": 0,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "output": 0,
+    "missingOrUntrustedCalls": 0,
+    "totalsValid": true,
+    "cacheHitRate": null,
+    "basis": "successful Pi-normalized usage; zero fields may mean provider omission"
+  },
+  "latencyTarget": {
+    "targetMs": null,
+    "observedCalls": 0,
+    "metCalls": 0,
+    "missedCalls": 0,
+    "unknownCalls": 0,
+    "basis": "routing start to correlated message_end; record-only target, not a deadline or SLA"
+  },
+  "timing": {
+    "medianCallLatencyMs": null,
+    "measuredCalls": 0,
+    "missingCalls": 0,
+    "latencyBasis": "routing choice to correlated message_end; includes provider preparation and compaction",
+    "sessionWallClockMs": 49,
+    "wallClockBasis": "first recorded routing attempt to reported outcome or snapshot; includes idle/wait time"
+  },
+  "pinnedBaseline": {
+    "model": {
+      "provider": "google",
+      "id": "gemini-3.1-flash-lite"
+    },
+    "estimatedUsd": null,
+    "knownSubtotalEstimatedUsd": 0,
+    "missingCalls": 0,
+    "basis": "same successful observed token counts at the pinned model's recorded catalog rates; all input at base input price; estimate only",
+    "limitations": "not a pinned-model run; ignores changed behavior, reasoning length, cache reuse and task success"
+  },
+  "coverage": {
+    "assistantMessagesInSession": 1,
+    "correlatedResponseRecords": 0,
+    "possiblyUntrackedAssistantMessages": 1,
+    "configurationRecords": 1,
+    "hostedCallsMissingParent": 0,
+    "orphanEngineRecords": 0,
+    "note": "physical selection (/route off) bypasses routed accounting; direct calls may retain uncorrelated allowances"
+  },
+  "sharedBudget": {
+    "taskId": "lifecycle-sensitive",
+    "limitUsd": 0.5,
+    "usedUsd": 0.3604842,
+    "retainedUsd": 0.360448,
+    "sensitiveFloor": true,
+    "pause": {
+      "id": "2f921c7a-594a-488e-aa48-d193d2391868",
+      "reason": "quota_or_rate_limit",
+      "provider": "google",
+      "model": "gemini-3.1-flash-lite",
+      "atMs": 1797005082621,
+      "nextCheckAtMs": null
+    },
+    "basis": "all participating sessions; published/catalog estimates, not a bill"
+  }
+}

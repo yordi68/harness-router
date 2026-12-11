@@ -1,0 +1,31 @@
+{
+  "childId": "e5e7028a-1995-4924-8f49-51914265ab8f",
+  "status": "completed_unverified",
+  "stopReason": "stop",
+  "answer": "SUBTASK_OK_61",
+  "specPath": "/tmp/budget/subtasks/e5e7028a-1995-4924-8f49-51914265ab8f/spec.json",
+  "artifactDirectory": "/tmp/budget/subtasks/e5e7028a-1995-4924-8f49-51914265ab8f/artifacts/route-aO2y64",
+  "accounting": {
+    "basis": "published/catalog estimates; not a verified bill",
+    "ledgerValid": true,
+    "routedLedgerReconciled": true,
+    "settledEstimatedUsd": 0.00032,
+    "knownSettledSubtotalUsd": 0.00032,
+    "codingSettledEstimatedUsd": 0.00032,
+    "hostedDecisionSettledEstimatedUsd": 0,
+    "retainedAllowanceUsd": 0,
+    "knownRetainedSubtotalUsd": 0,
+    "retainedCalls": 0,
+    "ledgerTotalUsd": 0.00032
+  },
+  "sharedBudget": {
+    "taskId": "subtask-success",
+    "limitUsd": 0.5,
+    "usedUsd": 0.00036820000000000006,
+    "retainedUsd": 0,
+    "sensitiveFloor": true,
+    "pause": null,
+    "basis": "all participating sessions; published/catalog estimates, not a bill"
+  },
+  "acceptance": "Child output is not independent verification of the acceptance criteria."
+}

@@ -1,0 +1,143 @@
+{
+  "checkedOn": "2026-12-11",
+  "piVersion": "1.8.0",
+  "policyVersion": "0.8.0",
+  "unitTestsPassed": 142,
+  "strictTypeCheckPassed": true,
+  "networkDisabled": true,
+  "normalScenariosPassed": 8,
+  "decisionEngineErrorScenariosPassed": 1,
+  "artifacts": [
+    {
+      "directory": "verification/reporting-fixtures/offline-boundary-ordinary",
+      "decisionRows": 8,
+      "eventRows": 47,
+      "outcome": {
+        "status": "failed",
+        "source": "user-reported",
+        "atMs": 1796996989986
+      },
+      "dispatchedRoutingChoices": 8,
+      "blockedDecisions": 0,
+      "settledEstimatedUsd": 0,
+      "retainedAllowanceUsd": 0
+    },
+    {
+      "directory": "verification/reporting-fixtures/offline-boundary-sensitive",
+      "decisionRows": 8,
+      "eventRows": 49,
+      "outcome": {
+        "status": "failed",
+        "source": "user-reported",
+        "atMs": 1796996994602
+      },
+      "dispatchedRoutingChoices": 8,
+      "blockedDecisions": 0,
+      "settledEstimatedUsd": 0,
+      "retainedAllowanceUsd": 0
+    },
+    {
+      "directory": "verification/reporting-fixtures/offline-clef-boundary-ordinary",
+      "decisionRows": 8,
+      "eventRows": 52,
+      "outcome": {
+        "status": "failed",
+        "source": "user-reported",
+        "atMs": 1796996989269
+      },
+      "dispatchedRoutingChoices": 8,
+      "blockedDecisions": 0,
+      "settledEstimatedUsd": 3.7999999999999996e-06,
+      "retainedAllowanceUsd": 0
+    },
+    {
+      "directory": "verification/reporting-fixtures/offline-clef-boundary-sensitive",
+      "decisionRows": 8,
+      "eventRows": 53,
+      "outcome": {
+        "status": "failed",
+        "source": "user-reported",
+        "atMs": 1796996994042
+      },
+      "dispatchedRoutingChoices": 8,
+      "blockedDecisions": 0,
+      "settledEstimatedUsd": 3.7999999999999996e-06,
+      "retainedAllowanceUsd": 0
+    },
+    {
+      "directory": "verification/reporting-fixtures/offline-clef-switching-ordinary",
+      "decisionRows": 8,
+      "eventRows": 52,
+      "outcome": {
+        "status": "failed",
+        "source": "user-reported",
+        "atMs": 1796996985631
+      },
+      "dispatchedRoutingChoices": 8,
+      "blockedDecisions": 0,
+      "settledEstimatedUsd": 3.7999999999999996e-06,
+      "retainedAllowanceUsd": 0
+    },
+    {
+      "directory": "verification/reporting-fixtures/offline-clef-switching-sensitive",
+      "decisionRows": 8,
+      "eventRows": 55,
+      "outcome": {
+        "status": "failed",
+        "source": "user-reported",
+        "atMs": 1796996992716
+      },
+      "dispatchedRoutingChoices": 8,
+      "blockedDecisions": 0,
+      "settledEstimatedUsd": 3.7999999999999996e-06,
+      "retainedAllowanceUsd": 0
+    },
+    {
+      "directory": "verification/reporting-fixtures/offline-engine-error",
+      "decisionRows": 1,
+      "eventRows": 8,
+      "outcome": {
+        "status": "unknown",
+        "source": "not_reported",
+        "atMs": null
+      },
+      "dispatchedRoutingChoices": 0,
+      "blockedDecisions": 1,
+      "settledEstimatedUsd": 0,
+      "retainedAllowanceUsd": 0.0009338879999999999
+    },
+    {
+      "directory": "verification/reporting-fixtures/offline-switching-ordinary",
+      "decisionRows": 8,
+      "eventRows": 48,
+      "outcome": {
+        "status": "failed",
+        "source": "user-reported",
+        "atMs": 1796996991161
+      },
+      "dispatchedRoutingChoices": 8,
+      "blockedDecisions": 0,
+      "settledEstimatedUsd": 0,
+      "retainedAllowanceUsd": 0
+    },
+    {
+      "directory": "verification/reporting-fixtures/offline-switching-sensitive",
+      "decisionRows": 8,
+      "eventRows": 51,
+      "outcome": {
+        "status": "failed",
+        "source": "user-reported",
+        "atMs": 1796996995033
+      },
+      "dispatchedRoutingChoices": 8,
+      "blockedDecisions": 0,
+      "settledEstimatedUsd": 0,
+      "retainedAllowanceUsd": 0
+    }
+  ],
+  "commandsMakeProviderCalls": false,
+  "outcomesAreUserReportedNotVerifierResults": true,
+  "liveProviderCalls": 0,
+  "harborRuns": 0,
+  "imageBuilds": 0
+}

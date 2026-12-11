@@ -1,0 +1,30 @@
+{
+  "evidence": "saved development provider usage; no new requests; Pi-normalized counts may conceal omitted fields",
+  "samples": 2,
+  "rows": [
+    {
+      "file": "verification/pool-live-8983ed5658/decisions.jsonl",
+      "decisionId": "18214bfe-621a-4516-a5f8-07236d3b133e",
+      "provider": "cloudflare-workers-ai",
+      "model": "@cf/zai-org/glm-4.7-flash",
+      "estimatedInputTokens": 281,
+      "reportedInputTokens": 333,
+      "signedErrorTokens": -52,
+      "absoluteRelativeError": 0.15615615615615616
+    },
+    {
+      "file": "verification/pool-live-ca75998010/decisions.jsonl",
+      "decisionId": "6309e7ee-d1c3-4914-a18f-3d751ea1e1d0",
+      "provider": "cloudflare-workers-ai",
+      "model": "@cf/zai-org/glm-4.7-flash",
+      "estimatedInputTokens": 281,
+      "reportedInputTokens": 333,
+      "signedErrorTokens": -52,
+      "absoluteRelativeError": 0.15615615615615616
+    }
+  ],
+  "meanAbsoluteErrorTokens": 52,
+  "meanAbsoluteRelativeError": 0.15615615615615616,
+  "calibrationAppliedToRouting": false,
+  "limitations": "Two repetitions of one public fixture are not independent tasks or enough to fit a tokenizer correction. Pi system/tool formatting and future tool-loadout changes affect drift. Shared budget uses full catalog capacities, not these estimates."
+}

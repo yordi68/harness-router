@@ -1,0 +1,115 @@
+{
+  "purpose": "Development integration smoke check; not a task-quality benchmark",
+  "job": "pi-router-smoke-pelita-875-03",
+  "trial": "ASPP__pelita-875__j5qhUWD",
+  "finishedAtUtc": "2026-12-11T10:21:26.432973Z",
+  "agent": {
+    "name": "pi",
+    "version": "1.8.0",
+    "model_info": {
+      "name": "gemini-3.5-flash-lite",
+      "provider": "google"
+    }
+  },
+  "exceptionType": null,
+  "verifierReward": {
+    "reward": 0.0
+  },
+  "sessionFiles": [
+    "ASPP__pelita-875__j5qhUWD/agent/pi/sessions/2026-12-11T10-21-00-077Z_01a2649e-d32a-75b0-8206-13abeccf1d4f.jsonl"
+  ],
+  "effectiveRoutingSnapshot": {
+    "provider": "google",
+    "model": "gemini-3.5-flash-lite",
+    "tier": "economy",
+    "tierStatus": "provisional-smoke-only-not-quality-ranked",
+    "initialEffort": "low"
+  },
+  "startupEntries": 1,
+  "routingDecisions": 4,
+  "responseRecords": 4,
+  "assistantMessages": 4,
+  "successfulRoutedResponses": 3,
+  "abortedResponseRecords": 1,
+  "successfulRoutingVerified": true,
+  "strictDecisionCapPassed": false,
+  "efforts": [
+    "low",
+    "low",
+    "low",
+    "low"
+  ],
+  "providerErrors": [],
+  "stopReasons": [
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "aborted"
+  ],
+  "usage": [
+    {
+      "input": 1527,
+      "output": 20,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1547,
+      "cost": {
+        "input": 0.00045809999999999997,
+        "output": 5e-05,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0.0005080999999999999,
+        "totalFromProvider": false
+      }
+    },
+    {
+      "input": 1583,
+      "output": 27,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1610,
+      "cost": {
+        "input": 0.0004749,
+        "output": 6.75e-05,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0.0005424,
+        "totalFromProvider": false
+      }
+    },
+    {
+      "input": 3134,
+      "output": 24,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 3158,
+      "cost": {
+        "input": 0.0009402,
+        "output": 6e-05,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0.0010002,
+        "totalFromProvider": false
+      }
+    },
+    {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "totalTokens": 0,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0
+      }
+    }
+  ],
+  "costLabel": "Pi catalog estimates, not a verified bill; access uses the existing free-tier credential",
+  "integrationPassed": false
+}

@@ -1,0 +1,17 @@
+{
+  "hostRamBytes": 17179869184,
+  "taskRequestedMemoryMiB": 8192,
+  "previousOrbStackMemoryMiB": 5120,
+  "requestedOrbStackMemoryMiB": 9216,
+  "userDecision": "Increase Docker memory to at least 8 GiB first",
+  "runningContainersBefore": [
+    "model_routing-pi-dev-1",
+    "social-post-storage-1",
+    "social-post-db-1"
+  ],
+  "autoRemoveContainersBefore": false,
+  "separateLinuxMachinesBefore": [],
+  "effectiveDockerMemoryBytesAfter": 9435570176,
+  "runningContainersRestored": true,
+  "note": "Applied with graceful orb stop/start; all three previous containers restored. Task memory requirement was not reduced."
+}

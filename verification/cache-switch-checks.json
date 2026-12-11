@@ -1,0 +1,36 @@
+{
+  "checkedOn": "2026-12-11",
+  "piVersion": "1.8.0",
+  "policyVersion": "0.12.0",
+  "unitTests": 179,
+  "httpGuardTests": 1,
+  "totalTests": 180,
+  "strictPiTypecheckPassed": true,
+  "offlinePiScenarios": {
+    "realCompaction": 1,
+    "clefSwitchingAndReporting": 2,
+    "sharedBudgetAndHttpCap": 4,
+    "subtasks": 4
+  },
+  "historicalLiveTokenSamplesAnalyzed": 2,
+  "liveProviderCallsMade": 0,
+  "sweRebenchRunsMade": 0,
+  "harborRunsMade": 0,
+  "imageBuildsMade": 0,
+  "evidence": [
+    "CACHE_SWITCH_POLICY.md",
+    "compaction-offline-check.json",
+    "compaction-fixture/decisions.jsonl",
+    "token-calibration.json",
+    "reporting-fixtures/offline-clef-switching-ordinary/decisions.jsonl",
+    "reporting-fixtures/offline-clef-switching-sensitive/decisions.jsonl",
+    "shared-budget-offline-check.json",
+    "subtask-offline-check.json"
+  ],
+  "remaining": [
+    "GLM cache support/prices/lifetime are unknown",
+    "Broad tokenizer calibration and real cache behavior remain unverified",
+    "General provider/outer retries and physical-selection budgets need enforcement",
+    "Lifecycle/quota/checkpoint recovery and portable packaging remain open"
+  ]
+}

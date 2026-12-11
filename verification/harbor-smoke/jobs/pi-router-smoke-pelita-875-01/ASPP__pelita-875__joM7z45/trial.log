@@ -1,0 +1,23 @@
+Skipping image OS validation for hb__db35926258c8327f61bd341e1b52a7ef: docker inspect returned 1
+Running command: set -euo pipefail; curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.2/install.sh | env -u NODE_VERSION bash && export NVM_DIR="$HOME/.nvm" && \. "$NVM_DIR/nvm.sh" || true && command -v nvm &>/dev/null || { echo 'Error: NVM failed to load' >&2; exit 1; } && nvm install 22 && nvm alias default 22 && npm -v && npm install -g --ignore-scripts @earendil-works/pi-coding-agent@1.8.0 && pi --version
+Command outputs captured
+Running command: mkdir -p /tmp/routed-harness/src /tmp/routed-harness/config /tmp/routed-harness/eval /tmp/routed-harness-pi
+Command outputs captured
+Running command: test -s /run/router-smoke-credentials/auth.json && cp /run/router-smoke-credentials/auth.json /tmp/routed-harness-pi/auth.json && chmod 600 /tmp/routed-harness-pi/auth.json
+Command outputs captured
+Running command: mkdir -p /tmp/harbor-pi-agent && chmod 700 /tmp/harbor-pi-agent
+Command outputs captured
+Running command: pi_instruction_cfd3579ec96e4a39ae4f6fbc7198ab6e="$PI_INSTRUCTION_CFD3579EC96E4A39AE4F6FBC7198AB6E"; unset PI_INSTRUCTION_CFD3579EC96E4A39AE4F6FBC7198AB6E; . ~/.nvm/nvm.sh; mkdir -p /logs/agent/pi/sessions && { status=$(exec 3>&1; { printf "%s" "$pi_instruction_cfd3579ec96e4a39ae4f6fbc7198ab6e" | pi --print --mode json --session-dir /logs/agent/pi/sessions --provider google --model google/gemini-3.1-flash-lite --extension /tmp/harbor-pi-agent/max-turns.ts --thinking low --extension /tmp/routed-harness/eval/harbor-smoke.ts --offline --no-extensions --no-skills --no-prompt-templates --no-context-files --no-themes --no-mcp 3>&- 2>&1; echo "$?" >&3; } | node -e 'const fs = require("node:fs");
+const lines = require("node:readline").createInterface({
+    input: process.stdin, crlfDelay: Infinity,
+});
+lines.on("line", line => {
+    let type;
+    try { type = JSON.parse(line)?.type; } catch { /* plain-text diagnostic */ }
+    if (type !== "message_update" && type !== "tool_execution_update") {
+        fs.writeFileSync(1, line + "\n");
+    }
+});' 3>&- > /logs/agent/pi.txt) || status=$?; if [ "$status" != 0 ]; then tail -c 8192 /logs/agent/pi.txt >&2; exit "${status:-1}"; fi; }
+Command outputs captured
+Wrote Pi trajectory to verification/harbor-smoke/jobs/pi-router-smoke-pelita-875-01/ASPP__pelita-875__joM7z45/agent/trajectory.json
+Collecting main service artifacts

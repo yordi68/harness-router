@@ -1,0 +1,16 @@
+{
+  "piVersion": "1.8.0",
+  "policyVersion": "0.12.0",
+  "network": "none",
+  "evidence": "real Pi default compaction and context rebuild; synthetic HTTP/cache metadata",
+  "providerRequests": 4,
+  "liveRequests": 0,
+  "realCompactionEvents": 1,
+  "warmBefore": true,
+  "coldAfter": true,
+  "summaryUsedInNextRequest": true,
+  "compactionAllowanceForTwoCalls": true,
+  "aggregateCompactionUsageSettled": true,
+  "latencyTargetObservedCalls": 3,
+  "passed": true
+}

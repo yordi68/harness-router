@@ -1,0 +1,39 @@
+{
+  "environment_config": {
+    "os": "linux",
+    "env": {},
+    "tpu": null,
+    "cpus": 1,
+    "gpus": null,
+    "workdir": null,
+    "gpu_types": null,
+    "memory_mb": 8192,
+    "skills_dir": null,
+    "storage_mb": 16384,
+    "healthcheck": null,
+    "mcp_servers": [],
+    "docker_image": null,
+    "network_mode": "public",
+    "allowed_hosts": null,
+    "build_timeout_sec": 1800
+  },
+  "agent_config": {
+    "user": null,
+    "timeout_sec": 3000,
+    "network_mode": null,
+    "allowed_hosts": null
+  },
+  "verifier_config": {
+    "env": {},
+    "user": null,
+    "collect": [],
+    "environment": null,
+    "timeout_sec": 3000,
+    "network_mode": null,
+    "allowed_hosts": null,
+    "environment_mode": null
+  },
+  "required_env": [],
+  "healthcheck_config": null,
+  "yanked_at": null
+}

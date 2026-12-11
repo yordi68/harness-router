@@ -1,0 +1,27 @@
+{
+  "checkedOn": "2026-12-11",
+  "purpose": "One synthetic decision-model connectivity check, not a benchmark",
+  "provider": "cloudflare-workers-ai",
+  "model": "@cf/cloudflare/clef-flash",
+  "transport": "real Workers AI REST API in Docker",
+  "workersPlan": "Workers Free, confirmed by user; not checked through billing API",
+  "responseValidated": true,
+  "engineId": "clef-flash",
+  "advice": {
+    "action": "step_up",
+    "nextStep": "increase_effort",
+    "suggestedEffort": "medium"
+  },
+  "currentEffort": "low",
+  "escalationProbability": 0.9629,
+  "confidence": 0.8572,
+  "provisionalEscalationProbabilityThreshold": 0.8,
+  "inputTokens": 337,
+  "estimatedDecisionUsd": 1.2805999999999999e-05,
+  "costBasis": "published rate estimate, not a verified bill",
+  "codingRequests": 0,
+  "automaticRetries": 0,
+  "harborRuns": 0,
+  "rawProviderResponseSaved": false,
+  "observation": "Saved metadata was emitted by verification/clef-live-check.mjs. Request used synthetic task text. The first Compose command failed on unsupported --no-build before any container/API call; the supported command then made the single request."
+}

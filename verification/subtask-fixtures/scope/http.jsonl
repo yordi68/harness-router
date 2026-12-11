@@ -1,0 +1,3 @@
+{"child":false,"scenario":"scope","call":1,"provider":"api.cloudflare.com","childContextExcludesCanary":false,"outputCap":null}
+{"child":true,"scenario":"scope","call":1,"provider":"generativelanguage.googleapis.com","childContextExcludesCanary":true,"outputCap":2048}
+{"child":false,"scenario":"scope","call":2,"provider":"generativelanguage.googleapis.com","childContextExcludesCanary":false,"outputCap":null}

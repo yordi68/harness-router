@@ -1,0 +1,38 @@
+{
+  "piVersion": "1.8.0",
+  "network": "none",
+  "evidence": "actual Pi turn_end abort; scripted provider; no live calls",
+  "scenario": "abort-at-turn-three",
+  "turnEnds": [
+    {
+      "kind": "turn_end",
+      "turn": 1,
+      "outcome": "completed",
+      "aborted": false
+    },
+    {
+      "kind": "turn_end",
+      "turn": 2,
+      "outcome": "completed",
+      "aborted": false
+    },
+    {
+      "kind": "turn_end",
+      "turn": 3,
+      "outcome": "completed",
+      "aborted": false
+    },
+    {
+      "kind": "turn_end",
+      "turn": 4,
+      "outcome": "aborted",
+      "aborted": true
+    }
+  ],
+  "providerRequests": 3,
+  "routingDecisions": 3,
+  "requestBoundaryEvents": 1,
+  "boundaryBlockedEvents": [],
+  "agentSettledAborted": true,
+  "passed": true
+}

@@ -1,0 +1,18 @@
+{"kind": "plugin_status", "message": "Routed Harness observer loaded. Routing is not implemented yet."}
+{"kind": "rpc_ack", "command": "set_auto_retry", "success": true}
+{"kind": "rpc_ack", "command": "set_auto_compaction", "success": true}
+{"kind": "rpc_ack", "command": "get_state", "success": true}
+{"kind": "state_before", "provider": "google", "model": "gemini-3.1-flash-lite", "effort": "low"}
+{"kind": "effort_selected", "previous": "low", "selected": "medium"}
+{"kind": "rpc_ack", "command": "set_thinking_level", "success": true}
+{"kind": "rpc_ack", "command": "get_state", "success": true}
+{"kind": "state_after", "effort": "medium"}
+{"kind": "rpc_ack", "command": "prompt", "success": true}
+{"kind": "agent_start", "outcome": null, "aborted": null}
+{"kind": "turn_start", "outcome": null, "aborted": null}
+{"kind": "outgoing_request", "provider": "google", "model": "gemini-3.1-flash-lite", "selectedEffort": "medium", "effortFields": {"config.thinkingConfig.thinkingLevel": "MEDIUM"}}
+{"kind": "assistant_result", "provider": "google", "model": "gemini-3.1-flash-lite", "stopReason": "stop", "responseMatchesOK": true, "reportedTokens": {"input": 30, "cacheRead": 0, "cacheWrite": 0, "output": 88, "total": 118}, "piCatalogCostEstimate": {"input": 7.499999999999999e-06, "output": 0.000132, "cacheRead": 0, "cacheWrite": 0, "total": 0.0001395, "totalFromProvider": false}}
+{"kind": "turn_end", "outcome": null, "aborted": null}
+{"kind": "agent_settled", "outcome": null, "aborted": false}
+{"kind": "plugin_status", "message": "Observer only. Completed tool calls: 0. Tool failure streak: 0 (successful reads are neutral). Test-command failure streak: 0. New test failures in effort window: 0. Latest recognized test result: unknown or stale. Consecutive successful turns: 0. Advice: stay. Next step: none. Neither failure signal has reached 3 new failures, and fewer than 3 consecutive successful turns have completed. Recommend keeping the current setting. Policy 0.3.0: default_floor; minimum tier: economy; minimum effort: none; sensitive path: none observed. Policy result: stay/none. Neither failure signal has reached 3 new failures, and fewer than 3 consecutive successful turns have completed. Recommend keeping the current setting. No effort changes are made by this plugin. No model switching."}
+{"kind": "rpc_ack", "command": "prompt", "success": true}

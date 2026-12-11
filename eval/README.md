@@ -1,0 +1,243 @@
+# Local Harbor evaluation setup
+
+Harbor is pinned to 0.28.0 in pyproject.toml. uv.lock pins its dependencies.
+The local environment uses Python 3.13.5; Harbor requires Python 3.12 or newer.
+
+Install or restore the environment from the repository root:
+
+```sh
+UV_CACHE_DIR="$PWD/.cache/uv" UV_HTTP_TIMEOUT=180 UV_HTTP_RETRIES=2 UV_CONCURRENT_DOWNLOADS=2 \
+  uv sync --project eval --locked --python python3 --no-python-downloads \
+  --index-url https://pypi.org/simple --no-config
+```
+
+The environment and package cache are ignored by Git. The dependency lock
+is intended to remain in the submission. The setup uses local Docker, not
+a paid cloud sandbox. No model credentials are needed for an oracle run.
+
+## What the oracle checks
+
+1. Harbor resolves and downloads the task's files.
+2. Docker starts the task environment.
+3. The oracle executes the supplied reference solution inside that environment.
+4. The verifier runs the task's checks and writes its reward.
+5. We inspect the reward and error logs, not just the CLI exit status.
+
+A reward of 1 confirms that this task's reference solution passes its
+verifier in our setup. It does not show that Pi can solve the task or that
+our router is loaded. A reward of 0 or an infrastructure exception needs
+investigation before blaming an agent.
+
+ASPP__pelita-875 is the development task because the supplied
+caching tutorial labels it as tuning data. The shared held-out list has
+not been supplied. This check must stay separate from final RESULTS.md.
+
+## Current execution
+
+Installation succeeded with uv 0.13.9 and Python 3.13.5. The longer HTTP
+timeout and limited concurrent downloads above were needed on this connection.
+
+Download the public revision and run the oracle from the repository root:
+
+```sh
+HARBOR_TELEMETRY=0 eval/.venv/bin/harbor task download \
+  swe-rebench/ASPP__pelita-875@1 --output-dir .cache/harbor-dev
+
+HARBOR_TELEMETRY=0 DOCKER_DEFAULT_PLATFORM=linux/amd64 \
+  eval/.venv/bin/harbor run \
+  --path .cache/harbor-dev/ASPP__pelita-875 \
+  --agent oracle --env docker --n-concurrent 1 --max-retries 0 \
+  --jobs-dir verification/harbor-oracle/jobs \
+  --job-name oracle-pelita-875-01
+```
+
+Use a new job name for a repeat so the original evidence remains intact.
+The task requests 1 CPU, 8192 MiB memory and 16384 MiB storage. OrbStack's
+memory limit was increased from 5120 to 9216 MiB with user approval; Docker
+reports 9435570176 bytes available. The task's resource settings were not
+reduced. The platform setting selects the task's x86 image on this Apple
+Silicon host. The resolved base-image digest and task metadata are saved in
+verification/harbor-oracle.
+
+The existing job `oracle-pelita-875-01` completed on 11 December 2026 at
+11:45:02 Africa/Addis_Ababa (08:45:02 UTC). The job result records one
+completed trial, zero errors, and no running trials. The trial result records
+`reward_valid: true`, reward 1, and `exception_info: null`. The verifier's
+reward.txt is 1; report.json marks the one fail-to-pass test and nine
+pass-to-pass checks PASSED, with `resolved: true`. test-stdout.txt reports
+10 passed. These files are under:
+
+`verification/harbor-oracle/jobs/oracle-pelita-875-01/ASPP__pelita-875__AT8McDp/`
+
+The trial log notes that image OS validation was skipped after docker inspect
+returned 1; this did not prevent the task and verifier from completing.
+Environment setup took about 22 minutes, mostly image preparation.
+
+This run used the reference solution, not Pi, and made no model requests.
+It remains development evidence outside RESULTS.md. Harbor includes the Pi
+adapter at harbor.agents.installed.pi.Pi, pinned by Harbor 0.28.0, but that
+adapter and our extension have not been exercised together.
+
+## Router smoke check: preparation only
+
+`eval/harbor_router.py:RouterSmokePi` extends Harbor 0.28.0's bundled Pi
+adapter. It pins Pi 1.8.0, low initial effort and at most three completed
+turns. It uploads src/, config/ and eval/harbor-smoke.ts into the task
+container. The smoke loader registers the real router and selects
+routed-harness/auto on session start. Harbor still supplies the task prompt,
+executes Pi, applies its turn limit and collects Pi sessions. The adapter
+maps Harbor's canonical provider name `gemini` to Pi's `google` name.
+
+This check is deliberately limited to the current Google model and the
+development task. Its isolated settings disable automatic retries and
+compaction. The model can finish before three turns. It is not an A/B/Best
+benchmark configuration, a quality evaluation, or proof of quota enforcement.
+A quota rejection should stop this smoke run; automatic waiting/resume and
+live eligibility checks are still unimplemented.
+
+Preparation checked on 11 December 2026, without inference:
+
+```sh
+eval/.venv/bin/python -m unittest eval.test_harbor_router
+python3 eval/check_smoke_loader.py
+```
+
+Four offline adapter checks passed, including generated command wiring for
+both the router loader and Harbor's max-turns extension. The loader passed
+strict TypeScript checking against the existing Pi 1.8.0 image. In real Pi,
+with Docker networking disabled and a scripted provider registered, the
+loader selected routed-harness/auto at low effort without a model prompt
+or any inference requests. This checks startup only; the Harbor live smoke
+job was subsequently launched as documented below.
+
+For the eventual live run, evidence must include the smoke startup entry,
+routed-harness-decision entries and matching physical response records in
+Harbor's saved Pi session. A CLI exit or reward alone does not prove that
+the router handled the requests.
+
+## First Harbor router smoke launch
+
+The existing Google API key was confirmed present in Docker volume
+`model_routing_pi-agent-home` without printing its value. A Google-only
+copy of its auth.json entry was staged in Docker volume
+`router-harbor-google-smoke-01`. The original volume was mounted read-only
+during that copy; no credential was written to a host .env file. The
+Compose overlay in eval/harbor-smoke-credentials.compose.yaml mounts only
+the staged volume read-only in the task container. configure() copies its
+credential to the isolated Pi configuration with mode 600. The staging
+volume should be deleted after the job finishes; the original is retained.
+
+The adapter checks the actual installed Pi version before inference.
+Harbor's credential precheck is deferred because authentication is supplied
+inside Docker rather than through the Harbor host's environment. The runtime
+still requires the staged file; missing credentials fail setup.
+
+Run from the repository root after staging the credential:
+
+```sh
+PYTHONPATH="$PWD" LITELLM_LOCAL_MODEL_COST_MAP=true HARBOR_TELEMETRY=0 \
+  DOCKER_DEFAULT_PLATFORM=linux/amd64 eval/.venv/bin/harbor run \
+  --config eval/harbor-smoke.json
+```
+
+The dry run passed before launch. Harbor warns that LiteLLM cannot resolve
+this model name; the adapter uses native Pi provider `google` and Pi's own
+catalog instead. This warning is not evidence of success or failure of
+provider access. Cost-map network refresh is disabled on the Harbor host;
+this does not disable inference in the task container.
+
+Job: `verification/harbor-smoke/jobs/pi-router-smoke-pelita-875-01`.
+This is a single development run with at most three completed turns, zero
+Harbor retries, a 240-second agent timeout and a 1200-second setup timeout.
+It retains the task's original verifier and resource requirements. A low
+verifier reward after the short turn budget would not by itself mean the
+integration failed. Inspect session entries and physical responses too:
+
+```sh
+python3 eval/inspect_smoke.py \
+  verification/harbor-smoke/jobs/pi-router-smoke-pelita-875-01
+```
+
+Final outcome: finished at 13:05:53 Africa/Addis_Ababa (10:05:53 UTC) on
+11 December 2026. The trial has no Harbor exception and reward 0, but the
+smoke integration did not pass. Pi 1.8.0 loaded the router and recorded one
+low-effort routing decision; Google returned HTTP 503 UNAVAILABLE (high
+demand), so the matching response ended in error. No successful inference
+was observed and no retry occurred. See FAILURES.md F3 and
+verification/harbor-smoke/smoke-summary-01.json. The original task's targeted
+fail-to-pass test remained failing; nine pass-to-pass checks passed. This
+is separate from the successful oracle check and from held-out evaluation.
+
+The temporary Google-only staging volume was removed after the trial;
+repeat runs must stage credentials again and use a new job name. The
+original credential volume was preserved.
+
+
+## Lower-model smoke attempt
+
+At the user's request after the provider 503, the next smoke attempt uses
+Google Gemini 2.5 Flash-Lite. Its model page lists a free tier and published
+text prices of USD 0.10 input / 0.40 output per million tokens. Google limits
+access to users with prior Gemini 2.5 usage. A model-metadata request with the
+existing credential returned 200 and the expected model; this is not an
+inference or remaining-quota check. Pi 1.8.0's catalog recognizes this model
+and supports off, minimal, low, medium, high effort. Sources and check data:
+verification/harbor-smoke/lower-model-precheck.json.
+
+`eval/request-routing-smoke.json` selects this candidate at low effort and
+labels it economy tier provisionally. configure() overlays only the smoke
+container's request-routing.json and saves the effective configuration under
+its agent/router-inputs directory. The repository's default routing config
+and earlier offline/live evidence still refer to Gemini 3.1 Flash-Lite.
+If this economy smoke task touches auth/ or payments/, the existing higher
+tier floor requires a model change and blocks dispatch; it is not waived.
+No automatic physical switching or cost-saving evidence is established by
+this manual change of smoke configuration.
+
+The job configuration now names `pi-router-smoke-pelita-875-02`, preserving
+the failed 01 job. The adapter parses the known native model name explicitly
+instead of relying on Harbor's LiteLLM metadata. Four adapter checks passed
+before launch. The same three-turn budget and zero automatic retries apply.
+Final outcome: finished at 13:15:48 Africa/Addis_Ababa (10:15:48 UTC),
+11 December 2026. The router selected Gemini 2.5 Flash-Lite at low effort,
+but its first inference returned 404 NOT_FOUND because this model is no
+longer available to new users. The earlier successful model-metadata check
+did not establish generation eligibility. No retry or successful inference
+occurred. Harbor recorded reward 0 and no trial exception. See FAILURES.md F4
+and verification/harbor-smoke/smoke-summary-02.json. The temporary staging
+volume was removed afterward; the original credential volume was preserved.
+
+The suggested replacement, Gemini 3.5 Flash-Lite, lists a free tier but
+higher standard published text rates (USD 0.30 input / 2.50 output per
+million tokens) than 3.1 Flash-Lite. It was not selected or called by this
+change. Source: https://aistudio.google.com/docs/models/gemini-3.5-flash-lite
+
+
+## Gemini 3.5 Flash-Lite smoke attempt
+
+The user explicitly authorized Gemini 3.5 Flash-Lite with the same free-tier
+key and three-turn smoke budget. The current eval/harbor-smoke.json names
+job pi-router-smoke-pelita-875-03; earlier 01 and 02 evidence is retained.
+Pi 1.8.0's offline catalog recognizes this model with minimal, low, medium
+and high effort. All four adapter checks passed before launch. See
+verification/harbor-smoke/model-35-precheck.json.
+
+The per-run override selects 3.5 at low effort and retains the provisional
+economy label, so sensitive paths still block dispatch pending a model
+meeting the higher-tier floor. The repository's main routing model remains
+3.1 Flash-Lite. The Google-only credential is staged and mounted using the
+same workflow; no host .env file is used. Automatic retries remain disabled.
+
+Final outcome: finished at 13:21:26 Africa/Addis_Ababa (10:21:26 UTC),
+11 December 2026. Three successful Google responses used low effort through
+our router, each requesting a bash tool. A fourth routing decision/response
+was aborted as the turn limit took effect, with zero reported usage. The
+strict at-most-three-decision check therefore fails; successful routing is
+verified separately from the unresolved stop-boundary behavior. See
+FAILURES.md F5 and verification/harbor-smoke/smoke-summary-03.json.
+
+Harbor recorded reward 0 and no trial exception. The target test remained
+failing, with nine regression checks passing; no code fix was produced in
+the short run. This is integration evidence, not quality or savings evidence.
+The temporary Google-only staging volume was removed after completion; the
+original credential volume remains intact. No automatic retry occurred.

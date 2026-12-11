@@ -1,0 +1,13 @@
+{"kind": "status", "message": "Route: cloudflare-workers-ai/@cf/zai-org/glm-4.7-flash, off -> off. Neither failure signal has reached 3 new failures, and fewer than 3 consecutive successful turns have completed. Recommend keeping the current setting."}
+{"kind": "mock_http", "provider": "cloudflare-workers-ai", "status": 200}
+{"kind": "assistant", "provider": "cloudflare-workers-ai", "model": "@cf/zai-org/glm-4.7-flash", "effort": "off", "stopReason": "toolUse", "text": "", "signatureError": false}
+{"kind": "status", "message": "Policy floor raised: auth/ was touched. Higher tier required for the rest of this task."}
+{"kind": "tool_result", "tool": "read", "isError": false}
+{"kind": "status", "message": "Route: google/gemini-3.1-flash-lite, off -> medium. This task touched a sensitive path. Policy requires the higher tier and at least medium effort for the rest of the task. Sensitive work or repeated failures require this escalation. Cache forecasts do not weaken that requirement; the full-capacity shared budget must permit it. Select google/gemini-3.1-flash-lite at medium. Sensitive work requires at least medium effort. Use supported level medium."}
+{"kind": "mock_http", "provider": "google", "status": 200, "importedMarkerVerified": true, "nativeSignaturePreserved": false}
+{"kind": "assistant", "provider": "google", "model": "gemini-3.1-flash-lite", "effort": "medium", "stopReason": "toolUse", "text": "", "signatureError": false}
+{"kind": "tool_result", "tool": "read", "isError": false}
+{"kind": "status", "message": "Route: google/gemini-3.1-flash-lite, medium -> medium. Neither failure signal has reached 3 new failures, and fewer than 3 consecutive successful turns have completed. Recommend keeping the current setting."}
+{"kind": "mock_http", "provider": "google", "status": 200, "importedMarkerVerified": true, "nativeSignaturePreserved": true}
+{"kind": "assistant", "provider": "google", "model": "gemini-3.1-flash-lite", "effort": "medium", "stopReason": "stop", "text": "POOL_OK_17", "signatureError": false}
+{"kind": "fixture_settled", "attempts": 3, "googleRequests": 2}

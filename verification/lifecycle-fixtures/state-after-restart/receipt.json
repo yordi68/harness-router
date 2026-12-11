@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "taskId": "01a265d9-4b12-742e-822c-8eecd5115ef8",
+  "generatedAtMs": 1797005075241,
+  "evidenceKind": "scripted-offline",
+  "scope": "all branches of one Pi session; routed requests only",
+  "outcome": {
+    "status": "unknown",
+    "source": "not_reported",
+    "atMs": null
+  },
+  "decisions": {
+    "total": 9,
+    "dispatched": 9,
+    "dispatchCountBasis": "unblocked routing choices; not verified HTTP requests",
+    "blocked": 0,
+    "committedModelSwitches": 1,
+    "successfulModelSwitches": 1
+  },
+  "modelMix": [
+    {
+      "provider": "cloudflare-workers-ai",
+      "id": "@cf/zai-org/glm-4.7-flash",
+      "requests": 4,
+      "successfulResponses": 4,
+      "errorResponses": 0,
+      "abortedResponses": 0,
+      "missingOrAmbiguousResponses": 0,
+      "efforts": {
+        "off": 4
+      },
+      "input": 1600,
+      "output": 120,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "settledEstimatedUsd": 0.00014480000000000002,
+      "retainedAllowanceUsd": 0
+    },
+    {
+      "provider": "google",
+      "id": "gemini-3.1-flash-lite",
+      "requests": 5,
+      "successfulResponses": 5,
+      "errorResponses": 0,
+      "abortedResponses": 0,
+      "missingOrAmbiguousResponses": 0,
+      "efforts": {
+        "low": 4,
+        "minimal": 1
+      },
+      "input": 2000,
+      "output": 150,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "settledEstimatedUsd": 0.000725,
+      "retainedAllowanceUsd": 0
+    }
+  ],
+  "decisionModelMix": [],
+  "accounting": {
+    "basis": "published/catalog estimates; not a verified bill",
+    "ledgerValid": true,
+    "routedLedgerReconciled": true,
+    "settledEstimatedUsd": 0.0008698,
+    "knownSettledSubtotalUsd": 0.0008698,
+    "codingSettledEstimatedUsd": 0.0008698,
+    "hostedDecisionSettledEstimatedUsd": 0,
+    "retainedAllowanceUsd": 0,
+    "knownRetainedSubtotalUsd": 0,
+    "retainedCalls": 0,
+    "ledgerTotalUsd": 0.0008698
+  },
+  "usage": {
+    "input": 3600,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "output": 270,
+    "missingOrUntrustedCalls": 0,
+    "totalsValid": true,
+    "cacheHitRate": 0,
+    "basis": "successful Pi-normalized usage; zero fields may mean provider omission"
+  },
+  "latencyTarget": {
+    "targetMs": 30000,
+    "observedCalls": 9,
+    "metCalls": 9,
+    "missedCalls": 0,
+    "unknownCalls": 0,
+    "basis": "routing start to correlated message_end; record-only target, not a deadline or SLA"
+  },
+  "timing": {
+    "medianCallLatencyMs": 39,
+    "measuredCalls": 9,
+    "missingCalls": 0,
+    "latencyBasis": "routing choice to correlated message_end; includes provider preparation and compaction",
+    "sessionWallClockMs": 4483,
+    "wallClockBasis": "first recorded routing attempt to reported outcome or snapshot; includes idle/wait time"
+  },
+  "pinnedBaseline": {
+    "model": {
+      "provider": "google",
+      "id": "gemini-3.1-flash-lite"
+    },
+    "estimatedUsd": 0.0013049999999999997,
+    "knownSubtotalEstimatedUsd": 0.0013049999999999997,
+    "missingCalls": 0,
+    "basis": "same successful observed token counts at the pinned model's recorded catalog rates; all input at base input price; estimate only",
+    "limitations": "not a pinned-model run; ignores changed behavior, reasoning length, cache reuse and task success"
+  },
+  "coverage": {
+    "assistantMessagesInSession": 9,
+    "correlatedResponseRecords": 9,
+    "possiblyUntrackedAssistantMessages": 0,
+    "configurationRecords": 4,
+    "hostedCallsMissingParent": 0,
+    "orphanEngineRecords": 0,
+    "note": "physical selection (/route off) bypasses routed accounting; direct calls may retain uncorrelated allowances"
+  },
+  "sharedBudget": {
+    "taskId": "lifecycle-state",
+    "limitUsd": 0.5,
+    "usedUsd": 0.0008698,
+    "retainedUsd": 0,
+    "sensitiveFloor": false,
+    "pause": null,
+    "basis": "all participating sessions; published/catalog estimates, not a bill"
+  }
+}

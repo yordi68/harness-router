@@ -1,0 +1,38 @@
+{
+  "piVersion": "1.8.0",
+  "policyVersion": "0.12.0",
+  "network": "none",
+  "liveProviderCalls": 0,
+  "evidence": "actual parent/child Pi processes, synthetic HTTP responses",
+  "scenarios": [
+    {
+      "scenario": "success",
+      "childRequests": 2,
+      "childStatus": "completed_unverified",
+      "sharedBudgetUsd": 0.0005282,
+      "passed": true
+    },
+    {
+      "scenario": "scope",
+      "childRequests": 1,
+      "childStatus": "failed_or_paused",
+      "sharedBudgetUsd": 0.00036820000000000006,
+      "passed": true
+    },
+    {
+      "scenario": "quota",
+      "childRequests": 1,
+      "childStatus": "failed_or_paused",
+      "sharedBudgetUsd": 0.3604962,
+      "passed": true
+    },
+    {
+      "scenario": "request-cap",
+      "childRequests": 3,
+      "childStatus": "failed_or_paused",
+      "sharedBudgetUsd": 0.0006882,
+      "passed": true
+    }
+  ],
+  "passed": true
+}

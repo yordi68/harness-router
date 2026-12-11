@@ -1,0 +1,13 @@
+{
+  "checkedOn": "2026-12-11",
+  "piVersion": "1.8.0",
+  "transport": "actual Pi OpenAI-compatible serializer with synthetic fetch; Docker network disabled",
+  "model": "@cf/zai-org/glm-4.7-flash",
+  "toolCallAndResultVerified": true,
+  "unmanagedEffortFieldOmitted": true,
+  "syntheticUsageParsed": true,
+  "preAbortedRequestNotSent": true,
+  "scriptedRequests": 2,
+  "liveProviderRequests": 0,
+  "passed": true
+}

@@ -1,0 +1,19 @@
+services:
+  pi:
+    build: .
+    image: router-harness-learning:pi-1.8.0
+    working_dir: /workspace
+    environment:
+      PI_CODING_AGENT_DIR: /tmp/pi-agent
+      PI_CODING_AGENT_SESSION_DIR: /budget-store/sessions
+      ROUTER_TASK_ID: ${ROUTER_TASK_ID:-workspace}
+      ROUTER_BUDGET_DIR: /budget-store
+      CLOUDFLARE_ACCOUNT_ID: ${CLOUDFLARE_ACCOUNT_ID:-}
+      CLOUDFLARE_API_TOKEN: ${CLOUDFLARE_API_TOKEN:-}
+    volumes:
+      - ./src:/workspace/src:ro
+      - ./config:/workspace/config:ro
+      - ./.cache/router-budgets:/budget-store
+    stdin_open: true
+    tty: true
+    command: ["-e", "./src/index.ts"]

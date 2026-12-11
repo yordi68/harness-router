@@ -1,0 +1,7 @@
+{
+  "provider": "google",
+  "model": "gemini-2.5-flash-lite",
+  "tier": "economy",
+  "tierStatus": "provisional-smoke-only-not-quality-ranked",
+  "initialEffort": "low"
+}

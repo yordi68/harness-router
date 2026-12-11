@@ -1,0 +1,86 @@
+{
+  "checkedOn": "2026-12-11",
+  "unitTestsPassed": 106,
+  "scenarios": [
+    {
+      "file": "verification/offline-boundary-ordinary.jsonl",
+      "dispatches": 8,
+      "offOnContinuationRecorded": true,
+      "policyVersions": [
+        "0.8.0"
+      ],
+      "physicalSwitches": 0
+    },
+    {
+      "file": "verification/offline-boundary-sensitive.jsonl",
+      "dispatches": 8,
+      "offOnContinuationRecorded": true,
+      "policyVersions": [
+        "0.8.0"
+      ],
+      "physicalSwitches": 0
+    },
+    {
+      "file": "verification/offline-clef-boundary-ordinary.jsonl",
+      "dispatches": 8,
+      "offOnContinuationRecorded": true,
+      "policyVersions": [
+        "0.8.0"
+      ],
+      "physicalSwitches": 0
+    },
+    {
+      "file": "verification/offline-clef-boundary-sensitive.jsonl",
+      "dispatches": 8,
+      "offOnContinuationRecorded": true,
+      "policyVersions": [
+        "0.8.0"
+      ],
+      "physicalSwitches": 0
+    },
+    {
+      "file": "verification/offline-switching-ordinary.jsonl",
+      "dispatches": 8,
+      "offOnContinuationRecorded": true,
+      "policyVersions": [
+        "0.8.0"
+      ],
+      "physicalSwitches": 1
+    },
+    {
+      "file": "verification/offline-switching-sensitive.jsonl",
+      "dispatches": 8,
+      "offOnContinuationRecorded": true,
+      "policyVersions": [
+        "0.8.0"
+      ],
+      "physicalSwitches": 1
+    },
+    {
+      "file": "verification/offline-clef-switching-ordinary.jsonl",
+      "dispatches": 8,
+      "offOnContinuationRecorded": true,
+      "policyVersions": [
+        "0.8.0"
+      ],
+      "physicalSwitches": 1
+    },
+    {
+      "file": "verification/offline-clef-switching-sensitive.jsonl",
+      "dispatches": 8,
+      "offOnContinuationRecorded": true,
+      "policyVersions": [
+        "0.8.0"
+      ],
+      "physicalSwitches": 1
+    }
+  ],
+  "strictTypeCheck": "Passed against Pi 1.8.0 for the final policy 0.8.0 switching implementation.",
+  "finalDockerReruns": "All eight scenarios passed under policy 0.8.0, including a further request after routing off/on. Earlier automatic approval review credit failure resolved on retry.",
+  "liveProviderCalls": 0,
+  "harborRuns": 0,
+  "imageBuilds": 0,
+  "currentUnitTestsPassed": 142,
+  "cacheTrackingChecks": "verification/cache-tracking-checks.json",
+  "reportingChecks": "verification/reporting-checks.json"
+}

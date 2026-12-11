@@ -1,0 +1,22 @@
+{
+  "piVersion": "1.8.0",
+  "policyVersion": "0.12.0",
+  "network": "none",
+  "evidence": "actual Pi reload, restart and tree actions; real tools; synthetic provider HTTP",
+  "liveProviderCalls": 0,
+  "scenarios": [
+    {
+      "scenario": "reload-restart-tree-freshness",
+      "passed": true
+    },
+    {
+      "scenario": "quota-checkpoint-restart-resume",
+      "passed": true
+    },
+    {
+      "scenario": "shared-floor-pause-and-denied-unaffordable-resume",
+      "passed": true
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,62 @@
+{
+  "purpose": "Development integration smoke check; not a task-quality benchmark",
+  "job": "pi-router-smoke-pelita-875-02",
+  "trial": "ASPP__pelita-875__U6jXn3z",
+  "finishedAtUtc": "2026-12-11T10:15:48.086172Z",
+  "agent": {
+    "name": "pi",
+    "version": "1.8.0",
+    "model_info": {
+      "name": "gemini-2.5-flash-lite",
+      "provider": "google"
+    }
+  },
+  "exceptionType": null,
+  "verifierReward": {
+    "reward": 0.0
+  },
+  "sessionFiles": [
+    "ASPP__pelita-875__U6jXn3z/agent/pi/sessions/2026-12-11T10-15-28-770Z_01a26499-c4ff-75b6-9e9a-5847dc53380a.jsonl"
+  ],
+  "effectiveRoutingSnapshot": {
+    "provider": "google",
+    "model": "gemini-2.5-flash-lite",
+    "tier": "economy",
+    "tierStatus": "provisional-smoke-only-not-quality-ranked",
+    "initialEffort": "low"
+  },
+  "startupEntries": 1,
+  "routingDecisions": 1,
+  "responseRecords": 1,
+  "assistantMessages": 1,
+  "efforts": [
+    "low"
+  ],
+  "providerErrors": [
+    {
+      "code": 404,
+      "status": "Not Found"
+    }
+  ],
+  "stopReasons": [
+    "error"
+  ],
+  "usage": [
+    {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "totalTokens": 0,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0
+      }
+    }
+  ],
+  "costLabel": "Pi catalog estimates, not a verified bill; access uses the existing free-tier credential",
+  "integrationPassed": false
+}

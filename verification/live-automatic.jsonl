@@ -1,0 +1,20 @@
+{"kind": "plugin_status", "message": "Routed Harness loaded. Select routed-harness/auto or use /route on for effort routing."}
+{"kind": "rpc_ack", "command": "set_auto_retry", "success": true}
+{"kind": "rpc_ack", "command": "set_auto_compaction", "success": true}
+{"kind": "rpc_ack", "command": "get_state", "success": true}
+{"kind": "state_before", "provider": "google", "model": "gemini-3.1-flash-lite", "effort": "low"}
+{"kind": "plugin_status", "message": "Effort routing enabled. Engine and policy will run before the next request."}
+{"kind": "rpc_ack", "command": "prompt", "success": true}
+{"kind": "rpc_ack", "command": "get_state", "success": true}
+{"kind": "state_after", "provider": "routed-harness", "model": "auto", "effort": "low"}
+{"kind": "rpc_ack", "command": "prompt", "success": true}
+{"kind": "agent_start", "outcome": null, "aborted": null}
+{"kind": "turn_start", "outcome": null, "aborted": null}
+{"kind": "plugin_status", "message": "Route: google/gemini-3.1-flash-lite, low -> low. Neither failure signal has reached 3 new failures, and fewer than 3 consecutive successful turns have completed. Recommend keeping the current setting."}
+{"kind": "outgoing_request", "provider": "routed-harness", "model": "auto", "selectedEffort": "low", "payloadModel": "gemini-3.1-flash-lite", "effortFields": {"config.thinkingConfig.thinkingLevel": "LOW"}}
+{"kind": "assistant_result", "provider": "google", "model": "gemini-3.1-flash-lite", "dispatchedEffort": "low", "stopReason": "stop", "responseMatchesOK": false, "reportedTokens": {"input": 30, "cacheRead": 0, "cacheWrite": 0, "output": 135, "total": 165}, "piCatalogCostEstimate": {"input": 7.499999999999999e-06, "output": 0.0002025, "cacheRead": 0, "cacheWrite": 0, "total": 0.00020999999999999998, "totalFromProvider": false}}
+{"kind": "turn_end", "outcome": null, "aborted": null}
+{"kind": "agent_settled", "outcome": null, "aborted": false}
+{"kind": "plugin_status", "message": "Latest committed request decision: effort low. Neither failure signal has reached 3 new failures, and fewer than 3 consecutive successful turns have completed. Recommend keeping the current setting."}
+{"kind": "plugin_status", "message": "Routing on (effort only). Completed tool calls: 0. Tool failure streak: 0 (successful reads are neutral). New tool failures in effort window: 0. Test-command failure streak: 0. New test failures in effort window: 0. Latest recognized test result: unknown or stale. Consecutive successful turns: 0. Advice: stay. Next step: none. Neither failure signal has reached 3 new failures, and fewer than 3 consecutive successful turns have completed. Recommend keeping the current setting. Policy 0.3.0: default_floor; minimum tier: economy; minimum effort: none; sensitive path: none observed. Policy result: stay/none. Neither failure signal has reached 3 new failures, and fewer than 3 consecutive successful turns have completed. Recommend keeping the current setting. No model switching."}
+{"kind": "rpc_ack", "command": "prompt", "success": true}

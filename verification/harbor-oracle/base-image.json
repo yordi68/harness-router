@@ -1,0 +1,43 @@
+{
+  "image": "swerebench/sweb.eval.x86_64.aspp_1776_pelita-875@sha256:bb160e98df4df7949b79fbb8cc6e9d8f194d35cd85d0c03e1445a2f5afe2fd13",
+  "selectedPlatform": "linux/amd64",
+  "compressedLayerBytes": 1273621166,
+  "layerCount": 7,
+  "layers": [
+    {
+      "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+      "size": 30151491,
+      "digest": "sha256:315909694129d232039cf6397d4835c45a9439e61bc7cadfeffed30c915251a2"
+    },
+    {
+      "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+      "size": 64533823,
+      "digest": "sha256:301022da91a1707632876252bd9abde53075a5db47e10475ba92945e39884704"
+    },
+    {
+      "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+      "size": 159653690,
+      "digest": "sha256:d6457669acfb59d7522b66b1a28ed0e0b70856f9b31f74bb313e129f633c1f57"
+    },
+    {
+      "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+      "size": 592126112,
+      "digest": "sha256:da4cb36f60e7624837ec4946a323111ea38e3d322751142863138dbe4c23ee50"
+    },
+    {
+      "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+      "size": 427155872,
+      "digest": "sha256:55fd3e097969fa61d39dfaeeb890ab08a0441e88509c275fe2a42ba7047b09e4"
+    },
+    {
+      "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+      "size": 144,
+      "digest": "sha256:a73ab0d9e7628da879ccb2e11c8cee31914e33f775bce1b3f33cf8c34bf4a217"
+    },
+    {
+      "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+      "size": 34,
+      "digest": "sha256:bd9ddc54bea929a22b334e73e026d4136e5b73f5cc29942896c72e4ece69b13d"
+    }
+  ]
+}

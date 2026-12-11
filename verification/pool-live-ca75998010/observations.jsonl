@@ -1,0 +1,12 @@
+{"kind": "plugin_status", "message": "Route: cloudflare-workers-ai/@cf/zai-org/glm-4.7-flash, off -> off. Neither failure signal has reached 3 new failures, and fewer than 3 consecutive successful turns have completed. Recommend keeping the current setting."}
+{"kind": "payload_cap", "model": "@cf/zai-org/glm-4.7-flash", "cap": 2048}
+{"kind": "assistant_result", "provider": "cloudflare-workers-ai", "model": "@cf/zai-org/glm-4.7-flash", "effort": "off", "errorCategory": null, "stopReason": "toolUse", "text": "", "toolCalls": [{"type": "toolCall", "id": "chatcmpl-tool-ade8892193e9d1ac", "name": "read", "arguments": {"path": "auth/note.txt"}}], "usage": {"input": 333, "output": 51, "cacheRead": 0, "cacheWrite": 0, "reasoning": 0, "totalTokens": 384, "cost": {"input": 2.0146499999999998e-05, "output": 2.04e-05, "cacheRead": 0, "cacheWrite": 0, "total": 4.0546499999999995e-05, "totalFromProvider": false}}}
+{"kind": "plugin_status", "message": "Policy floor raised: auth/ was touched. Higher tier required for the rest of this task."}
+{"kind": "tool_call", "tool": "read", "input": {"path": "auth/note.txt"}}
+{"kind": "tool_result", "tool": "read", "isError": false}
+{"kind": "plugin_status", "message": "Route: google/gemini-3.1-flash-lite, off -> medium. This task touched a sensitive path. Policy requires the higher tier and at least medium effort for the rest of the task. Select google/gemini-3.1-flash-lite at medium. Sensitive work requires at least medium effort. Use supported level medium."}
+{"kind": "payload_cap", "model": "gemini-3.1-flash-lite", "cap": 2048}
+{"kind": "assistant_result", "provider": "google", "model": "gemini-3.1-flash-lite", "effort": "medium", "errorCategory": "signature_error", "stopReason": "error", "text": "", "toolCalls": [], "usage": {"input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0, "totalTokens": 0, "cost": {"input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0, "total": 0}}}
+{"kind": "agent_settled", "outcome": null, "aborted": true}
+{"kind": "guard_loaded"}
+{"kind": "plugin_status", "message": "Routing evidence exported: /tmp/pool-exports/route-bRr239 (decisions.jsonl, events.jsonl, receipt.json). Outcome is reported, not independently verified."}

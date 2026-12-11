@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "taskId": "01a265b9-b4af-7408-86a1-9ea4c476b7e3",
+  "generatedAtMs": 1797002999746,
+  "evidenceKind": "scripted-offline",
+  "scope": "all branches of one Pi session; routed requests only",
+  "outcome": {
+    "status": "unknown",
+    "source": "not_reported",
+    "atMs": null
+  },
+  "decisions": {
+    "total": 1,
+    "dispatched": 0,
+    "dispatchCountBasis": "unblocked routing choices; not verified HTTP requests",
+    "blocked": 1,
+    "committedModelSwitches": 0,
+    "successfulModelSwitches": 0
+  },
+  "modelMix": [],
+  "decisionModelMix": [
+    {
+      "provider": "cloudflare-workers-ai",
+      "id": "@cf/cloudflare/clef-flash",
+      "calls": 1,
+      "settledEstimatedUsd": 0,
+      "retainedAllowanceUsd": 0.0009338879999999999
+    }
+  ],
+  "accounting": {
+    "basis": "published/catalog estimates; not a verified bill",
+    "ledgerValid": true,
+    "routedLedgerReconciled": false,
+    "settledEstimatedUsd": 0,
+    "knownSettledSubtotalUsd": 0,
+    "codingSettledEstimatedUsd": 0,
+    "hostedDecisionSettledEstimatedUsd": 0,
+    "retainedAllowanceUsd": 0.0009338879999999999,
+    "knownRetainedSubtotalUsd": 0.0009338879999999999,
+    "retainedCalls": 1,
+    "ledgerTotalUsd": 0.0009338879999999999
+  },
+  "usage": {
+    "input": 0,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "output": 0,
+    "missingOrUntrustedCalls": 0,
+    "totalsValid": true,
+    "cacheHitRate": null,
+    "basis": "successful Pi-normalized usage; zero fields may mean provider omission"
+  },
+  "latencyTarget": {
+    "targetMs": null,
+    "observedCalls": 0,
+    "metCalls": 0,
+    "missedCalls": 0,
+    "unknownCalls": 0,
+    "basis": "routing start to correlated message_end; record-only target, not a deadline or SLA"
+  },
+  "timing": {
+    "medianCallLatencyMs": null,
+    "measuredCalls": 0,
+    "missingCalls": 0,
+    "latencyBasis": "routing choice to correlated message_end; includes provider preparation and compaction",
+    "sessionWallClockMs": 98,
+    "wallClockBasis": "first recorded routing attempt to reported outcome or snapshot; includes idle/wait time"
+  },
+  "pinnedBaseline": {
+    "model": {
+      "provider": "google",
+      "id": "gemini-3.1-flash-lite"
+    },
+    "estimatedUsd": null,
+    "knownSubtotalEstimatedUsd": 0,
+    "missingCalls": 0,
+    "basis": "same successful observed token counts at the pinned model's recorded catalog rates; all input at base input price; estimate only",
+    "limitations": "not a pinned-model run; ignores changed behavior, reasoning length, cache reuse and task success"
+  },
+  "coverage": {
+    "assistantMessagesInSession": 1,
+    "correlatedResponseRecords": 0,
+    "possiblyUntrackedAssistantMessages": 1,
+    "configurationRecords": 1,
+    "hostedCallsMissingParent": 0,
+    "orphanEngineRecords": 0,
+    "note": "physical selection (/route off) bypasses routed accounting; direct calls may retain uncorrelated allowances"
+  },
+  "sharedBudget": {
+    "taskId": "offline-engine-error",
+    "limitUsd": 0.5,
+    "usedUsd": 0.0009338879999999999,
+    "retainedUsd": 0.0009338879999999999,
+    "sensitiveFloor": false,
+    "pause": {
+      "id": "53272136-2f45-4da8-a933-d926f4bc8bdb",
+      "reason": "quota_or_rate_limit",
+      "provider": "cloudflare-workers-ai",
+      "model": "@cf/cloudflare/clef-flash",
+      "atMs": 1797002999679,
+      "nextCheckAtMs": null
+    },
+    "basis": "all participating sessions; published/catalog estimates, not a bill"
+  }
+}

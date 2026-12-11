@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "taskId": "lifecycle-quota",
+  "pause": {
+    "id": "e67c2c79-d7cf-47b2-98e0-85a7eb67bfe7",
+    "reason": "quota_or_rate_limit",
+    "provider": "cloudflare-workers-ai",
+    "model": "@cf/zai-org/glm-4.7-flash",
+    "atMs": 1797005077894,
+    "nextCheckAtMs": 1797005077885
+  },
+  "sessionFile": "/shared/main.jsonl",
+  "sourceSessionId": "01a265d9-6722-76b8-a249-10aec4daf92b",
+  "cwd": "/shared/work",
+  "state": {
+    "completedToolCalls": 0,
+    "toolFailureStreak": 0,
+    "toolFailuresInWindow": 0,
+    "testFailureStreak": 0,
+    "testFailuresInWindow": 0,
+    "successfulTurns": 0,
+    "turnHadToolError": false,
+    "earlyEscalationAvailable": true,
+    "mutationEpoch": 0,
+    "testRevision": null,
+    "pendingTests": []
+  },
+  "sensitiveFloor": false,
+  "nextAction": "Confirm provider availability, reopen the saved Pi session if needed, then /route resume quota-available. No automatic retry or paid fallback."
+}

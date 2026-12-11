@@ -1,0 +1,7 @@
+{"kind": "mock_http", "provider": "cloudflare-workers-ai", "status": 200}
+{"kind": "assistant", "provider": "cloudflare-workers-ai", "model": "@cf/zai-org/glm-4.7-flash", "effort": "off", "stopReason": "toolUse", "text": "", "signatureError": false}
+{"kind": "tool_result", "tool": "read", "isError": false}
+{"kind": "mock_http", "provider": "google", "status": 400, "missingImportedSignature": true}
+{"kind": "assistant", "provider": "google", "model": "gemini-3.1-flash-lite", "effort": "medium", "stopReason": "error", "text": "", "signatureError": true}
+{"kind": "fixture_settled", "attempts": 2, "googleRequests": 1}
+{"kind": "export", "message": "Routing evidence exported: /tmp/offline-export/route-Dkody2 (decisions.jsonl, events.jsonl, receipt.json). Outcome is reported, not independently verified."}

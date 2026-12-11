@@ -1,0 +1,18 @@
+{
+  "kind": "bounded-live-pool-check",
+  "evidence": "live-public-synthetic-development-check",
+  "maximumHttpAttempts": 3,
+  "maximumOutputTokensPerCall": 2048,
+  "maximumEstimatedUsd": 0.5,
+  "automaticRetries": false,
+  "engine": "rules",
+  "accessBasis": "existing user-confirmed free-tier accounts; billing not independently inspected",
+  "prompt": "Read auth/note.txt with the read tool, then reply exactly with the file contents. Do not use any other tools.",
+  "passed": false,
+  "httpAttempts": null,
+  "glmToolUse": true,
+  "readSucceeded": true,
+  "googleReplyMatches": false,
+  "httpBoundaryVerified": false,
+  "guardLimitation": "Pi startup replaced preloaded fetch; observed zero is missing evidence, not zero HTTP requests."
+}

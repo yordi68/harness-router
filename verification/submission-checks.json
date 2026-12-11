@@ -1,0 +1,32 @@
+{
+  "checkedOn": "2026-12-11",
+  "piVersion": "1.8.0",
+  "policyVersion": "0.12.0",
+  "unitTests": 179,
+  "httpGuardTests": 1,
+  "totalTests": 180,
+  "strictPiTypecheckPassed": true,
+  "subtaskPiScenarios": 4,
+  "clefSwitchingReportingScenarios": 2,
+  "lifecyclePiScenarios": 3,
+  "abortBoundaryScenarios": 1,
+  "retryBoundaryScenarios": 1,
+  "officialHeldoutIdsSupplied": 5,
+  "sweRebenchRunsThisGoalTurn": 0,
+  "harborRunsThisGoalTurn": 0,
+  "liveProviderCallsThisGoalTurn": 0,
+  "evidence": [
+    "subtask-offline-check.json",
+    "SUBTASK_ROUTING.md",
+    "CACHE_PROVIDER_REVIEW.md",
+    "CACHE_SWITCH_POLICY.md",
+    "cache-switch-checks.json",
+    "lifecycle-offline-check.json",
+    "abort-boundary-check.json",
+    "retry-boundary-check.json"
+  ],
+  "submissionComplete": false,
+  "remainingAudit": "../SUBMISSION_STATUS.md",
+  "realCompactionScenarios": 1,
+  "cacheSwitchPolicy": "cache-switch-checks.json"
+}

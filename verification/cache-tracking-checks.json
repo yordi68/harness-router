@@ -1,0 +1,79 @@
+{
+  "checkedOn": "2026-12-11",
+  "piVersion": "1.8.0",
+  "policyVersion": "0.8.0",
+  "unitTestsPassed": 124,
+  "strictTypeCheckPassed": true,
+  "networkDisabled": true,
+  "scenarios": [
+    {
+      "file": "verification/offline-boundary-ordinary.jsonl",
+      "decisions": 8,
+      "responses": 8,
+      "cacheEvidenceRecorded": true,
+      "productionCachePricesKeptUnknown": true,
+      "routingOffOnContinuationPassed": true
+    },
+    {
+      "file": "verification/offline-boundary-sensitive.jsonl",
+      "decisions": 8,
+      "responses": 8,
+      "cacheEvidenceRecorded": true,
+      "productionCachePricesKeptUnknown": true,
+      "routingOffOnContinuationPassed": true
+    },
+    {
+      "file": "verification/offline-clef-boundary-ordinary.jsonl",
+      "decisions": 8,
+      "responses": 8,
+      "cacheEvidenceRecorded": true,
+      "productionCachePricesKeptUnknown": true,
+      "routingOffOnContinuationPassed": true
+    },
+    {
+      "file": "verification/offline-clef-boundary-sensitive.jsonl",
+      "decisions": 8,
+      "responses": 8,
+      "cacheEvidenceRecorded": true,
+      "productionCachePricesKeptUnknown": true,
+      "routingOffOnContinuationPassed": true
+    },
+    {
+      "file": "verification/offline-switching-ordinary.jsonl",
+      "decisions": 8,
+      "responses": 8,
+      "cacheEvidenceRecorded": true,
+      "productionCachePricesKeptUnknown": true,
+      "routingOffOnContinuationPassed": true
+    },
+    {
+      "file": "verification/offline-switching-sensitive.jsonl",
+      "decisions": 8,
+      "responses": 8,
+      "cacheEvidenceRecorded": true,
+      "productionCachePricesKeptUnknown": true,
+      "routingOffOnContinuationPassed": true
+    },
+    {
+      "file": "verification/offline-clef-switching-ordinary.jsonl",
+      "decisions": 8,
+      "responses": 8,
+      "cacheEvidenceRecorded": true,
+      "productionCachePricesKeptUnknown": true,
+      "routingOffOnContinuationPassed": true
+    },
+    {
+      "file": "verification/offline-clef-switching-sensitive.jsonl",
+      "decisions": 8,
+      "responses": 8,
+      "cacheEvidenceRecorded": true,
+      "productionCachePricesKeptUnknown": true,
+      "routingOffOnContinuationPassed": true
+    }
+  ],
+  "compactionResetCoverage": "Unit event-hook and tracker-generation tests; no real Pi compaction run yet.",
+  "cacheHitAndWritePremiumCoverage": "Synthetic profiles in unit tests only; production metadata remains unknown.",
+  "liveProviderCalls": 0,
+  "harborRuns": 0,
+  "imageBuilds": 0
+}

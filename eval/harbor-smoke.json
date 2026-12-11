@@ -1,0 +1,36 @@
+{
+  "schema_version": 2,
+  "job_name": "pi-router-smoke-pelita-875-03",
+  "jobs_dir": "verification/harbor-smoke/jobs",
+  "n_samples": 1,
+  "n_concurrent_trials": 1,
+  "skip_credential_checks": true,
+  "retry": {
+    "max_retries": 0
+  },
+  "agents": [
+    {
+      "import_path": "eval.harbor_router:RouterSmokePi",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "override_setup_timeout_sec": 1200,
+      "override_timeout_sec": 240,
+      "kwargs": {
+        "version": "1.8.0",
+        "max_turns": 3,
+        "reasoning_effort": "low"
+      }
+    }
+  ],
+  "environment": {
+    "type": "docker",
+    "delete": true,
+    "extra_docker_compose": [
+      "eval/harbor-smoke-credentials.compose.yaml"
+    ]
+  },
+  "tasks": [
+    {
+      "path": ".cache/harbor-dev/ASPP__pelita-875"
+    }
+  ]
+}

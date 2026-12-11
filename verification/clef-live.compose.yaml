@@ -1,0 +1,8 @@
+# Explicit one-call live check; uses Compose's .env parsing, not host Pi.
+services:
+  pi:
+    image: trp2-routed-harness-dev:0.1.0
+    entrypoint: ["node", "--experimental-strip-types", "/workspace/verification/clef-live-check.mjs"]
+    command: []
+    volumes:
+      - ./verification:/workspace/verification:ro
