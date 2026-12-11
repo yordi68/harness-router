@@ -1,4 +1,4 @@
 {"kind": "installed"}
 {"kind": "assistant", "stopReason": "error"}
 {"kind": "settled", "serverRequests": 0, "audit": [{"kind": "guard_loaded"}, {"kind": "guard_installed"}, {"kind": "guard_installed"}, {"kind": "http_denied", "reason": "http_request_limit"}]}
-{"kind": "export", "message": "Routing evidence exported: /tmp/offline-export/route-2dcVxZ (decisions.jsonl, events.jsonl, receipt.json). Outcome is reported, not independently verified."}
+{"kind": "export", "message": "Routing evidence exported: /tmp/offline-export/route-ibCJ63 (decisions.jsonl, events.jsonl, receipt.json). Outcome is reported, not independently verified."}

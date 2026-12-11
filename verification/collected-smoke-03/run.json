@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "taskId": "ASPP__pelita-875",
+  "condition": "Best",
+  "purpose": "development",
+  "trialName": "ASPP__pelita-875__j5qhUWD",
+  "verifierOutcome": {
+    "status": "failed",
+    "source": "harbor-verifier",
+    "reward": 0.0,
+    "rewardValid": true,
+    "exceptionType": null
+  },
+  "usage": {
+    "n_input_tokens": 6244,
+    "n_cache_tokens": 0,
+    "n_output_tokens": 71
+  },
+  "harborReportedCostUsd": 0.0020507,
+  "billedUsd": null,
+  "costBasis": "Harbor/Pi catalog estimate; not a verified provider bill",
+  "taskWallClockMs": 179547.131,
+  "agentWallClockMs": 14183.966,
+  "traceCoverage": {
+    "sessionsExported": 0,
+    "decisions": 0,
+    "bestReceiptMissing": true
+  },
+  "sourceFiles": {
+    "result.json": "a3dd86aa96643c4048791a15308252d1a93d32e0625a4ecb02575b6257a2da04",
+    "agent/pi/sessions/2026-12-11T10-21-00-077Z_01a2649e-d32a-75b0-8206-13abeccf1d4f.jsonl": "c391ecc6c994db165923c1b41a34755d7a73f196ff40f2916fbabaf51254cfeb",
+    "agent/router-inputs/request-routing.json": "070672b9ce8b13fe64f881e27f078ac7357a961ba254376e63d5d6b1e09b4438",
+    "verifier/test-stdout.txt": "addc90610fd18d06ab10a766f7c58201ca8394358c666e84a4dbd447952e112e",
+    "verifier/report.json": "ab18f8140bc58ba0edeb26280eab2c6217f2370cdf0ee68377f53d50f026edf5",
+    "verifier/reward.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  }
+}

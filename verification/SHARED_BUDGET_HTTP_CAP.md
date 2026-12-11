@@ -69,9 +69,10 @@ implicitly installed in every production Pi session.
 shared synthetic filesystem store, always with `--network none`:
 
 1. Budget session 1: GLM succeeds; synthetic Google HTTP 400 retains $0.360448.
-2. Budget session 2: another GLM call succeeds; the shared budget gate rejects
-   Google before its transport is invoked. Combined ledger estimate:
-   $0.360529093, below $0.50, including the earlier unresolved allowance.
+2. Budget session 2: the persisted sensitive floor requires Google and its
+   allowance does not fit. The shared gate rejects dispatch before any HTTP
+   call. The combined estimate stays $0.3604885465, below $0.50, including the
+   earlier unresolved allowance.
 3. HTTP session 1: actual Pi provider serialization and SDK call the installed
    guard. Its captured test transport forwards admitted requests to a loopback
    HTTP server. Exactly three HTTP requests reach that server. The fourth is

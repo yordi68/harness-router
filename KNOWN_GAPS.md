@@ -79,15 +79,18 @@ This is an incomplete development build, not the final assignment submission.
 - Portable joined JSONL traces and receipts now export engine/policy choices,
   correlated usage, ledger accounting, configuration snapshots and reported
   outcomes. End-of-agent-run receipts are snapshots; success/failure is a
-  user report, not connected to an independent verifier. The pinned baseline
+  user report. The offline Harbor collector adds independent verifier outcomes
+  as separate fields; live Best collection is unverified. The pinned baseline
   is same-observed-token catalog arithmetic, not an A run or proven savings.
   Default compaction reserves two summary calls per attempt and settles known
   aggregate usage. Compaction's Pi-level retries are bounded by the attempt
   policy; provider/SDK-internal retries are not a universally enforced HTTP
   cap. Physical calls outside the virtual router remain outside its ledger.
   Exports are explicit commands or automatic settled-run bundles in the
-  persistent budget store. Harbor export integration and verifier outcome linkage
-  are not connected. Pi catalog cost is not a bill.
+  persistent budget store. eval/collect_run.py can join final exported snapshots
+  with a terminal Harbor verifier result. Synthetic join tests and collection of
+  a historical development failure pass; that old run lacks exported receipts.
+  Complete live Harbor export coverage is unverified. Pi catalog cost is not a bill.
 - Automatic initial staying at low effort is verified by one live call.
   Failure-driven escalation and cooldown remain verified with scripted
   responses only. The automatic live call failed exact-response compliance.

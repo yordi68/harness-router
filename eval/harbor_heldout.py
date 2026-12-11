@@ -1,0 +1,160 @@
+"""Held-out Harbor adapter for the pinned A/B baselines and routed Best run.
+
+The task container gets a read-only copy of the existing Pi auth store. Pinned
+modes never load the router. Best uploads the router, selects
+routed-harness/auto on the command line and keeps Harbor's task prompt, tools,
+loop, timeout and verifier unchanged.
+
+No provider request happens during import, construction or configure().
+"""
+import json
+import shutil
+from pathlib import Path
+from typing import Literal
+
+from harbor.agents.agent_auth_resolution import ResolvedModelConnection
+from harbor.agents.installed.pi import Pi, PiOptions
+
+ROOT = Path(__file__).resolve().parents[1]
+REMOTE = "/tmp/routed-harness"
+CONFIG_DIR = "/tmp/routed-harness-pi"
+CREDENTIALS = "/run/router-credentials/auth.json"
+CLOUDFLARE_CREDENTIALS = "/run/router-cloudflare/cloudflare.json"
+BEST_OUTER_MODEL = "google/gemini-3.1-flash-lite"
+CHEAPEST_MODEL = "cloudflare-workers-ai/@cf/zai-org/glm-4.7-flash"
+STRONGEST_MODEL = "google/gemini-3.1-flash-lite"
+ALLOWED_OUTER_MODELS = {BEST_OUTER_MODEL, CHEAPEST_MODEL, STRONGEST_MODEL}
+
+
+class HeldoutOptions(PiOptions):
+    version: Literal["1.8.0"] = "1.8.0"
+    routing: bool = False
+
+
+class HeldoutPi(Pi):
+    """Run one pinned model, or the router as Best, under Harbor's Pi adapter."""
+
+    options_model = HeldoutOptions
+
+    def __init__(self, *args, **kwargs):
+        kwargs.setdefault("version", "1.8.0")
+        super().__init__(*args, **kwargs)
+        if self.model_name not in ALLOWED_OUTER_MODELS:
+            raise ValueError(f"Unexpected held-out model: {self.model_name!r}.")
+        if self._base_url or self.options.model_api or self.mcp_servers:
+            raise ValueError("Held-out runs use native Pi providers without MCP.")
+        provider, model = self._parse_model_name_for_connection(self.model_name)
+        if provider == "cloudflare-workers-ai" and self.options.reasoning_effort not in (None, "off"):
+            raise ValueError("Cloudflare GLM is restricted to unmanaged effort (off).")
+        if not self.options.routing and provider == "google" and self.options.reasoning_effort is not None:
+            raise ValueError("Pinned A must use the model's default effort.")
+        if provider == "cloudflare-workers-ai" and self.options.reasoning_effort is None:
+            self.options.reasoning_effort = "off"
+        self._provider = provider
+        self._model_id = model
+
+    @staticmethod
+    def _parse_model_name_for_connection(model_name, *, skip_model_parsing=False):
+        if model_name.startswith("google/"):
+            return "google", model_name.removeprefix("google/")
+        if model_name.startswith("cloudflare-workers-ai/"):
+            return "cloudflare-workers-ai", model_name.removeprefix("cloudflare-workers-ai/")
+        return Pi._parse_model_name_for_connection(model_name, skip_model_parsing=skip_model_parsing)
+
+    def _parse_model_name(self, model_name):
+        # Select the virtual model on the command line. A session-start handler
+        # can fail without stopping Pi, so selecting Google first would risk an
+        # un-routed Best run if activation failed.
+        if self.options.routing:
+            return "routed-harness", "auto"
+        return super()._parse_model_name(model_name)
+
+    @property
+    def model_connection(self):
+        if self.options.routing:
+            return ResolvedModelConnection(provider="routed-harness", model_id="auto")
+        return ResolvedModelConnection(provider=self._provider, model_id=self._model_id)
+
+    @classmethod
+    def check_model_credentials(cls, connection, *, kwargs, env, explicit_env=None):
+        # The real credential is copied from the staged Docker volume inside
+        # the task container, not supplied through Harbor's host environment.
+        return None
+
+    def build_cli_flags(self):
+        flags = (
+            super().build_cli_flags()
+            + " --offline --no-extensions --no-skills --no-prompt-templates"
+            + " --no-context-files --no-themes --no-mcp"
+        )
+        if self.options.routing:
+            flags += f" --extension {REMOTE}/eval/harbor-heldout.ts"
+        elif self._provider == "cloudflare-workers-ai":
+            flags += f" --extension {REMOTE}/eval/harbor-cloudflare.ts"
+        return flags
+
+    async def exec_as_agent(self, environment, command, env=None, **kwargs):
+        isolated = {"PI_CODING_AGENT_DIR": CONFIG_DIR}
+        if self.options.routing or self._provider == "cloudflare-workers-ai":
+            isolated["ROUTER_CLOUDFLARE_CREDENTIALS"] = f"{CONFIG_DIR}/cloudflare.json"
+        if self.options.routing:
+            isolated["ROUTER_TASK_ID"] = self.logs_dir.parent.name
+            isolated["ROUTER_BUDGET_DIR"] = f"{self.environment_logs_dir}/router-budget"
+            isolated["ROUTER_HARBOR_INITIAL_EFFORT"] = self._initial_effort()
+        return await super().exec_as_agent(
+            environment, command, env={**(env or {}), **isolated}, **kwargs,
+        )
+
+    def _initial_effort(self) -> str:
+        routing = json.loads((ROOT / "config/request-routing.json").read_text())
+        effort = routing.get("initialEffort")
+        if effort not in routing.get("allowedEfforts", []):
+            raise ValueError("The routing config's initial effort is not in its allowed list.")
+        return effort
+
+    async def configure(self, environment):
+        await super().configure(environment)
+        await self.exec_as_agent(
+            environment,
+            command=f"mkdir -p {CONFIG_DIR} {self.environment_logs_dir}/router-budget && chmod 700 {CONFIG_DIR}",
+        )
+        if self.options.routing or self._provider == "google":
+            await self.exec_as_agent(
+                environment,
+                command=(
+                    f"test -s {CREDENTIALS} && cp {CREDENTIALS} {CONFIG_DIR}/auth.json "
+                    f"&& chmod 600 {CONFIG_DIR}/auth.json"
+                ),
+            )
+        if self.options.routing or self._provider == "cloudflare-workers-ai":
+            await self.exec_as_agent(
+                environment,
+                command=(
+                    f"test -s {CLOUDFLARE_CREDENTIALS} && cp {CLOUDFLARE_CREDENTIALS} {CONFIG_DIR}/cloudflare.json "
+                    f"&& chmod 600 {CONFIG_DIR}/cloudflare.json && mkdir -p {REMOTE}/eval {REMOTE}/src/providers"
+                ),
+            )
+            await environment.upload_file(ROOT / "eval/harbor-credentials.ts", f"{REMOTE}/eval/harbor-credentials.ts")
+        if not self.options.routing and self._provider == "cloudflare-workers-ai":
+            await environment.upload_file(ROOT / "eval/harbor-cloudflare.ts", f"{REMOTE}/eval/harbor-cloudflare.ts")
+            await environment.upload_file(ROOT / "src/providers/cloudflare-coding.ts", f"{REMOTE}/src/providers/cloudflare-coding.ts")
+        if self.options.routing:
+            await self.exec_as_agent(
+                environment,
+                command=f"mkdir -p {REMOTE}/src {REMOTE}/config {REMOTE}/eval",
+            )
+            await environment.upload_dir(ROOT / "src", f"{REMOTE}/src")
+            await environment.upload_dir(ROOT / "config", f"{REMOTE}/config")
+            await environment.upload_file(
+                ROOT / "eval/harbor-heldout.ts", f"{REMOTE}/eval/harbor-heldout.ts",
+            )
+            snapshot_dir = self.logs_dir / "router-inputs"
+            snapshot_dir.mkdir(parents=True, exist_ok=True)
+            for name in (
+                "policy.json", "request-routing.json", "models.json",
+                "decision-engine.json", "signals.json", "reporting.json",
+            ):
+                shutil.copyfile(ROOT / "config" / name, snapshot_dir / name)
+        installed = await self._detect_version(environment)
+        if installed != "1.8.0":
+            raise RuntimeError("Held-out runs require a verified Pi 1.8.0 installation.")

@@ -29,8 +29,7 @@ our router is loaded. A reward of 0 or an infrastructure exception needs
 investigation before blaming an agent.
 
 ASPP__pelita-875 is the development task because the supplied
-caching tutorial labels it as tuning data. The shared held-out list has
-not been supplied. This check must stay separate from final RESULTS.md.
+caching tutorial labels it as tuning data. The five shared held-out IDs are preserved unchanged in HELDOUT.md. This check must stay separate from final RESULTS.md.
 
 ## Current execution
 
@@ -246,3 +245,77 @@ failing, with nine regression checks passing; no code fix was produced in
 the short run. This is integration evidence, not quality or savings evidence.
 The temporary Google-only staging volume was removed after completion; the
 original credential volume remains intact. No automatic retry occurred.
+
+## Held-out adapter: offline preparation
+
+`eval.harbor_heldout:HeldoutPi` is work in progress, separate from the old smoke
+adapter. A and B keep their physical model pinned; Best selects the virtual
+`routed-harness/auto` model on the command line. It cannot silently continue
+on the outer Google model if session-start activation fails. The loader checks
+that selection and applies the configured initial effort. Harbor retains its
+original task prompt, tools, timeout and verifier.
+
+Offline checks (no provider calls):
+
+```sh
+LITELLM_LOCAL_MODEL_COST_MAP=true eval/.venv/bin/python -m unittest eval.test_harbor_heldout eval.test_harbor_router
+python3 eval/check_heldout_loader.py
+```
+
+The first command passes 14 adapter tests. The second uses the existing Pi
+1.8.0 image, dummy credentials, no inference prompt and Docker networking disabled.
+It confirms Best's virtual-model selection, rejects a missing router extension,
+and checks pinned B's physical GLM registration, account endpoint and unmanaged
+effort mapping. These are bootstrap checks, not task results. Both loaders read
+a private Cloudflare JSON file inside the container; invalid/missing credentials
+fail with sanitized errors. Pinned B uploads only the provider and credential
+loaders; it does not load the router or a decision engine. Pinned A forbids an
+effort override so it retains the model's default. B explicitly selects off.
+
+`harbor-google-credentials.compose.yaml` mounts a separately staged Google auth
+store at `/run/router-credentials/auth.json`; the Cloudflare overlay mounts
+`cloudflare.json` at `/run/router-cloudflare`. Use Google only for A, Cloudflare
+only for B, and both for Best in Harbor's `extra_docker_compose` array. These
+external volumes must be staged before use. Neither existed in the latest
+volume inventory; no real credential files were read or staged by these tests.
+Baseline budget enforcement and the evaluation runner still need completion
+before inference runs.
+
+The user-started `heldout-oracle-01` job is terminal: all five trials failed
+during Docker image setup with registry DNS/TLS errors. No agent or verifier
+outcomes were produced. Preserve that job; it is infrastructure evidence under
+verification/harbor-heldout-oracle, outside the A/B/Best results table. A host
+registry probe subsequently received the expected unauthenticated HTTP 401;
+image pulls and a fresh Harbor run have not been verified.
+
+## Collect saved runs without inference
+
+The collector accepts a terminal Pi trial, an explicit purpose and condition,
+and a new output directory. For example, the saved development smoke run was
+collected with:
+
+```sh
+python3 eval/collect_run.py \
+  verification/harbor-smoke/jobs/pi-router-smoke-pelita-875-03/ASPP__pelita-875__j5qhUWD \
+  verification/collected-smoke-03 \
+  --condition Best --task-id ASPP__pelita-875 --purpose development
+```
+
+That destination now exists; repeats require a new directory. No agent,
+Docker process or verifier is started by collection. `raw/` preserves selected
+Harbor result, Pi session, config snapshot, export and verifier files byte for
+byte. `run.json` hashes each copied file and records Harbor token totals,
+catalog cost estimate, wall times and independent reward. Billed cost remains
+unknown. `decisions.jsonl` joins the latest snapshot from each exported session
+to `verifierOutcome`, retaining the original user-reported `outcome` unchanged.
+`receipts.json` preserves the original receipt snapshots. Missing Best receipts
+are flagged; they are not invented. Incomplete/mismatched trials, oracle runs,
+ambiguous snapshots, duplicate decision IDs, symlinks and overwrites are rejected.
+Held-out collection additionally checks official task membership and the matching
+adapter/model/effort configuration. This records provenance; it does not prove
+that a labelled Best run has complete router coverage.
+
+`python3 -m unittest eval.test_collect_run` passes nine synthetic collection
+regressions. The actual development collection has independent reward 0 and
+`bestReceiptMissing: true`; it remains under verification/, outside RESULTS.md.
+Combined live Best export/collection and final metric aggregation remain unverified.

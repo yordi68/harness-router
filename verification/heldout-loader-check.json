@@ -1,0 +1,24 @@
+{
+  "evidence": "real-Pi offline bootstrap; no inference prompts",
+  "realCredentialsLoaded": false,
+  "scenarios": [
+    {
+      "condition": "Best",
+      "selectedModel": "routed-harness/auto",
+      "effort": "off",
+      "inferenceRequests": 0,
+      "network": "none",
+      "passed": true,
+      "missingExtensionRejected": true
+    },
+    {
+      "condition": "B",
+      "selectedModel": "cloudflare-workers-ai/@cf/zai-org/glm-4.7-flash",
+      "effort": "off",
+      "inferenceRequests": 0,
+      "network": "none",
+      "passed": true
+    }
+  ],
+  "passed": true
+}

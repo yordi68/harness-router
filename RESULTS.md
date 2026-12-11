@@ -6,9 +6,9 @@ metrics, costs or task outcomes are reported here.
 
 | Condition | Runs | Task success | Estimated cost | Notes |
 |---|---:|---|---:|---|
-| A (pinned baseline) | 0 | not run | not run | Paused by instruction |
-| B (routed) | 0 | not run | not run | Paused by instruction |
-| Best recorded | 0 | not run | not run | Paused by instruction |
+| A (strongest pinned, default effort) | 0 | not run | not run | Paused by instruction |
+| B (cheapest pinned) | 0 | not run | not run | Paused by instruction |
+| Best (router) | 0 | not run | not run | Paused by instruction |
 
 The five official held-out IDs are preserved in HELDOUT.md. When runs are
 approved, record the exact commands, configuration digests, raw traces and

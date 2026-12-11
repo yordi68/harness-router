@@ -11,7 +11,7 @@ current instruction. Live provider calls also remain paused.
 | Cache-priced switches | src/routing/cache.ts; verification/CACHE_TRACKING.md | No-switch economics and real Pi compaction are implemented. Live token drift is measured; GLM cache metadata and broad live calibration remain unknown. |
 | Fresh-context sub-task routing | verification/SUBTASK_ROUTING.md; actual offline parent/child processes | Read-only analysis/proposed patches implemented; live quality unverified. |
 | Session signals and recovery | src/routing/session-state.ts; verification/lifecycle-offline-check.json | Failure counters, test freshness, shared floor and quota checkpoint now survive reload, restart and tree navigation. |
-| Engineer commands, receipts and joined traces | verification/REPORTING.md | Automatic durable exports implemented; independent verifier outcomes remain excluded/unconnected. |
+| Engineer commands, receipts and joined traces | verification/REPORTING.md | Automatic exports and an offline independent-verifier collector are implemented. Live Best export/collection remains unverified. |
 | Pinned Pi and adapter | Pi 1.8.0, Harbor 0.28.0; historical saved Harbor traces | Portability and fresh container setup still need verification without running Harbor. |
 | README install/run commands | README.md | Commands and local image path are documented; clean image build is still paused. |
 | DESIGN.md (two pages) | DESIGN.md | Refreshed for policy 0.12.0, lifecycle and retry boundaries. |
@@ -27,10 +27,11 @@ The interim Sim Hours submission is outside the Saturday scope, per the local
 handoff. Existing interim artifacts may be recovered for final reconciliation;
 new predictions after observing failures would not count as interim evidence.
 
-Latest checks: 180 unit tests, one explicit HTTP-guard check and strict Pi 1.8.0
+Latest checks: 181 unit tests, one explicit HTTP-guard check, 14 adapter tests,
+nine collector tests and strict Pi 1.8.0
 type checking pass. Real-Pi offline evidence covers lifecycle/quota, abort
 boundaries, the bounded retry boundary, shared budget/HTTP cap, sub-tasks,
-compaction and scripted model switching. Run `verification/submission-checks.json`
-for the saved snapshot. The goal remains active: portable packaging and a clean
+compaction and scripted model switching. See `verification/offline-review.json` and `verification/heldout-loader-check.json`
+for the latest focused snapshots; submission-checks.json is an earlier audit. The goal remains active: portable packaging and a clean
 image build are incomplete. Live calls, SWE rebench, Harbor and image builds
 stay paused until explicitly resumed.

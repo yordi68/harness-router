@@ -17,9 +17,15 @@ of benchmark improvement, savings or model superiority is made.
 | 8 | Cache forecasts gate discretionary switches. | Unit tests; cache-switch evidence | Medium | GLM cache metadata and live calibration unknown |
 | 9 | Lifecycle state and quota checkpoints survive reload/restart/tree. | verification/lifecycle-offline-check.json | High offline | No automatic quota reset probe |
 | 10 | Read-only child routing uses a written spec and shared limits. | verification/subtask-offline-check.json | Medium | Live child quality unverified |
-| 11 | Decisions, receipts and joined traces are exported durably. | Unit tests; reporting fixtures | High | Outcomes are user-reported |
+| 11 | Decisions, receipts and joined traces are exported durably. | Unit tests; reporting fixtures | High | Router outcomes are user-reported; collector verifier outcomes stay separate |
 | 12 | The router saves money or improves task success. | None | Unverified | No A/B/Best or held-out runs |
 
 Claims deliberately not made: lower cost per solved task, higher benchmark
 score, superior model choice, completed live switch, Harbor success, or a
 production-ready HTTP firewall. See KNOWN_GAPS.md and FAILURES.md.
+
+Additional offline preparation: Best and pinned B bootstrap checks pass in real
+Pi 1.8.0 without inference (verification/heldout-loader-check.json). The saved
+Harbor collector preserves raw bytes, hashes sources and joins verifier outcomes
+without relabelling user reports (eval/test_collect_run.py). Confidence is high
+for these offline contracts; complete live held-out collection remains unverified.

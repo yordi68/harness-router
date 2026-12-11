@@ -1,0 +1,30 @@
+{
+  "checkedOn": "2026-12-11",
+  "piVersion": "1.8.0",
+  "unitTests": 181,
+  "httpGuardTests": 1,
+  "adapterTests": 14,
+  "sharedBudgetPiScenarios": 4,
+  "googleContinuationPiScenarios": 2,
+  "heldoutLoaderChecks": [
+    "Best virtual model selected",
+    "missing extension rejected",
+    "pinned B GLM provider registered"
+  ],
+  "strictPiTypecheckPassed": true,
+  "liveProviderRequests": 0,
+  "harborRunsStarted": 0,
+  "evidence": [
+    "shared-budget-offline-check.json",
+    "google-tool-continuation-offline-check.json",
+    "heldout-loader-check.json",
+    "collected-smoke-03/run.json"
+  ],
+  "limitations": [
+    "Scripted providers do not establish live acceptance or task quality.",
+    "HTTP guard is explicit check instrumentation, not a universal production firewall.",
+    "Held-out adapter remains incomplete; see eval/README.md."
+  ],
+  "collectorTests": 9,
+  "realCredentialsLoaded": false
+}
