@@ -40,6 +40,7 @@ class EvaluationPlanChecks(unittest.TestCase):
         self.assertEqual(b['kwargs']['reasoning_effort'],'off')
         self.assertTrue(best['kwargs']['routing'])
         for job in jobs.values():
+            self.assertEqual(job['agents'][0]['kwargs']['evaluation_purpose'],'development')
             self.assertEqual(job['retry']['max_retries'],0)
             self.assertEqual(job['n_concurrent_trials'],1)
             self.assertEqual(job['tasks'][0]['path'],str((self.tasks/'development-task').resolve()))
@@ -75,6 +76,19 @@ class EvaluationPlanChecks(unittest.TestCase):
         for text in ['../outside\n','same\nsame\n','']:
             self.list.write_text(text)
             with self.assertRaises(ValueError):task_ids(self.list)
+
+    def test_official_ids_cannot_be_used_for_development_tuning(self):
+        self.list.write_text('official-task\n')
+        with self.assertRaisesRegex(ValueError,'cannot be used for development'):self.prepare()
+
+    def test_heldout_execution_requires_a_selection_even_when_execution_is_unpaused(self):
+        (self.tasks/'official-task').mkdir()
+        (self.tasks/'official-task/task.toml').write_text('synthetic metadata')
+        prepare(self.root/'HELDOUT.md',self.tasks,self.destination,purpose='heldout',root=self.root)
+        with patch('eval.run_evaluation.EXECUTION_PAUSED',False),patch('eval.run_evaluation.subprocess.run') as process:
+            with self.assertRaisesRegex(RuntimeError,'engine selection record'):
+                run(self.destination,'Best',root=self.root)
+        process.assert_not_called()
 
     def test_execution_pause_is_checked_before_any_subprocess(self):
         with patch('eval.run_evaluation.subprocess.run') as subprocess_run:

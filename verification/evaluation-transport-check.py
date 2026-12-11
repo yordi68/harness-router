@@ -7,9 +7,13 @@ import subprocess
 import tempfile
 import time
 import uuid
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
+from eval.metrics import correlate_coding_calls
 results = []
+assistants_by_mode={}
 with tempfile.TemporaryDirectory(prefix='router-eval-transport-') as temporary:
     store = Path(temporary)
     store.chmod(0o777)
@@ -23,10 +27,10 @@ mkdir -p /tmp/pi-eval /tmp/pi-eval-work
 node -e 'require("fs").writeFileSync("/tmp/pi-eval/cloudflare.json",JSON.stringify({accountId:"0".repeat(32),apiToken:"offline-placeholder"}),{mode:0o600})'
 printf '%s\\n' 'fixture data' > /tmp/pi-eval-work/note.txt
 cd /tmp/pi-eval-work
-exec node /learning/verification/evaluation-transport-fixture.mjs --offline --mode rpc --no-session \\
+exec node /learning/verification/evaluation-transport-fixture.mjs --offline --mode rpc --session-dir /shared/pi-sessions/EVALRUN \\
  --no-extensions --no-skills --no-prompt-templates --no-context-files --no-mcp --no-themes \\
  --tools read --model MODEL EXTENSION
-'''.replace('MODEL',model).replace('EXTENSION',extension)
+'''.replace('MODEL',model).replace('EXTENSION',extension).replace('EVALRUN',mode+'-'+str(session))
         command=['docker','run','--rm','--pull','never','-i','--network','none','--name',name,
                  '-e','PI_CODING_AGENT_DIR=/tmp/pi-eval','-e','ROUTER_PI_ENTRY=/workspace/node_modules/.bin/pi',
                  '-e','ROUTER_CLOUDFLARE_CREDENTIALS=/tmp/pi-eval/cloudflare.json','-e','GEMINI_API_KEY=offline-placeholder',
@@ -77,12 +81,27 @@ exec node /learning/verification/evaluation-transport-fixture.mjs --offline --mo
                 assert any(e.get('type')=='message_end' and e.get('message',{}).get('stopReason')=='stop' for e in events),events[-4:]
             if mode=='B-cap' and session==1:
                 assert sum(e.get('type')=='tool_execution_end' for e in events)==3,events[-5:]
+            sessions=sorted((store/f'pi-sessions/{mode}-{session}').glob('*.jsonl'))
+            assert len(sessions)==1,sessions
+            target=ROOT/'verification/evaluation-transport-sessions'
+            target.mkdir(exist_ok=True)
+            (target/f'{mode}-{session}.jsonl').write_bytes(sessions[0].read_bytes())
+            assistants=assistants_by_mode.setdefault(mode,{})
+            for line in sessions[0].read_text().splitlines():
+                row=json.loads(line)
+                if row.get('type')=='message' and row.get('message',{}).get('role')=='assistant':
+                    assistants[row['id']]=row['message']
             receipt=json.loads((store/'transport-receipt.json').read_text())
             assert receipt['requests']==(2 if mode=='B-retry' else 1 if mode=='A-budget' else 3),receipt
             if mode=='A-budget': assert receipt['usedUsd']==0.360448 and receipt['retainedUsd']==0.360448,receipt
             if mode=='B-cap': assert receipt['retainedUsd']==0,receipt
             (ROOT/f'verification/evaluation-transport-{mode}-{session}-receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
-            observations={'mode':mode,'session':session,'loopbackRequests':len(server),'initialEffort':state['thinkingLevel'],'passed':True}
+            request_ids={row['data']['decisionId'] for row in receipt['entries'] if row.get('customType')=='routed-harness-budget-reserved'}
+            current_audit=[json.loads(line) for line in (store/'http-events.jsonl').read_text().splitlines()]
+            admissions={row['requestId']:row for row in current_audit if row.get('kind')=='http_admitted' and row['requestId'] in request_ids}
+            durations,unmatched=correlate_coding_calls(admissions,assistants)
+            assert not unmatched,(mode,session,unmatched)
+            observations={'codingCallLatenciesMs':durations,'unmatchedCodingHttpAttempts':len(unmatched),'mode':mode,'session':session,'loopbackRequests':len(server),'initialEffort':state['thinkingLevel'],'passed':True}
             results.append(observations)
             (ROOT/f'verification/evaluation-transport-{mode}-{session}.jsonl').write_text(''.join(json.dumps(row)+'\n' for row in server))
         finally:
@@ -92,9 +111,12 @@ exec node /learning/verification/evaluation-transport-fixture.mjs --offline --mo
     audit=[json.loads(line) for line in (store/'http-events.jsonl').read_text().splitlines()]
     assert not any(row.get('reason')=='stream_or_accounting_failure' for row in audit),audit
     assert any(row.get('kind')=='http_settled' for row in audit),audit
+    assert sum(row.get('kind')=='http_end' for row in audit)==sum(row.get('kind')=='http_admitted' for row in audit),audit
+    assert all(row['usage']['cacheReported'] is False for row in audit if row.get('kind')=='http_usage'),audit
+    assert all(row.get('evidenceKind')=='scripted-offline' for row in audit if row.get('kind')=='guard_ready'),audit
     assert any(row.get('reason')=='http_request_limit' for row in audit),audit
     assert any(row.get('reason')=='task_budget_limit' for row in audit),audit
     (ROOT/'verification/evaluation-transport-audit.jsonl').write_text(''.join(json.dumps(row)+'\n' for row in audit))
-summary={'piVersion':'1.8.0','evidence':'actual Pi source CLI, serializers and tools; loopback HTTP; synthetic responses','network':'none','realCredentialsLoaded':False,'liveProviderRequests':0,'fixtureHttpLimit':3,'evaluationHttpLimit':200,'scenarios':results,'passed':True}
+summary={'piVersion':'1.8.0','evidence':'actual Pi source CLI, serializers and tools; loopback HTTP; synthetic responses','network':'none','realCredentialsLoaded':False,'liveProviderRequests':0,'fixtureHttpLimit':3,'evaluationHttpLimit':200,'cacheCounterOmissionVerified':True,'latencyCoverageVerified':True,'scenarios':results,'passed':True}
 (ROOT/'verification/evaluation-transport-check.json').write_text(json.dumps(summary,indent=2)+'\n')
 print(json.dumps(summary))

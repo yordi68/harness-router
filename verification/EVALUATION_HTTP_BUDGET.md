@@ -109,7 +109,8 @@ validated with Harbor 0.28.0's actual schema without running Harbor. Evidence:
 selection or completed tuning freeze. Execution still stops before any
 subprocess under the user's explicit pause. A completed development comparison
 and engine-selection record are also required before held-out execution; that
-selection workflow and final metric aggregation remain unfinished.
+selection/freeze mechanism and metric derivation are now tested offline; actual
+development comparison, paid-price inputs and final publication remain unfinished.
 
 ```sh
 python3 eval/run_evaluation.py prepare \
@@ -128,3 +129,11 @@ A provisional held-out plan also passed schema validation: three configurations
 cover all five unchanged IDs, for 15 planned trials and zero started trials.
 See heldout-plan-check.json. This is preparation, not held-out evaluation or
 evidence for choosing an engine.
+
+
+Timing/usage audit extension: `http_end` records one wire-end/failure duration
+per admission. `http_usage` also preserves valid usage whose cache price is
+unknown, with an explicit cacheReported flag. Missing cache counters stay
+unknown in final metrics. Saved Pi sessions provide coding-call durations and
+exclude denied attempts through actual-admission correlation. See
+EVALUATION_METRICS.md; no live measurements or winner were added.

@@ -49,7 +49,7 @@ def source_files(root):
     return sorted(path for path in files if path.is_file())
 
 
-def prepare(task_list, task_root, destination, *, purpose, engine=None, root=ROOT):
+def prepare(task_list, task_root, destination, *, purpose, engine=None, selection=None, root=ROOT):
     root, task_list, task_root, destination = (Path(path).resolve() for path in (root, task_list, task_root, destination))
     if purpose not in ('development', 'heldout') or engine not in (None, 'rules', 'clef-flash'):
         raise ValueError('Invalid evaluation purpose or engine')
@@ -57,7 +57,24 @@ def prepare(task_list, task_root, destination, *, purpose, engine=None, root=ROO
         raise FileExistsError('Plan destination exists; preserve the prior snapshot')
     if purpose == 'heldout' and task_list.read_bytes() != (root / 'HELDOUT.md').read_bytes():
         raise ValueError('Held-out plans must preserve the official list byte for byte')
+    selection_record = None
+    if selection is not None:
+        if purpose!='heldout':raise ValueError('An engine freeze is only attached to held-out plans')
+        try:
+            from .select_engine import verify_selection
+            from .provenance import runtime_manifest
+        except ImportError:
+            from select_engine import verify_selection
+            from provenance import runtime_manifest
+        selection_record=verify_selection(selection,root=root)
+        if runtime_manifest(root,condition='Best',purpose='heldout')['runtimeFingerprint']!=selection_record['runtimeFingerprint']:
+            raise ValueError('Runtime changed after the development engine selection')
+        if engine is not None and engine!=selection_record['selectedEngine']:
+            raise ValueError('Prepared engine contradicts the development selection')
+        engine=selection_record['selectedEngine']
     ids = task_ids(task_list)
+    if purpose == 'development' and set(ids) & set(task_ids(root / 'HELDOUT.md')):
+        raise ValueError('Official held-out IDs cannot be used for development tuning')
     paths = [(task_root / identity).resolve() for identity in ids]
     if any(path.parent != task_root or not (path / 'task.toml').is_file() for path in paths):
         raise ValueError('Every task must already be downloaded below the supplied task root')
@@ -82,7 +99,7 @@ def prepare(task_list, task_root, destination, *, purpose, engine=None, root=ROO
         runtime_hashes = {str(path.relative_to(snapshot)): digest(path) for path in sorted(snapshot.rglob('*')) if path.is_file()}
         jobs = {}
         for condition, model in MODELS.items():
-            kwargs = {'version': '1.8.0'}
+            kwargs = {'version': '1.8.0', 'evaluation_purpose': purpose}
             if condition == 'B':
                 kwargs['reasoning_effort'] = 'off'
             if condition == 'Best':
@@ -108,13 +125,18 @@ def prepare(task_list, task_root, destination, *, purpose, engine=None, root=ROO
                     'taskTreeSha256': {str(path): tree_digest(path) for path in paths},
                     'selectionStatus': 'development comparison still required before held-out execution',
                     'executionPaused': EXECUTION_PAUSED}
+        if selection_record is not None:
+            shutil.copyfile(selection,pending/'selection.json')
+            manifest['selectionSha256']=digest(pending/'selection.json')
+            manifest['selectionId']=selection_record['selectionId']
+            manifest['selectionStatus']='frozen from verified development comparison'
         (pending / 'plan.json').write_text(json.dumps(manifest, indent=2)+'\n')
         # The output is a snapshot, not a claim that engine tuning is complete.
         pending.rename(destination)
     return manifest
 
 
-def verify_plan(directory):
+def verify_plan(directory, *, root=ROOT):
     directory = Path(directory).resolve()
     plan = json.loads((directory / 'plan.json').read_text())
     if digest(directory/'TASKS.md') != plan['taskListSha256'] or task_ids(directory/'TASKS.md') != plan['taskIds']:
@@ -129,19 +151,33 @@ def verify_plan(directory):
     for condition, expected in plan['jobConfigSha256'].items():
         if digest(directory/f'{condition}.job.json') != expected:
             raise ValueError('Prepared Harbor configuration changed')
+    if plan['purpose']=='heldout' and (directory/'TASKS.md').read_bytes()!=(Path(root)/'HELDOUT.md').read_bytes():
+        raise ValueError('Prepared held-out list differs from the official list')
+    if plan.get('selectionSha256'):
+        if digest(directory/'selection.json')!=plan['selectionSha256']:
+            raise ValueError('Prepared engine selection changed')
+        try:
+            from .select_engine import verify_selection
+            from .provenance import runtime_manifest
+        except ImportError:
+            from select_engine import verify_selection
+            from provenance import runtime_manifest
+        selected=verify_selection(directory/'selection.json',root=root)
+        if selected['selectedEngine']!=plan['engine'] or selected['selectionId']!=plan['selectionId'] or runtime_manifest(directory/'snapshot',condition='Best',purpose='heldout')['runtimeFingerprint']!=selected['runtimeFingerprint']:
+            raise ValueError('Frozen runtime/engine does not match its development evidence')
     return plan
 
 
-def run(directory, condition, *, harbor=ROOT/'eval/.venv/bin/harbor'):
+def run(directory, condition, *, harbor=ROOT/'eval/.venv/bin/harbor', root=ROOT):
     # This gate is intentionally first. No subprocess, image build, Docker
     # process or provider request is started while the explicit pause holds.
     if EXECUTION_PAUSED:
         raise RuntimeError('Harbor and live inference remain paused by the user; preparation and verification are available offline.')
     directory = Path(directory).resolve()
-    plan = verify_plan(directory)
+    plan = verify_plan(directory,root=root)
     if condition not in MODELS:
         raise ValueError('Choose A, B or Best')
-    if plan['purpose'] == 'heldout':
+    if plan['purpose'] == 'heldout' and not plan.get('selectionSha256'):
         raise RuntimeError('Held-out execution additionally requires a completed development comparison and engine selection record.')
     environment = {**os.environ, 'HARBOR_TELEMETRY': '0', 'LITELLM_LOCAL_MODEL_COST_MAP': 'true',
                    'DOCKER_DEFAULT_PLATFORM': 'linux/amd64', 'PYTHONPATH': str(directory/'snapshot')}
@@ -158,6 +194,7 @@ def main():
     prep.add_argument('--output', type=Path, required=True)
     prep.add_argument('--purpose', choices=['development','heldout'], required=True)
     prep.add_argument('--engine', choices=['rules','clef-flash'])
+    prep.add_argument('--selection',type=Path,help='Verified development engine-selection record for held-out freezing')
     check = commands.add_parser('verify')
     check.add_argument('plan', type=Path)
     execute = commands.add_parser('run')
@@ -165,7 +202,7 @@ def main():
     execute.add_argument('--configuration', choices=['A','B','Best'], required=True)
     args = parser.parse_args()
     if args.action == 'prepare':
-        plan = prepare(args.task_list,args.task_root,args.output,purpose=args.purpose,engine=args.engine)
+        plan = prepare(args.task_list,args.task_root,args.output,purpose=args.purpose,engine=args.engine,selection=args.selection)
         print(json.dumps({'plan': str(args.output.resolve()), 'purpose': plan['purpose'], 'taskIds': plan['taskIds'], 'engine': plan['engine'], 'snapshotFiles': len(plan['snapshotSha256']), 'executionPaused': EXECUTION_PAUSED}))
     elif args.action == 'verify':
         plan = verify_plan(args.plan)

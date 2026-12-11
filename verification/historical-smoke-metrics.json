@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "derivationVersion": "1.0.0",
+  "taskId": "ASPP__pelita-875",
+  "condition": "Best",
+  "purpose": "development",
+  "engine": null,
+  "verifierOutcome": {
+    "status": "failed",
+    "source": "harbor-verifier",
+    "reward": 0.0,
+    "rewardValid": true,
+    "exceptionType": null
+  },
+  "runtimeFingerprint": null,
+  "harborReportedUsage": {
+    "n_input_tokens": 6244,
+    "n_cache_tokens": 0,
+    "n_output_tokens": 71
+  },
+  "harborCatalogEstimateUsd": 0.0020507,
+  "usage": {
+    "knownInputTokens": 0,
+    "knownOutputTokens": 0,
+    "reportedCalls": 0,
+    "unknownCalls": null,
+    "admittedHttpCalls": null,
+    "codingInputTokensObserved": 0,
+    "codingCacheReadTokensObserved": 0,
+    "cacheCountersComplete": false,
+    "codingCacheHitRate": null
+  },
+  "catalogEstimates": {
+    "settledBaseInputEquivalentUsd": 0.0,
+    "settledOutputUsd": 0.0,
+    "knownSettledSubtotalUsd": 0.0,
+    "complete": false,
+    "totalUsd": null,
+    "retainedAllowanceUsd": null,
+    "basis": "published input/output estimates; all unreported-cache input priced at base; not amounts paid"
+  },
+  "paidCost": null,
+  "paidCostReason": "No attributable provider billing/free-tier settlement evidence was supplied",
+  "timing": {
+    "codingCallLatenciesMs": [],
+    "codingCallLatencyComplete": false,
+    "medianCodingCallLatencyMs": null,
+    "unmatchedCodingHttpAttempts": null,
+    "codingLatencyBasis": "Pi assistant.durationMs for uniquely time/model-correlated admitted coding requests; one logical message may include SDK retries",
+    "httpAttemptLatenciesMs": [],
+    "medianHttpAttemptLatencyMs": null,
+    "unknownHttpAttempts": null,
+    "basis": "HTTP admission to wire completion/failure/cancellation; includes retries and hosted decisions, excludes retry backoff",
+    "taskWallClockMs": 179547.131,
+    "agentWallClockMs": 14183.966
+  },
+  "switches": {
+    "committedPhysicalModelSwitches": null,
+    "committedRoutingEffortChanges": null,
+    "traceDecisions": 0,
+    "complete": false
+  },
+  "selectionEligible": false,
+  "eligibilityIssues": [
+    "run is not the pinned evaluation configuration",
+    "run purpose was not bound at execution",
+    "runtime provenance missing",
+    "no admitted model requests recorded",
+    "native provider evidence is missing or scripted",
+    "transport admissions do not reconcile with the terminal ledger",
+    "Best decision trace coverage is incomplete",
+    "Best engine is unbound"
+  ],
+  "provenance": {
+    "collectedRunSha256": "b7c1a43be5174535b343db6bda085e7f6b54aac562351515ab0a5c256b08a232",
+    "rawResultSha256": "a3dd86aa96643c4048791a15308252d1a93d32e0625a4ecb02575b6257a2da04",
+    "taskChecksum": "323521d0dba5ba629f8bdf20ace1a22b850f85ff77794b418f31524cde6e7dff",
+    "rawSourceSha256": {
+      "result.json": "a3dd86aa96643c4048791a15308252d1a93d32e0625a4ecb02575b6257a2da04",
+      "agent/pi/sessions/2026-12-11T10-21-00-077Z_01a2649e-d32a-75b0-8206-13abeccf1d4f.jsonl": "c391ecc6c994db165923c1b41a34755d7a73f196ff40f2916fbabaf51254cfeb",
+      "agent/router-inputs/request-routing.json": "070672b9ce8b13fe64f881e27f078ac7357a961ba254376e63d5d6b1e09b4438",
+      "verifier/test-stdout.txt": "addc90610fd18d06ab10a766f7c58201ca8394358c666e84a4dbd447952e112e",
+      "verifier/report.json": "ab18f8140bc58ba0edeb26280eab2c6217f2370cdf0ee68377f53d50f026edf5",
+      "verifier/reward.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    }
+  }
+}

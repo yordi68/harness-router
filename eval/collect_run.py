@@ -117,10 +117,14 @@ def collect(trial, destination, *, condition, task_id, purpose, heldout=ROOT / "
         expected = "cloudflare-workers-ai/@cf/zai-org/glm-4.7-flash" if condition == "B" else "google/gemini-3.1-flash-lite"
         if (config.get("import_path") != "eval.harbor_heldout:HeldoutPi"
                 or config.get("model_name") != expected
+                or kwargs.get("evaluation_purpose") != "heldout"
                 or kwargs.get("routing", False) is not (condition == "Best")
                 or kwargs.get("max_turns") is not None
                 or (condition == "A" and kwargs.get("reasoning_effort") is not None)):
             raise ValueError("Held-out condition does not match its pinned adapter configuration")
+    recorded_purpose = ((result.get("config") or {}).get("agent") or {}).get("kwargs", {}).get("evaluation_purpose")
+    if recorded_purpose is not None and recorded_purpose != purpose:
+        raise ValueError("Collection purpose does not match recorded run purpose")
     outcome = verifier_outcome(result)
     bundles = latest_bundles(trial) if condition == "Best" else []
     traces, receipts, decisions = [], [], set()
@@ -173,7 +177,15 @@ def collect(trial, destination, *, condition, task_id, purpose, heldout=ROOT / "
         pending.mkdir()
         # Copy only the selected transport ledger for crash reconciliation. Never
         # copy auth stores, reference solutions or the router/checkpoint store.
-        for relative in ["result.json", "agent/pi", "agent/router-inputs", "agent/router-budget/evidence", "agent/router-budget/transport-receipt.json", "agent/router-budget/http-events.jsonl", transport_relative, "verifier"]:
+        sources_to_copy=["result.json", "agent/pi", "agent/router-inputs", "agent/router-budget/evidence", "agent/router-budget/transport-receipt.json", "agent/router-budget/http-events.jsonl", transport_relative, "verifier"]
+        subtasks=trial / "agent/router-budget/subtasks"
+        if subtasks.exists():
+            reject_symlink(trial,subtasks)
+            for child in sorted(subtasks.iterdir()):
+                reject_symlink(trial,child)
+                if child.is_dir():
+                    sources_to_copy.extend(str((child/name).relative_to(trial)) for name in ('spec.json','result.json','sessions'))
+        for relative in sources_to_copy:
             source = trial / relative
             if not source.exists():
                 continue

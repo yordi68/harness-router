@@ -480,4 +480,7 @@ It snapshots inputs and generates A/B/Best Harbor configurations without startin
 jobs. The evaluation adapter now applies an HTTP budget gate to all conditions.
 See [evaluation setup](eval/README.md) and
 [boundary evidence](verification/EVALUATION_HTTP_BUDGET.md). Live/Harbor execution
-remains paused; the held-out selection and final metrics pipeline is incomplete.
+remains paused. Saved-run metrics and development selection/freeze code are
+tested offline; actual development comparison, billed-price inputs and final
+whole-matrix publication remain incomplete. See
+[metric definitions](verification/EVALUATION_METRICS.md).

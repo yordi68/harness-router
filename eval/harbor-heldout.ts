@@ -16,7 +16,7 @@ export default function (pi: ExtensionAPI) {
     const effort = process.env.ROUTER_HARBOR_INITIAL_EFFORT;
     if (effort) pi.setThinkingLevel(effort as any);
     pi.appendEntry("routed-harness-harbor-run", {
-      purpose: "held-out Best run",
+      purpose: process.env.ROUTER_EVALUATION_PURPOSE ?? "development",
       piVersionRequired: "1.8.0",
       selectedProvider: model.provider,
       selectedModel: model.id,

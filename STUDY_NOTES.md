@@ -269,3 +269,17 @@ Answer plan:
 4. Why stop on `budget_unknown`? An unknown cost cannot meet a ceiling.
 5. Why reserve full output capacity? We have no measured token counter.
    A large reserve cannot miss a real cost.
+
+
+Saved-run reporting now has two latency scopes: Pi's coding-call duration and
+HTTP attempts, including hosted decisions and retries. Coding durations must
+match actual admissions by model/time; copied messages count once and ambiguous
+matches stay unknown. Cache counters omitted by a provider also stay unknown.
+Paid costs are separate from catalog estimates and retained allowances.
+
+Development selection requires A/B plus rules and Clef on the same non-held-out
+tasks and comparable runtime. Quality wins first; complete catalog cost breaks
+a tie, then task wall time, then default rules. The record binds raw evidence;
+held-out preparation rejects later runtime changes. No actual comparison or
+selection record exists while live/Harbor work remains paused. Read
+verification/EVALUATION_METRICS.md before describing these as measured savings.

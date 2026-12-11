@@ -16,7 +16,7 @@ current instruction. Live provider calls also remain paused.
 | README install/run commands | README.md | Commands and local image path are documented; clean image build is still paused. |
 | DESIGN.md (two pages) | DESIGN.md | Refreshed for policy 0.12.0, lifecycle and retry boundaries. |
 | HELDOUT.md unchanged | Five IDs and links supplied by the user; saved verbatim | No runs requested. |
-| runs/, traces/, RESULTS.md | Evaluation excluded | Honest empty scaffold exists; no fabricated runs or metrics. |
+| runs/, traces/, RESULTS.md | Evaluation paused; metrics/selection code tested offline | Native development comparison, paid-price evidence, automatic full-matrix collection and final publication remain. |
 | FAILURES.md / original PREDICTIONS.md | Failure log updated through F9; PREDICTIONS.md honestly marks the original missing | Original interim predictions remain unrecovered; do not backdate. |
 | CLAIMS.md / KNOWN_GAPS.md | CLAIMS.md confidence table; KNOWN_GAPS.md refreshed | Keep both aligned with final evidence. |
 | MEMO.md (one page) | MEMO.md written | Development recommendation; no savings claim. |
@@ -27,8 +27,8 @@ The interim Sim Hours submission is outside the Saturday scope, per the local
 handoff. Existing interim artifacts may be recovered for final reconciliation;
 new predictions after observing failures would not count as interim evidence.
 
-Latest checks: 192 unit tests, one explicit HTTP-guard check, 15 adapter tests,
-eleven collector tests and six plan tests and strict Pi 1.8.0
+Latest checks: 194 unit tests, one explicit HTTP-guard check and 54 Python tests
+(15 adapter, 13 collector, eight plan, nine metrics, eight selection and one provenance) and strict Pi 1.8.0
 type checking pass. Real-Pi offline evidence covers lifecycle/quota, abort
 boundaries, the bounded retry boundary, shared budget/HTTP cap, sub-tasks,
 compaction and scripted model switching. See `verification/offline-review.json` and `verification/heldout-loader-check.json`

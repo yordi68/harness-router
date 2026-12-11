@@ -16,8 +16,10 @@
   "plannedTrials": 15,
   "startedTrials": 0,
   "harborSchemaValid": true,
-  "officialListUnchanged": true,
-  "taskHashesVerified": true,
+  "adapterOptionsValid": true,
+  "purposeBoundBeforeExecution": true,
   "executionPaused": true,
-  "engineSelectionComplete": false
+  "engineSelectionComplete": false,
+  "runtimeFiles": 58,
+  "officialListUnchanged": true
 }

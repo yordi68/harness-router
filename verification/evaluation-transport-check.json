@@ -5,8 +5,16 @@
   "realCredentialsLoaded": false,
   "liveProviderRequests": 0,
   "fixtureHttpLimit": 3,
+  "evaluationHttpLimit": 200,
+  "cacheCounterOmissionVerified": true,
+  "latencyCoverageVerified": true,
   "scenarios": [
     {
+      "codingCallLatenciesMs": [
+        143,
+        92
+      ],
+      "unmatchedCodingHttpAttempts": 0,
       "mode": "B-retry",
       "session": 1,
       "loopbackRequests": 2,
@@ -14,6 +22,10 @@
       "passed": true
     },
     {
+      "codingCallLatenciesMs": [
+        48
+      ],
+      "unmatchedCodingHttpAttempts": 0,
       "mode": "A-budget",
       "session": 1,
       "loopbackRequests": 1,
@@ -21,6 +33,10 @@
       "passed": true
     },
     {
+      "codingCallLatenciesMs": [
+        48
+      ],
+      "unmatchedCodingHttpAttempts": 0,
       "mode": "A-budget",
       "session": 2,
       "loopbackRequests": 0,
@@ -28,6 +44,12 @@
       "passed": true
     },
     {
+      "codingCallLatenciesMs": [
+        54,
+        23,
+        20
+      ],
+      "unmatchedCodingHttpAttempts": 0,
       "mode": "B-cap",
       "session": 1,
       "loopbackRequests": 3,
@@ -35,6 +57,12 @@
       "passed": true
     },
     {
+      "codingCallLatenciesMs": [
+        54,
+        23,
+        20
+      ],
+      "unmatchedCodingHttpAttempts": 0,
       "mode": "B-cap",
       "session": 2,
       "loopbackRequests": 0,
@@ -42,6 +70,5 @@
       "passed": true
     }
   ],
-  "passed": true,
-  "evaluationHttpLimit": 200
+  "passed": true
 }

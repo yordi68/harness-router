@@ -279,8 +279,9 @@ only for B, and both for Best in Harbor's `extra_docker_compose` array. These
 external volumes must be staged before use. Neither existed in the latest
 volume inventory; no real credential files were read or staged by these tests.
 The evaluation HTTP budget boundary now covers all three conditions offline.
-The runner prepares and verifies snapshots; execution remains paused and the
-held-out engine-selection workflow is unfinished. See
+The runner prepares and verifies snapshots; execution remains paused. The
+development selection/freeze code is tested, but no actual comparison or chosen
+engine record exists. See
 verification/EVALUATION_HTTP_BUDGET.md for its exact scope and evidence.
 
 The user-started `heldout-oracle-01` job is terminal: all five trials failed
@@ -317,7 +318,7 @@ Held-out collection additionally checks official task membership and the matchin
 adapter/model/effort configuration. This records provenance; it does not prove
 that a labelled Best run has complete router coverage.
 
-`python3 -m unittest eval.test_collect_run` passes eleven synthetic collection
+`python3 -m unittest eval.test_collect_run` passes thirteen synthetic collection
 regressions. The actual development collection has independent reward 0 and
 `bestReceiptMissing: true`; it remains under verification/, outside RESULTS.md.
 Combined live Best export/collection and final metric aggregation remain unverified.
@@ -332,7 +333,7 @@ python3 eval/run_evaluation.py prepare \
 python3 eval/run_evaluation.py verify .cache/evaluation/development-rules-03
 ```
 
-Use a new output path. Six plan regressions cover task/engine separation,
+Use a new output path. Eight plan regressions cover task/engine separation,
 input/config/task-byte hashes, invalid IDs and the execution pause. All three
 generated development configs passed Harbor 0.28.0 schema validation. Actual
 execution is deliberately blocked before spawning Harbor:
@@ -346,3 +347,13 @@ The collector now preserves both and validates their trial/condition identity.
 The collector also archives the selected transport ledger and reconciles its
 terminal totals against the last exported receipt. A crash-stale receipt is
 flagged, with retained allowances preserved in the derived ledger summary.
+
+
+Saved-run metrics and development selection are implemented in `metrics.py`
+and `select_engine.py`. They validate raw source hashes, keep paid prices unknown,
+require explicit cache counters, pool coding-call and HTTP-attempt latencies,
+and distinguish model switches from routing effort changes. Selection requires
+real development A/B and both routed engines; it cannot use scripted or held-out
+runs. An attached selection record freezes the runtime used for held-out plans.
+No real selection record exists yet. See verification/EVALUATION_METRICS.md for
+commands, definitions, evidence and remaining publication/billing gaps.

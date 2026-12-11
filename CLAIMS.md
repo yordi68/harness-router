@@ -35,3 +35,8 @@ and request count across baseline processes (high confidence offline;
 verification/evaluation-transport-check.json). Five real-Pi scenarios pass,
 including failed Google retention and request-cap restart. This does not close
 the normal plugin's physical-model bypass or establish a production firewall.
+
+Saved-run metric arithmetic and development selection/freeze validation have
+high confidence for the tested offline contracts (verification/EVALUATION_METRICS.md).
+This is not evidence of a chosen engine, a completed development comparison,
+verified prices paid, or completed held-out results. Existing rules remains default.

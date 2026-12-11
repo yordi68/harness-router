@@ -1,7 +1,7 @@
 {
   "checkedOn": "2026-12-11",
   "piVersion": "1.8.0",
-  "unitTests": 192,
+  "unitTests": 194,
   "httpGuardTests": 1,
   "adapterTests": 15,
   "sharedBudgetPiScenarios": 4,
@@ -21,15 +21,21 @@
     "collected-smoke-03/run.json",
     "evaluation-transport-check.json",
     "evaluation-plan-check.json",
-    "heldout-plan-check.json"
+    "heldout-plan-check.json",
+    "metrics-selection-offline-check.json",
+    "historical-smoke-metrics.json"
   ],
   "limitations": [
     "Scripted providers do not establish live acceptance or task quality.",
-    "HTTP guard is explicit check instrumentation, not a universal production firewall.",
+    "The evaluation launcher guards model fetches; normal plugin physical selection and other HTTP clients are not universally covered.",
     "Held-out adapter remains incomplete; see eval/README.md."
   ],
-  "collectorTests": 11,
+  "collectorTests": 13,
   "realCredentialsLoaded": false,
-  "evaluationPlanTests": 6,
-  "evaluationTransportPiScenarios": 5
+  "evaluationPlanTests": 8,
+  "evaluationTransportPiScenarios": 5,
+  "metricsTests": 9,
+  "selectionTests": 8,
+  "provenanceTests": 1,
+  "totalPythonTests": 54
 }

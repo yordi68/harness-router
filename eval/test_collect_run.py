@@ -103,7 +103,7 @@ class CollectionChecks(unittest.TestCase):
         self.result['config']['agent'] = {
             'import_path': 'eval.harbor_heldout:HeldoutPi',
             'model_name': 'cloudflare-workers-ai/@cf/zai-org/glm-4.7-flash',
-            'kwargs': {'reasoning_effort': 'off'},
+            'kwargs': {'reasoning_effort': 'off', 'evaluation_purpose': 'heldout'},
         }
         self.save()
         manifest = collect(self.trial, self.destination, condition='B', task_id='synthetic-task', purpose='heldout', heldout=heldout)
@@ -138,6 +138,24 @@ class CollectionChecks(unittest.TestCase):
         self.assertFalse(manifest['transportReceiptReconciled'])
         self.assertEqual(manifest['transportLedger']['retainedUsd'],0.36)
         self.assertEqual((self.destination/'raw'/ledger_path.relative_to(self.trial)).read_bytes(),ledger_path.read_bytes())
+
+    def test_child_specs_results_and_sessions_are_preserved_without_copying_other_child_files(self):
+        child=self.trial/'agent/router-budget/subtasks/child-fixture'
+        (child/'sessions').mkdir(parents=True)
+        (child/'spec.json').write_text('{"objective":"synthetic bounded task"}')
+        (child/'result.json').write_text('{"status":"completed"}')
+        (child/'sessions/session.jsonl').write_text('{"type":"session","id":"child-fixture"}\n')
+        (child/'auth.json').write_text('must-not-be-exported')
+        self.collect()
+        copied=self.destination/'raw/agent/router-budget/subtasks/child-fixture'
+        self.assertEqual((copied/'spec.json').read_bytes(),(child/'spec.json').read_bytes())
+        self.assertTrue((copied/'sessions/session.jsonl').exists())
+        self.assertFalse((copied/'auth.json').exists())
+
+    def test_collection_cannot_relabel_a_bound_development_run_as_heldout(self):
+        self.result['config']['agent']['kwargs']={'evaluation_purpose':'heldout'}
+        self.save()
+        with self.assertRaisesRegex(ValueError,'recorded run purpose'):self.collect()
 
     def test_symlink_evidence_is_rejected(self):
         directory = self.trial / 'agent/pi'

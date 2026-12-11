@@ -19,9 +19,9 @@ export function validateTransportPolicy(policy) {
 
 // A second, independent upper-bound gate. Its allowances are NOT summed with
 // the router ledger, which accounts for the same work at a different boundary.
-export function createTransportGuard({directory, taskId, condition, policy, fetchImpl = globalThis.fetch, auditPath, accountId = () => process.env.CLOUDFLARE_ACCOUNT_ID}) {
+export function createTransportGuard({directory, taskId, condition, policy, purpose = 'development', evidenceKind = 'scripted-offline', fetchImpl = globalThis.fetch, auditPath, accountId = () => process.env.CLOUDFLARE_ACCOUNT_ID}) {
   validateTransportPolicy(policy);
-  if (!['A', 'B', 'Best'].includes(condition) || typeof fetchImpl !== 'function' || !auditPath) throw new Error('Evaluation transport identity is missing.');
+  if (!['development', 'heldout'].includes(purpose) || !['scripted-offline', 'provider'].includes(evidenceKind) || !['A', 'B', 'Best'].includes(condition) || typeof fetchImpl !== 'function' || !auditPath) throw new Error('Evaluation transport identity is missing.');
   const ledger = new SharedBudget(directory, taskId + ':transport', policy.estimatedTaskLimitUsd, policy.maxHttpRequests);
   const sessionId = randomUUID();
   const audit = data => {
@@ -29,7 +29,7 @@ export function createTransportGuard({directory, taskId, condition, policy, fetc
     const pending = join(directory, '.transport-receipt-' + randomUUID() + '.json');
     try {
       ledger.snapshot(snapshot => {
-        writeFileSync(pending, JSON.stringify({schemaVersion: 1, condition, policyVersion: policy.version,
+        writeFileSync(pending, JSON.stringify({schemaVersion: 1, condition, purpose, evidenceKind, policyVersion: policy.version,
           basis: 'independent HTTP catalog-estimate gate; do not sum with router ledger; not a bill',
           ...snapshot}) + '\n', {mode: 0o600, flag: 'wx'});
         renameSync(pending, join(directory, 'transport-receipt.json'));
@@ -44,7 +44,7 @@ export function createTransportGuard({directory, taskId, condition, policy, fetc
   };
   // Validate storage now: a launcher startup failure is fatal before Pi runs.
   ledger.snapshot();
-  audit({kind: 'guard_ready', condition, policyVersion: policy.version, maxRequests: policy.maxHttpRequests, limitUsd: policy.estimatedTaskLimitUsd});
+  audit({kind: 'guard_ready', condition, purpose, evidenceKind, policyVersion: policy.version, maxRequests: policy.maxHttpRequests, limitUsd: policy.estimatedTaskLimitUsd});
   async function guardedFetch(input, init) {
     const request = new Request(input, init);
     if (request.signal.aborted) return denied('request_aborted');
@@ -79,10 +79,18 @@ export function createTransportGuard({directory, taskId, condition, policy, fetc
     const id = randomUUID();
     try { ledger.reserve(id, allowance, sessionId, true); }
     catch (error) { return denied(error instanceof SharedBudgetError ? error.code : 'ledger_error'); }
+    const startedAtMs = Date.now();
     audit({kind: 'http_admitted', requestId: id, model: key, reservedUsd: allowance});
+    let timingFinished = false;
+    const endTiming = (reason, status = null) => {
+      if (timingFinished) return;
+      timingFinished = true;
+      audit({kind: 'http_end', requestId: id, model: key, reason, status, elapsedMs: Date.now() - startedAtMs});
+    };
     let response;
     try { response = await fetchImpl(request, {redirect: 'error'}); }
     catch {
+      endTiming('transport_failure');
       audit({kind: 'http_unsettled', requestId: id, reason: 'transport_failure'});
       throw new Error('Evaluation provider transport failed; allowance retained.');
     }
@@ -91,7 +99,7 @@ export function createTransportGuard({directory, taskId, condition, policy, fetc
       ledger.pauseForQuota(key === 'google' ? 'google' : 'cloudflare-workers-ai', key, null);
       audit({kind: 'http_quota_paused', requestId: id});
     }
-    if (!response.ok || !response.body) return response; // All errors retain capacity.
+    if (!response.body) { endTiming('empty_response', response.status); return response; } // Capacity retained.
     let usage, terminal = false, invalid = false, protocolComplete = false, cancelled = false, accountingFinished = false;
     function observe(data) {
       if (!data || typeof data !== 'object' || data.error) { invalid = true; return; }
@@ -101,23 +109,23 @@ export function createTransportGuard({directory, taskId, condition, policy, fetc
         if (!integer(u.promptTokenCount) || !integer(u.candidatesTokenCount) ||
             (u.thoughtsTokenCount !== undefined && !integer(u.thoughtsTokenCount)) ||
             (u.cachedContentTokenCount !== undefined && !integer(u.cachedContentTokenCount))) { invalid = true; return; }
-        next = {input: u.promptTokenCount, output: u.candidatesTokenCount + (u.thoughtsTokenCount ?? 0), cache: u.cachedContentTokenCount ?? 0};
+        next = {input: u.promptTokenCount, output: u.candidatesTokenCount + (u.thoughtsTokenCount ?? 0), cache: u.cachedContentTokenCount ?? 0, cacheReported: u.cachedContentTokenCount !== undefined};
       } else if (key === 'glm' && data.usage) {
         const u = data.usage;
         if (!integer(u.prompt_tokens) || !integer(u.completion_tokens) ||
             (u.prompt_tokens_details?.cached_tokens !== undefined && !integer(u.prompt_tokens_details.cached_tokens))) { invalid = true; return; }
-        next = {input: u.prompt_tokens, output: u.completion_tokens, cache: u.prompt_tokens_details?.cached_tokens ?? 0};
+        next = {input: u.prompt_tokens, output: u.completion_tokens, cache: u.prompt_tokens_details?.cached_tokens ?? 0, cacheReported: u.prompt_tokens_details?.cached_tokens !== undefined};
       } else if (key === 'clef' && data.result?.usage) {
         const u = data.result.usage;
         if (!integer(u.input_tokens) || !integer(u.output_tokens)) { invalid = true; return; }
-        next = {input: u.input_tokens, output: u.output_tokens, cache: 0};
+        next = {input: u.input_tokens, output: u.output_tokens, cache: 0, cacheReported: false};
         terminal = data.success === true;
       }
       if (data.candidates?.some(c => typeof c.finishReason === 'string') || data.choices?.some(c => c.finish_reason !== null && c.finish_reason !== undefined)) terminal = true;
       if (key === 'google' && terminal && data.usageMetadata) protocolComplete = true;
       if (next) {
         if (next.input > model.contextWindow || next.output > model.maxOutputTokens || next.cache > next.input) invalid = true;
-        usage = usage ? {input: Math.max(usage.input, next.input), output: Math.max(usage.output, next.output), cache: Math.max(usage.cache, next.cache)} : next;
+        usage = usage ? {input: Math.max(usage.input, next.input), output: Math.max(usage.output, next.output), cache: Math.max(usage.cache, next.cache), cacheReported: next.cacheReported && next.input >= usage.input && next.output >= usage.output && next.cache >= usage.cache} : next;
       }
     }
     const sse = /text\/event-stream/i.test(response.headers.get('content-type') ?? '');
@@ -131,6 +139,7 @@ export function createTransportGuard({directory, taskId, condition, policy, fetc
       try { observe(JSON.parse(data)); } catch { invalid = true; }
     }
     function ingest(chunk, final = false) {
+      if (!response.ok) return; // Observe error timing, never settle error usage.
       buffer += decoder.decode(chunk, {stream: !final});
       if (sse) {
         const events = buffer.split(/\r?\n\r?\n/);
@@ -149,9 +158,12 @@ export function createTransportGuard({directory, taskId, condition, policy, fetc
     function finish() {
       if (accountingFinished) return;
       accountingFinished = true;
-      const trusted = !request.signal.aborted && !invalid && terminal && usage && usage.cache === 0;
+      endTiming(response.ok ? 'completed' : 'error_response', response.status);
+      const validUsage = response.ok && !request.signal.aborted && !invalid && terminal && usage;
+      if (validUsage) audit({kind: 'http_usage', requestId: id, model: key, usage});
+      const trusted = validUsage && usage.cache === 0;
       if (!trusted) {
-        audit({kind: 'http_unsettled', requestId: id, reason: usage?.cache ? 'cache_prices_unknown' : 'missing_or_invalid_usage'});
+        audit({kind: 'http_unsettled', requestId: id, reason: !response.ok ? 'http_error' : usage?.cache ? 'cache_prices_unknown' : 'missing_or_invalid_usage'});
         return;
       }
       const usd = (usage.input * model.inputUsdPerMillion + usage.output * model.outputUsdPerMillion) / 1e6;
@@ -167,6 +179,7 @@ export function createTransportGuard({directory, taskId, condition, policy, fetc
           else { ingest(value); controller.enqueue(value); }
         } catch {
           if (cancelled) return;
+          endTiming('stream_or_accounting_failure', response.status);
           audit({kind: 'http_unsettled', requestId: id, reason: 'stream_or_accounting_failure'});
           controller.error(new Error('Evaluation response failed; allowance retained or settlement requires reconciliation.'));
         }
@@ -177,7 +190,7 @@ export function createTransportGuard({directory, taskId, condition, policy, fetc
         // That is a complete wire response; a user abort or truncated stream
         // must retain capacity and must not be settled by an in-flight pull.
         if (protocolComplete && !request.signal.aborted) finish();
-        else { accountingFinished = true; audit({kind: 'http_unsettled', requestId: id, reason: 'response_cancelled'}); }
+        else { accountingFinished = true; endTiming('cancelled', response.status); audit({kind: 'http_unsettled', requestId: id, reason: 'response_cancelled'}); }
         await reader.cancel(reason);
       },
     });

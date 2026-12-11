@@ -130,6 +130,10 @@ unverified. Its quota pause is not yet connected to `/route resume`. The normal
 plugin's physical-selection gap remains. These evaluation estimates and the
 router ledger cover the same work and must never be summed as spending.
 Evaluation plans can be snapshotted and verified offline; development engine
-comparison, held-out selection, automatic full-matrix collection and final
-metric aggregation remain incomplete. No engine is declared best from held-out
+comparison, automatic full-matrix collection and final publication remain
+incomplete. Metrics and selection/freeze mechanisms are tested offline; no
+real comparison or chosen engine record exists. Paid-price inputs are not yet
+available/integrated, so paid costs remain unknown. Logical Pi latency is
+unknown if time/model correlation to actual admitted requests is ambiguous.
+Historical Pi-normalized cache zeroes are not measured cache misses. No engine is declared best from held-out
 outcomes or from these scripted fixtures.

@@ -126,3 +126,27 @@ test('SDK terminal cancellation settles once; user cancellation cannot settle fr
   await aborted.body.cancel();
   assert.ok(pending.snapshot().retainedUsd>0);
 });
+
+test('wire timing includes error bodies and cache-counter omissions remain explicit', async t => {
+  const {guard,options}=fixture(t,'B',async()=>glmSuccess());
+  await (await guard.fetch(glmUrl,post(glmBody))).text();
+  const rows=readFileSync(options.auditPath,'utf8').trim().split('\n').map(JSON.parse);
+  assert.equal(rows.filter(row=>row.kind==='http_end').length,1);
+  assert.equal(rows.find(row=>row.kind==='http_usage').usage.cacheReported,false);
+  const error=fixture(t,'B',async()=>new Response('synthetic error',{status:503}));
+  await (await error.guard.fetch(glmUrl,post(glmBody))).text();
+  const errors=readFileSync(error.options.auditPath,'utf8').trim().split('\n').map(JSON.parse);
+  assert.equal(errors.find(row=>row.kind==='http_end').reason,'error_response');
+  assert.equal(errors.filter(row=>row.kind==='http_usage').length,0);
+  assert.ok(error.guard.snapshot().retainedUsd>0);
+});
+
+test('reported cached usage is exported even when unknown cache prices retain the allowance', async t => {
+  const response=sse([{choices:[{finish_reason:'stop'}],usage:{prompt_tokens:100,completion_tokens:20,prompt_tokens_details:{cached_tokens:10}}}]);
+  const {guard,options}=fixture(t,'B',async()=>response);
+  await (await guard.fetch(glmUrl,post(glmBody))).text();
+  const rows=readFileSync(options.auditPath,'utf8').trim().split('\n').map(JSON.parse);
+  assert.deepEqual(rows.find(row=>row.kind==='http_usage').usage,{input:100,output:20,cache:10,cacheReported:true});
+  assert.equal(rows.filter(row=>row.kind==='http_settled').length,0);
+  assert.ok(guard.snapshot().retainedUsd>0);
+});

@@ -14,6 +14,7 @@ from typing import Literal
 
 from harbor.agents.agent_auth_resolution import ResolvedModelConnection
 from harbor.agents.installed.pi import Pi, PiOptions
+from eval.provenance import runtime_manifest
 
 ROOT = Path(__file__).resolve().parents[1]
 REMOTE = "/tmp/routed-harness"
@@ -29,6 +30,7 @@ ALLOWED_OUTER_MODELS = {BEST_OUTER_MODEL, CHEAPEST_MODEL, STRONGEST_MODEL}
 class HeldoutOptions(PiOptions):
     version: Literal["1.8.0"] = "1.8.0"
     routing: bool = False
+    evaluation_purpose: Literal["development", "heldout"] | None = None
 
 
 class HeldoutPi(Pi):
@@ -97,6 +99,7 @@ class HeldoutPi(Pi):
         isolated = {"PI_CODING_AGENT_DIR": CONFIG_DIR}
         if self.options.routing or self._provider == "cloudflare-workers-ai":
             isolated["ROUTER_CLOUDFLARE_CREDENTIALS"] = f"{CONFIG_DIR}/cloudflare.json"
+        isolated["ROUTER_EVALUATION_PURPOSE"] = self.options.evaluation_purpose or "development"
         isolated["ROUTER_TASK_ID"] = self.logs_dir.parent.name
         isolated["ROUTER_BUDGET_DIR"] = f"{self.environment_logs_dir}/router-budget"
         isolated["ROUTER_EVAL_CONDITION"] = "Best" if self.options.routing else "B" if self._provider == "cloudflare-workers-ai" else "A"
@@ -166,6 +169,9 @@ class HeldoutPi(Pi):
         snapshot_dir = self.logs_dir / "router-inputs"
         snapshot_dir.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / "eval/transport-policy.json", snapshot_dir / "transport-policy.json")
+        metadata = runtime_manifest(ROOT, condition="Best" if self.options.routing else "B" if self._provider == "cloudflare-workers-ai" else "A",
+                                    purpose=self.options.evaluation_purpose or "development")
+        (snapshot_dir / "runtime-manifest.json").write_text(json.dumps(metadata, indent=2) + "\n")
         installed = await self._detect_version(environment)
         if installed != "1.8.0":
             raise RuntimeError("Held-out runs require a verified Pi 1.8.0 installation.")
