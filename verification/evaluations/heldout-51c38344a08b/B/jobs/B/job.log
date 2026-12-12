@@ -1,0 +1,117 @@
+Inference credentials: 1 mappings across 5 trials
+pi / cloudflare-workers-ai (5 trials): native authentication; base URL=unknown (configured/default); API format=Agent/SDK default (unknown)
+Skipping image OS validation for hb__55fa1bb14bebe3a91cdcd46eae4152bd: docker inspect returned 1
+Running command: export PATH="/opt/router-pi/bin:$PATH"; test "$(node --version)" = v22.23.5 && test "$(pi --version)" = 1.8.0
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; mkdir -p /tmp/routed-harness-pi /logs/agent/router-budget && chmod 700 /tmp/routed-harness-pi
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; test -s /run/router-cloudflare/cloudflare.json && cp /run/router-cloudflare/cloudflare.json /tmp/routed-harness-pi/cloudflare.json && chmod 600 /tmp/routed-harness-pi/cloudflare.json && mkdir -p /tmp/routed-harness/eval /tmp/routed-harness/src/providers
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; mkdir -p /tmp/routed-harness/eval /tmp/routed-harness/src/routing
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; pi_instruction_918c3158377442a18defe389a25b4eab="$PI_INSTRUCTION_918C3158377442A18DEFE389A25B4EAB"; unset PI_INSTRUCTION_918C3158377442A18DEFE389A25B4EAB;  mkdir -p /logs/agent/pi/sessions && { status=$(exec 3>&1; { printf "%s" "$pi_instruction_918c3158377442a18defe389a25b4eab" | node /tmp/routed-harness/eval/guarded-pi.mjs --print --mode json --session-dir /logs/agent/pi/sessions --provider cloudflare-workers-ai --model @cf/zai-org/glm-4.7-flash --thinking off --offline --no-extensions --no-skills --no-prompt-templates --no-context-files --no-themes --no-mcp --extension /tmp/routed-harness/eval/harbor-cloudflare.ts 3>&- 2>&1; echo "$?" >&3; } | node -e 'const fs = require("node:fs");
+const lines = require("node:readline").createInterface({
+    input: process.stdin, crlfDelay: Infinity,
+});
+lines.on("line", line => {
+    let type;
+    try { type = JSON.parse(line)?.type; } catch { /* plain-text diagnostic */ }
+    if (type !== "message_update" && type !== "tool_execution_update") {
+        fs.writeFileSync(1, line + "\n");
+    }
+});' 3>&- > /logs/agent/pi.txt) || status=$?; if [ "$status" != 0 ]; then tail -c 8192 /logs/agent/pi.txt >&2; exit "${status:-1}"; fi; }
+Command outputs captured
+Wrote Pi trajectory to /Users/yordanosyirgu/Documents/new-code/router_harness/.cache/evaluation/heldout-frozen-01/jobs/evaluation-b-40224b61e1/nesquena__hermes-webui-330_inter__LfhCGvA/agent/trajectory.json
+Collecting main service artifacts
+Skipping image OS validation for hb__1512c8c062012f25805d22a90ae87d49: docker inspect returned 1
+Running command: export PATH="/opt/router-pi/bin:$PATH"; test "$(node --version)" = v22.23.5 && test "$(pi --version)" = 1.8.0
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; mkdir -p /tmp/routed-harness-pi /logs/agent/router-budget && chmod 700 /tmp/routed-harness-pi
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; test -s /run/router-cloudflare/cloudflare.json && cp /run/router-cloudflare/cloudflare.json /tmp/routed-harness-pi/cloudflare.json && chmod 600 /tmp/routed-harness-pi/cloudflare.json && mkdir -p /tmp/routed-harness/eval /tmp/routed-harness/src/providers
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; mkdir -p /tmp/routed-harness/eval /tmp/routed-harness/src/routing
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; pi_instruction_65b05ed2e0044bfda059ca07088f5a5f="$PI_INSTRUCTION_65B05ED2E0044BFDA059CA07088F5A5F"; unset PI_INSTRUCTION_65B05ED2E0044BFDA059CA07088F5A5F;  mkdir -p /logs/agent/pi/sessions && { status=$(exec 3>&1; { printf "%s" "$pi_instruction_65b05ed2e0044bfda059ca07088f5a5f" | node /tmp/routed-harness/eval/guarded-pi.mjs --print --mode json --session-dir /logs/agent/pi/sessions --provider cloudflare-workers-ai --model @cf/zai-org/glm-4.7-flash --thinking off --offline --no-extensions --no-skills --no-prompt-templates --no-context-files --no-themes --no-mcp --extension /tmp/routed-harness/eval/harbor-cloudflare.ts 3>&- 2>&1; echo "$?" >&3; } | node -e 'const fs = require("node:fs");
+const lines = require("node:readline").createInterface({
+    input: process.stdin, crlfDelay: Infinity,
+});
+lines.on("line", line => {
+    let type;
+    try { type = JSON.parse(line)?.type; } catch { /* plain-text diagnostic */ }
+    if (type !== "message_update" && type !== "tool_execution_update") {
+        fs.writeFileSync(1, line + "\n");
+    }
+});' 3>&- > /logs/agent/pi.txt) || status=$?; if [ "$status" != 0 ]; then tail -c 8192 /logs/agent/pi.txt >&2; exit "${status:-1}"; fi; }
+Command outputs captured
+Wrote Pi trajectory to /Users/yordanosyirgu/Documents/new-code/router_harness/.cache/evaluation/heldout-frozen-01/jobs/evaluation-b-40224b61e1/pyinfra-dev__pyinfra-1679_interf__pmEmAC6/agent/trajectory.json
+Collecting main service artifacts
+Skipping image OS validation for hb__a0bce4e5daa5e2f1d248171de03d56a0: docker inspect returned 1
+Running command: export PATH="/opt/router-pi/bin:$PATH"; test "$(node --version)" = v22.23.5 && test "$(pi --version)" = 1.8.0
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; mkdir -p /tmp/routed-harness-pi /logs/agent/router-budget && chmod 700 /tmp/routed-harness-pi
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; test -s /run/router-cloudflare/cloudflare.json && cp /run/router-cloudflare/cloudflare.json /tmp/routed-harness-pi/cloudflare.json && chmod 600 /tmp/routed-harness-pi/cloudflare.json && mkdir -p /tmp/routed-harness/eval /tmp/routed-harness/src/providers
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; mkdir -p /tmp/routed-harness/eval /tmp/routed-harness/src/routing
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; pi_instruction_9ed23f3c413e4d6fadfacc470f28d54b="$PI_INSTRUCTION_9ED23F3C413E4D6FADFACC470F28D54B"; unset PI_INSTRUCTION_9ED23F3C413E4D6FADFACC470F28D54B;  mkdir -p /logs/agent/pi/sessions && { status=$(exec 3>&1; { printf "%s" "$pi_instruction_9ed23f3c413e4d6fadfacc470f28d54b" | node /tmp/routed-harness/eval/guarded-pi.mjs --print --mode json --session-dir /logs/agent/pi/sessions --provider cloudflare-workers-ai --model @cf/zai-org/glm-4.7-flash --thinking off --offline --no-extensions --no-skills --no-prompt-templates --no-context-files --no-themes --no-mcp --extension /tmp/routed-harness/eval/harbor-cloudflare.ts 3>&- 2>&1; echo "$?" >&3; } | node -e 'const fs = require("node:fs");
+const lines = require("node:readline").createInterface({
+    input: process.stdin, crlfDelay: Infinity,
+});
+lines.on("line", line => {
+    let type;
+    try { type = JSON.parse(line)?.type; } catch { /* plain-text diagnostic */ }
+    if (type !== "message_update" && type !== "tool_execution_update") {
+        fs.writeFileSync(1, line + "\n");
+    }
+});' 3>&- > /logs/agent/pi.txt) || status=$?; if [ "$status" != 0 ]; then tail -c 8192 /logs/agent/pi.txt >&2; exit "${status:-1}"; fi; }
+Command outputs captured
+Wrote Pi trajectory to /Users/yordanosyirgu/Documents/new-code/router_harness/.cache/evaluation/heldout-frozen-01/jobs/evaluation-b-40224b61e1/copier-org__copier-2646__vXRocuN/agent/trajectory.json
+Collecting main service artifacts
+Skipping image OS validation for hb__d57f697c3429cbf93904b920530cb4df: docker inspect returned 1
+Running command: export PATH="/opt/router-pi/bin:$PATH"; test "$(node --version)" = v22.23.5 && test "$(pi --version)" = 1.8.0
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; mkdir -p /tmp/routed-harness-pi /logs/agent/router-budget && chmod 700 /tmp/routed-harness-pi
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; test -s /run/router-cloudflare/cloudflare.json && cp /run/router-cloudflare/cloudflare.json /tmp/routed-harness-pi/cloudflare.json && chmod 600 /tmp/routed-harness-pi/cloudflare.json && mkdir -p /tmp/routed-harness/eval /tmp/routed-harness/src/providers
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; mkdir -p /tmp/routed-harness/eval /tmp/routed-harness/src/routing
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; pi_instruction_bf620936d9d14edbb5d0766e6e2f757c="$PI_INSTRUCTION_BF620936D9D14EDBB5D0766E6E2F757C"; unset PI_INSTRUCTION_BF620936D9D14EDBB5D0766E6E2F757C;  mkdir -p /logs/agent/pi/sessions && { status=$(exec 3>&1; { printf "%s" "$pi_instruction_bf620936d9d14edbb5d0766e6e2f757c" | node /tmp/routed-harness/eval/guarded-pi.mjs --print --mode json --session-dir /logs/agent/pi/sessions --provider cloudflare-workers-ai --model @cf/zai-org/glm-4.7-flash --thinking off --offline --no-extensions --no-skills --no-prompt-templates --no-context-files --no-themes --no-mcp --extension /tmp/routed-harness/eval/harbor-cloudflare.ts 3>&- 2>&1; echo "$?" >&3; } | node -e 'const fs = require("node:fs");
+const lines = require("node:readline").createInterface({
+    input: process.stdin, crlfDelay: Infinity,
+});
+lines.on("line", line => {
+    let type;
+    try { type = JSON.parse(line)?.type; } catch { /* plain-text diagnostic */ }
+    if (type !== "message_update" && type !== "tool_execution_update") {
+        fs.writeFileSync(1, line + "\n");
+    }
+});' 3>&- > /logs/agent/pi.txt) || status=$?; if [ "$status" != 0 ]; then tail -c 8192 /logs/agent/pi.txt >&2; exit "${status:-1}"; fi; }
+Command outputs captured
+Wrote Pi trajectory to /Users/yordanosyirgu/Documents/new-code/router_harness/.cache/evaluation/heldout-frozen-01/jobs/evaluation-b-40224b61e1/olofk__fusesoc-776_interface__5z2mDZN/agent/trajectory.json
+Collecting main service artifacts
+Skipping image OS validation for hb__2afc6f7942392f324530d47458610a33: docker inspect returned 1
+Running command: export PATH="/opt/router-pi/bin:$PATH"; test "$(node --version)" = v22.23.5 && test "$(pi --version)" = 1.8.0
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; mkdir -p /tmp/routed-harness-pi /logs/agent/router-budget && chmod 700 /tmp/routed-harness-pi
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; test -s /run/router-cloudflare/cloudflare.json && cp /run/router-cloudflare/cloudflare.json /tmp/routed-harness-pi/cloudflare.json && chmod 600 /tmp/routed-harness-pi/cloudflare.json && mkdir -p /tmp/routed-harness/eval /tmp/routed-harness/src/providers
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; mkdir -p /tmp/routed-harness/eval /tmp/routed-harness/src/routing
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; pi_instruction_f6ea1067eae641049819a658d9e91d12="$PI_INSTRUCTION_F6EA1067EAE641049819A658D9E91D12"; unset PI_INSTRUCTION_F6EA1067EAE641049819A658D9E91D12;  mkdir -p /logs/agent/pi/sessions && { status=$(exec 3>&1; { printf "%s" "$pi_instruction_f6ea1067eae641049819a658d9e91d12" | node /tmp/routed-harness/eval/guarded-pi.mjs --print --mode json --session-dir /logs/agent/pi/sessions --provider cloudflare-workers-ai --model @cf/zai-org/glm-4.7-flash --thinking off --offline --no-extensions --no-skills --no-prompt-templates --no-context-files --no-themes --no-mcp --extension /tmp/routed-harness/eval/harbor-cloudflare.ts 3>&- 2>&1; echo "$?" >&3; } | node -e 'const fs = require("node:fs");
+const lines = require("node:readline").createInterface({
+    input: process.stdin, crlfDelay: Infinity,
+});
+lines.on("line", line => {
+    let type;
+    try { type = JSON.parse(line)?.type; } catch { /* plain-text diagnostic */ }
+    if (type !== "message_update" && type !== "tool_execution_update") {
+        fs.writeFileSync(1, line + "\n");
+    }
+});' 3>&- > /logs/agent/pi.txt) || status=$?; if [ "$status" != 0 ]; then tail -c 8192 /logs/agent/pi.txt >&2; exit "${status:-1}"; fi; }
+Command outputs captured
+Wrote Pi trajectory to /Users/yordanosyirgu/Documents/new-code/router_harness/.cache/evaluation/heldout-frozen-01/jobs/evaluation-b-40224b61e1/sigma67__ytmusicapi-909_interfac__5e3psmX/agent/trajectory.json
+Collecting main service artifacts

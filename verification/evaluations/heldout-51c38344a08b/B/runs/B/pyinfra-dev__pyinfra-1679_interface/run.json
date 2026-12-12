@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "taskId": "pyinfra-dev__pyinfra-1679_interface",
+  "condition": "B",
+  "purpose": "heldout",
+  "trialName": "pyinfra-dev__pyinfra-1679_interf__pmEmAC6",
+  "verifierOutcome": {
+    "status": "failed",
+    "source": "harbor-verifier",
+    "reward": 0.0,
+    "rewardValid": true,
+    "exceptionType": null
+  },
+  "usage": {
+    "n_input_tokens": 0,
+    "n_cache_tokens": 0,
+    "n_output_tokens": 0
+  },
+  "harborReportedCostUsd": null,
+  "billedUsd": null,
+  "costBasis": "Harbor/Pi catalog estimate; not a verified provider bill",
+  "transportAccounting": {
+    "schemaVersion": 1,
+    "condition": "B",
+    "purpose": "heldout",
+    "evidenceKind": "provider",
+    "selectionId": "127aff2515b22a18752f1f9a6d9a52ee40eb26944c59b33269a564fbd5d7a078",
+    "policyVersion": "1.0.0",
+    "basis": "independent HTTP catalog-estimate gate; do not sum with router ledger; not a bill",
+    "taskId": "pyinfra-dev__pyinfra-1679_interf__pmEmAC6:transport",
+    "limitUsd": 0.5,
+    "usedUsd": 0.060358656000000004,
+    "retainedUsd": 0.060358656000000004,
+    "requests": 1,
+    "maxRequests": 200,
+    "sensitive": false,
+    "sensitiveMinimumEffort": null,
+    "pause": {
+      "id": "99521ea1-0eb6-4a40-b6f8-b7bd935ed328",
+      "reason": "quota_or_rate_limit",
+      "provider": "cloudflare-workers-ai",
+      "model": "glm",
+      "atMs": 1797053449227,
+      "nextCheckAtMs": null
+    },
+    "entries": [
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-reserved",
+        "data": {
+          "decisionId": "3c4036a0-3373-4617-b3a9-49d3ac6ca64f",
+          "usd": 0.060358656000000004
+        }
+      }
+    ]
+  },
+  "transportReceiptMissing": false,
+  "transportLedger": {
+    "taskId": "pyinfra-dev__pyinfra-1679_interf__pmEmAC6:transport",
+    "limitUsd": 0.5,
+    "maxRequests": 200,
+    "usedUsd": 0.060358656000000004,
+    "retainedUsd": 0.060358656000000004,
+    "requests": 1
+  },
+  "transportReceiptReconciled": true,
+  "taskWallClockMs": 41040.76,
+  "agentWallClockMs": 18879.525,
+  "traceCoverage": {
+    "sessionsExported": 0,
+    "decisions": 0,
+    "bestReceiptMissing": false
+  },
+  "sourceFiles": {
+    "result.json": "ee41868117316bf42a140d06777a9b9f3c43b1d2d3a260ae52a336ca28594bf0",
+    "agent/pi/sessions/2026-12-12T05-30-47-894Z_01a268bb-7ed4-7175-b765-676627a68832.jsonl": "39f723ab6c397ddadcecf1204b8a25a0ae78e096648fdd3e5c1719f19e896c13",
+    "agent/router-inputs/runtime-manifest.json": "96943f1cb9ce33f807105ad6d4346c98145e9b5d3a1b4d787e54e5e2c1747856",
+    "agent/router-inputs/transport-policy.json": "fb2f90a7766c6fbec00b1d4d4e6b25659b99476834cebd1b198a2282c8e01fe7",
+    "agent/router-budget/transport-receipt.json": "570505c28eb554d40b4fe6f5a9821e47f489833f30e2b038205233cc0f11aee7",
+    "agent/router-budget/http-events.jsonl": "c8a0a8a2110fe1ebbd6157ce2650efc82b783a99e548e940c8314b8f3d09f485",
+    "agent/router-budget/b1c47be62237a6613d5af909ce44093a089188e78a6aa5b90d39e5bf75591133.json": "84c80d9c2cec231c9b896e2f747a5f00fb4614d33aa81af0764841552cafe9b2",
+    "verifier/test-stdout.txt": "a99de5bcfe95a9b0275473d720c376ae04eccf7573f19c67812867e5fae1ffb6",
+    "verifier/report.json": "ea6c806dfd87a1b6e944eb14bf086c3436550e7524fe10c264c08a94b0b98751",
+    "verifier/reward.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "taskId": "olofk__fusesoc-776_interface",
+  "condition": "B",
+  "purpose": "heldout",
+  "trialName": "olofk__fusesoc-776_interface__5z2mDZN",
+  "verifierOutcome": {
+    "status": "failed",
+    "source": "harbor-verifier",
+    "reward": 0.0,
+    "rewardValid": true,
+    "exceptionType": null
+  },
+  "usage": {
+    "n_input_tokens": 0,
+    "n_cache_tokens": 0,
+    "n_output_tokens": 0
+  },
+  "harborReportedCostUsd": null,
+  "billedUsd": null,
+  "costBasis": "Harbor/Pi catalog estimate; not a verified provider bill",
+  "transportAccounting": {
+    "schemaVersion": 1,
+    "condition": "B",
+    "purpose": "heldout",
+    "evidenceKind": "provider",
+    "selectionId": "127aff2515b22a18752f1f9a6d9a52ee40eb26944c59b33269a564fbd5d7a078",
+    "policyVersion": "1.0.0",
+    "basis": "independent HTTP catalog-estimate gate; do not sum with router ledger; not a bill",
+    "taskId": "olofk__fusesoc-776_interface__5z2mDZN:transport",
+    "limitUsd": 0.5,
+    "usedUsd": 0.060358656000000004,
+    "retainedUsd": 0.060358656000000004,
+    "requests": 1,
+    "maxRequests": 200,
+    "sensitive": false,
+    "sensitiveMinimumEffort": null,
+    "pause": {
+      "id": "fff7e872-1f20-48a2-a536-49a6713e57dd",
+      "reason": "quota_or_rate_limit",
+      "provider": "cloudflare-workers-ai",
+      "model": "glm",
+      "atMs": 1797053570751,
+      "nextCheckAtMs": null
+    },
+    "entries": [
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-reserved",
+        "data": {
+          "decisionId": "857029e4-ebfa-4948-be90-42c4a39a41a5",
+          "usd": 0.060358656000000004
+        }
+      }
+    ]
+  },
+  "transportReceiptMissing": false,
+  "transportLedger": {
+    "taskId": "olofk__fusesoc-776_interface__5z2mDZN:transport",
+    "limitUsd": 0.5,
+    "maxRequests": 200,
+    "usedUsd": 0.060358656000000004,
+    "retainedUsd": 0.060358656000000004,
+    "requests": 1
+  },
+  "transportReceiptReconciled": true,
+  "taskWallClockMs": 47273.263,
+  "agentWallClockMs": 18642.002,
+  "traceCoverage": {
+    "sessionsExported": 0,
+    "decisions": 0,
+    "bestReceiptMissing": false
+  },
+  "sourceFiles": {
+    "result.json": "5ce0b084db273b9584dc6802efd95ce8ced3c000dae127784cfa58e7c3159e65",
+    "agent/pi/sessions/2026-12-12T05-32-49-471Z_01a268bd-59bd-73bb-8ea4-36bd608c8b5e.jsonl": "95d74dc7a2b847d738a797d3398c29a9610093fc409f6f8a267dd551672567d3",
+    "agent/router-inputs/runtime-manifest.json": "96943f1cb9ce33f807105ad6d4346c98145e9b5d3a1b4d787e54e5e2c1747856",
+    "agent/router-inputs/transport-policy.json": "fb2f90a7766c6fbec00b1d4d4e6b25659b99476834cebd1b198a2282c8e01fe7",
+    "agent/router-budget/transport-receipt.json": "0144a74b7cddfc42c60d34a5cb3694badb1b840501f24903874e7fb75b0c8da0",
+    "agent/router-budget/http-events.jsonl": "b083fe8e94fbc7772d5919a74a464c48cefbe6471324e5d71d0075c03f249b90",
+    "agent/router-budget/c18fb98fc65ec00a09734d2a49f553fd3a67736a3dd89f2d9030e5aad8b8aa9c.json": "3468976165344a50ddc889886e659f716c7d6c20fdb51caf58a78822572bafaa",
+    "verifier/test-stdout.txt": "496c35bf9949d0b2c1bd0b6fcb3d90bd4d45c1dc8e73d846e157f58dfccf00e0",
+    "verifier/report.json": "b0d33b3505c4eb3a2bc8935a5ee011ae5bdb1de968c813837731e531d3c5405b",
+    "verifier/reward.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  }
+}
