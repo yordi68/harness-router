@@ -19,6 +19,7 @@ import { registerCloudflareCoding } from "./providers/cloudflare-coding.ts";
 import { latencyObservation } from "./routing/switch-policy.ts";
 import { initialSignalState, restoreSignalState, validateSignalState, worktreeRevision, classifyQuotaError, retryAfterTime, type PendingTest, type SignalState } from "./routing/session-state.ts";
 import { CLEF_MODEL, CLEF_CALL_ALLOWANCE_USD } from "./routing/clef-engine.ts";
+import { evaluationTransportControl, resumeRoutingQuota } from "./routing/evaluation-transport.ts";
 import { SharedBudget, SharedBudgetError } from "./routing/shared-budget.ts";
 import { CacheTracker, estimateCacheCall, reserveCacheCallUsd, reportedCacheUsageUsd, loadCacheProfiles, modelKey, unknownCacheProfile, type CacheRequest } from "./routing/cache.ts";
 
@@ -274,7 +275,7 @@ export default function (pi: ExtensionAPI) {
         const taskLedger = shared(ctx);
         if (!taskLedger) throw new Error("Routed dispatch requires ROUTER_TASK_ID and persistent ROUTER_BUDGET_DIR; session-only budgets cannot enforce the shared task ceiling.");
         if (signalRestoreError) { failureCode = "signal_state_invalid"; throw new Error(signalRestoreError); }
-        if (uncheckpointedQuota || taskLedger.snapshot().pause) { failureCode = "task_paused"; throw new Error("Task paused for quota/rate limit. Resolve access and use /route resume quota-available; no automatic fallback."); }
+        if (uncheckpointedQuota || taskLedger.snapshot().pause || evaluationTransportControl()?.snapshot().pause) { failureCode = "task_paused"; throw new Error("Task paused for quota/rate limit. Resolve access and use /route resume quota-available; no automatic fallback."); }
         if (request.reason !== "direct") checkFreshness(ctx);
         if (childId) {
           childRequestLedger ??= new SharedBudget(process.env.ROUTER_BUDGET_DIR!, `${process.env.ROUTER_TASK_ID}:child:${childId}`, policy.budget.maxEstimatedUsdPerTask, policy.subtasks.maxRequests);
@@ -763,7 +764,9 @@ export default function (pi: ExtensionAPI) {
           uncheckpointedQuota = undefined;
         }
         const pause = ledger.snapshot().pause;
-        if (!pause) { ctx.ui.notify("Task is not paused for quota. No state or allowance was cleared.", "info"); return; }
+        const transport = evaluationTransportControl();
+        const transportPause = transport?.snapshot().pause;
+        if (!pause && !transportPause) { ctx.ui.notify("Task is not paused for quota. No state or allowance was cleared.", "info"); return; }
         checkFreshness(ctx);
         const configured = lastBoundaryDecision?.config ?? routing;
         const model = ctx.modelRegistry.find(configured.provider, configured.model);
@@ -777,16 +780,18 @@ export default function (pi: ExtensionAPI) {
         const current = candidates.find(c=>c.model.provider===model.provider&&c.model.id===model.id)!;
         const effort = { current: lastBoundaryDecision?.effort ?? configured.initialEffort, supported: allowedEfforts(configured, getSupportedThinkingLevels(model)) };
         checkFreshness(ctx);
-      const advice = recommendRoute(signals(), effort, policy.escalation.newFailuresBeforeStepUp, policy.cooldown.successfulTurnsBeforeStepDown);
+        const advice = recommendRoute(signals(), effort, policy.escalation.newFailuresBeforeStepUp, policy.cooldown.successfulTurnsBeforeStepDown);
         const choice = selectPhysicalModel(policy, signals(), current, effort, sensitivePathSeen, advice, candidates,
           ledger.snapshot().usedUsd, undefined, 1, reservePhysical);
         if (!choice.model || choice.budget.nextCallReservedUsd === undefined) throw new Error("Resume denied: no credential-ready, allowlisted model meets the floor and remaining budget.");
         if (selectedEngine === "clef-flash" && (!process.env.CLOUDFLARE_ACCOUNT_ID || !process.env.CLOUDFLARE_API_TOKEN ||
             !policy.allowedDecisionModels.some(m=>m.provider===CLEF_MODEL.provider&&m.id===CLEF_MODEL.id))) throw new Error("Decision-model access cannot be verified; cannot resume the selected engine.");
         const nextAllowance = choice.budget.nextCallReservedUsd + (selectedEngine === "clef-flash" ? CLEF_CALL_ALLOWANCE_USD : 0);
-        ledger.resumeQuota(pause.id, nextAllowance, Date.now(), { kind: "coding", tier: choice.config!.tier, effort: choice.effort! });
+        resumeRoutingQuota(ledger, pause?.id, nextAllowance, { kind: "coding", tier: choice.config!.tier, effort: choice.effort! },
+          transport, transportPause?.id, [{provider:choice.model.provider,id:choice.model.id},
+            ...(selectedEngine === "clef-flash" ? [{provider:CLEF_MODEL.provider,id:CLEF_MODEL.id}] : [])]);
         if (pausedEngine === "quota_or_rate_limit") pausedEngine = undefined;
-        pi.appendEntry("routed-harness-quota-resume", { pauseId: pause.id, source: "explicit-user-availability-assertion; not a provider probe", nextAllowance, atMs: Date.now() });
+        pi.appendEntry("routed-harness-quota-resume", { pauseId: pause?.id ?? null, transportPauseId: transportPause?.id ?? null, source: "explicit-user-availability-assertion; not a provider probe", nextAllowance, atMs: Date.now() });
         saveSignals(ctx, "quota_resumed_without_resetting_policy_evidence");
         ctx.ui.notify("Quota pause cleared after your availability assertion and floor/credential/budget checks. Earlier allowances, failures and sensitive floors remain. No request was sent.", "info");
         return;
@@ -855,7 +860,7 @@ export default function (pi: ExtensionAPI) {
       const tier = physical && physical.provider === configured.provider && physical.id === configured.model ? configured.tier : undefined;
       const decision = evaluatePolicy(policy, advice, sensitivePathSeen, tier, effort, signals());
       const usedBudget = taskBudgetUsed(budgetEntries(ctx));
-      const taskPause = shared(ctx)?.snapshot().pause;
+      const taskPause = shared(ctx)?.snapshot().pause ?? evaluationTransportControl()?.snapshot().pause;
       ctx.ui.notify(
         `Routing ${active ? "on (model/effort)" : "off (preview only)"}. Engine: ${selectedEngine}${pausedEngine ? ` (paused: ${pausedEngine})` : ""}. Latest engine result: ${lastEngineResult?.advice.reason ?? "none"}. Early escalation available: ${earlyEscalationAvailable ? "yes" : `no; ${policy.escalation.newFailuresBeforeStepUp} new failures required`}. Rules preview only below; status does not call Cloudflare. Completed tool calls: ${completedToolCalls}. Tool failure streak: ${toolFailureStreak} (successful reads are neutral). New tool failures in effort window: ${toolFailuresInWindow}. Test-command failure streak: ${testFailureStreak}. New test failures in effort window: ${testFailuresInWindow}. Latest recognized test result: ${latestTestPassed === undefined ? "unknown or stale" : latestTestPassed ? "passed" : "failed"}. Consecutive successful turns: ${successfulTurns}. Advice: ${advice.action}. Next step: ${advice.nextStep}. ${advice.reason} Policy ${policy.version}: ${decision.rule}; minimum tier: ${decision.minimumTier}; minimum effort: ${decision.minimumEffort ?? "none"}; sensitive path: ${sensitiveDirectorySeen ?? "none observed"}. Estimated task usage/reservations: ${usedBudget ?? "unknown"}/${policy.budget.maxEstimatedUsdPerTask} USD (catalog estimate, not a bill). Policy result: ${decision.advice.action}/${decision.advice.nextStep}. ${decision.advice.reason} Signal state: ${signalRestoreError ?? "restored/recorded"}. Task quota state: ${taskPause || uncheckpointedQuota ? "paused; /route resume quota-available after access is restored" : "not paused"}. Cache evidence: ${cacheStatus}. Latest call latency: ${lastLatency} (record-only target). Physical-model pool: ${routing.candidates.length}; latest physical choice: ${configured.provider}/${configured.model}.`,
         "info",

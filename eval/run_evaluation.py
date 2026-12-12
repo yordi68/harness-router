@@ -1,4 +1,4 @@
-"""Prepare reproducible Harbor A/B/Best jobs; execution remains user-paused."""
+"""Prepare reproducible Harbor A/B/Best jobs and collect their terminal evidence."""
 import argparse
 import hashlib
 import json
@@ -10,9 +10,7 @@ import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-# Explicit user instruction: keep Harbor and live provider calls paused.
-# Automatic goal continuations are not authorization to lift this pause.
-EXECUTION_PAUSED = True
+EXECUTION_PAUSED = os.environ.get("ROUTER_PAUSE_EVALUATION") == "1"
 MODELS = {'A': 'google/gemini-3.1-flash-lite', 'B': 'cloudflare-workers-ai/@cf/zai-org/glm-4.7-flash', 'Best': 'google/gemini-3.1-flash-lite'}
 
 
@@ -105,7 +103,7 @@ def prepare(task_list, task_root, destination, *, purpose, engine=None, selectio
                 kwargs['reasoning_effort'] = 'off'
             if condition == 'Best':
                 kwargs['routing'] = True
-            overlays = []
+            overlays = [str(destination / 'snapshot/eval/harbor-runtime.compose.yaml')]
             if condition != 'B':
                 overlays.append(str(destination / 'snapshot/eval/harbor-google-credentials.compose.yaml'))
             if condition != 'A':

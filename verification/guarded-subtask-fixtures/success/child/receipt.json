@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "taskId": "01a268a3-3c44-75b5-924d-d98ff7fe033f",
+  "generatedAtMs": 1797051858353,
+  "evidenceKind": "scripted-offline",
+  "scope": "all branches of one Pi session; routed requests only",
+  "outcome": {
+    "status": "unknown",
+    "source": "not_reported",
+    "atMs": null
+  },
+  "decisions": {
+    "total": 2,
+    "dispatched": 2,
+    "dispatchCountBasis": "unblocked routing choices; not verified HTTP requests",
+    "blocked": 0,
+    "committedModelSwitches": 1,
+    "successfulModelSwitches": 1
+  },
+  "modelMix": [
+    {
+      "provider": "google",
+      "id": "gemini-3.1-flash-lite",
+      "requests": 2,
+      "successfulResponses": 2,
+      "errorResponses": 0,
+      "abortedResponses": 0,
+      "missingOrAmbiguousResponses": 0,
+      "efforts": {
+        "medium": 2
+      },
+      "input": 800,
+      "output": 80,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "settledEstimatedUsd": 0.00032,
+      "retainedAllowanceUsd": 0
+    }
+  ],
+  "decisionModelMix": [],
+  "accounting": {
+    "basis": "published/catalog estimates; not a verified bill",
+    "ledgerValid": true,
+    "routedLedgerReconciled": true,
+    "settledEstimatedUsd": 0.00032,
+    "knownSettledSubtotalUsd": 0.00032,
+    "codingSettledEstimatedUsd": 0.00032,
+    "hostedDecisionSettledEstimatedUsd": 0,
+    "retainedAllowanceUsd": 0,
+    "knownRetainedSubtotalUsd": 0,
+    "retainedCalls": 0,
+    "ledgerTotalUsd": 0.00032
+  },
+  "usage": {
+    "input": 800,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "output": 80,
+    "missingOrUntrustedCalls": 0,
+    "totalsValid": true,
+    "cacheHitRate": 0,
+    "basis": "successful Pi-normalized usage; zero fields may mean provider omission"
+  },
+  "latencyTarget": {
+    "targetMs": 30000,
+    "observedCalls": 2,
+    "metCalls": 2,
+    "missedCalls": 0,
+    "unknownCalls": 0,
+    "basis": "routing start to correlated message_end; record-only target, not a deadline or SLA"
+  },
+  "timing": {
+    "medianCallLatencyMs": 91.5,
+    "measuredCalls": 2,
+    "missingCalls": 0,
+    "latencyBasis": "routing choice to correlated message_end; includes provider preparation and compaction",
+    "sessionWallClockMs": 251,
+    "wallClockBasis": "first recorded routing attempt to reported outcome or snapshot; includes idle/wait time"
+  },
+  "pinnedBaseline": {
+    "model": {
+      "provider": "google",
+      "id": "gemini-3.1-flash-lite"
+    },
+    "estimatedUsd": 0.00032,
+    "knownSubtotalEstimatedUsd": 0.00032,
+    "missingCalls": 0,
+    "basis": "same successful observed token counts at the pinned model's recorded catalog rates; all input at base input price; estimate only",
+    "limitations": "not a pinned-model run; ignores changed behavior, reasoning length, cache reuse and task success"
+  },
+  "coverage": {
+    "assistantMessagesInSession": 2,
+    "correlatedResponseRecords": 2,
+    "possiblyUntrackedAssistantMessages": 0,
+    "configurationRecords": 1,
+    "hostedCallsMissingParent": 0,
+    "orphanEngineRecords": 0,
+    "note": "physical selection (/route off) bypasses routed accounting; direct calls may retain uncorrelated allowances"
+  },
+  "sharedBudget": {
+    "taskId": "subtask-success",
+    "limitUsd": 0.5,
+    "usedUsd": 0.00036820000000000006,
+    "retainedUsd": 0,
+    "sensitiveFloor": true,
+    "pause": null,
+    "basis": "all participating sessions; published/catalog estimates, not a bill"
+  }
+}

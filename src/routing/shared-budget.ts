@@ -137,14 +137,17 @@ export class SharedBudget {
       return { ...pause };
     });
   }
-  resumeQuota(pauseId: string, nextCallAllowance: number, nowMs = Date.now(), floor?: BudgetFloorCheck) {
+  resumeQuota(pauseId: string | undefined, nextCallAllowance: number, nowMs = Date.now(), floor?: BudgetFloorCheck, beforeClear?: () => void) {
     if (!validUsd(nextCallAllowance)) fail("invalid_reservation");
     return this.transaction(s => {
       const pause = s.safety!.pause;
-      if (!pause || pause.id !== pauseId) return fail("pause_changed");
-      if (pause.nextCheckAtMs !== null && nowMs < pause.nextCheckAtMs) fail("retry_after_not_elapsed");
+      if (pause?.id !== pauseId || (!pause && !beforeClear)) return fail("pause_changed");
+      if (pause && pause.nextCheckAtMs !== null && nowMs < pause.nextCheckAtMs) fail("retry_after_not_elapsed");
       if (total(s) + nextCallAllowance > s.limitUsd) fail("task_budget_limit");
       this.checkFloor(s, floor);
+      // A transport refusal must leave the router pause intact. Run only
+      // after all router checks, while competing router writers are excluded.
+      beforeClear?.();
       delete s.safety!.pause;
     });
   }

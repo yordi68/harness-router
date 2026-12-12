@@ -1,0 +1,38 @@
+{
+  "childId": "e5e31352-a6ea-4325-a4ee-e3ef64790de8",
+  "status": "failed_or_paused",
+  "stopReason": "aborted",
+  "answer": "",
+  "specPath": "/tmp/budget/subtasks/e5e31352-a6ea-4325-a4ee-e3ef64790de8/spec.json",
+  "artifactDirectory": "/tmp/budget/subtasks/e5e31352-a6ea-4325-a4ee-e3ef64790de8/artifacts/route-t7pyta",
+  "accounting": {
+    "basis": "published/catalog estimates; not a verified bill",
+    "ledgerValid": true,
+    "routedLedgerReconciled": false,
+    "settledEstimatedUsd": 0,
+    "knownSettledSubtotalUsd": 0,
+    "codingSettledEstimatedUsd": 0,
+    "hostedDecisionSettledEstimatedUsd": 0,
+    "retainedAllowanceUsd": 0.360448,
+    "knownRetainedSubtotalUsd": 0.360448,
+    "retainedCalls": 1,
+    "ledgerTotalUsd": 0.360448
+  },
+  "sharedBudget": {
+    "taskId": "subtask-quota",
+    "limitUsd": 0.5,
+    "usedUsd": 0.3604962,
+    "retainedUsd": 0.360448,
+    "sensitiveFloor": true,
+    "pause": {
+      "id": "8b117178-df15-422e-938d-69ee9c400ff4",
+      "reason": "quota_or_rate_limit",
+      "provider": "google",
+      "model": "gemini-3.1-flash-lite",
+      "atMs": 1797051873308,
+      "nextCheckAtMs": null
+    },
+    "basis": "all participating sessions; published/catalog estimates, not a bill"
+  },
+  "acceptance": "Child output is not independent verification of the acceptance criteria."
+}

@@ -1,6 +1,7 @@
 import { appendFileSync, writeFileSync, renameSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { randomUUID } from 'node:crypto';
+import { retryAfterTime } from '../src/routing/session-state.ts';
 import { SharedBudget, SharedBudgetError } from '../src/routing/shared-budget.ts';
 
 const integer = value => Number.isSafeInteger(value) && value >= 0;
@@ -37,8 +38,8 @@ export function createTransportGuard({directory, taskId, condition, policy, purp
       });
     } finally { rmSync(pending, {force: true}); }
   };
-  const denied = reason => {
-    audit({kind: 'http_denied', reason});
+  const denied = (reason, kind = 'http_denied') => {
+    audit({kind, reason});
     const error = new Error(`Evaluation HTTP boundary denied request (${reason}).`);
     error.code = reason;
     throw error;
@@ -97,8 +98,9 @@ export function createTransportGuard({directory, taskId, condition, policy, purp
     }
     audit({kind: 'http_status', requestId: id, status: response.status});
     if (response.status === 429) {
-      ledger.pauseForQuota(key === 'google' ? 'google' : 'cloudflare-workers-ai', key, null);
-      audit({kind: 'http_quota_paused', requestId: id});
+      const pause=ledger.pauseForQuota(key === 'google' ? 'google' : 'cloudflare-workers-ai', key,
+        retryAfterTime(Object.fromEntries(response.headers),Date.now()));
+      audit({kind: 'http_quota_paused', requestId: id, pause});
     }
     if (!response.body) { endTiming('empty_response', response.status); return response; } // Capacity retained.
     let usage, terminal = false, invalid = false, protocolComplete = false, cancelled = false, accountingFinished = false;
@@ -197,5 +199,26 @@ export function createTransportGuard({directory, taskId, condition, policy, purp
     });
     return new Response(stream, {status: response.status, statusText: response.statusText, headers: response.headers});
   }
-  return {fetch: guardedFetch, snapshot: () => ledger.snapshot()};
+  function resumeQuota({pauseId, availabilityAsserted, nextCalls} = {}) {
+    const reject = reason => denied(reason, 'http_quota_resume_denied');
+    if (availabilityAsserted !== true) return reject('availability_assertion_required');
+    if (!Array.isArray(nextCalls) || nextCalls.length < 1 || nextCalls.length > 2) return reject('invalid_resume_calls');
+    const keys=nextCalls.map(call => {
+      if (call?.provider==='google' && call.id==='gemini-3.1-flash-lite' && condition!=='B') return 'google';
+      if (call?.provider==='cloudflare-workers-ai' && call.id==='@cf/zai-org/glm-4.7-flash' && condition!=='A') return 'glm';
+      if (call?.provider==='cloudflare-workers-ai' && call.id==='@cf/cloudflare/clef-flash' && condition==='Best') return 'clef';
+      return null;
+    });
+    if (keys.some(key=>!key) || new Set(keys).size!==keys.length || keys.filter(key=>key!=='clef').length!==1) return reject('invalid_resume_calls');
+    const before=ledger.snapshot();
+    if (!before.pause || before.pause.id!==pauseId) return reject('pause_changed');
+    if (before.requests + nextCalls.length > policy.maxHttpRequests) return reject('http_request_limit');
+    const allowance=keys.reduce((sum,key)=>sum+(policy.models[key].contextWindow*policy.models[key].inputUsdPerMillion+
+      policy.models[key].maxOutputTokens*policy.models[key].outputUsdPerMillion)/1e6,0);
+    try { ledger.resumeQuota(pauseId,allowance); }
+    catch(error) { return reject(error instanceof SharedBudgetError ? error.code : 'ledger_error'); }
+    audit({kind:'http_quota_resumed',pauseId,nextCallModels:keys,nextAllowanceUsd:allowance,
+      source:'explicit-user-availability-assertion; not a provider probe'});
+  }
+  return {fetch: guardedFetch, snapshot: () => ledger.snapshot(), resumeQuota};
 }

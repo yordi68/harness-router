@@ -1,0 +1,11 @@
+services:
+  main:
+    volumes:
+      - type: volume
+        source: router-pi-runtime
+        target: /opt/router-pi
+        read_only: true
+volumes:
+  router-pi-runtime:
+    external: true
+    name: router-pi-1-8-0-amd64

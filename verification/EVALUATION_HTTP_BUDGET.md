@@ -42,8 +42,8 @@ usage with unknown access-plan prices retain allowances. Requests beyond model
 capacity and non-text inputs without established prices are denied. HTTP 429
 sets a persistent quota pause before a retry can reach the transport. The gate
 does not claim billed-cost enforcement, verified free-tier availability or cache
-prices. Its quota pause is currently not joined to `/route resume`; controlled
-evaluation resume remains incomplete and cannot silently clear the ledger.
+prices. Guarded Best now exposes its quota pause to the router. The two-ledger
+recovery path has passed Node tests. The real Pi restart check also passed.
 
 `http-events.jsonl` contains sanitized request IDs, model labels, timestamps,
 usage, estimates and denial codes, never headers, URLs, prompts or credentials.
@@ -81,7 +81,7 @@ server observations, sanitized audit and summary are saved as
 `evaluation-transport-*.json{,l}`. Unit tests also cover concurrent admissions,
 quota persistence, unpriced cache usage, request immutability and cancellation.
 Best and B also pass guarded-launcher bootstrap checks without inference.
-Live acceptance, guarded child/compaction integration and full Harbor task
+At the initial check, live acceptance, guarded child/compaction integration and full Harbor task
 execution remain unverified. The direct plugin's older shared-budget scenarios
 remain separate evidence under `shared-budget-offline-check.json`.
 
@@ -137,3 +137,39 @@ unknown, with an explicit cacheReported flag. Missing cache counters stay
 unknown in final metrics. Saved Pi sessions provide coding-call durations and
 exclude denied attempts through actual-admission correlation. See
 EVALUATION_METRICS.md; no live measurements or winner were added.
+
+## Controlled recovery in guarded Best
+
+A 429 records the provider's Retry-After hint in the HTTP ledger. Either
+ledger's pause blocks routed dispatch and appears in `/route` status.
+After checking availability, an engineer can use `/route resume quota-available`
+in a guarded Best session. This performs no provider probe. The normal router
+checks credentials, allowed models, shared floor and remaining allowance.
+The transport also checks its pause ID, retry deadline, remaining HTTP slots
+and capacity estimate for the coding model plus Clef when selected.
+
+The router holds its ledger lock while asking the HTTP gate to resume. A
+transport refusal keeps both pauses. The files are written separately, so a
+crash between writes can leave the router paused. Reopen the same guarded
+session and check status before continuing. Prior reservations, settled
+estimates, request counts and sensitive floors remain in force. Pinned A and
+B have no router command. Harbor jobs have no automatic restart or resume.
+
+All 21 tests in `test/evaluation-transport.test.mjs` pass, including a fresh
+Node process reading and resuming the same two on-disk ledgers. The separate
+`python3 verification/evaluation-quota-check.py` regression exercises Pi RPC
+and the command through the guarded launcher. That regression and updated
+strict Pi typecheck passed. The saved evaluation-quota-check.json shows one
+429, no admission on restart or resume, then one settled request. The earlier Pi lifecycle results
+cover the router without the evaluation HTTP gate.
+
+## December 12 follow-up
+
+Both live read-tool checks succeeded. See guarded-live-switch/ and
+guarded-live-clef/ for provider usage, gate admissions and receipts.
+The separate offline parent/child checks passed all four scenarios with
+the same HTTP ledger across processes. Guarded compaction recorded four
+admissions, retained one allowance for unpriced cache usage and rebuilt a
+cold context containing the summary. Reproduce these checks with
+`python3 verification/subtask-offline-check.py --guarded` and
+`python3 verification/compaction-offline-check.py --guarded`.

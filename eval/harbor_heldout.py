@@ -99,6 +99,15 @@ class HeldoutPi(Pi):
             flags += f" --extension {REMOTE}/eval/harbor-cloudflare.ts"
         return flags
 
+    async def install(self, environment):
+        # Every condition uses the same immutable, locally staged Node/Pi pair.
+        await self.exec_as_agent(environment, command=(
+            'test "$(node --version)" = v22.23.5 && test "$(pi --version)" = 1.8.0'
+        ))
+
+    def get_version_command(self):
+        return 'export PATH="/opt/router-pi/bin:$PATH"; pi --version'
+
     async def exec_as_agent(self, environment, command, env=None, **kwargs):
         isolated = {"PI_CODING_AGENT_DIR": CONFIG_DIR}
         if self.options.routing or self._provider == "cloudflare-workers-ai":
@@ -111,9 +120,10 @@ class HeldoutPi(Pi):
         isolated["ROUTER_EVAL_CONDITION"] = "Best" if self.options.routing else "B" if self._provider == "cloudflare-workers-ai" else "A"
         if self.options.routing:
             isolated["ROUTER_HARBOR_INITIAL_EFFORT"] = self._initial_effort()
+        command = command.replace(". ~/.nvm/nvm.sh;", "", 1)
         command = command.replace("pi --print --mode json ", f"node {REMOTE}/eval/guarded-pi.mjs --print --mode json ", 1)
         return await super().exec_as_agent(
-            environment, command, env={**(env or {}), **isolated}, **kwargs,
+            environment, 'export PATH="/opt/router-pi/bin:$PATH"; ' + command, env={**(env or {}), **isolated}, **kwargs,
         )
 
     def _initial_effort(self) -> str:
@@ -170,7 +180,7 @@ class HeldoutPi(Pi):
         for name in ("guarded-pi.mjs", "transport-guard.mjs", "transport-policy.json"):
             await environment.upload_file(ROOT / "eval" / name, f"{REMOTE}/eval/{name}")
         if not self.options.routing:
-            for name in ("shared-budget.ts", "budget.ts"):
+            for name in ("shared-budget.ts", "budget.ts", "session-state.ts", "evaluation-transport.ts"):
                 await environment.upload_file(ROOT / "src/routing" / name, f"{REMOTE}/src/routing/{name}")
         snapshot_dir = self.logs_dir / "router-inputs"
         snapshot_dir.mkdir(parents=True, exist_ok=True)

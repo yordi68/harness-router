@@ -1,0 +1,223 @@
+{
+  "piVersion": "1.8.0",
+  "network": "none",
+  "evidence": "scripted-offline",
+  "liveProviderRequests": 0,
+  "transportBefore": {
+    "schemaVersion": 1,
+    "condition": "Best",
+    "purpose": "development",
+    "evidenceKind": "scripted-offline",
+    "selectionId": null,
+    "policyVersion": "1.0.0",
+    "basis": "independent HTTP catalog-estimate gate; do not sum with router ledger; not a bill",
+    "taskId": "lifecycle-guarded-quota:transport",
+    "limitUsd": 0.5,
+    "usedUsd": 0.060358656000000004,
+    "retainedUsd": 0.060358656000000004,
+    "requests": 1,
+    "maxRequests": 200,
+    "sensitive": false,
+    "sensitiveMinimumEffort": null,
+    "pause": {
+      "id": "018dc48b-bcd8-4791-b3f1-d130e605d286",
+      "reason": "quota_or_rate_limit",
+      "provider": "cloudflare-workers-ai",
+      "model": "glm",
+      "atMs": 1797051497232,
+      "nextCheckAtMs": 1797051497232
+    },
+    "entries": [
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-reserved",
+        "data": {
+          "decisionId": "628096ba-d9e7-429f-a092-d048434e0104",
+          "usd": 0.060358656000000004
+        }
+      }
+    ]
+  },
+  "transportAfter": {
+    "schemaVersion": 1,
+    "condition": "Best",
+    "purpose": "development",
+    "evidenceKind": "scripted-offline",
+    "selectionId": null,
+    "policyVersion": "1.0.0",
+    "basis": "independent HTTP catalog-estimate gate; do not sum with router ledger; not a bill",
+    "taskId": "lifecycle-guarded-quota:transport",
+    "limitUsd": 0.5,
+    "usedUsd": 0.060394856000000004,
+    "retainedUsd": 0.060358656000000004,
+    "requests": 2,
+    "maxRequests": 200,
+    "sensitive": false,
+    "sensitiveMinimumEffort": null,
+    "pause": null,
+    "entries": [
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-reserved",
+        "data": {
+          "decisionId": "628096ba-d9e7-429f-a092-d048434e0104",
+          "usd": 0.060358656000000004
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-reserved",
+        "data": {
+          "decisionId": "20b7f3b0-c0ef-4c46-880b-824bee415848",
+          "usd": 0.060358656000000004
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-settled",
+        "data": {
+          "decisionId": "20b7f3b0-c0ef-4c46-880b-824bee415848",
+          "usd": 3.6200000000000006e-05
+        }
+      }
+    ]
+  },
+  "routerAfter": {
+    "taskId": "lifecycle-guarded-quota",
+    "limitUsd": 0.5,
+    "usedUsd": 0.060394856000000004,
+    "retainedUsd": 0.060358656000000004,
+    "sensitiveFloor": false,
+    "pause": null,
+    "basis": "all participating sessions; published/catalog estimates, not a bill"
+  },
+  "audit": [
+    {
+      "atMs": 1797051495176,
+      "kind": "guard_ready",
+      "condition": "Best",
+      "purpose": "development",
+      "evidenceKind": "scripted-offline",
+      "selectionId": null,
+      "policyVersion": "1.0.0",
+      "maxRequests": 200,
+      "limitUsd": 0.5
+    },
+    {
+      "atMs": 1797051497219,
+      "kind": "http_admitted",
+      "requestId": "628096ba-d9e7-429f-a092-d048434e0104",
+      "model": "glm",
+      "reservedUsd": 0.060358656000000004
+    },
+    {
+      "atMs": 1797051497228,
+      "kind": "http_status",
+      "requestId": "628096ba-d9e7-429f-a092-d048434e0104",
+      "status": 429
+    },
+    {
+      "atMs": 1797051497234,
+      "kind": "http_quota_paused",
+      "requestId": "628096ba-d9e7-429f-a092-d048434e0104",
+      "pause": {
+        "id": "018dc48b-bcd8-4791-b3f1-d130e605d286",
+        "reason": "quota_or_rate_limit",
+        "provider": "cloudflare-workers-ai",
+        "model": "glm",
+        "atMs": 1797051497232,
+        "nextCheckAtMs": 1797051497232
+      }
+    },
+    {
+      "atMs": 1797051497237,
+      "kind": "http_end",
+      "requestId": "628096ba-d9e7-429f-a092-d048434e0104",
+      "model": "glm",
+      "reason": "error_response",
+      "status": 429,
+      "elapsedMs": 18
+    },
+    {
+      "atMs": 1797051497240,
+      "kind": "http_unsettled",
+      "requestId": "628096ba-d9e7-429f-a092-d048434e0104",
+      "reason": "http_error"
+    },
+    {
+      "atMs": 1797051497799,
+      "kind": "guard_ready",
+      "condition": "Best",
+      "purpose": "development",
+      "evidenceKind": "scripted-offline",
+      "selectionId": null,
+      "policyVersion": "1.0.0",
+      "maxRequests": 200,
+      "limitUsd": 0.5
+    },
+    {
+      "atMs": 1797051499046,
+      "kind": "http_quota_resumed",
+      "pauseId": "018dc48b-bcd8-4791-b3f1-d130e605d286",
+      "nextCallModels": [
+        "glm"
+      ],
+      "nextAllowanceUsd": 0.060358656000000004,
+      "source": "explicit-user-availability-assertion; not a provider probe"
+    },
+    {
+      "atMs": 1797051499159,
+      "kind": "http_admitted",
+      "requestId": "20b7f3b0-c0ef-4c46-880b-824bee415848",
+      "model": "glm",
+      "reservedUsd": 0.060358656000000004
+    },
+    {
+      "atMs": 1797051499165,
+      "kind": "http_status",
+      "requestId": "20b7f3b0-c0ef-4c46-880b-824bee415848",
+      "status": 200
+    },
+    {
+      "atMs": 1797051499170,
+      "kind": "http_end",
+      "requestId": "20b7f3b0-c0ef-4c46-880b-824bee415848",
+      "model": "glm",
+      "reason": "completed",
+      "status": 200,
+      "elapsedMs": 11
+    },
+    {
+      "atMs": 1797051499173,
+      "kind": "http_usage",
+      "requestId": "20b7f3b0-c0ef-4c46-880b-824bee415848",
+      "model": "glm",
+      "usage": {
+        "input": 400,
+        "output": 30,
+        "cache": 0,
+        "cacheReported": false
+      }
+    },
+    {
+      "atMs": 1797051499177,
+      "kind": "http_settled",
+      "requestId": "20b7f3b0-c0ef-4c46-880b-824bee415848",
+      "usage": {
+        "input": 400,
+        "output": 30,
+        "cache": 0,
+        "cacheReported": false
+      },
+      "estimatedUsd": 3.6200000000000006e-05
+    }
+  ],
+  "resume": {
+    "pauseId": "85713111-36b4-440c-8120-820e7c7cf4ad",
+    "transportPauseId": "018dc48b-bcd8-4791-b3f1-d130e605d286",
+    "source": "explicit-user-availability-assertion; not a provider probe",
+    "nextAllowance": 0.060358656000000004,
+    "atMs": 1797051499050
+  },
+  "passed": true
+}

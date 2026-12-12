@@ -1,8 +1,8 @@
 # Submission completion audit
 
 Source: docs/guide.md, final-submission section. This is a working audit, not
-a claim of completion. SWE rebench and Harbor runs are excluded by the user's
-current instruction. Live provider calls also remain paused.
+a claim of completion. Live providers, builds, Harbor and SWE-rebench were authorized on December 12.
+The first development trial failed during NVM installation before inference.
 
 | Requirement | Current evidence | Remaining work |
 |---|---|---|
@@ -13,10 +13,10 @@ current instruction. Live provider calls also remain paused.
 | Session signals and recovery | src/routing/session-state.ts; verification/lifecycle-offline-check.json | Failure counters, test freshness, shared floor and quota checkpoint now survive reload, restart and tree navigation. |
 | Engineer commands, receipts and joined traces | verification/REPORTING.md | Automatic exports and an offline independent-verifier collector are implemented. Live Best export/collection remains unverified. |
 | Pinned Pi and adapter | Pi 1.8.0, Harbor 0.28.0; historical saved Harbor traces | Portability and fresh container setup still need verification without running Harbor. |
-| README install/run commands | README.md | Commands and local image path are documented; clean image build is still paused. |
+| README install/run commands | README.md | Commands and local image path are documented; clean native build and Pi version check passed. |
 | DESIGN.md (two pages) | DESIGN.md | Refreshed for policy 0.12.0, lifecycle and retry boundaries. |
-| HELDOUT.md unchanged | Five IDs and links supplied by the user; saved verbatim | No runs requested. |
-| runs/, traces/, RESULTS.md | Evaluation paused; metrics/selection code tested offline | Collection and portable publication pass offline regressions. Actual development comparison, held-out runs, paid-price evidence and final publication remain. |
+| HELDOUT.md unchanged | Five IDs and links supplied by the user; saved verbatim | Held-out comparison awaits development selection. |
+| runs/, traces/, RESULTS.md | Development in progress, metrics/selection code tested offline | Collection and portable publication pass offline regressions. Actual development comparison, held-out runs, paid-price evidence and final publication remain. |
 | FAILURES.md / original PREDICTIONS.md | Original forecasts and 17 interim artifacts restored unchanged from pre-deadline local commit 0224464; byte/Git proof saved | Strict event reconciliation is recorded. Evaluation window is open; occurrence labels and final Brier score remain pending. |
 | CLAIMS.md / KNOWN_GAPS.md | CLAIMS.md confidence table; KNOWN_GAPS.md refreshed | Keep both aligned with final evidence. |
 | MEMO.md (one page) | MEMO.md written | Development recommendation; no savings claim. |
@@ -28,15 +28,26 @@ handoff. Original interim artifacts are now recovered for final reconciliation; 
 probabilities were written. Official upload/commit identity is not independently
 confirmed beyond the local Git record.
 
-Latest checks: 194 unit tests, one explicit HTTP-guard check and 75 Python tests
+Earlier verified snapshot: 194 unit tests, one explicit HTTP-guard check and 75 Python tests
 (16 adapter, 13 collector, nine plan, nine metrics, nine selection, one provenance,
 13 publication and five prediction) and strict Pi 1.8.0
 type checking pass. Real-Pi offline evidence covers lifecycle/quota, abort
 boundaries, the bounded retry boundary, shared budget/HTTP cap, sub-tasks,
 compaction and scripted model switching. Both signature controls also pass
 through the guarded evaluation launcher with raw Pi sessions and HTTP receipts. See `verification/offline-review.json` and `verification/heldout-loader-check.json`
-for the latest focused snapshots; submission-checks.json is an earlier audit. The goal remains active: portable packaging and a clean
-image build are incomplete. Live calls, SWE rebench, Harbor and image builds
-stay paused until explicitly resumed.
+for the latest focused snapshots; submission-checks.json is an earlier audit. The clean native image reports Pi 1.8.0. Harbor runtime staging is in progress.
 
 Local commits are prepared for the user to push. No remote or push is required by this workflow.
+
+
+The December 12 quota changes passed the full Node suite with eight new
+regressions and 75 Python tests. A ninth regression then verified recovery
+from a fresh Node process in the 21-test transport suite. The guarded
+Pi restart test and strict Pi typecheck both passed. Earlier snapshots
+describe their original runtime. See verification/EVALUATION_HTTP_BUDGET.md.
+
+
+Both live development checks returned the expected note after GLM requested a
+read and Google continued at medium effort. Rules used two HTTP requests and
+Clef used four including its two decisions. See verification/guarded-live-switch/
+and verification/guarded-live-clef/. These small checks do not choose a winner.

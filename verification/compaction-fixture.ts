@@ -6,7 +6,7 @@ export default function(pi: ExtensionAPI) {
  let record=(_data:object)=>{};
  pi.on('session_start',(_event,ctx)=>{
   record=data=>ctx.ui.notify(`COMPACT_CHECK ${JSON.stringify(data)}`,'info');
-  globalThis.fetch=async(input,init)=>{
+  const transport: typeof fetch = async(input,init)=>{
    const req=new Request(input,init);const body=JSON.parse(await req.text());calls++;
    assert.equal(new URL(req.url).hostname,'api.cloudflare.com');
    const direct=compacting;
@@ -16,6 +16,9 @@ export default function(pi: ExtensionAPI) {
     {choices:[{index:0,delta:{},finish_reason:'stop'}],usage:{prompt_tokens:400,completion_tokens:30,total_tokens:430,prompt_tokens_details:{cached_tokens:!direct&&calls===2?200:0}}}];
    return new Response(chunks.map(c=>`data: ${JSON.stringify(c)}\n\n`).join('')+'data: [DONE]\n\n',{headers:{'content-type':'text/event-stream'}});
   };
+  if(process.env.ROUTER_EVAL_CONDITION==='Best'){
+    (globalThis as typeof globalThis & {quotaFixture?: typeof fetch}).quotaFixture=transport;
+  } else globalThis.fetch=transport;
  });
  pi.on('before_provider_request',(_event,ctx)=>{
   const latest=ctx.sessionManager.getEntries().filter(e=>e.type==='custom'&&e.customType==='routed-harness-decision').at(-1);

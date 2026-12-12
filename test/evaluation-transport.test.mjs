@@ -150,3 +150,138 @@ test('reported cached usage is exported even when unknown cache prices retain th
   assert.equal(rows.filter(row=>row.kind==='http_settled').length,0);
   assert.ok(guard.snapshot().retainedUsd>0);
 });
+
+const glmNext = [{provider:'cloudflare-workers-ai',id:'@cf/zai-org/glm-4.7-flash'}];
+const googleNext = [{provider:'google',id:'gemini-3.1-flash-lite'}];
+const clefNext = {provider:'cloudflare-workers-ai',id:'@cf/cloudflare/clef-flash'};
+
+test('explicit quota resume preserves all allowances and counts and sends no probe', async t => {
+  let calls=0;
+  const {guard,options}=fixture(t,'B',async()=>++calls===1?new Response('quota',{status:429}):glmSuccess());
+  await (await guard.fetch(glmUrl,post(glmBody))).text();
+  const before=guard.snapshot();
+  const restarted=createTransportGuard(options);
+  restarted.resumeQuota({pauseId:before.pause.id,availabilityAsserted:true,nextCalls:glmNext});
+  const resumed=restarted.snapshot();
+  assert.equal(resumed.pause,null);assert.equal(calls,1);
+  assert.equal(resumed.usedUsd,before.usedUsd);assert.equal(resumed.retainedUsd,before.retainedUsd);
+  assert.equal(resumed.requests,before.requests);assert.deepEqual(resumed.entries,before.entries);
+  await (await restarted.fetch(glmUrl,post(glmBody))).text();
+  assert.equal(calls,2);assert.equal(restarted.snapshot().requests,2);
+  assert.equal(restarted.snapshot().retainedUsd,before.retainedUsd);
+  const rows=readFileSync(options.auditPath,'utf8').trim().split('\n').map(JSON.parse);
+  assert.equal(rows.filter(row=>row.kind==='http_quota_resumed').length,1);
+});
+
+test('quota recovery requires exact pause, assertion and condition-allowed coding call', async t => {
+  const {guard}=fixture(t,'B',async()=>new Response('quota',{status:429}));
+  await (await guard.fetch(glmUrl,post(glmBody))).text();
+  const before=guard.snapshot();const valid={pauseId:before.pause.id,availabilityAsserted:true,nextCalls:glmNext};
+  for(const [change,code] of [
+    [{availabilityAsserted:false},'availability_assertion_required'],
+    [{pauseId:'stale-pause'},'pause_changed'],
+    [{nextCalls:googleNext},'invalid_resume_calls'],
+    [{nextCalls:[]},'invalid_resume_calls'],
+    [{nextCalls:[clefNext]},'invalid_resume_calls'],
+    [{nextCalls:[...glmNext,...glmNext]},'invalid_resume_calls'],
+  ]) assert.throws(()=>guard.resumeQuota({...valid,...change}),{code});
+  assert.deepEqual(guard.snapshot(),before);
+});
+
+test('quota recovery cannot reset an exhausted request cap', async t => {
+  const {guard}=fixture(t,'B',async()=>new Response('quota',{status:429}),{...profile,maxHttpRequests:1});
+  await (await guard.fetch(glmUrl,post(glmBody))).text();
+  const before=guard.snapshot();
+  assert.throws(()=>guard.resumeQuota({pauseId:before.pause.id,availabilityAsserted:true,nextCalls:glmNext}),{code:'http_request_limit'});
+  assert.deepEqual(guard.snapshot(),before);
+});
+
+test('quota recovery cannot forgive an unsuccessful Google allowance', async t => {
+  const {guard}=fixture(t,'A',async()=>new Response('quota',{status:429}));
+  await (await guard.fetch(googleUrl,post(googleBody))).text();
+  const before=guard.snapshot();
+  assert.throws(()=>guard.resumeQuota({pauseId:before.pause.id,availabilityAsserted:true,nextCalls:googleNext}),{code:'task_budget_limit'});
+  assert.deepEqual(guard.snapshot(),before);
+});
+
+test('transport Retry-After survives restart and availability assertion cannot shorten it', async t => {
+  let now=Date.now();t.mock.method(Date,'now',()=>now);
+  const {guard,options}=fixture(t,'B',async()=>new Response('quota',{status:429,headers:{'retry-after':'3600'}}));
+  await (await guard.fetch(glmUrl,post(glmBody))).text();
+  const before=guard.snapshot();assert.equal(before.pause.nextCheckAtMs,now+3600000);
+  const restarted=createTransportGuard(options);
+  const resume={pauseId:before.pause.id,availabilityAsserted:true,nextCalls:glmNext};
+  assert.throws(()=>restarted.resumeQuota(resume),{code:'retry_after_not_elapsed'});
+  assert.deepEqual(restarted.snapshot(),before);
+  now+=3600000;restarted.resumeQuota(resume);
+  assert.equal(restarted.snapshot().pause,null);assert.equal(restarted.snapshot().requests,1);
+});
+
+test('Best quota recovery checks room for hosted decision plus coding request', async t => {
+  const {guard}=fixture(t,'Best',async()=>new Response('quota',{status:429}),{...profile,maxHttpRequests:2});
+  await (await guard.fetch(glmUrl,post(glmBody))).text();
+  const before=guard.snapshot();
+  assert.throws(()=>guard.resumeQuota({pauseId:before.pause.id,availabilityAsserted:true,nextCalls:[...glmNext,clefNext]}),{code:'http_request_limit'});
+  assert.deepEqual(guard.snapshot(),before);
+});
+
+import { SharedBudget } from '../src/routing/shared-budget.ts';
+import { resumeRoutingQuota } from '../src/routing/evaluation-transport.ts';
+
+test('coordinated recovery leaves both pauses intact on HTTP denial', async t => {
+  const {guard,options}=fixture(t,'Best',async()=>new Response('quota',{status:429}),{...profile,maxHttpRequests:1});
+  await (await guard.fetch(glmUrl,post(glmBody))).text();
+  const router=new SharedBudget(options.directory,options.taskId,0.5);
+  const pause=router.pauseForQuota('cloudflare-workers-ai','glm',null);
+  const before=guard.snapshot();
+  assert.throws(()=>resumeRoutingQuota(router,pause.id,0.061,{kind:'coding',tier:'economy',effort:'off'},
+    guard,before.pause.id,glmNext),{code:'http_request_limit'});
+  assert.deepEqual(router.snapshot().pause,pause);
+  assert.deepEqual(guard.snapshot(),before);
+});
+
+test('transport-only pause cannot resume below shared floor or bypass a new router pause', async t => {
+  const {guard,options}=fixture(t,'Best',async()=>new Response('quota',{status:429}));
+  await (await guard.fetch(glmUrl,post(glmBody))).text();
+  const router=new SharedBudget(options.directory,options.taskId,0.5);
+  router.raiseSensitiveFloor();
+  const before=guard.snapshot();
+  assert.throws(()=>resumeRoutingQuota(router,undefined,0.061,{kind:'coding',tier:'economy',effort:'off'},
+    guard,before.pause.id,glmNext),{code:'shared_sensitive_floor'});
+  const pause=router.pauseForQuota('cloudflare-workers-ai','glm',null);
+  const floor={kind:'coding',tier:'higher',effort:'medium'};
+  assert.throws(()=>resumeRoutingQuota(router,undefined,0.361,floor,guard,before.pause.id,googleNext),{code:'pause_changed'});
+  assert.deepEqual(guard.snapshot(),before);
+  resumeRoutingQuota(router,pause.id,0.361,floor,guard,before.pause.id,googleNext);
+  assert.equal(router.snapshot().pause,null);
+  assert.equal(router.snapshot().sensitive,true);
+  assert.deepEqual(guard.snapshot(),{...before,pause:null});
+});
+
+import { spawnSync } from 'node:child_process';
+
+test('fresh Node process recovers both persisted pauses without making a request', async t => {
+  const {guard,options}=fixture(t,'Best',async()=>new Response('quota',{status:429}));
+  const router=new SharedBudget(options.directory,options.taskId,0.5);
+  router.reserve('prior',0.061,'first');
+  await (await guard.fetch(glmUrl,post(glmBody))).text();
+  router.pauseForQuota('cloudflare-workers-ai','glm',null);
+  const before=[router.snapshot(),guard.snapshot()];
+  const source=`
+    import { createTransportGuard } from ${JSON.stringify(new URL('../eval/transport-guard.mjs',import.meta.url).href)};
+    import { SharedBudget } from ${JSON.stringify(new URL('../src/routing/shared-budget.ts',import.meta.url).href)};
+    import { resumeRoutingQuota } from ${JSON.stringify(new URL('../src/routing/evaluation-transport.ts',import.meta.url).href)};
+    const options=JSON.parse(process.argv[1]);
+    const guard=createTransportGuard({...options,fetchImpl:()=>{throw new Error('unexpected probe')}});
+    const router=new SharedBudget(options.directory,options.taskId,0.5);
+    resumeRoutingQuota(router,router.snapshot().pause.id,0.061,{kind:'coding',tier:'economy',effort:'off'},
+      guard,guard.snapshot().pause.id,[{provider:'cloudflare-workers-ai',id:'@cf/zai-org/glm-4.7-flash'}]);
+  `;
+  const child=spawnSync(process.execPath,['--experimental-strip-types','--input-type=module','-e',source,JSON.stringify(options)],
+    {encoding:'utf8',timeout:10000});
+  assert.equal(child.status,0,child.stderr);
+  assert.deepEqual([router.snapshot(),guard.snapshot()],before.map(state=>({...state,pause:null})));
+  const audit=readFileSync(options.auditPath,'utf8').trim().split('\n').map(JSON.parse);
+  assert.equal(audit.filter(row=>row.kind==='http_admitted').length,1);
+  assert.equal(audit.filter(row=>row.kind==='http_quota_resumed').length,1);
+});

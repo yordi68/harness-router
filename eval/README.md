@@ -1,3 +1,26 @@
+## December 12 evaluation setup
+
+The live evaluation resumed. The original development B launch failed during
+NVM setup before inference. Its terminal collection remains in
+`verification/evaluations/`. The adapter now mounts a shared read-only
+x86-64 Node and Pi runtime instead of downloading NVM for every trial.
+The older paused-run notes below describe previous checkpoints.
+
+From the repository root, with Docker running, build and stage Pi once.
+
+```sh
+docker build --platform linux/amd64 -t router-harness-learning:pi-1.8.0-amd64 .
+docker run --rm --platform linux/amd64 --network none --pull never -v router-pi-1-8-0-amd64:/usr/local router-harness-learning:pi-1.8.0-amd64 --version
+python3 eval/stage_credentials.py
+```
+
+The staging helper requires the original Pi Google API key in the
+`model_routing_pi-agent-home` volume and Cloudflare settings in the ignored
+local .env file. It refuses existing evaluation volumes. Remove only the
+temporary credentials after all jobs finish using
+`docker volume rm router-harness-google-credentials router-harness-cloudflare-credentials`.
+Set ROUTER_PAUSE_EVALUATION=1 to block new runs before subprocess startup.
+
 # Local Harbor evaluation setup
 
 Harbor is pinned to 0.28.0 in pyproject.toml. uv.lock pins its dependencies.

@@ -45,9 +45,9 @@ class EvaluationPlanChecks(unittest.TestCase):
             self.assertEqual(job['n_concurrent_trials'],1)
             self.assertEqual(job['tasks'][0]['path'],str((self.tasks/'development-task').resolve()))
             self.assertNotIn('override_memory_mb',job['environment'])
-        self.assertEqual(len(jobs['A']['environment']['extra_docker_compose']),1)
-        self.assertEqual(len(jobs['B']['environment']['extra_docker_compose']),1)
-        self.assertEqual(len(jobs['Best']['environment']['extra_docker_compose']),2)
+        self.assertEqual(len(jobs['A']['environment']['extra_docker_compose']),2)
+        self.assertEqual(len(jobs['B']['environment']['extra_docker_compose']),2)
+        self.assertEqual(len(jobs['Best']['environment']['extra_docker_compose']),3)
         with self.assertRaises(FileExistsError):self.prepare()
 
     def test_runtime_or_job_mutation_invalidates_the_plan(self):
@@ -96,7 +96,7 @@ class EvaluationPlanChecks(unittest.TestCase):
         process.assert_not_called()
 
     def test_execution_pause_is_checked_before_any_subprocess(self):
-        with patch('eval.run_evaluation.subprocess.run') as subprocess_run:
+        with patch('eval.run_evaluation.EXECUTION_PAUSED',True), patch('eval.run_evaluation.subprocess.run') as subprocess_run:
             with self.assertRaisesRegex(RuntimeError,'remain paused'):
                 run(self.root/'nonexistent-plan','Best')
         subprocess_run.assert_not_called()

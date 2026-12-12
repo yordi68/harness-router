@@ -5,7 +5,7 @@ import {appendFileSync} from 'node:fs';
 let calls=0;
 const child=!!process.env.ROUTER_CHILD_ID;
 const scenario=process.env.SUBTASK_SCENARIO;
-const mockFetch=async(input,init)=>{
+export const mockFetch=async(input,init)=>{
  const request=new Request(input,init);const body=JSON.parse(await request.text());calls++;
  const all=JSON.stringify(body);
  if(child){
@@ -29,4 +29,4 @@ const mockFetch=async(input,init)=>{
  return new Response(`data: ${JSON.stringify({candidates:[{index:0,content:{role:'model',parts:[part]},finishReason:'STOP'}],usageMetadata:{promptTokenCount:400,candidatesTokenCount:40,totalTokenCount:440}})}\n\n`,{headers:{'content-type':'text/event-stream'}});
 };
 
-Object.defineProperty(globalThis,"fetch",{configurable:true,get:()=>mockFetch,set:()=>{}});
+if (!process.env.ROUTER_EVAL_CONDITION) Object.defineProperty(globalThis,"fetch",{configurable:true,get:()=>mockFetch,set:()=>{}});

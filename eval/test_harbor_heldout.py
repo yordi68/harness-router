@@ -100,7 +100,7 @@ class HeldoutAdapterChecks(unittest.IsolatedAsyncioTestCase):
             str(ROOT / "eval/harbor-cloudflare.ts"),
             str(ROOT / "src/providers/cloudflare-coding.ts"),
             *[str(ROOT / "eval" / name) for name in ("guarded-pi.mjs", "transport-guard.mjs", "transport-policy.json")],
-            *[str(ROOT / "src/routing" / name) for name in ("shared-budget.ts", "budget.ts")],
+            *[str(ROOT / "src/routing" / name) for name in ("shared-budget.ts", "budget.ts", "session-state.ts", "evaluation-transport.ts")],
         })
         commands = [c.kwargs["command"] for c in agent.exec_as_agent.await_args_list]
         self.assertTrue(any("/run/router-cloudflare/cloudflare.json" in c for c in commands))
@@ -142,6 +142,19 @@ class HeldoutAdapterChecks(unittest.IsolatedAsyncioTestCase):
             await agent.configure(environment)
         environment.upload_dir.assert_not_awaited()
         self.assertFalse((self.logs / "router-inputs").exists())
+
+    async def test_local_runtime_is_used_for_install_version_and_inference(self):
+        agent = HeldoutPi(logs_dir=self.logs, model_name=CHEAPEST_MODEL)
+        self.assertIn('/opt/router-pi/bin',agent.get_version_command())
+        with patch.object(Pi, "exec_as_agent", new_callable=AsyncMock) as inherited:
+            await agent.install(AsyncMock())
+            self.assertIn('v22.23.5',inherited.call_args.args[1])
+            self.assertIn('1.8.0',inherited.call_args.args[1])
+            await agent.exec_as_agent(AsyncMock(), ". ~/.nvm/nvm.sh; pi --print --mode json --model fixture")
+            command=inherited.call_args.args[1]
+            self.assertNotIn('nvm.sh',command)
+            self.assertIn('/opt/router-pi/bin',command)
+            self.assertIn('guarded-pi.mjs',command)
 
     async def test_all_conditions_execute_the_guarded_launcher(self):
         for model, routing, condition in [(BEST_OUTER_MODEL, False, "A"), (CHEAPEST_MODEL, False, "B"), (BEST_OUTER_MODEL, True, "Best")]:

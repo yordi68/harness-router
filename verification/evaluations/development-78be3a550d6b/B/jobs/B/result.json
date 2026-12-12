@@ -1,0 +1,34 @@
+{
+    "schema_version": 1,
+    "id": "a376cbd4-b83f-4f61-811b-e20f88e5bb7e",
+    "started_at": "2026-12-12T08:00:17.392737",
+    "updated_at": "2026-12-12T08:00:47.772359",
+    "finished_at": "2026-12-12T08:00:47.772359",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 1,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "pi__@cf/zai-org/glm-4.7-flash__adhoc": {
+                "n_trials": 0,
+                "n_errors": 1,
+                "metrics": [],
+                "pass_at_k": {},
+                "reward_stats": {},
+                "exception_stats": {
+                    "NetworkConnectionError": [
+                        "ASPP__pelita-875__87NwRcv"
+                    ]
+                }
+            }
+        },
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null
+    }
+}

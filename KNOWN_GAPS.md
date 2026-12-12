@@ -127,8 +127,10 @@ offline scenarios and guarded Best/B startup pass. It uses Pi 1.8.0's source CLI
 not its bundled executable, and does not cover tool-shell/other HTTP clients.
 Guarded GLM-to-Google tool continuations now pass both synthetic signature
 controls in real Pi; see verification/GOOGLE_TOOL_CONTINUATION.md.
-Live acceptance, child/compaction integration and complete Harbor execution are
-unverified. Its quota pause is not yet connected to `/route resume`. The normal
+Guarded child and compaction tests passed offline. Both live engines completed
+the short read-tool check. Full Harbor execution remains unverified. Guarded Best quota recovery is connected to `/route resume` and tested
+in Node across processes. Its real Pi restart check passed with a scripted 429. Pinned baselines
+have no router command or automatic resume. The normal
 plugin's physical-selection gap remains. These evaluation estimates and the
 router ledger cover the same work and must never be summed as spending.
 Evaluation plans can be snapshotted and verified offline; development engine

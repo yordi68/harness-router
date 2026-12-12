@@ -5,6 +5,7 @@ import { readFileSync, realpathSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
+import { evaluationTransportSymbol } from '../src/routing/evaluation-transport.ts';
 import { createTransportGuard } from './transport-guard.mjs';
 
 export async function runGuardedPi({transport, policy: testPolicy, args = process.argv.slice(2)} = {}) {
@@ -24,6 +25,7 @@ export async function runGuardedPi({transport, policy: testPolicy, args = proces
   // Known evaluation loaders do not replace fetch. A later replacement must
   // fail visibly rather than bypass this gate. Other HTTP clients/tool shells
   // are outside this model-transport boundary.
+  Object.defineProperty(globalThis, evaluationTransportSymbol, {value:Object.freeze({snapshot:guard.snapshot,resumeQuota:guard.resumeQuota}),writable:false,configurable:false});
   Object.defineProperty(globalThis, 'fetch', {value: guard.fetch, writable: false, configurable: false});
   const {main} = await import(pathToFileURL(join(root, 'dist/main.js')));
   await main(args);

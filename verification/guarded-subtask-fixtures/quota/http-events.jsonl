@@ -1,0 +1,12 @@
+{"atMs":1797051867019,"kind":"guard_ready","condition":"Best","purpose":"development","evidenceKind":"scripted-offline","selectionId":null,"policyVersion":"1.0.0","maxRequests":200,"limitUsd":0.5}
+{"atMs":1797051869276,"kind":"http_admitted","requestId":"e45c22cb-939f-4b1c-9900-d6e293b40716","model":"glm","reservedUsd":0.060358656000000004}
+{"atMs":1797051869288,"kind":"http_status","requestId":"e45c22cb-939f-4b1c-9900-d6e293b40716","status":200}
+{"atMs":1797051869297,"kind":"http_end","requestId":"e45c22cb-939f-4b1c-9900-d6e293b40716","model":"glm","reason":"completed","status":200,"elapsedMs":21}
+{"atMs":1797051869301,"kind":"http_usage","requestId":"e45c22cb-939f-4b1c-9900-d6e293b40716","model":"glm","usage":{"input":400,"output":60,"cache":0,"cacheReported":false}}
+{"atMs":1797051869310,"kind":"http_settled","requestId":"e45c22cb-939f-4b1c-9900-d6e293b40716","usage":{"input":400,"output":60,"cache":0,"cacheReported":false},"estimatedUsd":0.000048200000000000006}
+{"atMs":1797051869616,"kind":"guard_ready","condition":"Best","purpose":"development","evidenceKind":"scripted-offline","selectionId":null,"policyVersion":"1.0.0","maxRequests":200,"limitUsd":0.5}
+{"atMs":1797051873205,"kind":"http_admitted","requestId":"c61f07b2-36f2-451b-b715-91c5a5615131","model":"google","reservedUsd":0.360448}
+{"atMs":1797051873230,"kind":"http_status","requestId":"c61f07b2-36f2-451b-b715-91c5a5615131","status":429}
+{"atMs":1797051873248,"kind":"http_quota_paused","requestId":"c61f07b2-36f2-451b-b715-91c5a5615131","pause":{"id":"3f4f678f-c3fe-414d-ae4c-d1ea26241854","reason":"quota_or_rate_limit","provider":"google","model":"google","atMs":1797051873238,"nextCheckAtMs":null}}
+{"atMs":1797051873262,"kind":"http_end","requestId":"c61f07b2-36f2-451b-b715-91c5a5615131","model":"google","reason":"error_response","status":429,"elapsedMs":58}
+{"atMs":1797051873272,"kind":"http_unsettled","requestId":"c61f07b2-36f2-451b-b715-91c5a5615131","reason":"http_error"}

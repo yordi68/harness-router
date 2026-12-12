@@ -231,7 +231,7 @@ The Dockerfile pins Node 22.23.5 and Pi
 docker compose run --build --rm pi
 ~~~
 
-The fresh image build stalled during npm installation and was stopped.
+The original build stalled. The December 12 clean build succeeded and reported Pi 1.8.0.
 That command has not completed successfully here. Checks use the existing
 local image trp2-routed-harness-dev:0.1.0, whose executable and package manifest
 reported Pi 1.8.0, with this rebuild's source mounted read-only. Compose
@@ -389,7 +389,7 @@ written-spec child routing, lifecycle recovery, quota checkpoint/resume and
 bounded Pi-level retries are implemented and tested offline. Cloudflare cache
 metadata, broad provider calibration, physical-model accounting,
 provider/SDK-internal retries and portable packaging remain open.
-SWE rebench/Harbor comparisons and live provider work remain paused.
+Live development evaluation resumed on December 12.
 Harbor 0.28.0 is installed locally. The development oracle completed with
 valid reward 1 and no trial exception (10 verifier tests passed); see
 eval/README.md. This verifies the reference fix in our setup, not Pi or the router.
@@ -423,20 +423,17 @@ written against Cloudflare's public API schemas.
 - [Clef-flash model/API schema](https://developers.cloudflare.com/workers-ai/models/clef-flash/)
 - [Decision probabilities and confidence](https://developers.cloudflare.com/workers-ai/concepts/decision-models/)
 
-## Latest live pool evidence
+## Live tool continuation checks
 
-[The live pool check](verification/POOL_LIVE_CHECK.md) confirmed GLM read-tool
-generation/execution and policy selection of Google at medium. The Google
-continuation failed with a signature error. HTTP guard coverage and the shared
-cross-run ceiling failed verification; live attempts are now blocked while
-failed-call allowances remain unresolved. Earlier claims of unverified GLM
-tool use are superseded only for this public synthetic read fixture. Completed
-live switching, coding quality, and combined live Clef/coding remain unverified.
-
-An [offline signature regression](verification/GOOGLE_TOOL_CONTINUATION.md)
-now covers the GLM-to-Google tool continuation and preservation of subsequent
-native Google signatures. Live validation remains paused; previous live
-failures and retained allowances are unchanged.
+On December 12 both [Rules](verification/guarded-live-switch/summary.json)
+and [Clef](verification/guarded-live-clef/summary.json) completed a real GLM
+read-tool call followed by a Gemini 3.1 Flash-Lite continuation at medium
+effort. Both returned the exact public note. Rules used two HTTP requests
+and Clef used four including two hosted decisions. Catalog estimates were
+$0.0002485955 and $0.0002644715 respectively. Google omitted its cache counter.
+These development checks establish compatibility on one short task. They
+provide no benchmark quality or billing comparison. The earlier signature
+failure and retained allowances remain recorded in verification/POOL_LIVE_CHECK.md.
 
 ## Shared budgets and verified offline HTTP cap
 

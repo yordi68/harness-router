@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "taskId": "ASPP__pelita-875",
+  "condition": "B",
+  "purpose": "development",
+  "trialName": "ASPP__pelita-875__87NwRcv",
+  "verifierOutcome": {
+    "status": "unknown",
+    "source": "harbor-verifier",
+    "reward": null,
+    "rewardValid": false,
+    "exceptionType": "NetworkConnectionError"
+  },
+  "usage": {
+    "n_input_tokens": null,
+    "n_cache_tokens": null,
+    "n_output_tokens": null
+  },
+  "harborReportedCostUsd": null,
+  "billedUsd": null,
+  "costBasis": "Harbor/Pi catalog estimate; not a verified provider bill",
+  "transportAccounting": null,
+  "transportReceiptMissing": true,
+  "transportLedger": null,
+  "transportReceiptReconciled": false,
+  "taskWallClockMs": 30336.863,
+  "agentWallClockMs": null,
+  "traceCoverage": {
+    "sessionsExported": 0,
+    "decisions": 0,
+    "bestReceiptMissing": false
+  },
+  "sourceFiles": {
+    "result.json": "fce6b30b0491f3bf4f359da930fabebc761f74afc962238bad94e3bf2e68ef2d"
+  }
+}

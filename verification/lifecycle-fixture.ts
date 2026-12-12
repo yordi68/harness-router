@@ -22,7 +22,7 @@ export default function(pi: ExtensionAPI) {
  pi.on('session_start',(_event,ctx)=>{
   context=ctx;record=data=>ctx.ui.notify(`LIFECYCLE_CHECK ${JSON.stringify(data)}`,'info');
   record({kind:'session_started',sessionId:ctx.sessionManager.getSessionId()});
-  globalThis.fetch=async(input,init)=>{
+  const transport: typeof fetch = async(input,init)=>{
    const request=new Request(input,init);const body=JSON.parse(await request.text());
    const mode=readFileSync('/shared/mode','utf8');
    const calls=ctx.sessionManager.getEntries().filter(e=>e.type==='custom'&&e.customType==='lifecycle-fixture-call'&&(e.data as any).mode===mode).length;
@@ -42,6 +42,10 @@ export default function(pi: ExtensionAPI) {
    const chunks=[{choices:[{index:0,delta,finish_reason:null}]},{choices:[{index:0,delta:{},finish_reason:call?'tool_calls':'stop'}],usage:{prompt_tokens:400,completion_tokens:30,total_tokens:430}}];
    return new Response(chunks.map(c=>`data: ${JSON.stringify(c)}\n\n`).join('')+'data: [DONE]\n\n',{headers:{'content-type':'text/event-stream'}});
   };
+  if(process.env.ROUTER_EVAL_CONDITION==='Best'){
+   const fixture=globalThis as typeof globalThis & {quotaFixture?: typeof fetch};
+   fixture.quotaFixture=transport;
+  } else globalThis.fetch=transport;
  });
  pi.on('before_provider_request',(_event,ctx)=>{
   const latest=ctx.sessionManager.getEntries().filter(e=>e.type==='custom'&&e.customType==='routed-harness-decision').at(-1);

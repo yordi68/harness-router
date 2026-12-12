@@ -1,4 +1,5 @@
 """Actual parent and child Pi processes; written-spec routing; no external network."""
+import argparse
 import json
 import os
 from pathlib import Path
@@ -8,6 +9,9 @@ import time
 import uuid
 
 root=Path(__file__).resolve().parent.parent
+parser=argparse.ArgumentParser()
+parser.add_argument('--guarded',action='store_true')
+guarded=parser.parse_args().guarded
 summaries=[]
 for scenario in ['success','scope','quota','request-cap']:
     name='router-subtask-offline-'+uuid.uuid4().hex[:10]
@@ -27,7 +31,10 @@ exec /workspace/node_modules/.bin/pi --offline --mode rpc --no-session \
       '-e','GEMINI_API_KEY=offline-placeholder','-e','CLOUDFLARE_ACCOUNT_ID='+'0'*32,
       '-e','CLOUDFLARE_API_TOKEN=offline-placeholder','-e','SUBTASK_SCENARIO='+scenario,
       '-e','NODE_OPTIONS=--import /learning/verification/subtask-offline-fetch.mjs']
-    for folder in ['src','config','verification']:command+=['-v',f'{root/folder}:/learning/{folder}:ro']
+    if guarded:
+        command=command[:-2]+['-e','ROUTER_EVAL_CONDITION=Best','-e','ROUTER_PI_ENTRY=/workspace/node_modules/.bin/pi']
+        setup=setup.replace('exec /workspace/node_modules/.bin/pi','exec node /learning/verification/guarded-subtask-fixture.mjs')
+    for folder in ['src','config','eval','verification']:command+=['-v',f'{root/folder}:/learning/{folder}:ro']
     command+=['--entrypoint','sh','trp2-routed-harness-dev:0.1.0','-c',setup]
     child=subprocess.Popen(command,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
     pending=b'';records=[];errors=[]
@@ -58,7 +65,7 @@ exec /workspace/node_modules/.bin/pi --offline --mode rpc --no-session \
         deadline=time.monotonic()+55
         while receive(deadline).get('type')!='agent_settled':pass
         ask('prompt',message='/route export /tmp/parent-export')
-        target=root/'verification/subtask-fixtures'/scenario;target.mkdir(parents=True,exist_ok=True)
+        target=root/('verification/guarded-subtask-fixtures' if guarded else 'verification/subtask-fixtures')/scenario;target.mkdir(parents=True,exist_ok=True)
         exported=records[-1].split('Routing evidence exported: ',1)[1].split(' (decisions.jsonl',1)[0]
         subprocess.run(['docker','cp',f'{name}:{exported}/.',str(target)],check=True,capture_output=True)
         events=[json.loads(line) for line in (target/'events.jsonl').read_text().splitlines()]
@@ -71,6 +78,14 @@ exec /workspace/node_modules/.bin/pi --offline --mode rpc --no-session \
         subprocess.run(['docker','cp',f'{name}:/tmp/subtask-http.jsonl',str(target/'http.jsonl')],check=True,capture_output=True)
         http=[json.loads(line) for line in (target/'http.jsonl').read_text().splitlines()]
         child_http=[row for row in http if row['child']]
+        if guarded:
+            for filename in ['http-events.jsonl','transport-receipt.json']:
+                subprocess.run(['docker','cp',f'{name}:/tmp/budget/{filename}',str(target/filename)],check=True,capture_output=True)
+            transport=json.loads((target/'transport-receipt.json').read_text())
+            audit=[json.loads(line) for line in (target/'http-events.jsonl').read_text().splitlines()]
+            assert sum(row['kind']=='guard_ready' for row in audit)==2,audit
+            assert transport['requests']==len(http)==sum(row['kind']=='http_admitted' for row in audit),audit
+            assert transport['usedUsd']<=0.5 and bool(transport['pause'])==(scenario=='quota'),transport
         subprocess.run(['docker','cp',f'{name}:{result["artifactDirectory"]}/.',str(target/'child')],check=True,capture_output=True)
         subprocess.run(['docker','cp',f'{name}:{result["specPath"]}',str(target/'child-spec.json')],check=True,capture_output=True)
         subprocess.run(['docker','cp',f'{name}:{Path(result["specPath"]).parent}/result.json',str(target/'child-result.json')],check=True,capture_output=True)
@@ -98,4 +113,4 @@ exec /workspace/node_modules/.bin/pi --offline --mode rpc --no-session \
         except subprocess.TimeoutExpired:
             subprocess.run(['docker','stop','--time','1',name],capture_output=True);child.wait(timeout=5)
 result={'piVersion':'1.8.0','policyVersion':json.loads((root/'config/policy.json').read_text())['version'],'network':'none','liveProviderCalls':0,'evidence':'actual parent/child Pi processes, synthetic HTTP responses','scenarios':summaries,'passed':True}
-(root/'verification/subtask-offline-check.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result))
+(root/('verification/guarded-subtask-check.json' if guarded else 'verification/subtask-offline-check.json')).write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result))

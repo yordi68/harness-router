@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "objective": "Inspect the public fixture",
+  "acceptanceCriteria": [
+    "Report the fixture contents"
+  ],
+  "files": [
+    "auth/note.txt"
+  ],
+  "facts": [
+    "The fixture is public and read-only"
+  ]
+}
