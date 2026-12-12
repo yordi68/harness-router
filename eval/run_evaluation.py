@@ -47,11 +47,15 @@ def source_files(root):
     return sorted(path for path in files if path.is_file())
 
 
-def prepare(task_list, task_root, destination, *, purpose, engine=None, selection=None, root=ROOT, model_pool=None):
+def prepare(task_list, task_root, destination, *, purpose, engine=None, selection=None, root=ROOT, model_pool=None, estimated_task_limit=None):
     root, task_list, task_root, destination = (Path(path).resolve() for path in (root, task_list, task_root, destination))
     alternate = model_pool == 'google-openai'
     if model_pool is not None and (not alternate or purpose != 'development' or engine not in (None, 'rules')):
         raise ValueError('Google/OpenAI supports Rules development only')
+    if estimated_task_limit is not None and (
+        not alternate or not 0 < estimated_task_limit <= 0.50
+    ):
+        raise ValueError('A custom estimate ceiling must be in (0, 0.50] with Google/OpenAI')
     if alternate:
         engine = 'rules'
     if purpose not in ('development', 'heldout') or engine not in (None, 'rules', 'clef-flash'):
@@ -99,6 +103,11 @@ def prepare(task_list, task_root, destination, *, purpose, engine=None, selectio
         if selected not in ('rules', 'clef-flash'):
             raise ValueError('Snapshot has no supported engine')
         shutil.copyfile(task_list, pending / 'TASKS.md')
+        if estimated_task_limit is not None:
+            transport_policy = snapshot/'eval/transport-policy-google-openai.json'
+            settings = json.loads(transport_policy.read_text())
+            settings['estimatedTaskLimitUsd'] = estimated_task_limit
+            transport_policy.write_text(json.dumps(settings, indent=2)+'\n')
         runtime_hashes = {str(path.relative_to(snapshot)): digest(path) for path in sorted(snapshot.rglob('*')) if path.is_file()}
         jobs = {}
         models = {'A':'openai/gpt-5.4-mini','B':MODELS['A'],'Best':MODELS['Best']} if alternate else MODELS
@@ -231,6 +240,7 @@ def main():
     prep.add_argument('--task-root', type=Path, required=True)
     prep.add_argument('--output', type=Path, required=True)
     prep.add_argument('--purpose', choices=['development','heldout'], required=True)
+    prep.add_argument('--estimated-task-limit',type=float)
     prep.add_argument('--model-pool',choices=['google-openai'])
     prep.add_argument('--engine', choices=['rules','clef-flash'])
     prep.add_argument('--selection',type=Path,help='Verified development engine-selection record for held-out freezing')
@@ -242,7 +252,7 @@ def main():
     execute.add_argument('--collection-output',type=Path)
     args = parser.parse_args()
     if args.action == 'prepare':
-        plan = prepare(args.task_list,args.task_root,args.output,purpose=args.purpose,engine=args.engine,selection=args.selection,model_pool=args.model_pool)
+        plan = prepare(args.task_list,args.task_root,args.output,purpose=args.purpose,engine=args.engine,selection=args.selection,model_pool=args.model_pool,estimated_task_limit=args.estimated_task_limit)
         print(json.dumps({'plan': str(args.output.resolve()), 'purpose': plan['purpose'], 'taskIds': plan['taskIds'], 'engine': plan['engine'], 'snapshotFiles': len(plan['snapshotSha256']), 'executionPaused': EXECUTION_PAUSED}))
     elif args.action == 'verify':
         plan = verify_plan(args.plan)

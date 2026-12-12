@@ -16,7 +16,7 @@ def stage_google_openai():
         if sep and name.strip() in ('GEMINI_API_KEY', 'OPENAI_API_KEY'):
             fields[name.strip()] = value.strip().strip(chr(34)+chr(39))
     google, openai = (fields.get(name, '') for name in ('GEMINI_API_KEY', 'OPENAI_API_KEY'))
-    if not re.fullmatch(r'AIza[A-Za-z0-9_-]+', google) or not re.fullmatch(r'sk-[A-Za-z0-9_-]+', openai):
+    if not re.fullmatch(r'[!-~]{16,}', google) or not re.fullmatch(r'sk-[A-Za-z0-9_-]+', openai):
         raise SystemExit('Expected valid-looking GEMINI_API_KEY and OPENAI_API_KEY entries in .env.')
     credentials = {
         'A': {'openai': {'type': 'api_key', 'key': openai}},
@@ -88,5 +88,10 @@ def stage():
         raise
     print('Staged private Google and Cloudflare credentials in evaluation volumes.')
 
-if __name__=='__main__':
-    stage()
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--model-pool', choices=['google-openai'])
+    if parser.parse_args().model_pool == 'google-openai':
+        stage_google_openai()
+    else:
+        stage()

@@ -50,6 +50,16 @@ class EvaluationPlanChecks(unittest.TestCase):
                     run(self.destination, 'A', root=self.root)
                 launch.assert_not_called()
 
+    def test_google_openai_plan_snapshots_reduced_remaining_budget(self):
+        policy = self.root/'eval/transport-policy-google-openai.json'
+        policy.write_text('{"estimatedTaskLimitUsd": 0.5}')
+        prepare(self.list, self.tasks, self.destination, purpose='development',
+                model_pool='google-openai', estimated_task_limit=0.49967, root=self.root)
+        verify_plan(self.destination, root=self.root)
+        copy = self.destination/'snapshot/eval/transport-policy-google-openai.json'
+        self.assertEqual(json.loads(copy.read_text())['estimatedTaskLimitUsd'], 0.49967)
+        self.assertEqual(json.loads(policy.read_text())['estimatedTaskLimitUsd'], 0.5)
+
     def test_snapshots_inputs_and_builds_three_distinct_conditions_without_mutating_sources(self):
         self.prepare(engine='clef-flash')
         plan=verify_plan(self.destination)

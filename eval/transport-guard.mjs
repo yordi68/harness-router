@@ -10,7 +10,8 @@ const reservation = model => (model.contextWindow * model.inputUsdPerMillion +
   model.maxOutputTokens * model.outputUsdPerMillion) / 1e6;
 export function validateTransportPolicy(policy) {
   const alternate = policy?.profile === 'google-openai';
-  if (!policy || (!alternate && policy.profile !== undefined) || policy.version !== (alternate ? '1.1.0' : '1.0.0') || policy.estimatedTaskLimitUsd !== 0.5 ||
+  if (!policy || (!alternate && policy.profile !== undefined) || policy.version !== (alternate ? '1.1.0' : '1.0.0') ||
+      (alternate ? !(typeof policy.estimatedTaskLimitUsd === 'number' && policy.estimatedTaskLimitUsd > 0 && policy.estimatedTaskLimitUsd <= 0.5) : policy.estimatedTaskLimitUsd !== 0.5) ||
       !Number.isSafeInteger(policy.maxHttpRequests) || policy.maxHttpRequests < 1 || policy.maxHttpRequests > 200 ||
       !Number.isSafeInteger(policy.maxRequestBytes) || policy.maxRequestBytes < 1 || policy.maxRequestBytes > 4194304 ||
       !Number.isSafeInteger(policy.maxUsageEventBytes) || policy.maxUsageEventBytes < 1 || policy.maxUsageEventBytes > 262144) throw new Error('Invalid evaluation transport policy.');

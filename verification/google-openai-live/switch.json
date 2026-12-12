@@ -1,0 +1,214 @@
+{
+  "exitCode": 0,
+  "messages": [
+    {
+      "provider": "google",
+      "model": "gemini-3.1-flash-lite",
+      "stopReason": "toolUse",
+      "usage": {
+        "input": 240,
+        "output": 29,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "reasoning": 0,
+        "totalTokens": 269,
+        "cost": {
+          "input": 5.9999999999999995e-05,
+          "output": 4.35e-05,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0.0001035,
+          "totalFromProvider": false
+        }
+      },
+      "thinkingLevel": "minimal",
+      "exactReply": false
+    },
+    {
+      "tool": "read",
+      "error": false
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.4-mini",
+      "stopReason": "stop",
+      "usage": {
+        "input": 248,
+        "output": 9,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "reasoning": 0,
+        "totalTokens": 257,
+        "cost": {
+          "input": 0.000186,
+          "output": 4.05e-05,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0.0002265,
+          "totalFromProvider": false
+        }
+      },
+      "thinkingLevel": "medium",
+      "exactReply": true
+    }
+  ],
+  "audit": [
+    {
+      "atMs": 1797090054497,
+      "kind": "guard_ready",
+      "condition": "Best",
+      "purpose": "development",
+      "evidenceKind": "provider",
+      "selectionId": null,
+      "policyVersion": "1.1.0",
+      "maxRequests": 2,
+      "limitUsd": 0.5
+    },
+    {
+      "atMs": 1797090056399,
+      "kind": "http_admitted",
+      "requestId": "88cc6242-af30-492c-b750-07e62dd9822e",
+      "model": "google",
+      "reservedUsd": 0.360448
+    },
+    {
+      "atMs": 1797090057972,
+      "kind": "http_status",
+      "requestId": "88cc6242-af30-492c-b750-07e62dd9822e",
+      "status": 200
+    },
+    {
+      "atMs": 1797090057995,
+      "kind": "http_end",
+      "requestId": "88cc6242-af30-492c-b750-07e62dd9822e",
+      "model": "google",
+      "reason": "completed",
+      "status": 200,
+      "elapsedMs": 1596
+    },
+    {
+      "atMs": 1797090058000,
+      "kind": "http_usage",
+      "requestId": "88cc6242-af30-492c-b750-07e62dd9822e",
+      "model": "google",
+      "usage": {
+        "input": 240,
+        "output": 29,
+        "cache": 0,
+        "cacheReported": false
+      }
+    },
+    {
+      "atMs": 1797090058007,
+      "kind": "http_settled",
+      "requestId": "88cc6242-af30-492c-b750-07e62dd9822e",
+      "usage": {
+        "input": 240,
+        "output": 29,
+        "cache": 0,
+        "cacheReported": false
+      },
+      "estimatedUsd": 0.0001035
+    },
+    {
+      "atMs": 1797090058276,
+      "kind": "http_admitted",
+      "requestId": "6257bd47-dec3-4c5d-afa7-34c22d8309e3",
+      "model": "openai",
+      "reservedUsd": 0.373728,
+      "maxOutputTokens": 16384,
+      "outputClamped": false
+    },
+    {
+      "atMs": 1797090060897,
+      "kind": "http_status",
+      "requestId": "6257bd47-dec3-4c5d-afa7-34c22d8309e3",
+      "status": 200
+    },
+    {
+      "atMs": 1797090061285,
+      "kind": "http_end",
+      "requestId": "6257bd47-dec3-4c5d-afa7-34c22d8309e3",
+      "model": "openai",
+      "reason": "completed",
+      "status": 200,
+      "elapsedMs": 3009
+    },
+    {
+      "atMs": 1797090061290,
+      "kind": "http_usage",
+      "requestId": "6257bd47-dec3-4c5d-afa7-34c22d8309e3",
+      "model": "openai",
+      "usage": {
+        "input": 248,
+        "output": 9,
+        "cache": 0,
+        "cacheReported": true
+      }
+    },
+    {
+      "atMs": 1797090061298,
+      "kind": "http_settled",
+      "requestId": "6257bd47-dec3-4c5d-afa7-34c22d8309e3",
+      "usage": {
+        "input": 248,
+        "output": 9,
+        "cache": 0,
+        "cacheReported": true
+      },
+      "estimatedUsd": 0.0002265
+    }
+  ],
+  "receipt": {
+    "schemaVersion": 1,
+    "condition": "Best",
+    "purpose": "development",
+    "evidenceKind": "provider",
+    "selectionId": null,
+    "policyVersion": "1.1.0",
+    "basis": "independent HTTP catalog-estimate gate; do not sum with router ledger; not a bill",
+    "taskId": "google-openai-live-01:transport",
+    "limitUsd": 0.5,
+    "usedUsd": 0.00033,
+    "retainedUsd": 0,
+    "requests": 2,
+    "maxRequests": 2,
+    "sensitive": false,
+    "sensitiveMinimumEffort": null,
+    "pause": null,
+    "entries": [
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-reserved",
+        "data": {
+          "decisionId": "88cc6242-af30-492c-b750-07e62dd9822e",
+          "usd": 0.360448
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-settled",
+        "data": {
+          "decisionId": "88cc6242-af30-492c-b750-07e62dd9822e",
+          "usd": 0.0001035
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-reserved",
+        "data": {
+          "decisionId": "6257bd47-dec3-4c5d-afa7-34c22d8309e3",
+          "usd": 0.373728
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-settled",
+        "data": {
+          "decisionId": "6257bd47-dec3-4c5d-afa7-34c22d8309e3",
+          "usd": 0.0002265
+        }
+      }
+    ]
+  }
+}

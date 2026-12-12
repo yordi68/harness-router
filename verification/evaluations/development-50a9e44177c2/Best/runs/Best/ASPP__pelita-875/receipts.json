@@ -1,0 +1,114 @@
+[
+  {
+    "source": "agent/router-budget/evidence/6af6d3fa0d7b8ca3d32b0223e7e273ed2b0f31b56a06344f2aaae27994112524/route-SlxBql/receipt.json",
+    "receipt": {
+      "schemaVersion": 1,
+      "taskId": "01a26aea-f53c-70d7-93e3-2c7ea36e3bfa",
+      "generatedAtMs": 1797090132529,
+      "evidenceKind": "development",
+      "scope": "all branches of one Pi session; routed requests only",
+      "outcome": {
+        "status": "unknown",
+        "source": "not_reported",
+        "atMs": null
+      },
+      "decisions": {
+        "total": 9,
+        "dispatched": 8,
+        "dispatchCountBasis": "unblocked routing choices; not verified HTTP requests",
+        "blocked": 1,
+        "committedModelSwitches": 0,
+        "successfulModelSwitches": 0
+      },
+      "modelMix": [
+        {
+          "provider": "google",
+          "id": "gemini-3.1-flash-lite",
+          "requests": 8,
+          "successfulResponses": 8,
+          "errorResponses": 0,
+          "abortedResponses": 0,
+          "missingOrAmbiguousResponses": 0,
+          "efforts": {
+            "minimal": 8
+          },
+          "input": 21775,
+          "output": 303,
+          "cacheRead": 1989,
+          "cacheWrite": 0,
+          "settledEstimatedUsd": 0.00530975,
+          "retainedAllowanceUsd": 0.360448
+        }
+      ],
+      "decisionModelMix": [],
+      "accounting": {
+        "basis": "published/catalog estimates; not a verified bill",
+        "ledgerValid": true,
+        "routedLedgerReconciled": false,
+        "settledEstimatedUsd": 0.00530975,
+        "knownSettledSubtotalUsd": 0.00530975,
+        "codingSettledEstimatedUsd": 0.00530975,
+        "hostedDecisionSettledEstimatedUsd": 0,
+        "retainedAllowanceUsd": 0.360448,
+        "knownRetainedSubtotalUsd": 0.360448,
+        "retainedCalls": 1,
+        "ledgerTotalUsd": 0.36575775
+      },
+      "usage": {
+        "input": 21775,
+        "cacheRead": 1989,
+        "cacheWrite": 0,
+        "output": 303,
+        "missingOrUntrustedCalls": 0,
+        "totalsValid": true,
+        "cacheHitRate": 0.0836980306345733,
+        "basis": "successful Pi-normalized usage; zero fields may mean provider omission"
+      },
+      "latencyTarget": {
+        "targetMs": 30000,
+        "observedCalls": 8,
+        "metCalls": 8,
+        "missedCalls": 0,
+        "unknownCalls": 0,
+        "basis": "routing start to correlated message_end; record-only target, not a deadline or SLA"
+      },
+      "timing": {
+        "medianCallLatencyMs": 1832,
+        "measuredCalls": 8,
+        "missingCalls": 0,
+        "latencyBasis": "routing choice to correlated message_end; includes provider preparation and compaction",
+        "sessionWallClockMs": 17697,
+        "wallClockBasis": "first recorded routing attempt to reported outcome or snapshot; includes idle/wait time"
+      },
+      "pinnedBaseline": {
+        "model": {
+          "provider": "openai",
+          "id": "gpt-5.4-mini"
+        },
+        "estimatedUsd": 0.0191865,
+        "knownSubtotalEstimatedUsd": 0.0191865,
+        "missingCalls": 0,
+        "basis": "same successful observed token counts at the pinned model's recorded catalog rates; all input at base input price; estimate only",
+        "limitations": "not a pinned-model run; ignores changed behavior, reasoning length, cache reuse and task success"
+      },
+      "coverage": {
+        "assistantMessagesInSession": 9,
+        "correlatedResponseRecords": 8,
+        "possiblyUntrackedAssistantMessages": 1,
+        "configurationRecords": 1,
+        "hostedCallsMissingParent": 0,
+        "orphanEngineRecords": 0,
+        "note": "physical selection (/route off) bypasses routed accounting; direct calls may retain uncorrelated allowances"
+      },
+      "sharedBudget": {
+        "taskId": "ASPP__pelita-875__dXkigFE",
+        "limitUsd": 0.5,
+        "usedUsd": 0.36575775,
+        "retainedUsd": 0.360448,
+        "sensitiveFloor": false,
+        "pause": null,
+        "basis": "all participating sessions; published/catalog estimates, not a bill"
+      }
+    }
+  }
+]

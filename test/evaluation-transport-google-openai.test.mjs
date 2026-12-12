@@ -138,3 +138,14 @@ test('OpenAI requires a direct API key, rejecting OAuth and missing credentials 
   }
   assert.equal(guard.snapshot().requests,0);
 });
+
+test('a reduced task ceiling denies a full-capacity call before dispatch', async t => {
+  let dispatched = 0;
+  const {guard} = fixture(t, 'A', async () => {
+    dispatched += 1;
+    return sse(completed);
+  }, {...profile, estimatedTaskLimitUsd: 0.37});
+  await assert.rejects(guard.fetch(openai, post(request)), {code:'task_budget_limit'});
+  assert.equal(dispatched, 0);
+  assert.throws(() => validateTransportPolicy({...profile, estimatedTaskLimitUsd: 0.50001}));
+});
