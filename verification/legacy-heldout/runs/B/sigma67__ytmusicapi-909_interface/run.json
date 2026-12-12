@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "taskId": "sigma67__ytmusicapi-909_interface",
+  "condition": "B",
+  "purpose": "heldout",
+  "trialName": "sigma67__ytmusicapi-909_interfac__5e3psmX",
+  "verifierOutcome": {
+    "status": "failed",
+    "source": "harbor-verifier",
+    "reward": 0.0,
+    "rewardValid": true,
+    "exceptionType": null
+  },
+  "usage": {
+    "n_input_tokens": 0,
+    "n_cache_tokens": 0,
+    "n_output_tokens": 0
+  },
+  "harborReportedCostUsd": null,
+  "billedUsd": null,
+  "costBasis": "Harbor/Pi catalog estimate; not a verified provider bill",
+  "transportAccounting": {
+    "schemaVersion": 1,
+    "condition": "B",
+    "purpose": "heldout",
+    "evidenceKind": "provider",
+    "selectionId": "127aff2515b22a18752f1f9a6d9a52ee40eb26944c59b33269a564fbd5d7a078",
+    "policyVersion": "1.0.0",
+    "basis": "independent HTTP catalog-estimate gate; do not sum with router ledger; not a bill",
+    "taskId": "sigma67__ytmusicapi-909_interfac__5e3psmX:transport",
+    "limitUsd": 0.5,
+    "usedUsd": 0.060358656000000004,
+    "retainedUsd": 0.060358656000000004,
+    "requests": 1,
+    "maxRequests": 200,
+    "sensitive": false,
+    "sensitiveMinimumEffort": null,
+    "pause": {
+      "id": "33d6f215-f33e-43f1-be4a-bed34ce25cd4",
+      "reason": "quota_or_rate_limit",
+      "provider": "cloudflare-workers-ai",
+      "model": "glm",
+      "atMs": 1797053623435,
+      "nextCheckAtMs": null
+    },
+    "entries": [
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-reserved",
+        "data": {
+          "decisionId": "d6599809-dcdc-4696-afb6-375b95463da4",
+          "usd": 0.060358656000000004
+        }
+      }
+    ]
+  },
+  "transportReceiptMissing": false,
+  "transportLedger": {
+    "taskId": "sigma67__ytmusicapi-909_interfac__5e3psmX:transport",
+    "limitUsd": 0.5,
+    "maxRequests": 200,
+    "usedUsd": 0.060358656000000004,
+    "retainedUsd": 0.060358656000000004,
+    "requests": 1
+  },
+  "transportReceiptReconciled": true,
+  "taskWallClockMs": 46892.168,
+  "agentWallClockMs": 19012.292,
+  "traceCoverage": {
+    "sessionsExported": 0,
+    "decisions": 0,
+    "bestReceiptMissing": false
+  },
+  "sourceFiles": {
+    "result.json": "2ed96a4d2140fe1dd3fc191f10727885a5b8b8bb8988dae37e9af171e3948149",
+    "agent/pi/sessions/2026-12-12T05-33-42-383Z_01a268be-286d-7090-b348-0c3481115874.jsonl": "39c6c6d3c9cb5e1becb57da8a825f91768a6b028ef89b8e1989f9667de5157e6",
+    "agent/router-inputs/runtime-manifest.json": "96943f1cb9ce33f807105ad6d4346c98145e9b5d3a1b4d787e54e5e2c1747856",
+    "agent/router-inputs/transport-policy.json": "fb2f90a7766c6fbec00b1d4d4e6b25659b99476834cebd1b198a2282c8e01fe7",
+    "agent/router-budget/transport-receipt.json": "c500f958ff44df150eee999383dd7ac983e983cb2290aa806ef18c7c082ee9c7",
+    "agent/router-budget/http-events.jsonl": "1c6e4f46d49cb2a4c41db9e6fa3365167b8bfe0f0e07542b5722b8c2f0c338bf",
+    "agent/router-budget/418c405f1c39636b7bea12975bd956d3cfb4affa7483a68d8628476466b74fa9.json": "1e4a93666898078489e920ec2dabaae4bf7f094cc02b516dc5d55289179aaeec",
+    "verifier/test-stdout.txt": "bc1b58d8beef6722ad55a595d8c9bc77f129de778473314f53df13483e9f456c",
+    "verifier/report.json": "f7c6f14f134db6871d1e1eab6909bed0a0b6635310fd3f8120b86e74810fa917",
+    "verifier/reward.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  }
+}

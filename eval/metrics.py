@@ -359,7 +359,7 @@ def render(report):
     if any(row['tasksPassed']==0 for row in report['rows']):
         lines+=['','Cost per pass is undefined for any configuration with zero passes.']
     if report['purpose']=='heldout':
-        lines+=['','The three jobs overlapped. Setup and resource contention affect wall times. A short failed run can reflect an early stop.']
+        lines+=['','Wall times include setup and provider waits. A short failed run can reflect an early stop.']
     slower=[]
     for task in report['taskIds']:
         pinned=matrix['A',task]['timing']['taskWallClockMs']

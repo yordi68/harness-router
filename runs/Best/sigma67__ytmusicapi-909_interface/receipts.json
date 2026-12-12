@@ -1,10 +1,10 @@
 [
   {
-    "source": "agent/router-budget/evidence/bdb5740f539a3af2ab71c08cec0cff83c6230f5d4939b40156054182c1b32c4c/route-d25bCn/receipt.json",
+    "source": "agent/router-budget/evidence/836c4ec1f139cf24a2f6a8092b4a9c879e562a60689b2af5186358d4fb8e1e2a/route-LyfEIx/receipt.json",
     "receipt": {
       "schemaVersion": 1,
-      "taskId": "01a268bd-a758-759f-ba52-ea9eee800449",
-      "generatedAtMs": 1797053592187,
+      "taskId": "01a26b43-22f3-7766-895c-9863dfca7520",
+      "generatedAtMs": 1797095953224,
       "evidenceKind": "development",
       "scope": "all branches of one Pi session; routed requests only",
       "outcome": {
@@ -13,8 +13,8 @@
         "atMs": null
       },
       "decisions": {
-        "total": 1,
-        "dispatched": 1,
+        "total": 28,
+        "dispatched": 28,
         "dispatchCountBasis": "unblocked routing choices; not verified HTTP requests",
         "blocked": 0,
         "committedModelSwitches": 0,
@@ -22,22 +22,22 @@
       },
       "modelMix": [
         {
-          "provider": "cloudflare-workers-ai",
-          "id": "@cf/zai-org/glm-4.7-flash",
-          "requests": 1,
-          "successfulResponses": 0,
+          "provider": "google",
+          "id": "gemini-3.1-flash-lite",
+          "requests": 28,
+          "successfulResponses": 27,
           "errorResponses": 0,
           "abortedResponses": 1,
           "missingOrAmbiguousResponses": 0,
           "efforts": {
-            "off": 1
+            "minimal": 28
           },
-          "input": 0,
-          "output": 0,
-          "cacheRead": 0,
+          "input": 119274,
+          "output": 3448,
+          "cacheRead": 217983,
           "cacheWrite": 0,
-          "settledEstimatedUsd": 0,
-          "retainedAllowanceUsd": 0.060358656000000004
+          "settledEstimatedUsd": 0.040440075,
+          "retainedAllowanceUsd": 0.360448
         }
       ],
       "decisionModelMix": [],
@@ -45,20 +45,20 @@
         "basis": "published/catalog estimates; not a verified bill",
         "ledgerValid": true,
         "routedLedgerReconciled": false,
-        "settledEstimatedUsd": 0,
-        "knownSettledSubtotalUsd": 0,
-        "codingSettledEstimatedUsd": 0,
+        "settledEstimatedUsd": 0.040440075,
+        "knownSettledSubtotalUsd": 0.040440075,
+        "codingSettledEstimatedUsd": 0.040440075,
         "hostedDecisionSettledEstimatedUsd": 0,
-        "retainedAllowanceUsd": 0.060358656000000004,
-        "knownRetainedSubtotalUsd": 0.060358656000000004,
+        "retainedAllowanceUsd": 0.360448,
+        "knownRetainedSubtotalUsd": 0.360448,
         "retainedCalls": 1,
-        "ledgerTotalUsd": 0.060358656000000004
+        "ledgerTotalUsd": 0.400888075
       },
       "usage": {
-        "input": 0,
-        "cacheRead": 0,
+        "input": 119274,
+        "cacheRead": 217983,
         "cacheWrite": 0,
-        "output": 0,
+        "output": 3448,
         "missingOrUntrustedCalls": 1,
         "totalsValid": true,
         "cacheHitRate": null,
@@ -66,34 +66,34 @@
       },
       "latencyTarget": {
         "targetMs": 30000,
-        "observedCalls": 1,
-        "metCalls": 1,
+        "observedCalls": 28,
+        "metCalls": 28,
         "missedCalls": 0,
         "unknownCalls": 0,
         "basis": "routing start to correlated message_end; record-only target, not a deadline or SLA"
       },
       "timing": {
-        "medianCallLatencyMs": 696,
-        "measuredCalls": 1,
+        "medianCallLatencyMs": 1579.5,
+        "measuredCalls": 28,
         "missingCalls": 0,
         "latencyBasis": "routing choice to correlated message_end; includes provider preparation and compaction",
-        "sessionWallClockMs": 727,
+        "sessionWallClockMs": 59498,
         "wallClockBasis": "first recorded routing attempt to reported outcome or snapshot; includes idle/wait time"
       },
       "pinnedBaseline": {
         "model": {
-          "provider": "google",
-          "id": "gemini-3.1-flash-lite"
+          "provider": "openai",
+          "id": "gpt-5.4-mini"
         },
         "estimatedUsd": null,
-        "knownSubtotalEstimatedUsd": 0,
+        "knownSubtotalEstimatedUsd": 0.26845874999999997,
         "missingCalls": 1,
         "basis": "same successful observed token counts at the pinned model's recorded catalog rates; all input at base input price; estimate only",
         "limitations": "not a pinned-model run; ignores changed behavior, reasoning length, cache reuse and task success"
       },
       "coverage": {
-        "assistantMessagesInSession": 1,
-        "correlatedResponseRecords": 1,
+        "assistantMessagesInSession": 28,
+        "correlatedResponseRecords": 28,
         "possiblyUntrackedAssistantMessages": 0,
         "configurationRecords": 1,
         "hostedCallsMissingParent": 0,
@@ -101,17 +101,17 @@
         "note": "physical selection (/route off) bypasses routed accounting; direct calls may retain uncorrelated allowances"
       },
       "sharedBudget": {
-        "taskId": "sigma67__ytmusicapi-909_interfac__3KGEutc",
-        "limitUsd": 0.5,
-        "usedUsd": 0.060358656000000004,
-        "retainedUsd": 0.060358656000000004,
+        "taskId": "sigma67__ytmusicapi-909_interfac__o3x2bcU",
+        "limitUsd": 1,
+        "usedUsd": 0.400888075,
+        "retainedUsd": 0.360448,
         "sensitiveFloor": false,
         "pause": {
-          "id": "e14f5d5c-b526-4d91-90a8-56d182221bde",
+          "id": "9d5502fa-ee1c-44cc-a08c-2d7595178ced",
           "reason": "quota_or_rate_limit",
-          "provider": "cloudflare-workers-ai",
-          "model": "@cf/zai-org/glm-4.7-flash",
-          "atMs": 1797053592137,
+          "provider": "google",
+          "model": "gemini-3.1-flash-lite",
+          "atMs": 1797095953099,
           "nextCheckAtMs": null
         },
         "basis": "all participating sessions; published/catalog estimates, not a bill"

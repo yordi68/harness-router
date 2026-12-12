@@ -1,0 +1,56 @@
+{
+  "status": "provisional",
+  "checkedOn": "2026-12-11",
+  "accessRequirement": "free-tier-only",
+  "models": [
+    {
+      "provider": "cloudflare-workers-ai",
+      "id": "@cf/zai-org/glm-4.7-flash",
+      "publishedUsdPerMillionTokens": {
+        "input": 0.0605,
+        "output": 0.4
+      },
+      "providerVerifiedEffortLevels": null,
+      "cacheReadUsdPerMillionTokensForOurAccess": null,
+      "cacheWriteUsdPerMillionTokensForOurAccess": null,
+      "cacheLifetimeSeconds": null,
+      "sources": [
+        "https://developers.cloudflare.com/workers-ai/models/glm-4.7-flash/",
+        "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+        "https://developers.cloudflare.com/workers-ai/features/prompt-caching/"
+      ],
+      "routerAllowedEffortLevels": [
+        "off"
+      ],
+      "routerEffortMode": "unmanaged; no provider effort field sent; not proof that model reasoning is disabled",
+      "cacheSupport": "unknown",
+      "cacheAccessBasis": "Model page does not specify cache compatibility/rates; general prompt-caching docs restrict support to select models; absence is not proof of no cache"
+    },
+    {
+      "provider": "google",
+      "id": "gemini-3.1-flash-lite",
+      "publishedUsdPerMillionTokens": {
+        "input": 0.25,
+        "output": 1.5
+      },
+      "providerVerifiedEffortLevels": [
+        "minimal",
+        "low",
+        "medium",
+        "high"
+      ],
+      "cacheReadUsdPerMillionTokensForOurAccess": null,
+      "cacheWriteUsdPerMillionTokensForOurAccess": null,
+      "cacheLifetimeSeconds": null,
+      "sources": [
+        "https://ai.google.dev/gemini-api/docs/pricing",
+        "https://ai.google.dev/gemini-api/docs/thinking",
+        "https://ai.google.dev/gemini-api/docs/rate-limits",
+        "https://aistudio.google.com/docs/pricing#gemini-3.1-flash-lite"
+      ],
+      "cacheSupport": "unavailable",
+      "cacheAccessBasis": "Gemini 3.1 Flash-Lite Standard Free Tier: context caching not available; documentation checked 2026-12-11; not an account probe",
+      "effortChangesPreserveCache": null
+    }
+  ]
+}

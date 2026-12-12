@@ -1,35 +1,23 @@
-# Final evidence audit, December 12
+# Submission audit
 
-All five HELDOUT.md IDs have one A, B and Best trial. The 15 verifier
-outcomes are known. Each condition scored 0/5. See [RESULTS.md](RESULTS.md),
-[FAILURES.md](FAILURES.md) F12–F14 and [KNOWN_GAPS.md](KNOWN_GAPS.md).
-There is no demonstrated savings or quality advantage.
+The revised Google/OpenAI comparison completed all 15 trials on the five
+shared IDs with policy 0.14.0 and the $1 estimated task ceiling. A passed
+3/5. B and Best passed 1/5 each. Rules remained Best after both local
+engines passed the development task and the tie rule encountered incomplete
+cost evidence. No configuration had a Harbor trial exception.
 
-Run `python3 scripts/verify_submission.py` offline. It reconstructs the indexed
-bundle from this checkout, verifies the plan, task list, selection, runtime,
-raw files, receipts and all 56 Best records, recomputes the table and checks
-the original interim Git proof and forecast score. The frozen copies of
-metrics.py and test_prediction_score.py preserve their pre-publication bytes.
-The results renderer and test fixture changed after execution. Router code,
-policy and selection stayed frozen.
+- RESULTS.md, runs/ and traces/ contain the final matrix and 94 Best decisions.
+- verification/google-openai-dollar-audit.json records all four development
+  and 15 held-out runs under the revised policy. The peak per-trial estimated
+  commitment was $0.783403525. Across all 19, terminal commitments totalled
+  $7.5104843, including $6.488064 in retained allowances.
+- The interrupted $0.50 Google/OpenAI matrix and complete original
+  Cloudflare/Google matrix remain archived separately. The final matrix
+  reused the same official IDs with one revised configuration freeze.
+- The unchanged interim forecasts and source proof verify. Brier score
+  remains 0.148333 rounded.
+- Repeat offline integrity verification with
+  `python3 scripts/verify_submission.py`. Paid account totals, complete
+  Gemini cache rates and the official interim upload identity remain unknown.
 
-## Evidence outside RESULTS.md
-
-- The development oracle passed. On ASPP__pelita-875, Google failed while GLM,
-  Rules and Clef passed. Clef finished sooner. Both routed cost records were
-  incomplete. The pre-held-out tie amendment retained Rules, as recorded in
-  verification/EVALUATION_METRICS.md and development-selection.json.
-- Both live read-tool checks continued from GLM to Google at medium effort.
-  Rules used two HTTP requests and Clef used four including two decisions.
-  See verification/guarded-live-switch/ and verification/guarded-live-clef/.
-- Native and amd64 builds reported Pi 1.8.0. Harbor 0.28.0 ran with the
-  read-only amd64 runtime. The temporary evaluation credential volumes were
-  removed after the runs.
-- 203 Node tests plus one guard check and 77 Python tests passed. Strict
-  Pi checking and offline real-Pi checks cover shared budgets, request caps,
-  quota restart, child routing, compaction and tool history. See verification/.
-- Original forecasts recovered from local interim commit 0224464 scored
-  0.148333 rounded. Official interim upload identity is unconfirmed.
-
-The remaining external submission step is the owner's push and submission
-of the repository URL and final commit. No remote changes were made.
+The owner will push and submit the repository URL and commit.

@@ -1,12 +1,24 @@
 {
-  "version": "1.0.0",
-  "estimatedTaskLimitUsd": 0.5,
+  "version": "1.2.0",
+  "profile": "google-openai",
+  "estimatedTaskLimitUsd": 1,
   "maxHttpRequests": 200,
   "maxRequestBytes": 4194304,
   "maxUsageEventBytes": 262144,
   "models": {
-    "glm": { "contextWindow": 131072, "maxOutputTokens": 131072, "inputUsdPerMillion": 0.0605, "outputUsdPerMillion": 0.4 },
-    "google": { "contextWindow": 1048576, "maxOutputTokens": 65536, "inputUsdPerMillion": 0.25, "outputUsdPerMillion": 1.5 },
-    "clef": { "contextWindow": 24576, "maxOutputTokens": 0, "inputUsdPerMillion": 0.038, "outputUsdPerMillion": 0 }
+    "google": {
+      "contextWindow": 1048576,
+      "maxOutputTokens": 65536,
+      "inputUsdPerMillion": 0.25,
+      "outputUsdPerMillion": 1.5,
+      "cachedInputUsdPerMillion": 0.025
+    },
+    "openai": {
+      "contextWindow": 400000,
+      "maxOutputTokens": 16384,
+      "inputUsdPerMillion": 0.75,
+      "cachedInputUsdPerMillion": 0.075,
+      "outputUsdPerMillion": 4.5
+    }
   }
 }

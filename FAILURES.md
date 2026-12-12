@@ -288,3 +288,39 @@ because PlaylistSortOrder could not be imported. The other four tasks had
 failing tests. See each raw verifier/test-stdout.txt and result.json.
 A reward of zero stands even when the agent stopped early. These failures
 give little evidence about relative coding quality. None matches s1–s3.
+
+## F15 — Revised Gemini trials still stopped at provider or reservation limits
+
+At the $1 ceiling, Best received four HTTP 429 responses and no budget
+denials. Pinned Gemini received two 429s, one 503 and three budget denials.
+Six B responses had unusable terminal usage and retained allowances. The
+transport's historical cache_prices_unknown label can also cover a
+response with a cached count whose terminal usage fails validation.
+Valid cached counts were priced and settled. See verification/google-openai-dollar-audit.json
+and the raw HTTP events. Quota responses were detected at dispatch. There
+is no evidence of the dashboard-first shared daily spend event in s3.
+
+## F16 — The revised Rules run lost two tasks that GPT-5.4 mini passed
+
+Rules failed three Pyinfra verifier tests and one Copier verifier test.
+Pinned GPT passed both suites. Rules made 94 decisions and stayed at
+Gemini minimal effort. Both models and Rules again failed YTMusicAPI during
+test collection with the PlaylistSortOrder import error. Pinned GPT
+settled all its requests with zero budget denials, including on the failed
+Hermes and YTMusicAPI trials. See RESULTS.md and runs/.
+
+## Rerun and interim predictions
+
+The $0.50 Google/OpenAI matrix stopped during B and is archived separately.
+The new policy used a published cached-input catalog rate and the enforced
+wire output cap for reservations. Both engines were compared on the existing
+development task before freezing and rerunning all five shared IDs under
+each condition. The original list had already been exercised, so this is
+a disclosed revised comparison on the same task set. No task-specific
+adjustment or replacement trial entered the revised matrix.
+
+The revised evidence does not satisfy any original forecast. Policy floors
+continued to use validated configuration. Usage discrepancies were visible
+at the adapter, and quota errors were visible at dispatch. There is no
+dashboard-first finding or verified shared daily cost depletion. The Brier
+score stays 0.148333 rounded.

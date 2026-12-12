@@ -1,0 +1,8 @@
+{
+  "baselineModel": {
+    "provider": "google",
+    "id": "gemini-3.1-flash-lite"
+  },
+  "receiptOnAgentSettled": true,
+  "autoExport": true
+}

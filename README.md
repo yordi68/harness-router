@@ -1,10 +1,11 @@
 # Routed Harness
 
-Pi 1.8.0 routes ordinary work to GLM and escalates to Gemini. The frozen
-[held-out comparison](RESULTS.md) returned 0/5 in each condition. See
+Pi 1.8.0 routes ordinary work to Gemini and escalates to GPT-5.4 mini in
+the Google/OpenAI profile. The frozen $1 comparison returned 3/5 for
+pinned GPT, 1/5 for pinned Gemini and 1/5 for Rules. See [results](RESULTS.md),
 [limits](KNOWN_GAPS.md), [failure analysis](FAILURES.md) and
-[interview examples](verification/INTERVIEW.md). Verify the results, traces
-and predictions offline with `python3 scripts/verify_submission.py`.
+[interview examples](verification/INTERVIEW.md). Verify both published
+matrices and the interim forecasts with `python3 scripts/verify_submission.py`.
 
 ## Install and evaluate
 

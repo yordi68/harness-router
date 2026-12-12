@@ -1,6 +1,6 @@
 {
   "fail_to_pass": {
-    "tests/test_coremanager.py::test_find_cores_records_parse_errors": "FAILED"
+    "tests/test_coremanager.py::test_find_cores_records_parse_errors": "PASSED"
   },
   "pass_to_pass": {
     "tests/test_coremanager.py::test_deptree": "PASSED",
@@ -18,7 +18,7 @@
     "tests/test_coremanager.py::test_lockfile_no_file": "PASSED",
     "tests/test_coremanager.py::test_lockfile_no_file_create": "PASSED"
   },
-  "fail_to_pass_ok": false,
+  "fail_to_pass_ok": true,
   "pass_to_pass_ok": true,
-  "resolved": false
+  "resolved": true
 }

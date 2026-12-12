@@ -1,6 +1,6 @@
 # Claims and confidence
 
-Scope: this table covers policy 0.12.0 and the December 12 frozen comparison. "High" means repeated offline
+Scope: this table covers policies 0.12.0 and 0.14.0 for the two December 12 frozen comparisons. "High" means repeated offline
 evidence plus code inspection; it does not mean live production proof. No claim
 of benchmark improvement, savings or model superiority is made.
 
@@ -17,11 +17,10 @@ of benchmark improvement, savings or model superiority is made.
 | 9 | Lifecycle state and quota checkpoints survive reload/restart/tree. | verification/lifecycle-offline-check.json | High offline | No automatic quota reset probe |
 | 10 | Read-only child routing uses a written spec and shared limits. | verification/subtask-offline-check.json | Medium | Live child quality unverified |
 | 11 | Decisions, receipts and joined traces are exported durably. | runs/Best/ and traces/ | High | Router outcomes are user-reported; collector verifier outcomes stay separate |
-| 12 | The router saves money or improves task success. | RESULTS.md | Unsupported | All three scored 0/5. Paid prices unknown |
-| 13 | The frozen report matches the 15 trials and 56 decisions. | scripts/verify_submission.py, verification/heldout-metrics.json | High | Incomplete cache counters and shared capacity limit interpretation |
+| 12 | The router saves money or improves task success. | RESULTS.md | Unsupported | Best scored 1/5 versus A at 3/5. Paid prices unknown |
+| 13 | The revised frozen report matches 15 trials and 94 decisions. | scripts/verify_submission.py, verification/google-openai-bundle/metrics.json | High | Incomplete cache counters and shared capacity limit interpretation |
 | 14 | The guarded launcher enforces per-HTTP reservations and request caps. | verification/EVALUATION_HTTP_BUDGET.md, runs/A/ | High for tested clients | Tool shells and other clients are outside the gate |
 | 15 | Original forecasts match the recovered local Git record. | verification/interim-recovery.json, verification/prediction-score.json | High for bytes, moderate for adjudication | Official upload identity unconfirmed |
 
-The weakest proposed benefit is cheaper successful work. All configurations
-had zero successes and the comparison experienced early stops. The measured
+The weakest proposed benefit is cheaper successful work. Best lost two tasks that A passed, and the Gemini conditions experienced early stops. The measured
 latency difference cannot isolate router overhead. See KNOWN_GAPS.md.

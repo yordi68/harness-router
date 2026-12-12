@@ -1,31 +1,26 @@
-# Reading the frozen Rules decisions
+# Reading the Rules decisions
 
-Open traces/nesquena__hermes-webui-330_interface.jsonl. Each row below
-keeps GLM-4.7-Flash with unmanaged effort. Pi's off label sends no effort
-parameter. All 56 records across the five files have stay advice and
-default_floor. The engine saw no qualifying escalation at these decisions.
-A tool continuation alone does not count as three new failures. The last
-429 arrived after routing. There was no further committed switch.
+Use line 1 of each linked trace. All five were user requests. Rules
+advised staying and the policy returned default_floor. Gemini 3.1
+Flash-Lite began at minimal effort, which is also the previous setting
+in these records. The 94 held-out decisions never changed model or effort.
 
-| Line | Reason | Estimated input / output tokens | Reported input / output | Ordinary rate forecast USD |
-|---|---|---:|---:|---:|
-| 1 | user | 1694 / 1024 | 1651 / 184 | 0.000512087 |
-| 2 | continuation | 2138 / 184 | 1842 / 37 | 0.000202949 |
-| 10 | continuation | 65239 / 505 | 43307 / 261 | 0.004148959 |
-| 50 | continuation | 105433 / 38 | 69341 / 39 | 0.006393897 |
-| 52 | continuation | 106307 / 36 | unknown (429) | 0.006445973 |
+| Trace | Estimated input / output tokens | Pi-reported input / output | Ordinary catalog estimate USD |
+|---|---:|---:|---:|
+| [copier-org__copier-2646](../traces/copier-org__copier-2646.jsonl) | 1822 / 1024 | 1716 / 33 | 0.001991500 |
+| [nesquena__hermes-webui-330_interface](../traces/nesquena__hermes-webui-330_interface.jsonl) | 1694 / 1024 | 1571 / 46 | 0.001959500 |
+| [olofk__fusesoc-776_interface](../traces/olofk__fusesoc-776_interface.jsonl) | 2071 / 1024 | 1915 / 27 | 0.002053750 |
+| [pyinfra-dev__pyinfra-1679_interface](../traces/pyinfra-dev__pyinfra-1679_interface.jsonl) | 2309 / 1024 | 2349 / 36 | 0.002113250 |
+| [sigma67__ytmusicapi-909_interface](../traces/sigma67__ytmusicapi-909_interface.jsonl) | 2208 / 1024 | 2115 / 20 | 0.002088000 |
 
-The previous model field is already GLM on line 1. The final column is a
-worked illustration using (input × 0.0605 + output × 0.40) / 1,000,000.
-For line 1 this adds $0.000102487 input and $0.000409600 output. The actual
-cache-aware stay forecast in decision.cacheComparison.stay.nextCallEstimatedUsd
-is null. GLM cache rates and lifetime are unknown. No measured switch
-counterfactual exists. On line 50 the bytes-divided-by-four heuristic
-overestimated input by 36,092 tokens. A single short fixture's correction
-would be unreliable. The other four files each start with a 429 and have
-no usable response usage. Read verifierOutcome separately from user reports.
+Compute the illustrative ordinary estimate as input × $0.25 plus output
+× $1.50 per million tokens. Each actual cache-aware next-call forecast is
+null because reuse and retention are unverified. The JSONL stays and selected
+forecasts contain the detailed assumptions. Reported Pi usage does not
+prove an omitted cache counter was zero. Verifier outcomes are independent.
 
-For a real switch use guarded-live-switch/ or guarded-live-clef/. The
-sensitive path required Google even with uncertain cache economics. Tool
-history survived. Reuse of the GLM prefix on Google was not assumed.
-For the unexpected Google cached-token counters see FAILURES.md F12.
+For a real provider change review [the live switch audit](google-openai-live/switch.json).
+A read under auth required the higher tier, so GPT-5.4 mini resumed at medium
+effort with Pi’s normalized tool history. Pi excluded foreign thinking and
+the router reset reuse assumptions on the change. The held-out data cannot
+measure the cost or latency of a physical switch.

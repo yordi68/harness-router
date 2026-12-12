@@ -1,16 +1,16 @@
 # Held-out results
 
-A pins Gemini 3.1 Flash-Lite at default effort. B pins GLM-4.7-Flash. Best uses rules.
+A pins GPT-5.4 mini at default effort. B pins Gemini 3.1 Flash-Lite at default effort. Best uses rules.
 
 Task order for outcomes and wall times: nesquena__hermes-webui-330_interface, pyinfra-dev__pyinfra-1679_interface, copier-org__copier-2646, olofk__fusesoc-776_interface, sigma67__ytmusicapi-909_interface.
 
 | Condition | Passed/total | Paid $/pass (cached / uncached / output) | Catalog estimate $/pass | Coding cache hit | Median coding LLM call ms | Median HTTP attempt ms | Outcome and wall ms (in order) | Routing switches (model / effort) |
 |---|---|---|---|---|---|---|---|---|
-| A | 0/5 (0 unknown) | undefined / undefined / undefined | undefined | unknown | 3659 | 3630 (0 unmeasured) | failed 572109, failed 90201.1, failed 93512.7, failed 36622.3, failed 105558 | 0 / 0 |
-| B | 0/5 (0 unknown) | undefined / undefined / undefined | undefined | unknown | 7845.5 | 7791.5 (0 unmeasured) | failed 1.09327e+06, failed 41040.8, failed 80673.8, failed 47273.3, failed 46892.2 | 0 / 0 |
-| Best | 0/5 (0 unknown) | undefined / undefined / undefined | undefined | unknown | 7458 | 7381.5 (0 unmeasured) | failed 1.07926e+06, failed 31796.1, failed 75269.1, failed 39046.5, failed 30687.6 | 0 / 0 |
+| A | 3/5 (0 unknown) | unknown / unknown / unknown | 0.224444 | 88.6942% | 5155 | 5100 (0 unmeasured) | failed 266376, passed 151297, passed 369397, passed 419467, failed 294617 | 0 / 0 |
+| B | 1/5 (0 unknown) | unknown / unknown / unknown | unknown | unknown | 1748 | 1713 (0 unmeasured) | failed 632176, failed 58302.4, failed 106894, passed 74613, failed 44547.1 | 0 / 0 |
+| Best | 1/5 (0 unknown) | unknown / unknown / unknown | unknown | unknown | 1569.5 | 1535.5 (0 unmeasured) | failed 68512.4, failed 57694.8, failed 113825, passed 72641.5, failed 90620.4 | 0 / 0 |
 
-Best failed where A passed: none in the recorded verifier outcomes.
+Best failed where A passed: pyinfra-dev__pyinfra-1679_interface, copier-org__copier-2646.
 Best outcome unknown where A passed: none.
 
 Paid prices/costs are unknown; catalog estimates and retained allowances are not bills.
@@ -19,8 +19,4 @@ Held-out figures are bound to the verified development selection and frozen runt
 Coding-call latency uses Pi durations with unique time/model correlation; ambiguous or absent correlations make the full median unknown.
 HTTP latency is also pooled across observed attempts, including retries/hosted decisions; unknown attempts are counted separately.
 
-Cost per pass is undefined for any configuration with zero passes.
-
-The three jobs overlapped. Setup and resource contention affect wall times. A short failed run can reflect an early stop.
-
-Best took longer than A on nesquena__hermes-webui-330_interface (+507.15 s), olofk__fusesoc-776_interface (+2.42 s). Wall time includes failed attempts and setup.
+Wall times include setup and provider waits. A short failed run can reflect an early stop.

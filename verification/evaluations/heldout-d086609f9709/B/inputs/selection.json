@@ -1,0 +1,127 @@
+{
+  "modelPool": "google-openai",
+  "schemaVersion": 1,
+  "selectionRule": "quality, complete catalog-estimated cost, wall time, default Rules on ties with missing cost or time; v1",
+  "purpose": "development",
+  "taskIds": [
+    "ASPP__pelita-875"
+  ],
+  "selectedEngine": "rules",
+  "basis": "highest independent verifier pass count; comparison incomplete, retain local default rules",
+  "scores": {
+    "rules": {
+      "tasksPassed": 1,
+      "taskCount": 1,
+      "catalogEstimatedTotalUsd": null,
+      "taskWallClockMs": 181705.64
+    },
+    "failure-evidence": {
+      "tasksPassed": 1,
+      "taskCount": 1,
+      "catalogEstimatedTotalUsd": null,
+      "taskWallClockMs": 120751.92
+    }
+  },
+  "runtimeFingerprint": "1c74924925c63bf3aaa4730b867afd90a9714b8a5d0ebd17dcddbd6cc40885d5",
+  "evidence": [
+    {
+      "role": "baseline",
+      "run": "verification/evaluations/development-550fecd97a76/A/runs/A/ASPP__pelita-875",
+      "metricsSha256": "980bec6c12df4135e4829bd91839e579fe3be1580685fc2e77fb5d1b7f8c18b1",
+      "collectedRunSha256": "123d6f72e49064d93188fbc3672888d91ccd6878ae779b89c57e4eb6cfa00538",
+      "rawSourceSha256": {
+        "result.json": "c51a09b879b70bcf50024dd02eb3a772497f15b8213432bff1238fb567ef31cb",
+        "agent/pi/sessions/2026-12-12T16-23-37-765Z_01a26b11-2e23-7394-829b-5ee16f5d4561.jsonl": "5a7ae2319dfb17b3170fbe0453c51f116a6861d835a72e06316a58298d6a47fa",
+        "agent/router-inputs/google-openai.json": "522e0ced4ab7ba191767124122fd58a78407a11ee3c5c8e776c9884e6c82af9d",
+        "agent/router-inputs/runtime-manifest.json": "2e21e7ca02c6acb4464c867d898eb2a878f22acae02dccecf2f4b34606a6f79d",
+        "agent/router-inputs/transport-policy.json": "4baaea1802a84f946b3e1dff8a2434688bf9ffb0e2fc685fd6014af9b8687eca",
+        "agent/router-budget/transport-receipt.json": "9aea55406e88c9bb9593fe53542634ae7defada77c3f10ea668bf6e1ed35e0a9",
+        "agent/router-budget/http-events.jsonl": "f6a86cd71e278e8341ab88368ab420fa03fe366739d126f7510ecb5de1638933",
+        "agent/router-budget/aeba740de1cb23da478453d258f3f7e28b2fdfa559908e6bf4297a09ed84d206.json": "7703d6d293552e56d3ec8af5685cfb398b4fef508c65739771626b638dd9147f",
+        "verifier/test-stdout.txt": "a627ec26548f1162cf0e2576fd2b5f02f02f922e939df3b402ba4edd1bf2ec79",
+        "verifier/report.json": "fdafe848c3724b550a86f616a928454cef758f89192562ecb3e3e74decb8cec9",
+        "verifier/reward.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+      }
+    },
+    {
+      "role": "baseline",
+      "run": "verification/evaluations/development-550fecd97a76/B/runs/B/ASPP__pelita-875",
+      "metricsSha256": "c6afd6dcd9e5ec4c084f131aa8d330c1f5e6432fc297e3dcc2bd81c0ed1aa1a5",
+      "collectedRunSha256": "fc28dad4534147826d8071a61d4ea3d424fa6c804978713ba17484a97f6e6d4b",
+      "rawSourceSha256": {
+        "result.json": "153278b662d831fa02d743e20aa6e1bc54e64071b2d5c14572e761f173991740",
+        "agent/pi/sessions/2026-12-12T16-25-27-066Z_01a26b12-d918-7210-b49a-1ed9f0ada3a2.jsonl": "13c726ad794c9008010b650c0a1d026da58c5a5c21e54e71a67333110c5b6089",
+        "agent/router-inputs/google-openai.json": "522e0ced4ab7ba191767124122fd58a78407a11ee3c5c8e776c9884e6c82af9d",
+        "agent/router-inputs/runtime-manifest.json": "6b08e366fee42cf4b5399a921543ceb3d68304f3b569970a0ac8fee0062eb96b",
+        "agent/router-inputs/transport-policy.json": "4baaea1802a84f946b3e1dff8a2434688bf9ffb0e2fc685fd6014af9b8687eca",
+        "agent/router-budget/transport-receipt.json": "cd5d898508cc52ccc5c83373c9f25c3995c43a613fd8d6f70eeab06fa33e229a",
+        "agent/router-budget/http-events.jsonl": "01ab2aaf91a555a01adf8275bf7bb2c49e4edada1ad8b146e64369254df05d66",
+        "agent/router-budget/5e84fed50033f60885bd446e9fb58a6c6505d3597a5f60f9be0bf1eecf0d9449.json": "8dc5a210f827f359f2657b068c6f25e569ae7a44c3a1709a37acd610c410cdb0",
+        "verifier/test-stdout.txt": "e4f5a0693e902926c651267f947514a9e253b54625b1ab898714e6cbd4b39223",
+        "verifier/report.json": "fdafe848c3724b550a86f616a928454cef758f89192562ecb3e3e74decb8cec9",
+        "verifier/reward.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+      }
+    },
+    {
+      "role": "failure-evidence",
+      "run": "verification/evaluations/development-bfd834cfd2bd/Best/runs/Best/ASPP__pelita-875",
+      "metricsSha256": "812db12b4331451e782882538eb60768389290d3219d59ed36402aa397bb5a17",
+      "collectedRunSha256": "7a593d98bb77aaf969bda62aa629996e23b606e9de76af0a95467b3428b652ff",
+      "rawSourceSha256": {
+        "result.json": "f798532c501871d81a6c70238d9f8fe2724a2a37724032bea277991dac715cbd",
+        "agent/pi/sessions/2026-12-12T16-29-50-436Z_01a26b16-dde1-775a-a006-5c21af3ba326.jsonl": "15c8ee3454d530334839b54474f284d8335c311c46719cb5f89da0cb8dfba054",
+        "agent/router-inputs/policy.json": "4156ae90b57f550763db8adb9e4c33c78bcb561ed2e6d2f7e1df12557cacbc90",
+        "agent/router-inputs/models.json": "d2778da36f848c3a00cf657c61e235c8eb1efc1c0f41946cbbffab0f470cc85b",
+        "agent/router-inputs/google-openai.json": "522e0ced4ab7ba191767124122fd58a78407a11ee3c5c8e776c9884e6c82af9d",
+        "agent/router-inputs/decision-engine.json": "5995156f2fe0dad916e5622a5a95fbe88ed27d778e085feafd65fcf8ad569da8",
+        "agent/router-inputs/request-routing.json": "d43cf1d2b44aa89b96a9d21f19105881909d2d6516d8218cd3b29f8dc7858157",
+        "agent/router-inputs/runtime-manifest.json": "29513345012ceb4dc6467fa9e4fb3c7768d1ef00d0a551e0916e09e94bb79e52",
+        "agent/router-inputs/reporting.json": "72aa14eb6d9dea22c69391fb3208db5b37bd65ab9905b95e2a6f463fa21f6aa1",
+        "agent/router-inputs/signals.json": "2b3125b3f57351526a582915abb114a81805258d602983a07fccf2b97b5401e3",
+        "agent/router-inputs/transport-policy.json": "4baaea1802a84f946b3e1dff8a2434688bf9ffb0e2fc685fd6014af9b8687eca",
+        "agent/router-budget/evidence/6ab7c4f13010ba9856de42b4596f3e8bf7f89b09bde85d08dafe40119141add7/route-Bs77EI/decisions.jsonl": "e518dbe8bf6adbe2a8dc831214f12628b66cabef7edb7aab0f4f922c30006a23",
+        "agent/router-budget/evidence/6ab7c4f13010ba9856de42b4596f3e8bf7f89b09bde85d08dafe40119141add7/route-Bs77EI/events.jsonl": "c48a1306a443832e1d13edc7b1cd02a9b145636939736fe3b0c26f18692f6726",
+        "agent/router-budget/evidence/6ab7c4f13010ba9856de42b4596f3e8bf7f89b09bde85d08dafe40119141add7/route-Bs77EI/receipt.json": "65b92cc217befd96839f23de2d4c8c8d4f775da5c867d609d037f7125aceaf63",
+        "agent/router-budget/transport-receipt.json": "954b3bf0e968fd7c3865c8f63fcc19e8bf0987cf20b26a5ca5bd19ede699f2bc",
+        "agent/router-budget/http-events.jsonl": "ec5d4c1131d18bef7d74ecacc1db700b719b1a5b3bf7a0b373f419971eca298f",
+        "agent/router-budget/ba7d9cab6410349e6bd109309bdb4f03ca1ce40e7cc6a91e24967669f75ebd76.json": "f17d418416a79e19b61725a83c6e75ac9e90307514590599a8107e324ac2e684",
+        "verifier/test-stdout.txt": "bfac0a33bbc10ebc0445c1abb972d3a7271820026516aae88840972c0a40e5c1",
+        "verifier/report.json": "fdafe848c3724b550a86f616a928454cef758f89192562ecb3e3e74decb8cec9",
+        "verifier/reward.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+      }
+    },
+    {
+      "role": "rules",
+      "run": "verification/evaluations/development-550fecd97a76/Best/runs/Best/ASPP__pelita-875",
+      "metricsSha256": "29fc6784abcd3135be0767188f502b92c182ec71eacc1bbf9a016409f99a1cd1",
+      "collectedRunSha256": "d65121548287570cb8f0b4022107e0194f020bb20a44e4122ad5c0a734881076",
+      "rawSourceSha256": {
+        "result.json": "594ac43d8a10e56658e396d4e9d0ea303680089133bba589359072553f6127fc",
+        "agent/pi/sessions/2026-12-12T16-26-42-208Z_01a26b13-fe9d-742b-94c1-e5e6251c8ce7.jsonl": "e57ba8c1eb5da5ad82c4709d4c760a47e1fb30fa0efc7de9d88af86a638d9494",
+        "agent/router-inputs/policy.json": "4156ae90b57f550763db8adb9e4c33c78bcb561ed2e6d2f7e1df12557cacbc90",
+        "agent/router-inputs/models.json": "d2778da36f848c3a00cf657c61e235c8eb1efc1c0f41946cbbffab0f470cc85b",
+        "agent/router-inputs/google-openai.json": "522e0ced4ab7ba191767124122fd58a78407a11ee3c5c8e776c9884e6c82af9d",
+        "agent/router-inputs/decision-engine.json": "f35ae5e4086ba4d1fe07355827dc73eb8e6a7ead456cf940dc066aae663cc497",
+        "agent/router-inputs/request-routing.json": "d43cf1d2b44aa89b96a9d21f19105881909d2d6516d8218cd3b29f8dc7858157",
+        "agent/router-inputs/runtime-manifest.json": "97210b4ba1281361698f40173db8a03542ed70153e8498cbddb96554c6cf5f25",
+        "agent/router-inputs/reporting.json": "72aa14eb6d9dea22c69391fb3208db5b37bd65ab9905b95e2a6f463fa21f6aa1",
+        "agent/router-inputs/signals.json": "2b3125b3f57351526a582915abb114a81805258d602983a07fccf2b97b5401e3",
+        "agent/router-inputs/transport-policy.json": "4baaea1802a84f946b3e1dff8a2434688bf9ffb0e2fc685fd6014af9b8687eca",
+        "agent/router-budget/evidence/a2ee2462ce0cfbc75d3457d3bc968785d3237dd7f4bfa2d56bbe852632465705/route-BdnLP8/decisions.jsonl": "4599c4ad6269f822e91b178d03d40afe6c6c6effd9e31b5b99c394c43fb8a7f9",
+        "agent/router-budget/evidence/a2ee2462ce0cfbc75d3457d3bc968785d3237dd7f4bfa2d56bbe852632465705/route-BdnLP8/events.jsonl": "4db87b9d30f3dbc24e3e22cf489922cc9c586f12710ab18b7bd604a69b7d1bf2",
+        "agent/router-budget/evidence/a2ee2462ce0cfbc75d3457d3bc968785d3237dd7f4bfa2d56bbe852632465705/route-BdnLP8/receipt.json": "668e4810bcc2f308fd4b4ce62d325975e605389161607cc606b051eb83bb0d61",
+        "agent/router-budget/transport-receipt.json": "2e9ffd56d77fa940746933784154c08b773f91595fcb185e5cb421bbe1a823c0",
+        "agent/router-budget/http-events.jsonl": "30e404b3a813837eadb52d162c057eba5a1721e970ca9aaad0a32bba54811d16",
+        "agent/router-budget/a6505ad29ce3c5ed7142c757b664316a1c92d685b7474d3e21f0e78b9181f2d5.json": "d4fb71c5a00609c63f74123e07f51ee2636a0c2385e884b8a0266f4e61f0c20e",
+        "verifier/test-stdout.txt": "b37bfb2035c9b96b4bcffc739152809cc5cad1344557266711d96583192bd860",
+        "verifier/report.json": "fdafe848c3724b550a86f616a928454cef758f89192562ecb3e3e74decb8cec9",
+        "verifier/reward.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+      }
+    }
+  ],
+  "limitations": [
+    "Development choice only; no held-out effectiveness claim.",
+    "Cost tie-break uses complete published/catalog estimates, not billed prices or retained allowances."
+  ],
+  "selectionId": "dfb3c087e1a025aa50964047cff0c6ddd84f0e3cbedf610a79ba0b9cb474bc4d"
+}

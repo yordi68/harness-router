@@ -1,6 +1,6 @@
 {
   "fail_to_pass": {
-    "tests/test_cleanup.py::test_cleanup_on_interrupt_during_git_clone": "FAILED"
+    "tests/test_cleanup.py::test_cleanup_on_interrupt_during_git_clone": "PASSED"
   },
   "pass_to_pass": {
     "tests/test_cleanup.py::test_no_cleanup_when_template_in_parent_folder": "PASSED",
@@ -10,7 +10,7 @@
     "tests/test_cleanup.py::test_cleanup_on_interrupt_during_copy_task": "PASSED",
     "tests/test_cleanup.py::test_cleanup_on_interrupt_during_update_task": "PASSED"
   },
-  "fail_to_pass_ok": false,
+  "fail_to_pass_ok": true,
   "pass_to_pass_ok": true,
-  "resolved": false
+  "resolved": true
 }

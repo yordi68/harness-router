@@ -1,10 +1,10 @@
 [
   {
-    "source": "agent/router-budget/evidence/5bc7b4ed7e07bec8ef396f68349ecf100cdae6b19d1cca90a27eb04fc2dcb7aa/route-VmlBYl/receipt.json",
+    "source": "agent/router-budget/evidence/e81c3708fefed12f3951a7a67effb0b2cf1c8b8fea882e263903c8f8e693b539/route-yjWNZn/receipt.json",
     "receipt": {
       "schemaVersion": 1,
-      "taskId": "01a268bd-154c-70d7-aeef-c92e967b2fbc",
-      "generatedAtMs": 1797053554769,
+      "taskId": "01a26b42-0814-72ea-b37e-63b64c258c9a",
+      "generatedAtMs": 1797095854379,
       "evidenceKind": "development",
       "scope": "all branches of one Pi session; routed requests only",
       "outcome": {
@@ -13,8 +13,8 @@
         "atMs": null
       },
       "decisions": {
-        "total": 1,
-        "dispatched": 1,
+        "total": 15,
+        "dispatched": 15,
         "dispatchCountBasis": "unblocked routing choices; not verified HTTP requests",
         "blocked": 0,
         "committedModelSwitches": 0,
@@ -22,78 +22,78 @@
       },
       "modelMix": [
         {
-          "provider": "cloudflare-workers-ai",
-          "id": "@cf/zai-org/glm-4.7-flash",
-          "requests": 1,
-          "successfulResponses": 0,
+          "provider": "google",
+          "id": "gemini-3.1-flash-lite",
+          "requests": 15,
+          "successfulResponses": 15,
           "errorResponses": 0,
-          "abortedResponses": 1,
+          "abortedResponses": 0,
           "missingOrAmbiguousResponses": 0,
           "efforts": {
-            "off": 1
+            "minimal": 15
           },
-          "input": 0,
-          "output": 0,
-          "cacheRead": 0,
+          "input": 42970,
+          "output": 1785,
+          "cacheRead": 56333,
           "cacheWrite": 0,
-          "settledEstimatedUsd": 0,
-          "retainedAllowanceUsd": 0.060358656000000004
+          "settledEstimatedUsd": 0.014828325,
+          "retainedAllowanceUsd": 0
         }
       ],
       "decisionModelMix": [],
       "accounting": {
         "basis": "published/catalog estimates; not a verified bill",
         "ledgerValid": true,
-        "routedLedgerReconciled": false,
-        "settledEstimatedUsd": 0,
-        "knownSettledSubtotalUsd": 0,
-        "codingSettledEstimatedUsd": 0,
+        "routedLedgerReconciled": true,
+        "settledEstimatedUsd": 0.014828325,
+        "knownSettledSubtotalUsd": 0.014828325,
+        "codingSettledEstimatedUsd": 0.014828325,
         "hostedDecisionSettledEstimatedUsd": 0,
-        "retainedAllowanceUsd": 0.060358656000000004,
-        "knownRetainedSubtotalUsd": 0.060358656000000004,
-        "retainedCalls": 1,
-        "ledgerTotalUsd": 0.060358656000000004
+        "retainedAllowanceUsd": 0,
+        "knownRetainedSubtotalUsd": 0,
+        "retainedCalls": 0,
+        "ledgerTotalUsd": 0.014828325
       },
       "usage": {
-        "input": 0,
-        "cacheRead": 0,
+        "input": 42970,
+        "cacheRead": 56333,
         "cacheWrite": 0,
-        "output": 0,
-        "missingOrUntrustedCalls": 1,
+        "output": 1785,
+        "missingOrUntrustedCalls": 0,
         "totalsValid": true,
-        "cacheHitRate": null,
+        "cacheHitRate": 0.5672839692657825,
         "basis": "successful Pi-normalized usage; zero fields may mean provider omission"
       },
       "latencyTarget": {
         "targetMs": 30000,
-        "observedCalls": 1,
-        "metCalls": 1,
+        "observedCalls": 15,
+        "metCalls": 15,
         "missedCalls": 0,
         "unknownCalls": 0,
         "basis": "routing start to correlated message_end; record-only target, not a deadline or SLA"
       },
       "timing": {
-        "medianCallLatencyMs": 714,
-        "measuredCalls": 1,
+        "medianCallLatencyMs": 1912,
+        "measuredCalls": 15,
         "missingCalls": 0,
         "latencyBasis": "routing choice to correlated message_end; includes provider preparation and compaction",
-        "sessionWallClockMs": 756,
+        "sessionWallClockMs": 33091,
         "wallClockBasis": "first recorded routing attempt to reported outcome or snapshot; includes idle/wait time"
       },
       "pinnedBaseline": {
         "model": {
-          "provider": "google",
-          "id": "gemini-3.1-flash-lite"
+          "provider": "openai",
+          "id": "gpt-5.4-mini"
         },
-        "estimatedUsd": null,
-        "knownSubtotalEstimatedUsd": 0,
-        "missingCalls": 1,
+        "estimatedUsd": 0.08250974999999999,
+        "knownSubtotalEstimatedUsd": 0.08250974999999999,
+        "missingCalls": 0,
         "basis": "same successful observed token counts at the pinned model's recorded catalog rates; all input at base input price; estimate only",
         "limitations": "not a pinned-model run; ignores changed behavior, reasoning length, cache reuse and task success"
       },
       "coverage": {
-        "assistantMessagesInSession": 1,
-        "correlatedResponseRecords": 1,
+        "assistantMessagesInSession": 15,
+        "correlatedResponseRecords": 15,
         "possiblyUntrackedAssistantMessages": 0,
         "configurationRecords": 1,
         "hostedCallsMissingParent": 0,
@@ -101,19 +101,12 @@
         "note": "physical selection (/route off) bypasses routed accounting; direct calls may retain uncorrelated allowances"
       },
       "sharedBudget": {
-        "taskId": "olofk__fusesoc-776_interface__Cyht2hf",
-        "limitUsd": 0.5,
-        "usedUsd": 0.060358656000000004,
-        "retainedUsd": 0.060358656000000004,
+        "taskId": "olofk__fusesoc-776_interface__ddi2pEt",
+        "limitUsd": 1,
+        "usedUsd": 0.014828325,
+        "retainedUsd": 0,
         "sensitiveFloor": false,
-        "pause": {
-          "id": "8e6fb5b4-8db5-47e2-b087-8a82ac4b4b00",
-          "reason": "quota_or_rate_limit",
-          "provider": "cloudflare-workers-ai",
-          "model": "@cf/zai-org/glm-4.7-flash",
-          "atMs": 1797053554696,
-          "nextCheckAtMs": null
-        },
+        "pause": null,
         "basis": "all participating sessions; published/catalog estimates, not a bill"
       }
     }

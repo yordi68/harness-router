@@ -1,27 +1,25 @@
 # To Copperline’s VP of Engineering
 
-**Keep the router opt-in for supervised development. Defer rollout to all
-220 engineers.** On five shared coding tasks, Rules, pinned Gemini and
-pinned GLM each solved zero. We cannot show dollar savings. Cost per
-successful task has a zero denominator, and the runs lack verified paid
-prices and complete cache counters.
+**Keep the router opt-in for supervised work.** In the revised $1 comparison,
+the Rules router and pinned Gemini each solved one of five tasks. Pinned
+GPT-5.4 mini solved three, including Pyinfra and Copier, which Rules missed.
+Rules ran Gemini for every held-out decision. Its median coding call took
+1.57 seconds versus 1.75 for pinned Gemini and 5.16 for pinned GPT. Four
+router trials encountered an HTTP 429. Early stops limit the latency
+comparison.
 
-Rules made 56 decisions, all on GLM. Its median coding call took 7.46 seconds
-versus 3.66 for Gemini and 7.85 for GLM. Rules took about 507 seconds longer
-than Gemini on Hermes and 2.4 seconds longer on FuseSoC. Faster failures on
-the other tasks offer little reassurance. Jobs overlapped, and both GLM
-configurations hit rate or quota limits on the first request for four
-tasks. Gemini stopped at the estimated budget gate on every task. A retained
-allowance can exhaust that budget without establishing actual spend.
+Pinned GPT's complete catalog estimate was $0.224 per successful task.
+Rules had $0.112 in settled estimates across five trials and $1.442 in
+retained allowances. We cannot price all Rules calls or establish paid
+cost per pass. The comparison cannot demonstrate dollar savings.
 
-**What engineers see.** Ordinary work starts on GLM. When a tool touches a
-recognized auth or payments path, the next request requires Gemini at medium
-effort or above. Both engines completed this switch in a separate read-tool
-check. Use `/route receipt` to review choices, estimated cost and unresolved
-allowances. Confirm the result with tests.
+**What engineers see.** Rules starts on Gemini at minimal effort. A tool
+access to a recognized auth or payments path raises the minimum tier. A live
+read-tool check confirmed GPT-5.4 mini can continue on the next call at
+medium effort. Use `/route receipt` to review model mix, usage, estimates
+and allowances. Check the result with tests.
 
-**How to opt out.** Use `/route off` to pin the latest physical model and
-effort subject to the current sensitive-work minimum. Physical selection
-bypasses normal router accounting. Before wider use, extend the evaluation
-HTTP gate to everyday sessions, reconcile provider usage and prices, and
-repeat a prospective comparison with adequate quota and independent capacity.
+**How to opt out.** Use `/route off` to keep the most recent model and
+effort, subject to the sensitive-work floor. Ordinary physical selection
+bypasses the plugin's ledger. The Harbor launcher independently enforces a
+request limit and estimated budget for all three evaluated configurations.

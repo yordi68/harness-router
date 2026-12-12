@@ -1,9 +1,9 @@
 {
     "schema_version": 1,
-    "id": "bc6a97fc-dd4e-4ebb-85a1-c88291e44906",
+    "id": "0288af18-22fd-4a19-a38d-5dabef36f10b",
     "task_name": "swe-rebench/copier-org__copier-2646",
-    "trial_name": "copier-org__copier-2646__vXRocuN",
-    "trial_uri": "file:///Users/yordanosyirgu/Documents/new-code/router_harness/.cache/evaluation/heldout-frozen-01/jobs/evaluation-b-40224b61e1/copier-org__copier-2646__vXRocuN",
+    "trial_name": "copier-org__copier-2646__W44fNdh",
+    "trial_uri": "file:///Users/yordanosyirgu/Documents/new-code/router_harness/.cache/evaluation/google-openai-dollar-heldout/jobs/evaluation-b-e21e1ad3df/copier-org__copier-2646__W44fNdh",
     "task_id": {
         "path": "/Users/yordanosyirgu/Documents/new-code/router_harness/.cache/harbor-heldout/copier-org__copier-2646"
     },
@@ -21,8 +21,8 @@
             "download_dir": null,
             "source": null
         },
-        "trial_name": "copier-org__copier-2646__vXRocuN",
-        "trials_dir": "/Users/yordanosyirgu/Documents/new-code/router_harness/.cache/evaluation/heldout-frozen-01/jobs/evaluation-b-40224b61e1",
+        "trial_name": "copier-org__copier-2646__W44fNdh",
+        "trials_dir": "/Users/yordanosyirgu/Documents/new-code/router_harness/.cache/evaluation/google-openai-dollar-heldout/jobs/evaluation-b-e21e1ad3df",
         "install_only": false,
         "timeout_multiplier": 1.0,
         "agent_timeout_multiplier": null,
@@ -32,7 +32,7 @@
         "agent": {
             "name": null,
             "import_path": "eval.harbor_heldout:HeldoutPi",
-            "model_name": "cloudflare-workers-ai/@cf/zai-org/glm-4.7-flash",
+            "model_name": "google/gemini-3.1-flash-lite",
             "base_url": null,
             "model_api_key_name": null,
             "model_api_format": null,
@@ -49,8 +49,8 @@
             "kwargs": {
                 "version": "1.8.0",
                 "evaluation_purpose": "heldout",
-                "selection_id": "127aff2515b22a18752f1f9a6d9a52ee40eb26944c59b33269a564fbd5d7a078",
-                "reasoning_effort": "off"
+                "selection_id": "dfb3c087e1a025aa50964047cff0c6ddd84f0e3cbedf610a79ba0b9cb474bc4d",
+                "model_pool": "google-openai"
             },
             "mcp_servers": []
         },
@@ -71,8 +71,8 @@
             "override_tpu": null,
             "mounts": null,
             "extra_docker_compose": [
-                "/Users/yordanosyirgu/Documents/new-code/router_harness/.cache/evaluation/heldout-frozen-01/snapshot/eval/harbor-runtime.compose.yaml",
-                "/Users/yordanosyirgu/Documents/new-code/router_harness/.cache/evaluation/heldout-frozen-01/snapshot/eval/harbor-cloudflare-credentials.compose.yaml"
+                "/Users/yordanosyirgu/Documents/new-code/router_harness/.cache/evaluation/google-openai-dollar-heldout/snapshot/eval/harbor-runtime.compose.yaml",
+                "/Users/yordanosyirgu/Documents/new-code/router_harness/.cache/evaluation/google-openai-dollar-heldout/snapshot/eval/harbor-google-openai-B.compose.yaml"
             ],
             "kwargs": {},
             "extra_allowed_hosts": []
@@ -86,28 +86,28 @@
         "artifacts": [],
         "extra_instruction_paths": [],
         "extra_instructions": [],
-        "job_id": "2183582a-352d-44f2-9bac-c3f101dbf9c9",
+        "job_id": "e80fa772-8e21-4006-a177-5c3c0e7c77d5",
         "source_trial": null
     },
     "agent_info": {
         "name": "pi",
         "version": "1.8.0",
         "model_info": {
-            "name": "@cf/zai-org/glm-4.7-flash",
-            "provider": "cloudflare-workers-ai"
+            "name": "gemini-3.1-flash-lite",
+            "provider": "google"
         }
     },
     "agent_result": {
-        "n_input_tokens": 0,
-        "n_cache_tokens": 0,
-        "n_output_tokens": 0,
-        "cost_usd": null,
+        "n_input_tokens": 101607,
+        "n_cache_tokens": 48501,
+        "n_output_tokens": 1706,
+        "cost_usd": 0.017048025,
         "model_usage": {
-            "cloudflare-workers-ai/@cf/zai-org/glm-4.7-flash": {
-                "n_input_tokens": 0,
-                "n_cache_tokens": 0,
-                "n_output_tokens": 0,
-                "cost_usd": null
+            "google/gemini-3.1-flash-lite": {
+                "n_input_tokens": 101607,
+                "n_cache_tokens": 48501,
+                "n_output_tokens": 1706,
+                "cost_usd": 0.017048025
             }
         },
         "rollout_details": null,
@@ -120,23 +120,23 @@
     },
     "verifier_environment_mode": "shared",
     "exception_info": null,
-    "started_at": "2026-12-12T05:31:18.261044Z",
-    "finished_at": "2026-12-12T05:32:38.934800Z",
+    "started_at": "2026-12-12T17:08:52.818653Z",
+    "finished_at": "2026-12-12T17:10:39.712611Z",
     "environment_setup": {
-        "started_at": "2026-12-12T05:31:18.264042Z",
-        "finished_at": "2026-12-12T05:31:21.755710Z"
+        "started_at": "2026-12-12T17:08:52.822014Z",
+        "finished_at": "2026-12-12T17:08:56.617888Z"
     },
     "agent_setup": {
-        "started_at": "2026-12-12T05:31:21.755818Z",
-        "finished_at": "2026-12-12T05:31:26.558794Z"
+        "started_at": "2026-12-12T17:08:56.617964Z",
+        "finished_at": "2026-12-12T17:09:01.060005Z"
     },
     "agent_execution": {
-        "started_at": "2026-12-12T05:31:26.559382Z",
-        "finished_at": "2026-12-12T05:31:45.874333Z"
+        "started_at": "2026-12-12T17:09:01.060434Z",
+        "finished_at": "2026-12-12T17:09:29.396746Z"
     },
     "verifier": {
-        "started_at": "2026-12-12T05:31:46.719250Z",
-        "finished_at": "2026-12-12T05:32:28.394079Z"
+        "started_at": "2026-12-12T17:09:30.179770Z",
+        "finished_at": "2026-12-12T17:10:28.683931Z"
     },
     "step_results": null,
     "reward_valid": true

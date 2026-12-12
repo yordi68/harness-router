@@ -1,6 +1,14 @@
 # Known gaps
 
-All 15 held-out trials failed. Each GLM configuration hit a 429 immediately
+The revised $1 Google/OpenAI matrix scored A 3/5, B 1/5 and Best 1/5.
+Best stayed on Gemini and received four HTTP 429s. Paid-price evidence and
+complete Gemini cache hit rates are unavailable. Catalog rates are
+published estimates. Positive reported cache counters do not establish
+retention, reuse after changing effort or prices for every access tier.
+The revised matrix reused the shared IDs after a partial $0.50 comparison.
+Prior evidence remains archived. No task-specific tuning was used.
+
+In the original Cloudflare/Google matrix, all 15 held-out trials failed. Each GLM configuration hit a 429 immediately
 on four tasks and later on Hermes. Google stopped at the budget gate in
 every trial. Job overlap may have affected quota and timing. There were
 no held-out switches or usable cost-per-pass denominators. Missing counters

@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "taskId": "sigma67__ytmusicapi-909_interface",
+  "condition": "B",
+  "purpose": "heldout",
+  "trialName": "sigma67__ytmusicapi-909_interfac__8dstMTg",
+  "verifierOutcome": {
+    "status": "failed",
+    "source": "harbor-verifier",
+    "reward": 0.0,
+    "rewardValid": true,
+    "exceptionType": null
+  },
+  "usage": {
+    "n_input_tokens": 78284,
+    "n_cache_tokens": 46894,
+    "n_output_tokens": 1678
+  },
+  "harborReportedCostUsd": 0.01153685,
+  "billedUsd": null,
+  "costBasis": "Harbor/Pi catalog estimate; not a verified provider bill",
+  "transportAccounting": {
+    "schemaVersion": 1,
+    "condition": "B",
+    "purpose": "heldout",
+    "evidenceKind": "provider",
+    "selectionId": "dfb3c087e1a025aa50964047cff0c6ddd84f0e3cbedf610a79ba0b9cb474bc4d",
+    "policyVersion": "1.2.0",
+    "basis": "independent HTTP catalog-estimate gate; do not sum with router ledger; not a bill",
+    "taskId": "sigma67__ytmusicapi-909_interfac__8dstMTg:transport",
+    "limitUsd": 1,
+    "usedUsd": 0.7285025249999999,
+    "retainedUsd": 0.720896,
+    "requests": 8,
+    "maxRequests": 200,
+    "sensitive": false,
+    "sensitiveMinimumEffort": null,
+    "pause": null,
+    "entries": [
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-reserved",
+        "data": {
+          "decisionId": "af250216-00d9-4ce5-9d8a-560c3eaed127",
+          "usd": 0.360448
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-settled",
+        "data": {
+          "decisionId": "af250216-00d9-4ce5-9d8a-560c3eaed127",
+          "usd": 0.000695
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-reserved",
+        "data": {
+          "decisionId": "27f43845-de5e-410a-ae0b-7369510ba8bb",
+          "usd": 0.360448
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-settled",
+        "data": {
+          "decisionId": "27f43845-de5e-410a-ae0b-7369510ba8bb",
+          "usd": 0.00071425
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-reserved",
+        "data": {
+          "decisionId": "065facae-9d32-48e6-802f-e2be330260d2",
+          "usd": 0.360448
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-settled",
+        "data": {
+          "decisionId": "065facae-9d32-48e6-802f-e2be330260d2",
+          "usd": 0.00147675
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-reserved",
+        "data": {
+          "decisionId": "72db3dc5-4b57-40e2-af32-36e2cbb8406e",
+          "usd": 0.360448
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-settled",
+        "data": {
+          "decisionId": "72db3dc5-4b57-40e2-af32-36e2cbb8406e",
+          "usd": 0.002220625
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-reserved",
+        "data": {
+          "decisionId": "9da3809e-c999-4805-a79d-152c13187d1d",
+          "usd": 0.360448
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-reserved",
+        "data": {
+          "decisionId": "634a49c5-e65f-4da4-b811-9a8ea9a28099",
+          "usd": 0.360448
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-settled",
+        "data": {
+          "decisionId": "634a49c5-e65f-4da4-b811-9a8ea9a28099",
+          "usd": 0.0011980250000000001
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-reserved",
+        "data": {
+          "decisionId": "0aef185a-465d-415a-90df-1170a031f686",
+          "usd": 0.360448
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-settled",
+        "data": {
+          "decisionId": "0aef185a-465d-415a-90df-1170a031f686",
+          "usd": 0.001301875
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-reserved",
+        "data": {
+          "decisionId": "87f9a1b5-1642-414e-8952-4c9f70a1fc1d",
+          "usd": 0.360448
+        }
+      }
+    ]
+  },
+  "transportReceiptMissing": false,
+  "transportLedger": {
+    "taskId": "sigma67__ytmusicapi-909_interfac__8dstMTg:transport",
+    "limitUsd": 1,
+    "maxRequests": 200,
+    "usedUsd": 0.728502525,
+    "retainedUsd": 0.720896,
+    "requests": 8
+  },
+  "transportReceiptReconciled": false,
+  "taskWallClockMs": 44547.126,
+  "agentWallClockMs": 20747.525,
+  "traceCoverage": {
+    "sessionsExported": 0,
+    "decisions": 0,
+    "bestReceiptMissing": false
+  },
+  "sourceFiles": {
+    "result.json": "881c468086e0c1fc45cdc162a19c230ccd0f9c22f330e1f1c160bfa851773360",
+    "agent/pi/sessions/2026-12-12T17-12-06-809Z_01a26b3d-9197-7112-8f05-76c192f38ae9.jsonl": "93abbe89428d754be3a00d1b2d10c8adbca26948991a783cb36633a0f3f5bbbf",
+    "agent/router-inputs/google-openai.json": "522e0ced4ab7ba191767124122fd58a78407a11ee3c5c8e776c9884e6c82af9d",
+    "agent/router-inputs/runtime-manifest.json": "aeaa5d8e9206add01320f3a09ecefd13236c2713bf48ce846ea4475a52b42043",
+    "agent/router-inputs/transport-policy.json": "4baaea1802a84f946b3e1dff8a2434688bf9ffb0e2fc685fd6014af9b8687eca",
+    "agent/router-budget/transport-receipt.json": "570e035914c0cad5c56448ef5b3a0eaf4cabc9fdf7bcab5ee5baebba10817268",
+    "agent/router-budget/http-events.jsonl": "4c6fce56ab1d4ad69cd45ac30a55949529479a2a5f898800f4b21ddbbf0ed02c",
+    "agent/router-budget/b1d6c1184212a25ff348d2814116a21ba6c50ea30ca05597f0230863de1b63b0.json": "f5aed0638393ff235fdeecedbe80d29090a776c8c3f3d02c162a2ee8c8a57c89",
+    "verifier/test-stdout.txt": "b04ca82966206b57a13d28b145aef0863d49d5b84b23502538003485406dd507",
+    "verifier/report.json": "f7c6f14f134db6871d1e1eab6909bed0a0b6635310fd3f8120b86e74810fa917",
+    "verifier/reward.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  }
+}

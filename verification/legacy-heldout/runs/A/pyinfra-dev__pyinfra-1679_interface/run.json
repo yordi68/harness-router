@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "taskId": "pyinfra-dev__pyinfra-1679_interface",
+  "condition": "A",
+  "purpose": "heldout",
+  "trialName": "pyinfra-dev__pyinfra-1679_interf__BVNUFkp",
+  "verifierOutcome": {
+    "status": "failed",
+    "source": "harbor-verifier",
+    "reward": 0.0,
+    "rewardValid": true,
+    "exceptionType": null
+  },
+  "usage": {
+    "n_input_tokens": 49601,
+    "n_cache_tokens": 12226,
+    "n_output_tokens": 332
+  },
+  "harborReportedCostUsd": 0.010147399999999999,
+  "billedUsd": null,
+  "costBasis": "Harbor/Pi catalog estimate; not a verified provider bill",
+  "transportAccounting": {
+    "schemaVersion": 1,
+    "condition": "A",
+    "purpose": "heldout",
+    "evidenceKind": "provider",
+    "selectionId": "127aff2515b22a18752f1f9a6d9a52ee40eb26944c59b33269a564fbd5d7a078",
+    "policyVersion": "1.0.0",
+    "basis": "independent HTTP catalog-estimate gate; do not sum with router ledger; not a bill",
+    "taskId": "pyinfra-dev__pyinfra-1679_interf__BVNUFkp:transport",
+    "limitUsd": 0.5,
+    "usedUsd": 0.36920549999999996,
+    "retainedUsd": 0.360448,
+    "requests": 4,
+    "maxRequests": 200,
+    "sensitive": false,
+    "sensitiveMinimumEffort": null,
+    "pause": null,
+    "entries": [
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-reserved",
+        "data": {
+          "decisionId": "2fa98c62-afec-4493-9349-288c0aeee241",
+          "usd": 0.360448
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-settled",
+        "data": {
+          "decisionId": "2fa98c62-afec-4493-9349-288c0aeee241",
+          "usd": 0.0007355
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-reserved",
+        "data": {
+          "decisionId": "dcfe8322-fd80-4cd3-b54e-e5420c22facc",
+          "usd": 0.360448
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-settled",
+        "data": {
+          "decisionId": "dcfe8322-fd80-4cd3-b54e-e5420c22facc",
+          "usd": 0.003997
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-reserved",
+        "data": {
+          "decisionId": "db43adde-5d73-419d-bf4f-bd055490cf6d",
+          "usd": 0.360448
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-settled",
+        "data": {
+          "decisionId": "db43adde-5d73-419d-bf4f-bd055490cf6d",
+          "usd": 0.004025
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-reserved",
+        "data": {
+          "decisionId": "51630dad-46bb-4777-b277-90920fc11edf",
+          "usd": 0.360448
+        }
+      }
+    ]
+  },
+  "transportReceiptMissing": false,
+  "transportLedger": {
+    "taskId": "pyinfra-dev__pyinfra-1679_interf__BVNUFkp:transport",
+    "limitUsd": 0.5,
+    "maxRequests": 200,
+    "usedUsd": 0.36920549999999996,
+    "retainedUsd": 0.360448,
+    "requests": 4
+  },
+  "transportReceiptReconciled": true,
+  "taskWallClockMs": 90201.109,
+  "agentWallClockMs": 30967.045,
+  "traceCoverage": {
+    "sessionsExported": 0,
+    "decisions": 0,
+    "bestReceiptMissing": false
+  },
+  "sourceFiles": {
+    "result.json": "8c6c74a5f423bae618010570ebde53a1e531455156d1d42478ce6b2046026dbd",
+    "agent/pi/sessions/2026-12-12T05-22-21-016Z_01a268b3-c2d5-766b-818e-57f224c0ce54.jsonl": "78ce8e7fb0f27eee1619ad6df237c767dadb91abf2a080f4de7dbdc073760d06",
+    "agent/router-inputs/runtime-manifest.json": "a1419d77a6b4f634f70267abc28340d04de9a0dfd756067e71347feed55f2e3a",
+    "agent/router-inputs/transport-policy.json": "fb2f90a7766c6fbec00b1d4d4e6b25659b99476834cebd1b198a2282c8e01fe7",
+    "agent/router-budget/transport-receipt.json": "89e4330719ac84d23aa587ced3ced77995a2daa1dca9108340b36fa74d66a068",
+    "agent/router-budget/http-events.jsonl": "9d0f15b89ff9d28389e9129118b55b4c371ad90e59b56648ed03f8cd5eb90c7c",
+    "agent/router-budget/6ace6418157a0741a79b064216fe63d2818612488a5de1443923f6fc9a455055.json": "bf678661e48e942d5610205dfe07b4faf371177b18d95ef6cf9daa9630102479",
+    "verifier/test-stdout.txt": "16b1a446b9dd8a4fad0b90db7ed9aed69a715ee99beff4fccb2374bb99a22761",
+    "verifier/report.json": "ea6c806dfd87a1b6e944eb14bf086c3436550e7524fe10c264c08a94b0b98751",
+    "verifier/reward.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  }
+}

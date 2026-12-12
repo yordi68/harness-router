@@ -1,0 +1,567 @@
+{
+  "basis": "catalog estimate and retained allowances",
+  "totalBudgetCommitmentsUsd": 7.5104843,
+  "runs": [
+    {
+      "phase": "development",
+      "condition": "A",
+      "taskId": "ASPP__pelita-875",
+      "run": "verification/evaluations/development-550fecd97a76/A/runs/A/ASPP__pelita-875",
+      "engine": null,
+      "verifier": {
+        "status": "passed",
+        "source": "harbor-verifier",
+        "reward": 1.0,
+        "rewardValid": true,
+        "exceptionType": null
+      },
+      "requests": 16,
+      "knownSettledUsd": 0.06425310000000001,
+      "retainedUsd": 0,
+      "budgetUsedUsd": 0.0642531,
+      "peakCommitmentsUsd": 0.43479945,
+      "httpAndGateCounts": {
+        "http_200": 16
+      },
+      "switches": {
+        "committedPhysicalModelSwitches": 0,
+        "committedRoutingEffortChanges": 0,
+        "traceDecisions": 0,
+        "complete": true
+      }
+    },
+    {
+      "phase": "development",
+      "condition": "B",
+      "taskId": "ASPP__pelita-875",
+      "run": "verification/evaluations/development-550fecd97a76/B/runs/B/ASPP__pelita-875",
+      "engine": null,
+      "verifier": {
+        "status": "passed",
+        "source": "harbor-verifier",
+        "reward": 1.0,
+        "rewardValid": true,
+        "exceptionType": null
+      },
+      "requests": 18,
+      "knownSettledUsd": 0.016410725,
+      "retainedUsd": 0.720896,
+      "budgetUsedUsd": 0.737306725,
+      "peakCommitmentsUsd": 0.737306725,
+      "httpAndGateCounts": {
+        "http_200": 17,
+        "cache_prices_unknown": 1,
+        "http_429": 1,
+        "http_error": 1
+      },
+      "switches": {
+        "committedPhysicalModelSwitches": 0,
+        "committedRoutingEffortChanges": 0,
+        "traceDecisions": 0,
+        "complete": true
+      }
+    },
+    {
+      "phase": "development",
+      "condition": "Best",
+      "taskId": "ASPP__pelita-875",
+      "run": "verification/evaluations/development-550fecd97a76/Best/runs/Best/ASPP__pelita-875",
+      "engine": "rules",
+      "verifier": {
+        "status": "passed",
+        "source": "harbor-verifier",
+        "reward": 1.0,
+        "rewardValid": true,
+        "exceptionType": null
+      },
+      "requests": 19,
+      "knownSettledUsd": 0.06921077499999999,
+      "retainedUsd": 0.360448,
+      "budgetUsedUsd": 0.429658775,
+      "peakCommitmentsUsd": 0.783403525,
+      "httpAndGateCounts": {
+        "http_200": 18,
+        "http_503": 1,
+        "http_error": 1
+      },
+      "switches": {
+        "committedPhysicalModelSwitches": 0,
+        "committedRoutingEffortChanges": 0,
+        "traceDecisions": 19,
+        "complete": true
+      }
+    },
+    {
+      "phase": "development",
+      "condition": "Best",
+      "taskId": "ASPP__pelita-875",
+      "run": "verification/evaluations/development-bfd834cfd2bd/Best/runs/Best/ASPP__pelita-875",
+      "engine": "failure-evidence",
+      "verifier": {
+        "status": "passed",
+        "source": "harbor-verifier",
+        "reward": 1.0,
+        "rewardValid": true,
+        "exceptionType": null
+      },
+      "requests": 27,
+      "knownSettledUsd": 0.03127920000000001,
+      "retainedUsd": 0.720896,
+      "budgetUsedUsd": 0.7521751999999999,
+      "peakCommitmentsUsd": 0.7521752,
+      "httpAndGateCounts": {
+        "http_200": 25,
+        "http_503": 1,
+        "http_error": 2,
+        "http_429": 1
+      },
+      "switches": {
+        "committedPhysicalModelSwitches": 0,
+        "committedRoutingEffortChanges": 0,
+        "traceDecisions": 27,
+        "complete": true
+      }
+    },
+    {
+      "phase": "heldout",
+      "condition": "A",
+      "taskId": "copier-org__copier-2646",
+      "run": "verification/evaluations/heldout-d086609f9709/A/runs/A/copier-org__copier-2646",
+      "engine": null,
+      "verifier": {
+        "status": "passed",
+        "source": "harbor-verifier",
+        "reward": 1.0,
+        "rewardValid": true,
+        "exceptionType": null
+      },
+      "requests": 26,
+      "knownSettledUsd": 0.08297384999999999,
+      "retainedUsd": 0,
+      "budgetUsedUsd": 0.08297385,
+      "peakCommitmentsUsd": 0.45222195,
+      "httpAndGateCounts": {
+        "http_200": 26
+      },
+      "switches": {
+        "committedPhysicalModelSwitches": 0,
+        "committedRoutingEffortChanges": 0,
+        "traceDecisions": 0,
+        "complete": true
+      }
+    },
+    {
+      "phase": "heldout",
+      "condition": "A",
+      "taskId": "nesquena__hermes-webui-330_interface",
+      "run": "verification/evaluations/heldout-d086609f9709/A/runs/A/nesquena__hermes-webui-330_interface",
+      "engine": null,
+      "verifier": {
+        "status": "failed",
+        "source": "harbor-verifier",
+        "reward": 0.0,
+        "rewardValid": true,
+        "exceptionType": null
+      },
+      "requests": 28,
+      "knownSettledUsd": 0.16478519999999997,
+      "retainedUsd": 0,
+      "budgetUsedUsd": 0.16478519999999997,
+      "peakCommitmentsUsd": 0.52363095,
+      "httpAndGateCounts": {
+        "http_200": 28
+      },
+      "switches": {
+        "committedPhysicalModelSwitches": 0,
+        "committedRoutingEffortChanges": 0,
+        "traceDecisions": 0,
+        "complete": true
+      }
+    },
+    {
+      "phase": "heldout",
+      "condition": "A",
+      "taskId": "olofk__fusesoc-776_interface",
+      "run": "verification/evaluations/heldout-d086609f9709/A/runs/A/olofk__fusesoc-776_interface",
+      "engine": null,
+      "verifier": {
+        "status": "passed",
+        "source": "harbor-verifier",
+        "reward": 1.0,
+        "rewardValid": true,
+        "exceptionType": null
+      },
+      "requests": 40,
+      "knownSettledUsd": 0.17657984999999998,
+      "retainedUsd": 0,
+      "budgetUsedUsd": 0.17657985000000004,
+      "peakCommitmentsUsd": 0.5402769,
+      "httpAndGateCounts": {
+        "http_200": 40
+      },
+      "switches": {
+        "committedPhysicalModelSwitches": 0,
+        "committedRoutingEffortChanges": 0,
+        "traceDecisions": 0,
+        "complete": true
+      }
+    },
+    {
+      "phase": "heldout",
+      "condition": "A",
+      "taskId": "pyinfra-dev__pyinfra-1679_interface",
+      "run": "verification/evaluations/heldout-d086609f9709/A/runs/A/pyinfra-dev__pyinfra-1679_interface",
+      "engine": null,
+      "verifier": {
+        "status": "passed",
+        "source": "harbor-verifier",
+        "reward": 1.0,
+        "rewardValid": true,
+        "exceptionType": null
+      },
+      "requests": 17,
+      "knownSettledUsd": 0.0644859,
+      "retainedUsd": 0,
+      "budgetUsedUsd": 0.06448590000000001,
+      "peakCommitmentsUsd": 0.4339665,
+      "httpAndGateCounts": {
+        "http_200": 17
+      },
+      "switches": {
+        "committedPhysicalModelSwitches": 0,
+        "committedRoutingEffortChanges": 0,
+        "traceDecisions": 0,
+        "complete": true
+      }
+    },
+    {
+      "phase": "heldout",
+      "condition": "A",
+      "taskId": "sigma67__ytmusicapi-909_interface",
+      "run": "verification/evaluations/heldout-d086609f9709/A/runs/A/sigma67__ytmusicapi-909_interface",
+      "engine": null,
+      "verifier": {
+        "status": "failed",
+        "source": "harbor-verifier",
+        "reward": 0.0,
+        "rewardValid": true,
+        "exceptionType": null
+      },
+      "requests": 21,
+      "knownSettledUsd": 0.18450614999999998,
+      "retainedUsd": 0,
+      "budgetUsedUsd": 0.18450615000000004,
+      "peakCommitmentsUsd": 0.5526666,
+      "httpAndGateCounts": {
+        "http_200": 21
+      },
+      "switches": {
+        "committedPhysicalModelSwitches": 0,
+        "committedRoutingEffortChanges": 0,
+        "traceDecisions": 0,
+        "complete": true
+      }
+    },
+    {
+      "phase": "heldout",
+      "condition": "B",
+      "taskId": "copier-org__copier-2646",
+      "run": "verification/evaluations/heldout-d086609f9709/B/runs/B/copier-org__copier-2646",
+      "engine": null,
+      "verifier": {
+        "status": "failed",
+        "source": "harbor-verifier",
+        "reward": 0.0,
+        "rewardValid": true,
+        "exceptionType": null
+      },
+      "requests": 17,
+      "knownSettledUsd": 0.015368499999999997,
+      "retainedUsd": 0.720896,
+      "budgetUsedUsd": 0.7362645,
+      "peakCommitmentsUsd": 0.7362645,
+      "httpAndGateCounts": {
+        "http_200": 16,
+        "cache_prices_unknown": 1,
+        "http_429": 1,
+        "http_error": 1
+      },
+      "switches": {
+        "committedPhysicalModelSwitches": 0,
+        "committedRoutingEffortChanges": 0,
+        "traceDecisions": 0,
+        "complete": true
+      }
+    },
+    {
+      "phase": "heldout",
+      "condition": "B",
+      "taskId": "nesquena__hermes-webui-330_interface",
+      "run": "verification/evaluations/heldout-d086609f9709/B/runs/B/nesquena__hermes-webui-330_interface",
+      "engine": null,
+      "verifier": {
+        "status": "failed",
+        "source": "harbor-verifier",
+        "reward": 0.0,
+        "rewardValid": true,
+        "exceptionType": null
+      },
+      "requests": 17,
+      "knownSettledUsd": 0.015864450000000002,
+      "retainedUsd": 0.360448,
+      "budgetUsedUsd": 0.37631244999999997,
+      "peakCommitmentsUsd": 0.37631245,
+      "httpAndGateCounts": {
+        "http_200": 16,
+        "http_429": 1,
+        "http_error": 1
+      },
+      "switches": {
+        "committedPhysicalModelSwitches": 0,
+        "committedRoutingEffortChanges": 0,
+        "traceDecisions": 0,
+        "complete": true
+      }
+    },
+    {
+      "phase": "heldout",
+      "condition": "B",
+      "taskId": "olofk__fusesoc-776_interface",
+      "run": "verification/evaluations/heldout-d086609f9709/B/runs/B/olofk__fusesoc-776_interface",
+      "engine": null,
+      "verifier": {
+        "status": "passed",
+        "source": "harbor-verifier",
+        "reward": 1.0,
+        "rewardValid": true,
+        "exceptionType": null
+      },
+      "requests": 10,
+      "knownSettledUsd": 0.007439024999999999,
+      "retainedUsd": 0.720896,
+      "budgetUsedUsd": 0.728335025,
+      "peakCommitmentsUsd": 0.728335025,
+      "httpAndGateCounts": {
+        "http_200": 10,
+        "cache_prices_unknown": 2,
+        "task_budget_limit": 1
+      },
+      "switches": {
+        "committedPhysicalModelSwitches": 0,
+        "committedRoutingEffortChanges": 0,
+        "traceDecisions": 0,
+        "complete": true
+      }
+    },
+    {
+      "phase": "heldout",
+      "condition": "B",
+      "taskId": "pyinfra-dev__pyinfra-1679_interface",
+      "run": "verification/evaluations/heldout-d086609f9709/B/runs/B/pyinfra-dev__pyinfra-1679_interface",
+      "engine": null,
+      "verifier": {
+        "status": "failed",
+        "source": "harbor-verifier",
+        "reward": 0.0,
+        "rewardValid": true,
+        "exceptionType": null
+      },
+      "requests": 11,
+      "knownSettledUsd": 0.00954325,
+      "retainedUsd": 0.720896,
+      "budgetUsedUsd": 0.7304392499999999,
+      "peakCommitmentsUsd": 0.73043925,
+      "httpAndGateCounts": {
+        "http_200": 10,
+        "cache_prices_unknown": 1,
+        "http_503": 1,
+        "http_error": 1,
+        "task_budget_limit": 1
+      },
+      "switches": {
+        "committedPhysicalModelSwitches": 0,
+        "committedRoutingEffortChanges": 0,
+        "traceDecisions": 0,
+        "complete": true
+      }
+    },
+    {
+      "phase": "heldout",
+      "condition": "B",
+      "taskId": "sigma67__ytmusicapi-909_interface",
+      "run": "verification/evaluations/heldout-d086609f9709/B/runs/B/sigma67__ytmusicapi-909_interface",
+      "engine": null,
+      "verifier": {
+        "status": "failed",
+        "source": "harbor-verifier",
+        "reward": 0.0,
+        "rewardValid": true,
+        "exceptionType": null
+      },
+      "requests": 8,
+      "knownSettledUsd": 0.007606524999999999,
+      "retainedUsd": 0.720896,
+      "budgetUsedUsd": 0.7285025249999999,
+      "peakCommitmentsUsd": 0.728502525,
+      "httpAndGateCounts": {
+        "http_200": 8,
+        "cache_prices_unknown": 2,
+        "task_budget_limit": 1
+      },
+      "switches": {
+        "committedPhysicalModelSwitches": 0,
+        "committedRoutingEffortChanges": 0,
+        "traceDecisions": 0,
+        "complete": true
+      }
+    },
+    {
+      "phase": "heldout",
+      "condition": "Best",
+      "taskId": "copier-org__copier-2646",
+      "run": "verification/evaluations/heldout-d086609f9709/Best/runs/Best/copier-org__copier-2646",
+      "engine": "rules",
+      "verifier": {
+        "status": "failed",
+        "source": "harbor-verifier",
+        "reward": 0.0,
+        "rewardValid": true,
+        "exceptionType": null
+      },
+      "requests": 16,
+      "knownSettledUsd": 0.02103565,
+      "retainedUsd": 0.360448,
+      "budgetUsedUsd": 0.38148365,
+      "peakCommitmentsUsd": 0.38148365,
+      "httpAndGateCounts": {
+        "http_200": 15,
+        "http_429": 1,
+        "http_error": 1
+      },
+      "switches": {
+        "committedPhysicalModelSwitches": 0,
+        "committedRoutingEffortChanges": 0,
+        "traceDecisions": 16,
+        "complete": true
+      }
+    },
+    {
+      "phase": "heldout",
+      "condition": "Best",
+      "taskId": "nesquena__hermes-webui-330_interface",
+      "run": "verification/evaluations/heldout-d086609f9709/Best/runs/Best/nesquena__hermes-webui-330_interface",
+      "engine": "rules",
+      "verifier": {
+        "status": "failed",
+        "source": "harbor-verifier",
+        "reward": 0.0,
+        "rewardValid": true,
+        "exceptionType": null
+      },
+      "requests": 17,
+      "knownSettledUsd": 0.019728525,
+      "retainedUsd": 0.360448,
+      "budgetUsedUsd": 0.380176525,
+      "peakCommitmentsUsd": 0.380176525,
+      "httpAndGateCounts": {
+        "http_200": 16,
+        "http_429": 1,
+        "http_error": 1
+      },
+      "switches": {
+        "committedPhysicalModelSwitches": 0,
+        "committedRoutingEffortChanges": 0,
+        "traceDecisions": 17,
+        "complete": true
+      }
+    },
+    {
+      "phase": "heldout",
+      "condition": "Best",
+      "taskId": "olofk__fusesoc-776_interface",
+      "run": "verification/evaluations/heldout-d086609f9709/Best/runs/Best/olofk__fusesoc-776_interface",
+      "engine": "rules",
+      "verifier": {
+        "status": "passed",
+        "source": "harbor-verifier",
+        "reward": 1.0,
+        "rewardValid": true,
+        "exceptionType": null
+      },
+      "requests": 15,
+      "knownSettledUsd": 0.014828325,
+      "retainedUsd": 0,
+      "budgetUsedUsd": 0.014828325,
+      "peakCommitmentsUsd": 0.373914875,
+      "httpAndGateCounts": {
+        "http_200": 15
+      },
+      "switches": {
+        "committedPhysicalModelSwitches": 0,
+        "committedRoutingEffortChanges": 0,
+        "traceDecisions": 15,
+        "complete": true
+      }
+    },
+    {
+      "phase": "heldout",
+      "condition": "Best",
+      "taskId": "pyinfra-dev__pyinfra-1679_interface",
+      "run": "verification/evaluations/heldout-d086609f9709/Best/runs/Best/pyinfra-dev__pyinfra-1679_interface",
+      "engine": "rules",
+      "verifier": {
+        "status": "failed",
+        "source": "harbor-verifier",
+        "reward": 0.0,
+        "rewardValid": true,
+        "exceptionType": null
+      },
+      "requests": 18,
+      "knownSettledUsd": 0.016081224999999998,
+      "retainedUsd": 0.360448,
+      "budgetUsedUsd": 0.37652922499999997,
+      "peakCommitmentsUsd": 0.376529225,
+      "httpAndGateCounts": {
+        "http_200": 17,
+        "http_429": 1,
+        "http_error": 1
+      },
+      "switches": {
+        "committedPhysicalModelSwitches": 0,
+        "committedRoutingEffortChanges": 0,
+        "traceDecisions": 18,
+        "complete": true
+      }
+    },
+    {
+      "phase": "heldout",
+      "condition": "Best",
+      "taskId": "sigma67__ytmusicapi-909_interface",
+      "run": "verification/evaluations/heldout-d086609f9709/Best/runs/Best/sigma67__ytmusicapi-909_interface",
+      "engine": "rules",
+      "verifier": {
+        "status": "failed",
+        "source": "harbor-verifier",
+        "reward": 0.0,
+        "rewardValid": true,
+        "exceptionType": null
+      },
+      "requests": 28,
+      "knownSettledUsd": 0.040440075000000006,
+      "retainedUsd": 0.360448,
+      "budgetUsedUsd": 0.400888075,
+      "peakCommitmentsUsd": 0.400888075,
+      "httpAndGateCounts": {
+        "http_200": 27,
+        "http_429": 1,
+        "http_error": 1
+      },
+      "switches": {
+        "committedPhysicalModelSwitches": 0,
+        "committedRoutingEffortChanges": 0,
+        "traceDecisions": 28,
+        "complete": true
+      }
+    }
+  ]
+}

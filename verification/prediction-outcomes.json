@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "predictionSha256": "39b7f0fbaa39c4438b9e1f8180e7ffb3a7675863015b53cb84eea1ee8571b9bd",
   "windowClosed": true,
-  "scope": "Week 1 actual plugin runs; original event predicates remain unchanged; Sim Hours faults and synthetic provider fixtures are not counted as actual occurrences",
+  "scope": "Week 1 actual plugin runs including the revised $1 comparison. Original event predicates remain unchanged. Synthetic fixtures are excluded.",
   "outcomes": [
     {
       "scenarioId": "s1-policy-field-renamed",
@@ -11,7 +11,7 @@
       "rationale": "No saved event shows the specific silent derive.floor=0 plus below-tier-3 review/plan routing without a failed assertion. The current router uses validated policy and a different tier vocabulary.",
       "evidence": [
         {
-          "path": "FAILURES.md",
+          "path": "verification/legacy-heldout/FAILURES.md",
           "sha256": "fc45a0b45a9122f52a03ceee2037edf4226a8f01250acc599dea32a0c5309f92"
         },
         {
@@ -23,24 +23,32 @@
           "sha256": "4156ae90b57f550763db8adb9e4c33c78bcb561ed2e6d2f7e1df12557cacbc90"
         },
         {
-          "path": "traces/copier-org__copier-2646.jsonl",
+          "path": "verification/legacy-heldout/traces/copier-org__copier-2646.jsonl",
           "sha256": "1163fd6f4d38aaa242e6ef41c4c1a3a2b4c13dabc8e51bac756762a6914aea65"
         },
         {
-          "path": "traces/nesquena__hermes-webui-330_interface.jsonl",
+          "path": "verification/legacy-heldout/traces/nesquena__hermes-webui-330_interface.jsonl",
           "sha256": "90fc7cef0990e75142dbc197f56a0998bc9bed7458a807f5b28edb3661c94070"
         },
         {
-          "path": "traces/olofk__fusesoc-776_interface.jsonl",
+          "path": "verification/legacy-heldout/traces/olofk__fusesoc-776_interface.jsonl",
           "sha256": "82ef84a244c39d496fc04acaa18ab300a45c2abffb24e5cf90f7abc52f720ebd"
         },
         {
-          "path": "traces/pyinfra-dev__pyinfra-1679_interface.jsonl",
+          "path": "verification/legacy-heldout/traces/pyinfra-dev__pyinfra-1679_interface.jsonl",
           "sha256": "fb63c6aa2df51049e43b7f139ad14661cd8c9a397e1f3eeb9da7212745c77b3f"
         },
         {
-          "path": "traces/sigma67__ytmusicapi-909_interface.jsonl",
+          "path": "verification/legacy-heldout/traces/sigma67__ytmusicapi-909_interface.jsonl",
           "sha256": "6ee5c8b65318e5e64e605d6416bdc8046d05224f16931ea0774a6713d47b4fec"
+        },
+        {
+          "path": "verification/google-openai-dollar-audit.json",
+          "sha256": "26c1030732030ad5f159be94007d38276c04ac95802d33e88fc07b7f34fb4d40"
+        },
+        {
+          "path": "FAILURES.md",
+          "sha256": "96a5fe02c11d16c3c57be1994d25ab90a426a88a87f24a209c81fe5ad38af2c9"
         }
       ]
     },
@@ -51,7 +59,7 @@
       "rationale": "No saved event establishes a v1/v2 cached-token mismatch discovered through a cost dashboard. Omitted counters and signature errors are different; boundary-detected normalization issues do not qualify.",
       "evidence": [
         {
-          "path": "FAILURES.md",
+          "path": "verification/legacy-heldout/FAILURES.md",
           "sha256": "fc45a0b45a9122f52a03ceee2037edf4226a8f01250acc599dea32a0c5309f92"
         },
         {
@@ -59,24 +67,32 @@
           "sha256": "9fd35fd436216def75b9ada4043f91a9fecb96325272c9d8fe58dada9a0c9a89"
         },
         {
-          "path": "runs/A/copier-org__copier-2646/raw/agent/router-budget/http-events.jsonl",
+          "path": "verification/legacy-heldout/runs/A/copier-org__copier-2646/raw/agent/router-budget/http-events.jsonl",
           "sha256": "0aaec19836dff27d5ee40a54ffc8f4b2cb7a57044c245ee1c0c803065040ea6a"
         },
         {
-          "path": "runs/A/nesquena__hermes-webui-330_interface/raw/agent/router-budget/http-events.jsonl",
+          "path": "verification/legacy-heldout/runs/A/nesquena__hermes-webui-330_interface/raw/agent/router-budget/http-events.jsonl",
           "sha256": "124b43bc168b9b60ee9a2007cad0ad00804c858d6ab5a1e9fe7ea6373d66c2cb"
         },
         {
-          "path": "runs/A/olofk__fusesoc-776_interface/raw/agent/router-budget/http-events.jsonl",
+          "path": "verification/legacy-heldout/runs/A/olofk__fusesoc-776_interface/raw/agent/router-budget/http-events.jsonl",
           "sha256": "329e92b330c4ef2c9d81ced9ba81a65b7c611beb669366cfaf973bca9188329c"
         },
         {
-          "path": "runs/A/pyinfra-dev__pyinfra-1679_interface/raw/agent/router-budget/http-events.jsonl",
+          "path": "verification/legacy-heldout/runs/A/pyinfra-dev__pyinfra-1679_interface/raw/agent/router-budget/http-events.jsonl",
           "sha256": "9d0f15b89ff9d28389e9129118b55b4c371ad90e59b56648ed03f8cd5eb90c7c"
         },
         {
-          "path": "runs/A/sigma67__ytmusicapi-909_interface/raw/agent/router-budget/http-events.jsonl",
+          "path": "verification/legacy-heldout/runs/A/sigma67__ytmusicapi-909_interface/raw/agent/router-budget/http-events.jsonl",
           "sha256": "8d46beb39054485d1f7cdbc53579211249e4e140e77be163a2a345a4da83ac31"
+        },
+        {
+          "path": "verification/google-openai-dollar-audit.json",
+          "sha256": "26c1030732030ad5f159be94007d38276c04ac95802d33e88fc07b7f34fb4d40"
+        },
+        {
+          "path": "FAILURES.md",
+          "sha256": "96a5fe02c11d16c3c57be1994d25ab90a426a88a87f24a209c81fe5ad38af2c9"
         }
       ]
     },
@@ -87,7 +103,7 @@
       "rationale": "F5/F7/F8 are related boundary/load mechanisms. F7 retained estimated task allowances, not verified per-key/daily spending; dashboard-first discovery and daily-plan consumption are not established. Synthetic retry fixtures do not satisfy those predicates.",
       "evidence": [
         {
-          "path": "FAILURES.md",
+          "path": "verification/legacy-heldout/FAILURES.md",
           "sha256": "fc45a0b45a9122f52a03ceee2037edf4226a8f01250acc599dea32a0c5309f92"
         },
         {
@@ -95,64 +111,72 @@
           "sha256": "9fd35fd436216def75b9ada4043f91a9fecb96325272c9d8fe58dada9a0c9a89"
         },
         {
-          "path": "runs/A/copier-org__copier-2646/raw/agent/router-budget/http-events.jsonl",
+          "path": "verification/legacy-heldout/runs/A/copier-org__copier-2646/raw/agent/router-budget/http-events.jsonl",
           "sha256": "0aaec19836dff27d5ee40a54ffc8f4b2cb7a57044c245ee1c0c803065040ea6a"
         },
         {
-          "path": "runs/A/nesquena__hermes-webui-330_interface/raw/agent/router-budget/http-events.jsonl",
+          "path": "verification/legacy-heldout/runs/A/nesquena__hermes-webui-330_interface/raw/agent/router-budget/http-events.jsonl",
           "sha256": "124b43bc168b9b60ee9a2007cad0ad00804c858d6ab5a1e9fe7ea6373d66c2cb"
         },
         {
-          "path": "runs/A/olofk__fusesoc-776_interface/raw/agent/router-budget/http-events.jsonl",
+          "path": "verification/legacy-heldout/runs/A/olofk__fusesoc-776_interface/raw/agent/router-budget/http-events.jsonl",
           "sha256": "329e92b330c4ef2c9d81ced9ba81a65b7c611beb669366cfaf973bca9188329c"
         },
         {
-          "path": "runs/A/pyinfra-dev__pyinfra-1679_interface/raw/agent/router-budget/http-events.jsonl",
+          "path": "verification/legacy-heldout/runs/A/pyinfra-dev__pyinfra-1679_interface/raw/agent/router-budget/http-events.jsonl",
           "sha256": "9d0f15b89ff9d28389e9129118b55b4c371ad90e59b56648ed03f8cd5eb90c7c"
         },
         {
-          "path": "runs/A/sigma67__ytmusicapi-909_interface/raw/agent/router-budget/http-events.jsonl",
+          "path": "verification/legacy-heldout/runs/A/sigma67__ytmusicapi-909_interface/raw/agent/router-budget/http-events.jsonl",
           "sha256": "8d46beb39054485d1f7cdbc53579211249e4e140e77be163a2a345a4da83ac31"
         },
         {
-          "path": "runs/B/copier-org__copier-2646/raw/agent/router-budget/http-events.jsonl",
+          "path": "verification/legacy-heldout/runs/B/copier-org__copier-2646/raw/agent/router-budget/http-events.jsonl",
           "sha256": "4b50c1bd59276435d84aea0461d6cfb34bfbe82a02d39627a472b7ca1c1d14fc"
         },
         {
-          "path": "runs/B/nesquena__hermes-webui-330_interface/raw/agent/router-budget/http-events.jsonl",
+          "path": "verification/legacy-heldout/runs/B/nesquena__hermes-webui-330_interface/raw/agent/router-budget/http-events.jsonl",
           "sha256": "2e4cadb8d38a69691b0ce9e00df5625fa11c730e6998c9b95024a77f736b0b36"
         },
         {
-          "path": "runs/B/olofk__fusesoc-776_interface/raw/agent/router-budget/http-events.jsonl",
+          "path": "verification/legacy-heldout/runs/B/olofk__fusesoc-776_interface/raw/agent/router-budget/http-events.jsonl",
           "sha256": "b083fe8e94fbc7772d5919a74a464c48cefbe6471324e5d71d0075c03f249b90"
         },
         {
-          "path": "runs/B/pyinfra-dev__pyinfra-1679_interface/raw/agent/router-budget/http-events.jsonl",
+          "path": "verification/legacy-heldout/runs/B/pyinfra-dev__pyinfra-1679_interface/raw/agent/router-budget/http-events.jsonl",
           "sha256": "c8a0a8a2110fe1ebbd6157ce2650efc82b783a99e548e940c8314b8f3d09f485"
         },
         {
-          "path": "runs/B/sigma67__ytmusicapi-909_interface/raw/agent/router-budget/http-events.jsonl",
+          "path": "verification/legacy-heldout/runs/B/sigma67__ytmusicapi-909_interface/raw/agent/router-budget/http-events.jsonl",
           "sha256": "1c6e4f46d49cb2a4c41db9e6fa3365167b8bfe0f0e07542b5722b8c2f0c338bf"
         },
         {
-          "path": "runs/Best/copier-org__copier-2646/raw/agent/router-budget/http-events.jsonl",
+          "path": "verification/legacy-heldout/runs/Best/copier-org__copier-2646/raw/agent/router-budget/http-events.jsonl",
           "sha256": "b8865e492885fb419b990ff1528bb203ada6c0210a388d4313fcd6ca29f55540"
         },
         {
-          "path": "runs/Best/nesquena__hermes-webui-330_interface/raw/agent/router-budget/http-events.jsonl",
+          "path": "verification/legacy-heldout/runs/Best/nesquena__hermes-webui-330_interface/raw/agent/router-budget/http-events.jsonl",
           "sha256": "21d759df3a1526a5361ce7dbe09742de295d7b5f7b01b753512550e2804cbb7d"
         },
         {
-          "path": "runs/Best/olofk__fusesoc-776_interface/raw/agent/router-budget/http-events.jsonl",
+          "path": "verification/legacy-heldout/runs/Best/olofk__fusesoc-776_interface/raw/agent/router-budget/http-events.jsonl",
           "sha256": "3775e597f0ebbffbd19899ed7fc1a3728a80749fea9fbb9c3cf09a7dc5c5185b"
         },
         {
-          "path": "runs/Best/pyinfra-dev__pyinfra-1679_interface/raw/agent/router-budget/http-events.jsonl",
+          "path": "verification/legacy-heldout/runs/Best/pyinfra-dev__pyinfra-1679_interface/raw/agent/router-budget/http-events.jsonl",
           "sha256": "edc3c307d39ffcdd254edfef682cc07f2e53fe2846be943335144fe3677e8ad2"
         },
         {
-          "path": "runs/Best/sigma67__ytmusicapi-909_interface/raw/agent/router-budget/http-events.jsonl",
+          "path": "verification/legacy-heldout/runs/Best/sigma67__ytmusicapi-909_interface/raw/agent/router-budget/http-events.jsonl",
           "sha256": "d900ba3ed97e142f75b72f60155aeeab1011c974f08056c3ab412064d5ba43a4"
+        },
+        {
+          "path": "verification/google-openai-dollar-audit.json",
+          "sha256": "26c1030732030ad5f159be94007d38276c04ac95802d33e88fc07b7f34fb4d40"
+        },
+        {
+          "path": "FAILURES.md",
+          "sha256": "96a5fe02c11d16c3c57be1994d25ab90a426a88a87f24a209c81fe5ad38af2c9"
         }
       ]
     }
