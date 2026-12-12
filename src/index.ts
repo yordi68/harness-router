@@ -36,7 +36,7 @@ export default function (pi: ExtensionAPI) {
   const engineSettings = validateEngineSettings(JSON.parse(
     readFileSync(new URL("../config/decision-engine.json", import.meta.url), "utf8"),
   ));
-  if (!useCloudflare && engineSettings.selected === "clef-flash") throw new Error("The Google/OpenAI pool requires local Rules.");
+  if (!useCloudflare && engineSettings.selected === "clef-flash") throw new Error("The Google/OpenAI pool requires a local decision engine.");
   function evidenceKind(ctx: ExtensionContext): "development" | "scripted-offline" {
     const metadata = ctx.sessionManager.getEntries().find((e) => e.type === "custom" && e.customType === "routed-harness-task-metadata");
     const saved = metadata?.type === "custom" ? (metadata.data as { evidenceKind?: unknown })?.evidenceKind : undefined;
@@ -467,7 +467,7 @@ export default function (pi: ExtensionAPI) {
       if (entry.type !== "custom") continue;
       if (entry.customType === "routed-harness-engine-selection") {
         const data = entry.data as { selected?: unknown };
-        if (data?.selected === "rules" || (useCloudflare && data?.selected === "clef-flash")) { selectedEngine = data.selected; pausedEngine = undefined; }
+        if (data?.selected === "rules" || data?.selected === "failure-evidence" || (useCloudflare && data?.selected === "clef-flash")) { selectedEngine = data.selected; pausedEngine = undefined; }
       }
       if (entry.customType === "routed-harness-engine-pause") {
         const data = entry.data as { code?: unknown };
@@ -819,7 +819,7 @@ export default function (pi: ExtensionAPI) {
       }
       if (command.startsWith("engine ")) {
         const name = command.slice(7).trim();
-        if (name !== "rules" && name !== "clef-flash") throw new Error("Choose /route engine rules or /route engine clef-flash.");
+        if (name !== "rules" && name !== "clef-flash" && name !== "failure-evidence") throw new Error("Choose /route engine rules, /route engine failure-evidence or /route engine clef-flash.");
         if (name === "clef-flash" && !useCloudflare) throw new Error("Clef is disabled in the Google/OpenAI pool.");
         if (name === "clef-flash" && (!process.env.CLOUDFLARE_ACCOUNT_ID || !process.env.CLOUDFLARE_API_TOKEN)) {
           throw new Error("Cloudflare credentials are missing from this container's environment.");

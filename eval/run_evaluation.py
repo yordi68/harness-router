@@ -50,15 +50,13 @@ def source_files(root):
 def prepare(task_list, task_root, destination, *, purpose, engine=None, selection=None, root=ROOT, model_pool=None, estimated_task_limit=None):
     root, task_list, task_root, destination = (Path(path).resolve() for path in (root, task_list, task_root, destination))
     alternate = model_pool == 'google-openai'
-    if model_pool is not None and (not alternate or purpose != 'development' or engine not in (None, 'rules')):
-        raise ValueError('Google/OpenAI supports Rules development only')
+    if model_pool is not None and (not alternate or engine not in (None, 'rules', 'failure-evidence')):
+        raise ValueError('Google/OpenAI requires Rules or failure-evidence')
     if estimated_task_limit is not None and (
         not alternate or not 0 < estimated_task_limit <= 0.50
     ):
         raise ValueError('A custom estimate ceiling must be in (0, 0.50] with Google/OpenAI')
-    if alternate:
-        engine = 'rules'
-    if purpose not in ('development', 'heldout') or engine not in (None, 'rules', 'clef-flash'):
+    if purpose not in ('development', 'heldout') or engine not in (None, 'rules', 'clef-flash', 'failure-evidence'):
         raise ValueError('Invalid evaluation purpose or engine')
     if destination.exists():
         raise FileExistsError('Plan destination exists; preserve the prior snapshot')
@@ -79,6 +77,12 @@ def prepare(task_list, task_root, destination, *, purpose, engine=None, selectio
         if engine is not None and engine!=selection_record['selectedEngine']:
             raise ValueError('Prepared engine contradicts the development selection')
         engine=selection_record['selectedEngine']
+    if selection_record is not None and selection_record.get('modelPool') != model_pool:
+        raise ValueError('Selection belongs to a different model pool')
+    if alternate and engine is None:
+        engine = 'rules'
+    if not alternate and engine == 'failure-evidence':
+        raise ValueError('Use the Google/OpenAI pool for failure-evidence evaluation')
     ids = task_ids(task_list)
     if purpose == 'development' and set(ids) & set(task_ids(root / 'HELDOUT.md')):
         raise ValueError('Official held-out IDs cannot be used for development tuning')
@@ -100,7 +104,7 @@ def prepare(task_list, task_root, destination, *, purpose, engine=None, selectio
             settings['selected'] = engine
             engine_path.write_text(json.dumps(settings, indent=2)+'\n')
         selected = settings['selected']
-        if selected not in ('rules', 'clef-flash'):
+        if selected not in (('rules', 'failure-evidence') if alternate else ('rules', 'clef-flash')):
             raise ValueError('Snapshot has no supported engine')
         shutil.copyfile(task_list, pending / 'TASKS.md')
         if estimated_task_limit is not None:
@@ -185,7 +189,7 @@ def verify_plan(directory, *, root=ROOT):
             from select_engine import verify_selection
             from provenance import runtime_manifest
         selected=verify_selection(directory/'selection.json',root=root)
-        if selected['selectedEngine']!=plan['engine'] or selected['selectionId']!=plan['selectionId'] or runtime_manifest(directory/'snapshot',condition='Best',purpose='heldout')['runtimeFingerprint']!=selected['runtimeFingerprint']:
+        if selected.get('modelPool')!=plan.get('modelPool') or selected['selectedEngine']!=plan['engine'] or selected['selectionId']!=plan['selectionId'] or runtime_manifest(directory/'snapshot',condition='Best',purpose='heldout')['runtimeFingerprint']!=selected['runtimeFingerprint']:
             raise ValueError('Frozen runtime/engine does not match its development evidence')
     return plan
 
@@ -242,7 +246,7 @@ def main():
     prep.add_argument('--purpose', choices=['development','heldout'], required=True)
     prep.add_argument('--estimated-task-limit',type=float)
     prep.add_argument('--model-pool',choices=['google-openai'])
-    prep.add_argument('--engine', choices=['rules','clef-flash'])
+    prep.add_argument('--engine', choices=['rules','clef-flash','failure-evidence'])
     prep.add_argument('--selection',type=Path,help='Verified development engine-selection record for held-out freezing')
     check = commands.add_parser('verify')
     check.add_argument('plan', type=Path)

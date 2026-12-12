@@ -40,7 +40,7 @@ export interface SubtaskRunOptions {
   budgetDirectory: string;
   budgetLimitUsd: number;
   sensitive: boolean;
-  engine: "rules" | "clef-flash";
+  engine: "rules" | "clef-flash" | "failure-evidence";
   limits: SubtaskLimits;
   cliPath: string;
   extensionPath: string;

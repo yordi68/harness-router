@@ -11,12 +11,13 @@ except ImportError:
     from provenance import canonical_digest
 
 ROOT=Path(__file__).resolve().parents[1]
+GOOGLE_OPENAI_RULE='quality, complete catalog-estimated cost, wall time, default Rules on ties with missing cost or time; v1'
 RULE='quality, complete catalog-estimated task cost rounded to 9 USD decimals, task wall time, default rules on exact tie or when both costs are unavailable at equal quality; v2'
 
 
 def selection_data(baselines, candidates, *, root=ROOT):
     root=Path(root).resolve()
-    if set(candidates)!={'rules','clef-flash'}:
+    if set(candidates) not in ({'rules','clef-flash'},{'rules','failure-evidence'}):
         raise ValueError('Compare both implemented engines before freezing Best')
     metrics=[]
     for role,paths in [('baseline',baselines),*sorted(candidates.items())]:
@@ -30,6 +31,12 @@ def selection_data(baselines, candidates, *, root=ROOT):
             if role=='baseline' and metric['condition'] not in ('A','B') or role!='baseline' and (metric['condition']!='Best' or metric['engine']!=role):
                 raise ValueError('Engine candidate/baseline label does not match the executed run')
             metrics.append((role,path,metric))
+    pools={metric.get('modelPool') for _,_,metric in metrics}
+    if len(pools)!=1:
+        raise ValueError('Selection cannot mix model pools')
+    pool=next(iter(pools))
+    if set(candidates)!=({'rules','failure-evidence'} if pool=='google-openai' else {'rules','clef-flash'}):
+        raise ValueError('Engine candidates do not match the model pool')
     tasks=sorted({metric['taskId'] for _,_,metric in metrics})
     official={line.split(':',1)[0].strip() for line in (root/'HELDOUT.md').read_text().splitlines() if line.strip()}
     if not tasks or set(tasks)&official:
@@ -41,7 +48,7 @@ def selection_data(baselines, candidates, *, root=ROOT):
             raise ValueError('Duplicate or reused engine-selection trial')
         seen.add(key);result_hashes.add(metric['provenance']['rawResultSha256'])
     expected={('baseline',condition,task) for condition in ('A','B') for task in tasks}|{(engine,'Best',task) for engine in candidates for task in tasks}
-    if seen!=expected:raise ValueError('Every development task requires A, B, rules and Clef')
+    if seen!=expected:raise ValueError('Every development task requires A, B and both engine candidates')
     fingerprints={metric['runtimeFingerprint'] for _,_,metric in metrics}
     if len(fingerprints)!=1 or None in fingerprints:
         raise ValueError('Candidate runs must share one frozen runtime/configuration except engine selection')
@@ -64,6 +71,9 @@ def selection_data(baselines, candidates, *, root=ROOT):
     # Development exposed a symmetric gap: both successful runs retained a
     # Google allowance. Keep the existing local default without inferring price
     # or ranking speed when the preceding cost comparison cannot be made.
+    if pool=='google-openai' and len(winners)>1 and any(scores[engine]['catalogEstimatedTotalUsd'] is None for engine in winners):
+        winners=['rules']
+        basis+='; comparison incomplete, retain local default rules'
     if len(winners)>1 and all(scores[engine]['catalogEstimatedTotalUsd'] is None for engine in winners):
         winners=['rules']
         basis+='; both costs unavailable, retain local default rules without a cost or speed claim'
@@ -73,6 +83,9 @@ def selection_data(baselines, candidates, *, root=ROOT):
         cheapest=min(scores[engine]['catalogEstimatedTotalUsd'] for engine in winners)
         winners=[engine for engine in winners if scores[engine]['catalogEstimatedTotalUsd']==cheapest]
         basis+='; lowest complete catalog estimate'
+    if pool=='google-openai' and len(winners)>1 and any(scores[engine]['taskWallClockMs'] is None for engine in winners):
+        winners=['rules']
+        basis+='; comparison incomplete, retain local default rules'
     if len(winners)>1:
         if any(scores[engine]['taskWallClockMs'] is None for engine in winners):
             raise ValueError('Cost/quality tie cannot be broken with missing wall times')
@@ -87,7 +100,7 @@ def selection_data(baselines, candidates, *, root=ROOT):
         evidence.append({'role':role,'run':reference,'metricsSha256':canonical_digest(metric),
                          'collectedRunSha256':metric['provenance']['collectedRunSha256'],
                          'rawSourceSha256':metric['provenance']['rawSourceSha256']})
-    payload={'schemaVersion':1,'selectionRule':RULE,'purpose':'development','taskIds':tasks,
+    payload={**({'modelPool':pool} if pool else {}),'schemaVersion':1,'selectionRule':GOOGLE_OPENAI_RULE if pool else RULE,'purpose':'development','taskIds':tasks,
              'selectedEngine':chosen,'basis':basis,'scores':scores,'runtimeFingerprint':next(iter(fingerprints)),
              'evidence':evidence,'limitations':['Development choice only; no held-out effectiveness claim.',
              'Cost tie-break uses complete published/catalog estimates, not billed prices or retained allowances.']}
@@ -107,7 +120,7 @@ def verify_selection(path,*,root=ROOT):
     record=json.loads(Path(path).read_text())
     if canonical_digest({key:value for key,value in record.items() if key!='selectionId'})!=record.get('selectionId'):
         raise ValueError('Engine-selection record changed')
-    baselines=[];candidates={'rules':[],'clef-flash':[]}
+    baselines=[];candidates={engine:[] for engine in record['scores']}
     for evidence in record.get('evidence',[]):
         source=Path(evidence['run'])
         if not source.is_absolute():source=root/source
@@ -122,14 +135,14 @@ def verify_selection(path,*,root=ROOT):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--baseline',type=Path,action='append',default=[])
-    parser.add_argument('--candidate',action='append',default=[],help='rules=RUN or clef-flash=RUN')
+    parser.add_argument('--candidate',action='append',default=[],help='ENGINE=RUN')
     parser.add_argument('--output',type=Path)
     parser.add_argument('--verify',type=Path)
     args=parser.parse_args()
     if args.verify:record=verify_selection(args.verify)
     else:
         if not args.output:parser.error('--output is required for selection')
-        candidates={'rules':[],'clef-flash':[]}
+        candidates={}
         for item in args.candidate:
             engine,sep,path=item.partition('=')
             if not sep or engine not in candidates:parser.error('Candidate must be rules=RUN or clef-flash=RUN')

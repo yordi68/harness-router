@@ -19,6 +19,18 @@ class SelectionChecks(unittest.TestCase):
 
     def choose(self):return select(self.baselines,self.candidates,self.output,root=self.root)
 
+    def test_alternate_pool_uses_two_local_engines_and_its_own_freeze(self):
+        options = {'model_pool': 'google-openai'}
+        self.baselines = [synthetic_run(self.root, condition=c, **options) for c in ('A', 'B')]
+        self.candidates = {
+            'rules': [synthetic_run(self.root, engine='rules', passed=False, **options)],
+            'failure-evidence': [synthetic_run(self.root, engine='failure-evidence', **options)],
+        }
+        record = self.choose()
+        self.assertEqual(record['selectedEngine'], 'failure-evidence')
+        self.assertEqual(record['modelPool'], 'google-openai')
+        self.assertEqual(verify_selection(self.output, root=self.root), record)
+
     def test_exact_tie_uses_rules_and_the_record_reverifies(self):
         record=self.choose();self.assertEqual(record['selectedEngine'],'rules')
         self.assertEqual(verify_selection(self.output,root=self.root),record)

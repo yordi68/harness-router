@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "taskId": "01a26af9-0215-7664-9b27-2bc2111416da",
+  "generatedAtMs": 1797091052288,
+  "evidenceKind": "development",
+  "scope": "all branches of one Pi session; routed requests only",
+  "outcome": {
+    "status": "unknown",
+    "source": "not_reported",
+    "atMs": null
+  },
+  "decisions": {
+    "total": 8,
+    "dispatched": 7,
+    "dispatchCountBasis": "unblocked routing choices; not verified HTTP requests",
+    "blocked": 1,
+    "committedModelSwitches": 0,
+    "successfulModelSwitches": 0
+  },
+  "modelMix": [
+    {
+      "provider": "google",
+      "id": "gemini-3.1-flash-lite",
+      "requests": 7,
+      "successfulResponses": 7,
+      "errorResponses": 0,
+      "abortedResponses": 0,
+      "missingOrAmbiguousResponses": 0,
+      "efforts": {
+        "minimal": 7
+      },
+      "input": 20659,
+      "output": 550,
+      "cacheRead": 1994,
+      "cacheWrite": 0,
+      "settledEstimatedUsd": 0.005041,
+      "retainedAllowanceUsd": 0.360448
+    }
+  ],
+  "decisionModelMix": [],
+  "accounting": {
+    "basis": "published/catalog estimates; not a verified bill",
+    "ledgerValid": true,
+    "routedLedgerReconciled": false,
+    "settledEstimatedUsd": 0.005041,
+    "knownSettledSubtotalUsd": 0.005041,
+    "codingSettledEstimatedUsd": 0.005041,
+    "hostedDecisionSettledEstimatedUsd": 0,
+    "retainedAllowanceUsd": 0.360448,
+    "knownRetainedSubtotalUsd": 0.360448,
+    "retainedCalls": 1,
+    "ledgerTotalUsd": 0.365489
+  },
+  "usage": {
+    "input": 20659,
+    "cacheRead": 1994,
+    "cacheWrite": 0,
+    "output": 550,
+    "missingOrUntrustedCalls": 0,
+    "totalsValid": true,
+    "cacheHitRate": 0.08802366132521079,
+    "basis": "successful Pi-normalized usage; zero fields may mean provider omission"
+  },
+  "latencyTarget": {
+    "targetMs": 30000,
+    "observedCalls": 7,
+    "metCalls": 7,
+    "missedCalls": 0,
+    "unknownCalls": 0,
+    "basis": "routing start to correlated message_end; record-only target, not a deadline or SLA"
+  },
+  "timing": {
+    "medianCallLatencyMs": 1562,
+    "measuredCalls": 7,
+    "missingCalls": 0,
+    "latencyBasis": "routing choice to correlated message_end; includes provider preparation and compaction",
+    "sessionWallClockMs": 16620,
+    "wallClockBasis": "first recorded routing attempt to reported outcome or snapshot; includes idle/wait time"
+  },
+  "pinnedBaseline": {
+    "model": {
+      "provider": "openai",
+      "id": "gpt-5.4-mini"
+    },
+    "estimatedUsd": 0.01946475,
+    "knownSubtotalEstimatedUsd": 0.01946475,
+    "missingCalls": 0,
+    "basis": "same successful observed token counts at the pinned model's recorded catalog rates; all input at base input price; estimate only",
+    "limitations": "not a pinned-model run; ignores changed behavior, reasoning length, cache reuse and task success"
+  },
+  "coverage": {
+    "assistantMessagesInSession": 8,
+    "correlatedResponseRecords": 7,
+    "possiblyUntrackedAssistantMessages": 1,
+    "configurationRecords": 1,
+    "hostedCallsMissingParent": 0,
+    "orphanEngineRecords": 0,
+    "note": "physical selection (/route off) bypasses routed accounting; direct calls may retain uncorrelated allowances"
+  },
+  "sharedBudget": {
+    "taskId": "ASPP__pelita-875__uFBvouk",
+    "limitUsd": 0.5,
+    "usedUsd": 0.365489,
+    "retainedUsd": 0.360448,
+    "sensitiveFloor": false,
+    "pause": null,
+    "basis": "all participating sessions; published/catalog estimates, not a bill"
+  }
+}

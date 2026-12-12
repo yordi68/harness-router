@@ -24,8 +24,16 @@ jobs finish, remove the three temporary credential volumes.
 docker volume rm router-google-openai-a router-google-openai-b router-google-openai-best
 ```
 
-The alternate profile is for development only. A new held-out comparison
-requires a development freeze for its own model pool and engine comparison.
+The alternate profile uses two local engines. Use `--engine rules` or
+`--engine failure-evidence` when preparing development plans. The latter
+can recommend an early step-up after two failed test commands or one
+failed test command and one failed tool in the same effort window.
+The policy independently approves or denies that recommendation.
+
+A held-out plan requires a development freeze from both engine runs and
+both pinned baselines. Generate it with `eval/select_engine.py`, then pass
+`--purpose heldout --model-pool google-openai --selection` with the
+selection path to `eval/run_evaluation.py prepare`.
 The original held-out artifacts verify with `python3 scripts/verify_submission.py`.
 
 ## December 12 evaluation setup

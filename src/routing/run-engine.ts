@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { taskBudgetUsed, type BudgetEntry } from "./budget.ts";
 import { CLEF_CALL_ALLOWANCE_USD, CLEF_INPUT_USD_PER_MILLION, CLEF_MODEL, ClefError, createClefEngine, type EngineSettings } from "./clef-engine.ts";
-import { rulesEngine, type EngineInput, type EngineResult } from "./decision-engine.ts";
+import { failureEvidenceEngine, rulesEngine, type EngineInput, type EngineResult } from "./decision-engine.ts";
 import { evaluateDispatchLimits } from "./dispatch-limits.ts";
 import type { SensitivePathPolicy } from "./policy.ts";
 
@@ -15,6 +15,7 @@ export async function runDecisionEngine(
   ledger: EngineLedger, codingCallAllowance: number | undefined,
   credentials: { accountId?: string; apiToken?: string }, fetcher: typeof fetch = fetch,
 ): Promise<EngineResult> {
+  if (settings.selected === "failure-evidence") return failureEvidenceEngine.decide(input);
   if (settings.selected === "rules") return rulesEngine.decide(input);
   const failures = Math.max(input.signals.testFailuresInWindow ?? input.signals.testFailureStreak,
     input.signals.toolFailuresInWindow ?? input.signals.toolFailureStreak);

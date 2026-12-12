@@ -7,6 +7,7 @@ import argparse
 from datetime import datetime
 import hashlib
 import json
+import re
 import math
 from pathlib import Path
 import shutil
@@ -19,7 +20,7 @@ def expected_model(condition, purpose, model_pool):
     """Resolve the outer adapter identity from the recorded job, never the host env."""
     if model_pool is None:
         return "cloudflare-workers-ai/@cf/zai-org/glm-4.7-flash" if condition == "B" else "google/gemini-3.1-flash-lite"
-    if model_pool != "google-openai" or purpose != "development":
+    if model_pool != "google-openai" or purpose not in ("development", "heldout"):
         raise ValueError("Unsupported model pool for this evaluation purpose")
     return "openai/gpt-5.4-mini" if condition == "A" else "google/gemini-3.1-flash-lite"
 
@@ -123,6 +124,10 @@ def collect(trial, destination, *, condition, task_id, purpose, heldout=ROOT / "
     config = (result.get("config") or {}).get("agent") or {}
     kwargs = config.get("kwargs") or {}
     model_pool = kwargs.get("model_pool")
+    if purpose == "heldout" and model_pool == "google-openai" and not re.fullmatch(
+        r"[a-f0-9]{64}", str(kwargs.get("selection_id", "")),
+    ):
+        raise ValueError("Google/OpenAI held-out collection requires a development freeze")
     if purpose == "heldout" or model_pool is not None:
         expected = expected_model(condition, purpose, model_pool)
         if (config.get("import_path") != "eval.harbor_heldout:HeldoutPi"

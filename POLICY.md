@@ -198,6 +198,17 @@ floor, credential and budget checks. There is no automatic quota reset probe,
 paid fallback or weaker floor. Clef errors already pause that adviser with no
 automatic fallback. Do not infer a quota reset time from a network error.
 
+## Google/OpenAI profile
+
+Policy 0.13.0 starts on Gemini 3.1 Flash-Lite at minimal effort and uses
+GPT-5.4 mini for higher-tier work. The sensitive path floor stays at medium.
+The OpenAI API profile caps each reply at 16,384 tokens. Clef is available
+in the Cloudflare configuration. Rules and failure-evidence are the two
+local options for Google/OpenAI. The failure-evidence engine may suggest
+one early step-up after two failed tests, or one failed test and one failed
+tool, in the current effort window. The same policy enforces floors and
+gates early escalation, cooldown, switches and dispatch for both engines.
+
 ## Evaluation safeguards
 
 Harbor applies a second gate to A, B and Best under eval/transport-policy.json

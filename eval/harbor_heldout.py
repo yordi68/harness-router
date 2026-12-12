@@ -45,8 +45,9 @@ class HeldoutPi(Pi):
         kwargs.setdefault("version", "1.8.0")
         super().__init__(*args, **kwargs)
         self.alternate = self.options.model_pool == "google-openai"
-        if self.alternate and (self.options.evaluation_purpose != "development" or self.options.selection_id):
-            raise ValueError("Google/OpenAI requires a separate development run.")
+        if self.alternate and (self.options.evaluation_purpose not in ("development", "heldout")
+                               or (self.options.evaluation_purpose == "heldout") != bool(self.options.selection_id)):
+            raise ValueError("Google/OpenAI requires development evidence or a held-out freeze.")
         allowed = {BEST_OUTER_MODEL, "openai/gpt-5.4-mini"} if self.alternate else ALLOWED_OUTER_MODELS
         if self.model_name not in allowed or (self.alternate and self.options.routing and self.model_name != BEST_OUTER_MODEL):
             raise ValueError(f"Unexpected held-out model: {self.model_name!r}.")

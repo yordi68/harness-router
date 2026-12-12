@@ -31,7 +31,8 @@ Pi adapter with staged runtime, model selection, transport limits and evidence c
 ## Google and OpenAI development profile
 
 This profile starts on Gemini 3.1 Flash-Lite and escalates to GPT-5.4 mini
-using the local Rules engine. GPT-5.4 mini uses the funded OpenAI API key and
+using the local Rules engine by default. `/route engine failure-evidence`
+selects a second local engine. GPT-5.4 mini uses the funded OpenAI API key and
 caps each reply at 16,384 tokens. Its ordinary input and output catalog
 rates are both 3× Gemini's. The existing $0.50 ceiling is a task estimate.
 The independent HTTP guard also applies when launched through Harbor.

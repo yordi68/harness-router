@@ -71,10 +71,6 @@ def derive(directory):
     expected=expected_model(condition,purpose,model_pool)
     alternate=model_pool=='google-openai'
     transport_source='eval/transport-policy-google-openai.json' if alternate else 'eval/transport-policy.json'
-    # The frozen engine comparison requires both Rules and Clef. Separate
-    # development diagnostics must never become baselines for that comparison.
-    if alternate:
-        issues.append('Google/OpenAI is a Rules-only development profile outside the two-engine freeze')
     if config.get('import_path')!='eval.harbor_heldout:HeldoutPi' or config.get('model_name')!=expected or kwargs.get('routing',False) is not (condition=='Best') or ((condition=='A' or alternate) and kwargs.get('reasoning_effort') is not None):
         issues.append('run is not the pinned evaluation configuration')
     if kwargs.get('evaluation_purpose') != purpose:
@@ -225,9 +221,8 @@ def derive(directory):
     effort_changes=sum(isinstance(row.get('decision',{}).get('previousEffort'),str) and isinstance(row['decision'].get('chosenEffort'),str) and row['decision']['previousEffort']!=row['decision']['chosenEffort'] and row['decision'].get('blocked') is not True for row in traces) if trace_complete and condition=='Best' else 0 if switches==0 and condition in ('A','B') else None
     outcome=verifier_outcome(result)
     if outcome['status']=='unknown':issues.append('independent verifier outcome is unknown')
-    if condition=='Best' and engine not in ('rules','clef-flash'):issues.append('Best engine is unbound')
+    if condition=='Best' and engine not in (('rules','failure-evidence') if alternate else ('rules','clef-flash')):issues.append('Best engine is unbound')
     timing=result.get('agent_execution') or {}
-    if alternate and condition=='Best' and engine!='rules':issues.append('Google/OpenAI requires the Rules engine')
     return {**({'modelPool':model_pool} if alternate else {}),'schemaVersion':1,'derivationVersion':'1.0.0','taskId':task,'condition':condition,'purpose':purpose,'engine':engine,'selectionId':kwargs.get('selection_id'),
             'verifierOutcome':outcome,'agentExecutionStarted':bool(timing.get('started_at')),'runtimeFingerprint':runtime.get('runtimeFingerprint') if runtime else None,
             'harborReportedUsage':{key:(result.get('agent_result') or {}).get(key) for key in ('n_input_tokens','n_cache_tokens','n_output_tokens')},
@@ -277,7 +272,7 @@ def aggregate(runs, *, purpose, task_ids, heldout=Path(__file__).resolve().paren
     for path in runs:
         metric=derive(path)
         if selected:
-            if metric['selectionId']!=selected['selectionId']:
+            if metric.get('modelPool')!=selected.get('modelPool') or metric['selectionId']!=selected['selectionId']:
                 raise ValueError('Held-out run was not bound to the chosen development selection')
             if metric['runtimeFingerprint'] is not None and metric['runtimeFingerprint']!=selected['runtimeFingerprint']:
                 raise ValueError('Held-out runtime changed after development selection')

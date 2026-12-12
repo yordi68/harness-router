@@ -10,10 +10,10 @@ export interface ClefSettings {
   timeoutMs: number;
   maxTaskExcerptChars: number;
 }
-export interface EngineSettings { selected: "rules" | "clef-flash"; clef: ClefSettings }
+export interface EngineSettings { selected: EngineResult["engineId"]; clef: ClefSettings }
 export function validateEngineSettings(value: unknown): EngineSettings {
   const c = value as EngineSettings;
-  if (!c || !["rules", "clef-flash"].includes(c.selected) ||
+  if (!c || !["rules", "clef-flash", "failure-evidence"].includes(c.selected) ||
       !Number.isFinite(c.clef?.escalationProbabilityThreshold) || c.clef.escalationProbabilityThreshold < 0.5 || c.clef.escalationProbabilityThreshold > 1 ||
       !Number.isInteger(c.clef.timeoutMs) || c.clef.timeoutMs < 500 || c.clef.timeoutMs > 30_000 ||
       !Number.isInteger(c.clef.maxTaskExcerptChars) || c.clef.maxTaskExcerptChars < 200 || c.clef.maxTaskExcerptChars > 4000) {

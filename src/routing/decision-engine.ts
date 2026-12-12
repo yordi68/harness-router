@@ -11,10 +11,10 @@ export interface EngineInput {
   signal?: AbortSignal;
 }
 export interface EngineResult {
-  engineId: "rules" | "clef-flash";
+  engineId: "rules" | "clef-flash" | "failure-evidence";
   advice: RouteAdvice;
   confidence: number | null;
-  confidenceBasis: "uncalibrated-rules" | "provider-distribution";
+  confidenceBasis: "uncalibrated-rules" | "provider-distribution" | "uncalibrated-failure-evidence";
   recommendedModel: ModelRef | null;
   escalationProbability?: number;
   probabilities?: { stay: number; escalate: number };
@@ -31,6 +31,30 @@ export const rulesEngine: DecisionEngine = {
     const advice = recommendRoute(input.signals, input.effort, input.failureThreshold, input.cooldownThreshold);
     return {
       engineId: "rules", advice, confidence: null, confidenceBasis: "uncalibrated-rules",
+      recommendedModel: advice.nextStep === "change_model" || advice.nextStep === "await_model" ? null : input.currentModel,
+    };
+  },
+};
+
+// Corroborate independent failures to suggest an early step-up. The policy
+// still owns the early-step allowance, sensitive floor and dispatch limits.
+export const failureEvidenceEngine: DecisionEngine = {
+  id: "failure-evidence",
+  decide(input) {
+    const { signals } = input;
+    const tests = signals.testFailuresInWindow ?? signals.testFailureStreak;
+    const tools = signals.toolFailuresInWindow ?? signals.toolFailureStreak;
+    const corroborated = tests >= 2 || (tests >= 1 && tools >= 1);
+    const advice = recommendRoute(signals, input.effort,
+      corroborated ? Math.min(input.failureThreshold, Math.max(tests, tools)) : input.failureThreshold,
+      input.cooldownThreshold);
+    return {
+      engineId: "failure-evidence",
+      advice: corroborated && advice.action === "step_up"
+        ? { ...advice, reason: `Failure evidence in this effort window: ${tests} failed test commands and ${tools} failed tools. ${advice.nextStep === "increase_effort" ? "Recommend one higher effort level." : "Recommend considering a stronger model if available."}` }
+        : advice,
+      confidence: null,
+      confidenceBasis: "uncalibrated-failure-evidence",
       recommendedModel: advice.nextStep === "change_model" || advice.nextStep === "await_model" ? null : input.currentModel,
     };
   },

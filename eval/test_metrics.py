@@ -33,7 +33,7 @@ class MetricChecks(unittest.TestCase):
     def test_google_openai_cached_subset_is_not_double_counted_or_labelled_paid(self):
         run=synthetic_run(self.root,condition='A',model_pool='google-openai',cached=30)
         metric=derive(run)
-        self.assertFalse(metric['selectionEligible'])
+        self.assertTrue(metric['selectionEligible'],metric['eligibilityIssues'])
         self.assertEqual(metric['usage']['codingCacheHitRate'],0.3)
         self.assertEqual(metric['timing']['medianCodingCallLatencyMs'],12)
         costs=metric['catalogEstimates']
@@ -50,7 +50,7 @@ class MetricChecks(unittest.TestCase):
               for condition in ('A','B','Best')]
         report=aggregate(runs,purpose='development',task_ids=['development-fixture'])
         for metric in report['runs']:
-            self.assertEqual(metric['eligibilityIssues'],['Google/OpenAI is a Rules-only development profile outside the two-engine freeze'])
+            self.assertTrue(metric['selectionEligible'],metric['eligibilityIssues'])
         self.assertIn('A pins GPT-5.4 mini',render(report))
         self.assertIn('B pins Gemini',render(report))
         self.assertEqual(report['rows'][2]['committedPhysicalModelSwitches'],1)
