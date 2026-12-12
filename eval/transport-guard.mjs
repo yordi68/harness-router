@@ -6,17 +6,18 @@ import { SharedBudget, SharedBudgetError } from '../src/routing/shared-budget.ts
 
 const integer = value => Number.isSafeInteger(value) && value >= 0;
 const openaiModel = 'gpt-5.4-mini';
-const reservation = model => (model.contextWindow * model.inputUsdPerMillion +
-  model.maxOutputTokens * model.outputUsdPerMillion) / 1e6;
+const reservation = (model, outputLimit = model.maxOutputTokens) =>
+  (model.contextWindow * model.inputUsdPerMillion + outputLimit * model.outputUsdPerMillion) / 1e6;
 export function validateTransportPolicy(policy) {
   const alternate = policy?.profile === 'google-openai';
-  if (!policy || (!alternate && policy.profile !== undefined) || policy.version !== (alternate ? '1.1.0' : '1.0.0') ||
-      (alternate ? !(typeof policy.estimatedTaskLimitUsd === 'number' && policy.estimatedTaskLimitUsd > 0 && policy.estimatedTaskLimitUsd <= 0.5) : policy.estimatedTaskLimitUsd !== 0.5) ||
+  const revised = alternate && policy.version === '1.2.0';
+  if (!policy || (!alternate && policy.profile !== undefined) || (alternate ? !['1.1.0','1.2.0'].includes(policy.version) : policy.version !== '1.0.0') ||
+      (alternate ? !(typeof policy.estimatedTaskLimitUsd === 'number' && policy.estimatedTaskLimitUsd > 0 && policy.estimatedTaskLimitUsd <= (revised ? 1 : 0.5)) : policy.estimatedTaskLimitUsd !== 0.5) ||
       !Number.isSafeInteger(policy.maxHttpRequests) || policy.maxHttpRequests < 1 || policy.maxHttpRequests > 200 ||
       !Number.isSafeInteger(policy.maxRequestBytes) || policy.maxRequestBytes < 1 || policy.maxRequestBytes > 4194304 ||
       !Number.isSafeInteger(policy.maxUsageEventBytes) || policy.maxUsageEventBytes < 1 || policy.maxUsageEventBytes > 262144) throw new Error('Invalid evaluation transport policy.');
   const expected = {
-    google: [1048576, 65536, 0.25, 1.5],
+    google: [1048576, 65536, 0.25, 1.5, revised ? 0.025 : undefined],
     ...(alternate ? {openai: [400000, 16384, 0.75, 4.5, 0.075]} : {glm: [131072, 131072, 0.0605, 0.4], clef: [24576, 0, 0.038, 0]}),
   };
   if (Object.keys(policy.models ?? {}).length !== Object.keys(expected).length) throw new Error('Unexpected evaluation transport model set.');
@@ -32,6 +33,7 @@ export function validateTransportPolicy(policy) {
 export function createTransportGuard({directory, taskId, condition, policy, purpose = 'development', evidenceKind = 'scripted-offline', selectionId = null, fetchImpl = globalThis.fetch, auditPath, accountId = () => process.env.CLOUDFLARE_ACCOUNT_ID}) {
   validateTransportPolicy(policy);
   const alternate = policy.profile === 'google-openai';
+  const revised = alternate && policy.version === '1.2.0';
   const googleModel = 'gemini-3.1-flash-lite';
   const googleMethods = new Set(['streamGenerateContent', 'generateContent'].map(method =>
     `/v1beta/models/${googleModel}:${method}`));
@@ -92,6 +94,9 @@ export function createTransportGuard({directory, taskId, condition, policy, purp
       (['input_image', 'input_file', 'input_audio'].includes(value.type) ||
       Object.keys(value).some(k => ['inlineData', 'fileData', 'image_url', 'input_audio'].includes(k)) || Object.values(value).some(containsNonText));
     if (containsNonText(body)) return denied('nontext_prices_unknown');
+    if (revised && key === 'google' && (
+      body.cachedContent || body.tools?.some(tool => !Array.isArray(tool.functionDeclarations))
+    )) return denied('unsupported_google_pricing');
     const model = policy.models[key];
     let cap = key === 'glm' ? body.max_tokens ?? body.max_completion_tokens : key === 'google' ? body.generationConfig?.maxOutputTokens :
       key === 'openai' ? body.max_output_tokens : 0;
@@ -115,13 +120,13 @@ export function createTransportGuard({directory, taskId, condition, policy, purp
     }
     const minimum = key === 'openai' ? 16 : key === 'clef' ? 0 : 1;
     if (cap !== undefined && (!integer(cap) || cap < minimum || cap > model.maxOutputTokens)) return denied('output_capacity_not_allowed');
-    const allowance = reservation(model);
+    const allowance = reservation(model, revised ? cap : undefined);
     const id = randomUUID();
     try { ledger.reserve(id, allowance, sessionId, true); }
     catch (error) { return denied(error instanceof SharedBudgetError ? error.code : 'ledger_error'); }
     const startedAtMs = Date.now();
     audit({kind: 'http_admitted', requestId: id, model: key, reservedUsd: allowance,
-      ...(key === 'openai' ? {maxOutputTokens: cap, outputClamped: clamped} : {})});
+      ...(key === 'openai' ? {maxOutputTokens: cap, outputClamped: clamped} : revised ? {maxOutputTokens: cap ?? model.maxOutputTokens} : {})});
     let timingFinished = false;
     const endTiming = (reason, status = null) => {
       if (timingFinished) return;
@@ -218,7 +223,7 @@ export function createTransportGuard({directory, taskId, condition, policy, purp
       endTiming(response.ok ? 'completed' : 'error_response', response.status);
       const validUsage = response.ok && !request.signal.aborted && !invalid && terminal && usage;
       if (validUsage) audit({kind: 'http_usage', requestId: id, model: key, usage});
-      const trusted = validUsage && (usage.cache === 0 || model.cachedInputUsdPerMillion !== undefined);
+      const trusted = validUsage && (!revised || (usage.input <= model.contextWindow && usage.output <= (cap ?? model.maxOutputTokens))) && (usage.cache === 0 || model.cachedInputUsdPerMillion !== undefined);
       if (!trusted) {
         audit({kind: 'http_unsettled', requestId: id, reason: !response.ok ? 'http_error' : usage?.cache ? 'cache_prices_unknown' : 'missing_or_invalid_usage'});
         return;

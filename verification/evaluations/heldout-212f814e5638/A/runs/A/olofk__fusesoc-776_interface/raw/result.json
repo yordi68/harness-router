@@ -1,0 +1,143 @@
+{
+    "schema_version": 1,
+    "id": "e1d8c084-979d-4ee6-906f-504bbf89debe",
+    "task_name": "swe-rebench/olofk__fusesoc-776_interface",
+    "trial_name": "olofk__fusesoc-776_interface__JFfQB2k",
+    "trial_uri": "file:///Users/yordanosyirgu/Documents/new-code/router_harness/.cache/evaluation/google-openai-final-heldout/jobs/evaluation-a-52cceaca8e/olofk__fusesoc-776_interface__JFfQB2k",
+    "task_id": {
+        "path": "/Users/yordanosyirgu/Documents/new-code/router_harness/.cache/harbor-heldout/olofk__fusesoc-776_interface"
+    },
+    "source": null,
+    "task_checksum": "62fd9c4efc2c3c01c38d0979f9adb8bede0d9e3dc71062e894c2938b39ad8833",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "/Users/yordanosyirgu/Documents/new-code/router_harness/.cache/harbor-heldout/olofk__fusesoc-776_interface",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "olofk__fusesoc-776_interface__JFfQB2k",
+        "trials_dir": "/Users/yordanosyirgu/Documents/new-code/router_harness/.cache/evaluation/google-openai-final-heldout/jobs/evaluation-a-52cceaca8e",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": null,
+            "import_path": "eval.harbor_heldout:HeldoutPi",
+            "model_name": "openai/gpt-5.4-mini",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "version": "1.8.0",
+                "evaluation_purpose": "heldout",
+                "selection_id": "793062dbcfdace3d807001eaa0dc4e2c6a4e5b8800f5e71aac3530f8470a4b92",
+                "model_pool": "google-openai"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [
+                "/Users/yordanosyirgu/Documents/new-code/router_harness/.cache/evaluation/google-openai-final-heldout/snapshot/eval/harbor-runtime.compose.yaml",
+                "/Users/yordanosyirgu/Documents/new-code/router_harness/.cache/evaluation/google-openai-final-heldout/snapshot/eval/harbor-google-openai-A.compose.yaml"
+            ],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "4462083a-780c-4bed-aa95-325b2dce38bd",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "pi",
+        "version": "1.8.0",
+        "model_info": {
+            "name": "gpt-5.4-mini",
+            "provider": "openai"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 413399,
+        "n_cache_tokens": 311296,
+        "n_output_tokens": 7755,
+        "cost_usd": 0.13482195,
+        "model_usage": {
+            "openai/gpt-5.4-mini": {
+                "n_input_tokens": 413399,
+                "n_cache_tokens": 311296,
+                "n_output_tokens": 7755,
+                "cost_usd": 0.13482195
+            }
+        },
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-12T16:10:29.513637Z",
+    "finished_at": "2026-12-12T16:13:50.147479Z",
+    "environment_setup": {
+        "started_at": "2026-12-12T16:10:29.516558Z",
+        "finished_at": "2026-12-12T16:10:33.874888Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-12T16:10:33.874971Z",
+        "finished_at": "2026-12-12T16:10:39.059750Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-12T16:10:39.060370Z",
+        "finished_at": "2026-12-12T16:13:18.051929Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-12T16:13:18.973718Z",
+        "finished_at": "2026-12-12T16:13:39.076564Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

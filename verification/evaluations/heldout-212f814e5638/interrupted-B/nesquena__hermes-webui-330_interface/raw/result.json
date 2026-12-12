@@ -1,0 +1,143 @@
+{
+    "schema_version": 1,
+    "id": "2d22c60c-843b-41c4-8cec-4bc7adbb3a5e",
+    "task_name": "swe-rebench/nesquena__hermes-webui-330_interface",
+    "trial_name": "nesquena__hermes-webui-330_inter__rP3A5Vo",
+    "trial_uri": "file:///Users/yordanosyirgu/Documents/new-code/router_harness/.cache/evaluation/google-openai-final-heldout/jobs/evaluation-b-52cceaca8e/nesquena__hermes-webui-330_inter__rP3A5Vo",
+    "task_id": {
+        "path": "/Users/yordanosyirgu/Documents/new-code/router_harness/.cache/harbor-heldout/nesquena__hermes-webui-330_interface"
+    },
+    "source": null,
+    "task_checksum": "dcfc40e1088b04ac60781a040226322d983ce08a1877172c9a1f602b512998c5",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "/Users/yordanosyirgu/Documents/new-code/router_harness/.cache/harbor-heldout/nesquena__hermes-webui-330_interface",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "nesquena__hermes-webui-330_inter__rP3A5Vo",
+        "trials_dir": "/Users/yordanosyirgu/Documents/new-code/router_harness/.cache/evaluation/google-openai-final-heldout/jobs/evaluation-b-52cceaca8e",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": null,
+            "import_path": "eval.harbor_heldout:HeldoutPi",
+            "model_name": "google/gemini-3.1-flash-lite",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "version": "1.8.0",
+                "evaluation_purpose": "heldout",
+                "selection_id": "793062dbcfdace3d807001eaa0dc4e2c6a4e5b8800f5e71aac3530f8470a4b92",
+                "model_pool": "google-openai"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [
+                "/Users/yordanosyirgu/Documents/new-code/router_harness/.cache/evaluation/google-openai-final-heldout/snapshot/eval/harbor-runtime.compose.yaml",
+                "/Users/yordanosyirgu/Documents/new-code/router_harness/.cache/evaluation/google-openai-final-heldout/snapshot/eval/harbor-google-openai-B.compose.yaml"
+            ],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "5d7651db-ac28-47f9-9c40-742f62179d19",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "pi",
+        "version": "1.8.0",
+        "model_info": {
+            "name": "gemini-3.1-flash-lite",
+            "provider": "google"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 10471,
+        "n_cache_tokens": 0,
+        "n_output_tokens": 620,
+        "cost_usd": 0.0035477499999999997,
+        "model_usage": {
+            "google/gemini-3.1-flash-lite": {
+                "n_input_tokens": 10471,
+                "n_cache_tokens": 0,
+                "n_output_tokens": 620,
+                "cost_usd": 0.0035477499999999997
+            }
+        },
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-12T16:17:32.577109Z",
+    "finished_at": "2026-12-12T16:18:12.048948Z",
+    "environment_setup": {
+        "started_at": "2026-12-12T16:17:32.925763Z",
+        "finished_at": "2026-12-12T16:17:38.230596Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-12T16:17:38.230742Z",
+        "finished_at": "2026-12-12T16:17:43.655222Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-12T16:17:43.655903Z",
+        "finished_at": "2026-12-12T16:17:55.186825Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-12T16:17:55.721334Z",
+        "finished_at": "2026-12-12T16:18:01.198438Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

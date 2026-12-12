@@ -67,7 +67,7 @@ test('OpenAI cap covers pinned A and direct Best calls, preserves smaller limits
     });
     await (await guard.fetch(openai,{...post(payload),headers:{authorization:'Bearer sk-synthetic'}})).text();
     const admission=events().find(e=>e.kind==='http_admitted');
-    assert.equal(admission.reservedUsd,allowance);
+    assert.equal(admission.reservedUsd,(400000*0.75+target*4.5)/1e6);
     assert.equal(admission.maxOutputTokens,target);
     assert.equal(admission.outputClamped,supplied!==target);
     assert.ok(!JSON.stringify(events()).includes('synthetic'));
@@ -94,9 +94,9 @@ test('missing, malformed, incomplete or aborted OpenAI usage retains the reserva
       sse({...completed,response:{status:'completed'}}),malformed({total_tokens:999}),
       malformed({input_tokens_details:{cached_tokens:301}}),malformed({output_tokens:-1}),
       malformed({output_tokens:129,total_tokens:429}),sse(completed,completed)]) {
-    const {guard}=fixture(t,'A',async()=>wire);
+    const {guard}=fixture(t,'A',async()=>wire,{...profile,estimatedTaskLimitUsd:0.5});
     await (await guard.fetch(openai,post({...request,max_output_tokens:128}))).text();
-    assert.equal(guard.snapshot().retainedUsd,allowance);
+    assert.equal(guard.snapshot().retainedUsd,(400000*0.75+128*4.5)/1e6);
     await assert.rejects(guard.fetch(openai,post(request)),{code:'task_budget_limit'});
   }
   const {guard}=fixture(t);
@@ -119,7 +119,7 @@ test('OpenAI guard denies alternate endpoints, premium pricing, invalid caps and
 });
 
 test('OpenAI quota pause survives restart, rejects wrong provider and cannot forgive a retained request', async t => {
-  const {guard,options}=fixture(t,'A',async()=>new Response('quota',{status:429}));
+  const {guard,options}=fixture(t,'A',async()=>new Response('quota',{status:429}),{...profile,estimatedTaskLimitUsd:0.5});
   await (await guard.fetch(openai,post(request))).text();
   const restarted=createTransportGuard(options);
   const before=restarted.snapshot();
@@ -147,5 +147,16 @@ test('a reduced task ceiling denies a full-capacity call before dispatch', async
   }, {...profile, estimatedTaskLimitUsd: 0.37});
   await assert.rejects(guard.fetch(openai, post(request)), {code:'task_budget_limit'});
   assert.equal(dispatched, 0);
-  assert.throws(() => validateTransportPolicy({...profile, estimatedTaskLimitUsd: 0.50001}));
+  assert.throws(() => validateTransportPolicy({...profile, estimatedTaskLimitUsd: 1.00001}));
+});
+
+test('Gemini cached input settles at the published rate with the wire output limit reserved', async t => {
+  const response = {candidates:[{finishReason:'STOP'}],usageMetadata:{
+    promptTokenCount:100,candidatesTokenCount:20,cachedContentTokenCount:30,
+  }};
+  const {guard,events} = fixture(t,'B',async()=>sse(response));
+  await (await guard.fetch(google,post({generationConfig:{maxOutputTokens:64}}))).text();
+  const admitted = events().find(e=>e.kind==='http_admitted');
+  assert.equal(admitted.reservedUsd,(1048576*0.25+64*1.5)/1e6);
+  assert.equal(events().find(e=>e.kind==='http_settled').estimatedUsd,(70*0.25+30*0.025+20*1.5)/1e6);
 });

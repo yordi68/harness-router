@@ -27,7 +27,7 @@ test("opt-in excludes Cloudflare coding and Clef and changes the pinned comparis
   assert.deepEqual(pool.policy.allowedDecisionModels, []);
   assert.deepEqual(pool.policy.allowedModels, [google, openai].map(({provider,id}) => ({provider,id})));
   assert.deepEqual(pool.reporting.baselineModel, {provider: "openai", id: "gpt-5.4-mini"});
-  assert.equal(pool.policy.budget.maxEstimatedUsdPerTask, 0.5);
+  assert.equal(pool.policy.budget.maxEstimatedUsdPerTask, 1);
   assert.equal(pool.policy.quota.allowPaidFallback, false);
   for (const change of [{openaiMaxOutputTokens:128000}, {candidates: [...pool.routing.candidates].reverse()}, {allowedModels: read("policy.json").allowedModels}]) {
     assert.throws(() => loadModelPool("google-openai", file =>
@@ -76,15 +76,15 @@ test("Google starts minimal, sensitive work uses GPT medium or stops at the shar
   assert.equal(choice.model.id, openai.id);
   assert.equal(choice.effort, "medium");
   assert.equal(choice.budget.nextCallReservedUsd, 0.373728);
-  assert.equal(pick(true,0.13).model, undefined);
+  assert.equal(pick(true,0.63).model, undefined);
   candidates[1].ready=false;
   assert.equal(pick(true).model, undefined);
 });
 
-test("Google cached usage with unknown rates retains its allowance and OpenAI usage uses catalog rates", () => {
+test("Google and OpenAI cached usage uses the configured catalog rates", () => {
   const usage = {input:100,cacheRead:100,cacheWrite:0,output:10};
   const estimate = m => reportedCacheUsageUsd(usage, m, pool.cacheProfiles.get(modelKey(m)));
-  assert.equal(estimate(google), undefined);
+  assert.equal(estimate(google), (25 + 2.5 + 15)/1e6);
   assert.equal(estimate(openai), (75 + 7.5 + 45)/1e6);
 });
 

@@ -42,8 +42,8 @@ class MetricChecks(unittest.TestCase):
         self.assertAlmostEqual(costs['totalUsd'],(70*0.75+30*0.075+20*4.5)/1e6)
         self.assertIsNone(metric['paidCost'])
         gemini=derive(synthetic_run(self.root,condition='B',model_pool='google-openai',cached=30))
-        self.assertIsNone(gemini['catalogEstimates']['totalUsd'])
-        self.assertGreater(gemini['catalogEstimates']['retainedAllowanceUsd'],0)
+        self.assertAlmostEqual(gemini['catalogEstimates']['totalUsd'],(70*0.25+30*0.025+20*1.5)/1e6)
+        self.assertEqual(gemini['catalogEstimates']['retainedAllowanceUsd'],0)
 
     def test_google_openai_matrix_correlates_both_models_and_rejects_mixed_pools(self):
         runs=[synthetic_run(self.root,condition=condition,model_pool='google-openai',latencies=(10,20))

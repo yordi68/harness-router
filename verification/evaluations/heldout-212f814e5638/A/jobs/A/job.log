@@ -1,0 +1,117 @@
+Inference credentials: 1 mappings across 5 trials
+pi / openai (5 trials): OPENAI_API_KEY → OPENAI_API_KEY; base URL=https://api.openai.com/v1 (best guess; not injected); API format=Agent/SDK default (unknown)
+Skipping image OS validation for hb__55fa1bb14bebe3a91cdcd46eae4152bd: docker inspect returned 1
+Running command: export PATH="/opt/router-pi/bin:$PATH"; test "$(node --version)" = v22.23.5 && test "$(pi --version)" = 1.8.0
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; mkdir -p /tmp/routed-harness-pi /logs/agent/router-budget && chmod 700 /tmp/routed-harness-pi
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; test -s /run/router-credentials/auth.json && cp /run/router-credentials/auth.json /tmp/routed-harness-pi/auth.json && chmod 600 /tmp/routed-harness-pi/auth.json
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; mkdir -p /tmp/routed-harness/eval /tmp/routed-harness/src/routing
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; pi_instruction_3d38ee594fda47a2a59dc386b299e573="$PI_INSTRUCTION_3D38EE594FDA47A2A59DC386B299E573"; unset PI_INSTRUCTION_3D38EE594FDA47A2A59DC386B299E573;  mkdir -p /logs/agent/pi/sessions && { status=$(exec 3>&1; { printf "%s" "$pi_instruction_3d38ee594fda47a2a59dc386b299e573" | node /tmp/routed-harness/eval/guarded-pi.mjs --print --mode json --session-dir /logs/agent/pi/sessions --provider openai --model gpt-5.4-mini  --offline --no-extensions --no-skills --no-prompt-templates --no-context-files --no-themes --no-mcp 3>&- 2>&1; echo "$?" >&3; } | node -e 'const fs = require("node:fs");
+const lines = require("node:readline").createInterface({
+    input: process.stdin, crlfDelay: Infinity,
+});
+lines.on("line", line => {
+    let type;
+    try { type = JSON.parse(line)?.type; } catch { /* plain-text diagnostic */ }
+    if (type !== "message_update" && type !== "tool_execution_update") {
+        fs.writeFileSync(1, line + "\n");
+    }
+});' 3>&- > /logs/agent/pi.txt) || status=$?; if [ "$status" != 0 ]; then tail -c 8192 /logs/agent/pi.txt >&2; exit "${status:-1}"; fi; }
+Command outputs captured
+Wrote Pi trajectory to /Users/yordanosyirgu/Documents/new-code/router_harness/.cache/evaluation/google-openai-final-heldout/jobs/evaluation-a-52cceaca8e/nesquena__hermes-webui-330_inter__gMwFmjd/agent/trajectory.json
+Collecting main service artifacts
+Skipping image OS validation for hb__1512c8c062012f25805d22a90ae87d49: docker inspect returned 1
+Running command: export PATH="/opt/router-pi/bin:$PATH"; test "$(node --version)" = v22.23.5 && test "$(pi --version)" = 1.8.0
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; mkdir -p /tmp/routed-harness-pi /logs/agent/router-budget && chmod 700 /tmp/routed-harness-pi
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; test -s /run/router-credentials/auth.json && cp /run/router-credentials/auth.json /tmp/routed-harness-pi/auth.json && chmod 600 /tmp/routed-harness-pi/auth.json
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; mkdir -p /tmp/routed-harness/eval /tmp/routed-harness/src/routing
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; pi_instruction_bd224c25574044acabcf0a4d88d1cdf7="$PI_INSTRUCTION_BD224C25574044ACABCF0A4D88D1CDF7"; unset PI_INSTRUCTION_BD224C25574044ACABCF0A4D88D1CDF7;  mkdir -p /logs/agent/pi/sessions && { status=$(exec 3>&1; { printf "%s" "$pi_instruction_bd224c25574044acabcf0a4d88d1cdf7" | node /tmp/routed-harness/eval/guarded-pi.mjs --print --mode json --session-dir /logs/agent/pi/sessions --provider openai --model gpt-5.4-mini  --offline --no-extensions --no-skills --no-prompt-templates --no-context-files --no-themes --no-mcp 3>&- 2>&1; echo "$?" >&3; } | node -e 'const fs = require("node:fs");
+const lines = require("node:readline").createInterface({
+    input: process.stdin, crlfDelay: Infinity,
+});
+lines.on("line", line => {
+    let type;
+    try { type = JSON.parse(line)?.type; } catch { /* plain-text diagnostic */ }
+    if (type !== "message_update" && type !== "tool_execution_update") {
+        fs.writeFileSync(1, line + "\n");
+    }
+});' 3>&- > /logs/agent/pi.txt) || status=$?; if [ "$status" != 0 ]; then tail -c 8192 /logs/agent/pi.txt >&2; exit "${status:-1}"; fi; }
+Command outputs captured
+Wrote Pi trajectory to /Users/yordanosyirgu/Documents/new-code/router_harness/.cache/evaluation/google-openai-final-heldout/jobs/evaluation-a-52cceaca8e/pyinfra-dev__pyinfra-1679_interf__L39qN9d/agent/trajectory.json
+Collecting main service artifacts
+Skipping image OS validation for hb__a0bce4e5daa5e2f1d248171de03d56a0: docker inspect returned 1
+Running command: export PATH="/opt/router-pi/bin:$PATH"; test "$(node --version)" = v22.23.5 && test "$(pi --version)" = 1.8.0
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; mkdir -p /tmp/routed-harness-pi /logs/agent/router-budget && chmod 700 /tmp/routed-harness-pi
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; test -s /run/router-credentials/auth.json && cp /run/router-credentials/auth.json /tmp/routed-harness-pi/auth.json && chmod 600 /tmp/routed-harness-pi/auth.json
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; mkdir -p /tmp/routed-harness/eval /tmp/routed-harness/src/routing
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; pi_instruction_25b553fa5d874441a242f7f609ab2124="$PI_INSTRUCTION_25B553FA5D874441A242F7F609AB2124"; unset PI_INSTRUCTION_25B553FA5D874441A242F7F609AB2124;  mkdir -p /logs/agent/pi/sessions && { status=$(exec 3>&1; { printf "%s" "$pi_instruction_25b553fa5d874441a242f7f609ab2124" | node /tmp/routed-harness/eval/guarded-pi.mjs --print --mode json --session-dir /logs/agent/pi/sessions --provider openai --model gpt-5.4-mini  --offline --no-extensions --no-skills --no-prompt-templates --no-context-files --no-themes --no-mcp 3>&- 2>&1; echo "$?" >&3; } | node -e 'const fs = require("node:fs");
+const lines = require("node:readline").createInterface({
+    input: process.stdin, crlfDelay: Infinity,
+});
+lines.on("line", line => {
+    let type;
+    try { type = JSON.parse(line)?.type; } catch { /* plain-text diagnostic */ }
+    if (type !== "message_update" && type !== "tool_execution_update") {
+        fs.writeFileSync(1, line + "\n");
+    }
+});' 3>&- > /logs/agent/pi.txt) || status=$?; if [ "$status" != 0 ]; then tail -c 8192 /logs/agent/pi.txt >&2; exit "${status:-1}"; fi; }
+Command outputs captured
+Wrote Pi trajectory to /Users/yordanosyirgu/Documents/new-code/router_harness/.cache/evaluation/google-openai-final-heldout/jobs/evaluation-a-52cceaca8e/copier-org__copier-2646__cKUXrBr/agent/trajectory.json
+Collecting main service artifacts
+Skipping image OS validation for hb__d57f697c3429cbf93904b920530cb4df: docker inspect returned 1
+Running command: export PATH="/opt/router-pi/bin:$PATH"; test "$(node --version)" = v22.23.5 && test "$(pi --version)" = 1.8.0
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; mkdir -p /tmp/routed-harness-pi /logs/agent/router-budget && chmod 700 /tmp/routed-harness-pi
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; test -s /run/router-credentials/auth.json && cp /run/router-credentials/auth.json /tmp/routed-harness-pi/auth.json && chmod 600 /tmp/routed-harness-pi/auth.json
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; mkdir -p /tmp/routed-harness/eval /tmp/routed-harness/src/routing
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; pi_instruction_dd4544d9ba454f8ead38729c5354d804="$PI_INSTRUCTION_DD4544D9BA454F8EAD38729C5354D804"; unset PI_INSTRUCTION_DD4544D9BA454F8EAD38729C5354D804;  mkdir -p /logs/agent/pi/sessions && { status=$(exec 3>&1; { printf "%s" "$pi_instruction_dd4544d9ba454f8ead38729c5354d804" | node /tmp/routed-harness/eval/guarded-pi.mjs --print --mode json --session-dir /logs/agent/pi/sessions --provider openai --model gpt-5.4-mini  --offline --no-extensions --no-skills --no-prompt-templates --no-context-files --no-themes --no-mcp 3>&- 2>&1; echo "$?" >&3; } | node -e 'const fs = require("node:fs");
+const lines = require("node:readline").createInterface({
+    input: process.stdin, crlfDelay: Infinity,
+});
+lines.on("line", line => {
+    let type;
+    try { type = JSON.parse(line)?.type; } catch { /* plain-text diagnostic */ }
+    if (type !== "message_update" && type !== "tool_execution_update") {
+        fs.writeFileSync(1, line + "\n");
+    }
+});' 3>&- > /logs/agent/pi.txt) || status=$?; if [ "$status" != 0 ]; then tail -c 8192 /logs/agent/pi.txt >&2; exit "${status:-1}"; fi; }
+Command outputs captured
+Wrote Pi trajectory to /Users/yordanosyirgu/Documents/new-code/router_harness/.cache/evaluation/google-openai-final-heldout/jobs/evaluation-a-52cceaca8e/olofk__fusesoc-776_interface__JFfQB2k/agent/trajectory.json
+Collecting main service artifacts
+Skipping image OS validation for hb__2afc6f7942392f324530d47458610a33: docker inspect returned 1
+Running command: export PATH="/opt/router-pi/bin:$PATH"; test "$(node --version)" = v22.23.5 && test "$(pi --version)" = 1.8.0
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; mkdir -p /tmp/routed-harness-pi /logs/agent/router-budget && chmod 700 /tmp/routed-harness-pi
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; test -s /run/router-credentials/auth.json && cp /run/router-credentials/auth.json /tmp/routed-harness-pi/auth.json && chmod 600 /tmp/routed-harness-pi/auth.json
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; mkdir -p /tmp/routed-harness/eval /tmp/routed-harness/src/routing
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; pi_instruction_ac0c7075b659475b8279e60e230b585d="$PI_INSTRUCTION_AC0C7075B659475B8279E60E230B585D"; unset PI_INSTRUCTION_AC0C7075B659475B8279E60E230B585D;  mkdir -p /logs/agent/pi/sessions && { status=$(exec 3>&1; { printf "%s" "$pi_instruction_ac0c7075b659475b8279e60e230b585d" | node /tmp/routed-harness/eval/guarded-pi.mjs --print --mode json --session-dir /logs/agent/pi/sessions --provider openai --model gpt-5.4-mini  --offline --no-extensions --no-skills --no-prompt-templates --no-context-files --no-themes --no-mcp 3>&- 2>&1; echo "$?" >&3; } | node -e 'const fs = require("node:fs");
+const lines = require("node:readline").createInterface({
+    input: process.stdin, crlfDelay: Infinity,
+});
+lines.on("line", line => {
+    let type;
+    try { type = JSON.parse(line)?.type; } catch { /* plain-text diagnostic */ }
+    if (type !== "message_update" && type !== "tool_execution_update") {
+        fs.writeFileSync(1, line + "\n");
+    }
+});' 3>&- > /logs/agent/pi.txt) || status=$?; if [ "$status" != 0 ]; then tail -c 8192 /logs/agent/pi.txt >&2; exit "${status:-1}"; fi; }
+Command outputs captured
+Wrote Pi trajectory to /Users/yordanosyirgu/Documents/new-code/router_harness/.cache/evaluation/google-openai-final-heldout/jobs/evaluation-a-52cceaca8e/sigma67__ytmusicapi-909_interfac__BZNvU63/agent/trajectory.json
+Collecting main service artifacts

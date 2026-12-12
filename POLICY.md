@@ -200,8 +200,9 @@ automatic fallback. Do not infer a quota reset time from a network error.
 
 ## Google/OpenAI profile
 
-Policy 0.13.0 starts on Gemini 3.1 Flash-Lite at minimal effort and uses
-GPT-5.4 mini for higher-tier work. The sensitive path floor stays at medium.
+Policy 0.14.0 starts on Gemini 3.1 Flash-Lite at minimal effort and uses
+GPT-5.4 mini for higher-tier work. This profile explicitly opts in to the funded OpenAI API and has a $1.00
+estimated task ceiling. The sensitive path floor stays at medium.
 The OpenAI API profile caps each reply at 16,384 tokens. Clef is available
 in the Cloudflare configuration. Rules and failure-evidence are the two
 local options for Google/OpenAI. The failure-evidence engine may suggest
@@ -212,10 +213,11 @@ gates early escalation, cooldown, switches and dispatch for both engines.
 ## Evaluation safeguards
 
 Harbor applies a second gate to A, B and Best under eval/transport-policy.json
-version 1.0.0. Each task allows at most 200 model HTTP requests and $0.50
-in estimated commitments. Each admitted request reserves capacity. If usage
-or cache prices cannot be reconciled, that reservation stays in place. For
-Google a $0.360448 reservation alone can prevent another request. HTTP 429
+version 1.0.0 for Cloudflare/Google and version 1.2.0 for Google/OpenAI.
+The limits are 200 model HTTP requests and $0.50 or $1.00 in estimated
+commitments respectively. Version 1.2.0 reserves full input capacity and
+the enforced output cap. A valid cached count can settle at the published
+text rate. When usage cannot be reconciled, the reservation stays. HTTP 429
 pauses the task. Pinned baselines have no router resume command. The two
 ledgers track overlapping work and should never be added together.
 

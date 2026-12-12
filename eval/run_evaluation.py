@@ -53,9 +53,9 @@ def prepare(task_list, task_root, destination, *, purpose, engine=None, selectio
     if model_pool is not None and (not alternate or engine not in (None, 'rules', 'failure-evidence')):
         raise ValueError('Google/OpenAI requires Rules or failure-evidence')
     if estimated_task_limit is not None and (
-        not alternate or not 0 < estimated_task_limit <= 0.50
+        not alternate or not 0 < estimated_task_limit <= 1
     ):
-        raise ValueError('A custom estimate ceiling must be in (0, 0.50] with Google/OpenAI')
+        raise ValueError('A custom estimate ceiling must be in (0, 1.00] with Google/OpenAI')
     if purpose not in ('development', 'heldout') or engine not in (None, 'rules', 'clef-flash', 'failure-evidence'):
         raise ValueError('Invalid evaluation purpose or engine')
     if destination.exists():

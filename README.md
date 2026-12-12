@@ -34,7 +34,7 @@ This profile starts on Gemini 3.1 Flash-Lite and escalates to GPT-5.4 mini
 using the local Rules engine by default. `/route engine failure-evidence`
 selects a second local engine. GPT-5.4 mini uses the funded OpenAI API key and
 caps each reply at 16,384 tokens. Its ordinary input and output catalog
-rates are both 3× Gemini's. The existing $0.50 ceiling is a task estimate.
+rates are both 3× Gemini's. Policy 0.14.0 uses a $1.00 estimated ceiling per task.
 The independent HTTP guard also applies when launched through Harbor.
 
 With `GEMINI_API_KEY` and `OPENAI_API_KEY` in the ignored `.env` file, start
@@ -45,7 +45,8 @@ ROUTER_ALLOW_OPENAI_API=1 docker compose -f compose.yaml -f compose.google-opena
 ```
 
 Use `/route on` to enable routing. The profile has its own default budget
-identity and session directory. See [evaluation setup](eval/README.md) for
+identity and session directory. Use a fresh task identity when starting a new task
+under 0.14.0. Earlier ledgers retain their original limits and usage. See [evaluation setup](eval/README.md) for
 the separate Harbor development plan and [offline Pi evidence](verification/google-openai-offline.json)
 for the simulated provider handoff. Both providers accepted minimal live
 requests using API keys. The complete routed handoff has offline coverage.

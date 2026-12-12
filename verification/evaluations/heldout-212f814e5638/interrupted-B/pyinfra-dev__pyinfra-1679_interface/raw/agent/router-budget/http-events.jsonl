@@ -1,0 +1,16 @@
+{"atMs":1797092303147,"kind":"guard_ready","condition":"B","purpose":"heldout","evidenceKind":"provider","selectionId":"793062dbcfdace3d807001eaa0dc4e2c6a4e5b8800f5e71aac3530f8470a4b92","policyVersion":"1.1.0","maxRequests":200,"limitUsd":0.5}
+{"atMs":1797092304846,"kind":"http_admitted","requestId":"5b83746b-3f08-4cd4-aeb0-49dca8c8ec21","model":"google","reservedUsd":0.360448}
+{"atMs":1797092314355,"kind":"http_status","requestId":"5b83746b-3f08-4cd4-aeb0-49dca8c8ec21","status":200}
+{"atMs":1797092314397,"kind":"http_end","requestId":"5b83746b-3f08-4cd4-aeb0-49dca8c8ec21","model":"google","reason":"completed","status":200,"elapsedMs":9551}
+{"atMs":1797092314402,"kind":"http_usage","requestId":"5b83746b-3f08-4cd4-aeb0-49dca8c8ec21","model":"google","usage":{"input":2150,"output":161,"cache":0,"cacheReported":false}}
+{"atMs":1797092314410,"kind":"http_settled","requestId":"5b83746b-3f08-4cd4-aeb0-49dca8c8ec21","usage":{"input":2150,"output":161,"cache":0,"cacheReported":false},"estimatedUsd":0.000779}
+{"atMs":1797092314622,"kind":"http_admitted","requestId":"696b3949-5428-4051-b455-01d5e7a31782","model":"google","reservedUsd":0.360448}
+{"atMs":1797092316119,"kind":"http_status","requestId":"696b3949-5428-4051-b455-01d5e7a31782","status":200}
+{"atMs":1797092316155,"kind":"http_end","requestId":"696b3949-5428-4051-b455-01d5e7a31782","model":"google","reason":"completed","status":200,"elapsedMs":1533}
+{"atMs":1797092316162,"kind":"http_usage","requestId":"696b3949-5428-4051-b455-01d5e7a31782","model":"google","usage":{"input":7023,"output":66,"cache":0,"cacheReported":false}}
+{"atMs":1797092316173,"kind":"http_settled","requestId":"696b3949-5428-4051-b455-01d5e7a31782","usage":{"input":7023,"output":66,"cache":0,"cacheReported":false},"estimatedUsd":0.00185475}
+{"atMs":1797092316210,"kind":"http_admitted","requestId":"e7330f61-a4d9-4a1f-84fb-093a4293f685","model":"google","reservedUsd":0.360448}
+{"atMs":1797092318978,"kind":"http_status","requestId":"e7330f61-a4d9-4a1f-84fb-093a4293f685","status":200}
+{"atMs":1797092319155,"kind":"http_end","requestId":"e7330f61-a4d9-4a1f-84fb-093a4293f685","model":"google","reason":"completed","status":200,"elapsedMs":2946}
+{"atMs":1797092319161,"kind":"http_unsettled","requestId":"e7330f61-a4d9-4a1f-84fb-093a4293f685","reason":"cache_prices_unknown"}
+{"atMs":1797092319185,"kind":"http_denied","reason":"task_budget_limit"}

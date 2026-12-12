@@ -17,15 +17,16 @@ export function loadModelPool(name: string | undefined, read: (file: string) => 
   if (name !== "google-openai") throw new Error("Unknown ROUTER_MODEL_POOL.");
   if (allowOpenAI !== "1") throw new Error("The Google/OpenAI pool requires explicit ROUTER_ALLOW_OPENAI_API=1.");
   const profile = read("google-openai.json") as {
-    policyVersion: string; allowedModels: unknown; candidates: unknown[]; openaiMaxOutputTokens: number;
+    policyVersion: string; maxEstimatedUsdPerTask: number; allowedModels: unknown; candidates: unknown[]; openaiMaxOutputTokens: number;
   };
   const policy = validatePolicy({ ...base, version: profile.policyVersion,
+    budget: { ...base.budget, maxEstimatedUsdPerTask: profile.maxEstimatedUsdPerTask },
     allowedModels: profile.allowedModels, allowedDecisionModels: [] });
   const routing = validateRoutingSettings({ ...profile.candidates[0] as object, candidates: profile.candidates });
   const [economy, higher] = routing.candidates;
   if (routing.candidates.length !== 2 || economy.provider !== "google" || economy.model !== "gemini-3.1-flash-lite" ||
       economy.tier !== "economy" || higher.provider !== "openai" || higher.model !== "gpt-5.4-mini" ||
-      higher.tier !== "higher" || profile.openaiMaxOutputTokens !== 16384 ||
+      higher.tier !== "higher" || profile.openaiMaxOutputTokens !== 16384 || profile.maxEstimatedUsdPerTask !== 1 ||
       policy.allowedModels.length !== 2 || !routing.candidates.every(c =>
         policy.allowedModels.some(m => m.provider === c.provider && m.id === c.model))) {
     throw new Error("Inconsistent Google/OpenAI pool or allowlist.");

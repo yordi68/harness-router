@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "job_name": "evaluation-b-56e44077ff",
+  "jobs_dir": "/Users/yordanosyirgu/Documents/new-code/router_harness/.cache/evaluation/google-openai-dollar-dev-rules/jobs",
+  "n_samples": 1,
+  "n_concurrent_trials": 1,
+  "skip_credential_checks": true,
+  "retry": {
+    "max_retries": 0
+  },
+  "agents": [
+    {
+      "import_path": "eval.harbor_heldout:HeldoutPi",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "kwargs": {
+        "version": "1.8.0",
+        "evaluation_purpose": "development",
+        "model_pool": "google-openai"
+      }
+    }
+  ],
+  "environment": {
+    "type": "docker",
+    "delete": true,
+    "extra_docker_compose": [
+      "/Users/yordanosyirgu/Documents/new-code/router_harness/.cache/evaluation/google-openai-dollar-dev-rules/snapshot/eval/harbor-runtime.compose.yaml",
+      "/Users/yordanosyirgu/Documents/new-code/router_harness/.cache/evaluation/google-openai-dollar-dev-rules/snapshot/eval/harbor-google-openai-B.compose.yaml"
+    ]
+  },
+  "tasks": [
+    {
+      "path": "/Users/yordanosyirgu/Documents/new-code/router_harness/.cache/harbor-dev/ASPP__pelita-875"
+    }
+  ]
+}

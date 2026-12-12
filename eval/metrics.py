@@ -145,7 +145,7 @@ def derive(directory):
     if profile is not None and profile.get('profile')!=model_pool:
         raise ValueError('Transport profile does not match the executed model pool')
     if alternate and admissions:
-        if not profile or profile.get('version')!='1.1.0' or any(event.get('policyVersion')!=profile['version'] for event in starts):
+        if not profile or profile.get('version') not in ('1.1.0','1.2.0') or any(event.get('policyVersion')!=profile['version'] for event in starts):
             raise ValueError('Missing or inconsistent Google/OpenAI transport policy')
         for identity,event in admissions.items():
             if event['model']!='openai':
@@ -161,7 +161,7 @@ def derive(directory):
             raise ValueError('Settled estimate lacks matching usage and prices')
         cached=0.0
         if usage['cache']:
-            if admissions[identity]['model']!='openai' or not usage['cacheReported'] or not number(price.get('cachedInputUsdPerMillion')):
+            if not usage['cacheReported'] or not number(price.get('cachedInputUsdPerMillion')):
                 raise ValueError('Settled estimate lacks a verified cache count or price')
             cached=usage['cache']*price['cachedInputUsdPerMillion']/1e6
         a=(usage['input']-usage['cache'])*price['inputUsdPerMillion']/1e6

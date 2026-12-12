@@ -1,5 +1,5 @@
 {
-  "policyVersion": "0.13.0",
+  "policyVersion": "0.14.0",
   "allowedModels": [
     {
       "provider": "google",
@@ -39,8 +39,12 @@
     {
       "provider": "google",
       "id": "gemini-3.1-flash-lite",
-      "cacheSupport": "unknown",
-      "cacheAccessBasis": "Access-specific cache support, price and retention unverified."
+      "cacheSupport": "supported",
+      "cacheAccessBasis": "Published Gemini Standard text cached-read rate used for estimates. Account charges and cache retention are unverified.",
+      "cacheReadUsdPerMillionTokensForOurAccess": 0.025,
+      "sources": [
+        "https://aistudio.google.com/docs/pricing#gemini-3.1-flash-lite"
+      ]
     },
     {
       "provider": "openai",
@@ -53,5 +57,6 @@
       "cacheAccessBasis": "Pi 1.8.0 catalog cached input and ordinary input for a fresh prefix. No additional cache write premium assumed. Estimates only."
     }
   ],
-  "openaiMaxOutputTokens": 16384
+  "openaiMaxOutputTokens": 16384,
+  "maxEstimatedUsdPerTask": 1
 }

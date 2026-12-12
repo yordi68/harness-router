@@ -64,7 +64,7 @@ def synthetic_run(root,condition='Best',task='development-fixture',engine='rules
         events += [admission,
                    {'kind':'http_usage','requestId':id,'model':key,'usage':usage},
                    {'kind':'http_end','requestId':id,'model':key,'elapsedMs':latency}]
-        if settled and (not cached or key=='openai'):
+        if settled and (not cached or 'cachedInputUsdPerMillion' in price):
             call['settledUsd']=usd
             events.append({'kind':'http_settled','requestId':id,'estimatedUsd':usd})
         calls.append(call)

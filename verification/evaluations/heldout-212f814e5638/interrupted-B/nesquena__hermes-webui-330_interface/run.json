@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "taskId": "nesquena__hermes-webui-330_interface",
+  "condition": "B",
+  "purpose": "heldout",
+  "trialName": "nesquena__hermes-webui-330_inter__rP3A5Vo",
+  "verifierOutcome": {
+    "status": "failed",
+    "source": "harbor-verifier",
+    "reward": 0.0,
+    "rewardValid": true,
+    "exceptionType": null
+  },
+  "usage": {
+    "n_input_tokens": 10471,
+    "n_cache_tokens": 0,
+    "n_output_tokens": 620
+  },
+  "harborReportedCostUsd": 0.0035477499999999997,
+  "billedUsd": null,
+  "costBasis": "Harbor/Pi catalog estimate; not a verified provider bill",
+  "transportAccounting": {
+    "schemaVersion": 1,
+    "condition": "B",
+    "purpose": "heldout",
+    "evidenceKind": "provider",
+    "selectionId": "793062dbcfdace3d807001eaa0dc4e2c6a4e5b8800f5e71aac3530f8470a4b92",
+    "policyVersion": "1.1.0",
+    "basis": "independent HTTP catalog-estimate gate; do not sum with router ledger; not a bill",
+    "taskId": "nesquena__hermes-webui-330_inter__rP3A5Vo:transport",
+    "limitUsd": 0.5,
+    "usedUsd": 0.361665,
+    "retainedUsd": 0.360448,
+    "requests": 3,
+    "maxRequests": 200,
+    "sensitive": false,
+    "sensitiveMinimumEffort": null,
+    "pause": null,
+    "entries": [
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-reserved",
+        "data": {
+          "decisionId": "b4ded432-5481-41c1-bb46-c8b144f2b908",
+          "usd": 0.360448
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-settled",
+        "data": {
+          "decisionId": "b4ded432-5481-41c1-bb46-c8b144f2b908",
+          "usd": 0.0005335
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-reserved",
+        "data": {
+          "decisionId": "133496e4-1fb7-4c90-aaa3-1befeac0debc",
+          "usd": 0.360448
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-settled",
+        "data": {
+          "decisionId": "133496e4-1fb7-4c90-aaa3-1befeac0debc",
+          "usd": 0.0006835
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-reserved",
+        "data": {
+          "decisionId": "fb5b7469-9af3-45a5-a1cd-91f4c715b0b7",
+          "usd": 0.360448
+        }
+      }
+    ]
+  },
+  "transportReceiptMissing": false,
+  "transportLedger": {
+    "taskId": "nesquena__hermes-webui-330_inter__rP3A5Vo:transport",
+    "limitUsd": 0.5,
+    "maxRequests": 200,
+    "usedUsd": 0.361665,
+    "retainedUsd": 0.360448,
+    "requests": 3
+  },
+  "transportReceiptReconciled": true,
+  "taskWallClockMs": 39471.839,
+  "agentWallClockMs": 11530.922,
+  "traceCoverage": {
+    "sessionsExported": 0,
+    "decisions": 0,
+    "bestReceiptMissing": false
+  },
+  "sourceFiles": {
+    "result.json": "e661471f6c10aafd1813b9b0fb9189082cc2375bce92edafcbfac99edc4549b3",
+    "agent/pi/sessions/2026-12-12T16-17-47-135Z_01a26b0b-d47c-7363-baf0-0df542553ff1.jsonl": "fc0cc754eaac56c344301cdf57b4f4f82eacb634eef2a281036c1b97109c1f38",
+    "agent/router-inputs/google-openai.json": "f0b0b26cfd2f65e5a403e6ef43b26cba50ea1a3f5062c3b78a198003b015a5f0",
+    "agent/router-inputs/runtime-manifest.json": "9b75c31791dddb236f3868821f68f25d7debf4eba85f29732bd8494afea84ea4",
+    "agent/router-inputs/transport-policy.json": "78825477c0a9987901ab5bf27a037d3dd8ba88d75221d6a4e8f76200590676fd",
+    "agent/router-budget/transport-receipt.json": "a75ce8bd1f84cb9dbffbb1288364b85b8b4d2e342e06da5b64f4899b05303bf3",
+    "agent/router-budget/http-events.jsonl": "45647cfec5fc10388c72caa0e9a9a1a4bf3c51096c5973a70dd22d2fc83b11bc",
+    "agent/router-budget/2ea0cdc37c1080fb0afcefcc40a26cb17f3d191be0068eb3ba9e6870b50a1930.json": "1f9e648a4ffb369c4a1bf63475ec9c03ce333d3e5d1290fcb3536009d2329759",
+    "verifier/test-stdout.txt": "79dd4a1d7bf503eadc7f6b3b67bd01a8946a7a1f1571cabe2d7dea303c9b30e2",
+    "verifier/report.json": "5db8fc36444b50a9c6d4c3e605e8a5bf73d32bc9c1a06bbd9b22d6e66bab62fd",
+    "verifier/reward.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  }
+}

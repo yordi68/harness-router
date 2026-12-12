@@ -1,0 +1,25 @@
+Inference credentials: 1 mappings across 1 trials
+pi / openai (1 trials): OPENAI_API_KEY → OPENAI_API_KEY; base URL=https://api.openai.com/v1 (best guess; not injected); API format=Agent/SDK default (unknown)
+Skipping image OS validation for hb__db35926258c8327f61bd341e1b52a7ef: docker inspect returned 1
+Running command: export PATH="/opt/router-pi/bin:$PATH"; test "$(node --version)" = v22.23.5 && test "$(pi --version)" = 1.8.0
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; mkdir -p /tmp/routed-harness-pi /logs/agent/router-budget && chmod 700 /tmp/routed-harness-pi
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; test -s /run/router-credentials/auth.json && cp /run/router-credentials/auth.json /tmp/routed-harness-pi/auth.json && chmod 600 /tmp/routed-harness-pi/auth.json
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; mkdir -p /tmp/routed-harness/eval /tmp/routed-harness/src/routing
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; pi_instruction_372a4ea111a14cfaa2b94c470cae763f="$PI_INSTRUCTION_372A4EA111A14CFAA2B94C470CAE763F"; unset PI_INSTRUCTION_372A4EA111A14CFAA2B94C470CAE763F;  mkdir -p /logs/agent/pi/sessions && { status=$(exec 3>&1; { printf "%s" "$pi_instruction_372a4ea111a14cfaa2b94c470cae763f" | node /tmp/routed-harness/eval/guarded-pi.mjs --print --mode json --session-dir /logs/agent/pi/sessions --provider openai --model gpt-5.4-mini  --offline --no-extensions --no-skills --no-prompt-templates --no-context-files --no-themes --no-mcp 3>&- 2>&1; echo "$?" >&3; } | node -e 'const fs = require("node:fs");
+const lines = require("node:readline").createInterface({
+    input: process.stdin, crlfDelay: Infinity,
+});
+lines.on("line", line => {
+    let type;
+    try { type = JSON.parse(line)?.type; } catch { /* plain-text diagnostic */ }
+    if (type !== "message_update" && type !== "tool_execution_update") {
+        fs.writeFileSync(1, line + "\n");
+    }
+});' 3>&- > /logs/agent/pi.txt) || status=$?; if [ "$status" != 0 ]; then tail -c 8192 /logs/agent/pi.txt >&2; exit "${status:-1}"; fi; }
+Command outputs captured
+Wrote Pi trajectory to /Users/yordanosyirgu/Documents/new-code/router_harness/.cache/evaluation/google-openai-dollar-dev-rules/jobs/evaluation-a-56e44077ff/ASPP__pelita-875__2YpWjzT/agent/trajectory.json
+Collecting main service artifacts

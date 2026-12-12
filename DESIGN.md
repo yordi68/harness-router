@@ -1,18 +1,21 @@
 # Routed Harness design
 
-Pi 1.8.0 runs in a container. Policy 0.12.0 starts with Cloudflare GLM-4.7-Flash
-and escalates to Google Gemini 3.1 Flash-Lite. The tier labels are provisional;
-no held-out run establishes model strength. GLM effort is unmanaged (`off`
-sends no effort control). Rules is the default adviser.
+Pi 1.8.0 runs in a container. Policy 0.14.0 starts on Gemini 3.1 Flash-Lite
+and escalates to GPT-5.4 mini. Ordinary OpenAI catalog token prices are 3×
+the Gemini rates. GPT output is capped at 16,384 tokens. The HTTP gate
+reserves the enforced output cap plus full input capacity under the $1
+estimated ceiling. The original
+Cloudflare/Google profile uses policy 0.12.0 and remains available.
 
-**Engine and policy boundary.** Both rules and hosted Clef implement the same
-EngineInput → EngineResult contract. Input contains run signals, current model,
-permitted efforts and a bounded task excerpt. Output contains advice, a model
-suggestion and confidence. Rules confidence is explicitly uncalibrated/null;
-Clef records its distribution and separate confidence. Policy applies mandatory
-failure escalation, cooldown and sensitive floors after that advice. Physical
-selection then rechecks the target's controls, credentials, allowlist, shared
-budget and discretionary switch economics. An engine cannot lower a floor.
+**Engine and policy boundary.** Rules, failure-evidence and hosted Clef
+implement the same EngineInput → EngineResult contract. Input contains run
+signals, the current model, permitted efforts and a bounded task excerpt.
+The two local engines use session signals and report uncalibrated confidence
+as null. Failure-evidence may advise an early step-up when two tests fail or
+one failed test corroborates a failed tool. Clef records a provider
+distribution and is available in the original profile. Policy applies the
+mandatory failure threshold, cooldown and sensitive floors independently.
+Dispatch rechecks credentials, allowlist, shared budget and switch economics.
 
 **Between calls.** `routed-harness/auto` uses Pi's virtual-model callback before
 each routed call. Pi owns its system prompt, tools, history, compaction and
@@ -88,7 +91,7 @@ Latency has a recorded 30-second target; it is not a deadline or SLA. Outcomes
 are user-reported until independently verified. The pinned-A cost reprices the
 same observed tokens; it is not a measured baseline. Tests prove that a mid-run
 model choice takes effect on the next call in real Pi with scripted providers.
-Both live read-tool checks switched to Google. Held-out Rules stayed on GLM and solved 0/5. Physical
+Live read-tool checks verified GLM-to-Gemini and Gemini-to-GPT continuations. Physical
 model selection still bypasses routed accounting; a paused/over-budget task
 records a warning but cannot block that selection. Provider/SDK-internal
 retries outside the launcher and cross-host portability remain open. See SUBMISSION_STATUS.md and

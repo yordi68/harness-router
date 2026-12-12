@@ -18,7 +18,7 @@ def source(name, meta, publication):
     if name == 'metrics.json':
         return (ROOT / 'verification/heldout-metrics.json') if meta == LEGACY else meta / 'metrics.json'
     if name == 'selection.json':
-        return ROOT / ('development-selection.json' if meta == LEGACY else 'verification/google-openai-selection.json')
+        return ROOT / 'development-selection.json' if meta == LEGACY else meta / 'inputs/selection.json'
     if name.startswith('derivation/'):
         archived = meta / name
         return archived if archived.exists() else ROOT / 'eval' / Path(name).name
