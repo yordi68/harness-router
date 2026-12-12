@@ -8,10 +8,10 @@ import statistics
 import re
 
 try:
-    from .collect_run import elapsed_ms, latest_bundles, sha256, transport_ledger_summary, verifier_outcome
+    from .collect_run import elapsed_ms, expected_model, latest_bundles, sha256, transport_ledger_summary, verifier_outcome
     from .provenance import canonical_digest
 except ImportError:
-    from collect_run import elapsed_ms, latest_bundles, sha256, transport_ledger_summary, verifier_outcome
+    from collect_run import elapsed_ms, expected_model, latest_bundles, sha256, transport_ledger_summary, verifier_outcome
     from provenance import canonical_digest
 
 
@@ -27,9 +27,12 @@ def json_lines(path):
     return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
 
 
-def correlate_coding_calls(admissions,assistants):
+def correlate_coding_calls(admissions,assistants,model_pool=None):
     assigned={};unmatched=[]
-    physical={('cloudflare-workers-ai','@cf/zai-org/glm-4.7-flash'):'glm',('google','gemini-3.1-flash-lite'):'google'}
+    if model_pool=='google-openai':
+        physical={('openai','gpt-5.4-mini'):'openai',('google','gemini-3.1-flash-lite'):'google'}
+    else:
+        physical={('cloudflare-workers-ai','@cf/zai-org/glm-4.7-flash'):'glm',('google','gemini-3.1-flash-lite'):'google'}
     for identity in [key for key,value in admissions.items() if value["model"]!="clef"]:
         admitted=admissions[identity]
         matches=[key for key,message in assistants.items() if physical.get((message.get('provider'),message.get('model')))==admitted['model']
@@ -64,8 +67,15 @@ def derive(directory):
     if kwargs.get('evaluation_purpose') not in (None,purpose):
         raise ValueError('Run purpose changed after execution')
     issues = []
-    expected_model='cloudflare-workers-ai/@cf/zai-org/glm-4.7-flash' if condition=='B' else 'google/gemini-3.1-flash-lite'
-    if config.get('import_path')!='eval.harbor_heldout:HeldoutPi' or config.get('model_name')!=expected_model or kwargs.get('routing',False) is not (condition=='Best') or (condition=='A' and kwargs.get('reasoning_effort') is not None):
+    model_pool=kwargs.get('model_pool')
+    expected=expected_model(condition,purpose,model_pool)
+    alternate=model_pool=='google-openai'
+    transport_source='eval/transport-policy-google-openai.json' if alternate else 'eval/transport-policy.json'
+    # The frozen engine comparison requires both Rules and Clef. Separate
+    # development diagnostics must never become baselines for that comparison.
+    if alternate:
+        issues.append('Google/OpenAI is a Rules-only development profile outside the two-engine freeze')
+    if config.get('import_path')!='eval.harbor_heldout:HeldoutPi' or config.get('model_name')!=expected or kwargs.get('routing',False) is not (condition=='Best') or ((condition=='A' or alternate) and kwargs.get('reasoning_effort') is not None):
         issues.append('run is not the pinned evaluation configuration')
     if kwargs.get('evaluation_purpose') != purpose:
         issues.append('run purpose was not bound at execution')
@@ -75,7 +85,9 @@ def derive(directory):
         if runtime.get('selectionId')!=kwargs.get('selection_id'):
             raise ValueError('Runtime selection ID differs from the executed configuration')
         required={'src/index.ts','config/policy.json','config/request-routing.json','config/models.json',
-                  'config/decision-engine.json','eval/transport-policy.json','eval/harbor_heldout.py','eval/guarded-pi.mjs'}
+                  'config/decision-engine.json',transport_source,'eval/harbor_heldout.py','eval/guarded-pi.mjs'}
+        if alternate:
+            required.add('config/google-openai.json')
         maps=[runtime.get(key) for key in ('sourceSha256','comparableSha256')]
         if runtime.get('schemaVersion')!=1 or any(not isinstance(mapping,dict) or not required<=set(mapping) for mapping in maps) or set(maps[0])!=set(maps[1]) or any(not isinstance(value,str) or re.fullmatch('[a-f0-9]{64}',value) is None for mapping in maps for value in mapping.values()):
             raise ValueError('Runtime provenance is missing required source hashes')
@@ -84,7 +96,7 @@ def derive(directory):
         for name in hashes:
             if name.startswith('agent/router-inputs/'):
                 basename=Path(name).name
-                source='eval/transport-policy.json' if basename=='transport-policy.json' else 'config/'+basename
+                source=transport_source if basename=='transport-policy.json' else 'config/'+basename
                 if source in runtime['sourceSha256'] and hashes[name] != runtime['sourceSha256'][source]:
                     raise ValueError('Copied configuration differs from runtime provenance')
     else:
@@ -105,7 +117,8 @@ def derive(directory):
             table[identity]=event
     if (set(usages)|set(endings)|set(settlements)) - set(admissions):
         raise ValueError('HTTP metric event has no admitted request')
-    allowed={'A':{'google'},'B':{'glm'},'Best':{'glm','google','clef'}}[condition]
+    allowed=({'A':{'openai'}, 'B':{'google'}, 'Best':{'google','openai'}} if alternate else
+             {'A':{'google'}, 'B':{'glm'}, 'Best':{'glm','google','clef'}})[condition]
     if any(event.get('model') not in allowed or not number(event.get('reservedUsd')) for event in admissions.values()):
         raise ValueError('HTTP admission violates the labelled pinned condition')
     if not admissions:
@@ -133,18 +146,35 @@ def derive(directory):
         latency.append(event['elapsedMs'])
     profile_name='agent/router-inputs/transport-policy.json'
     profile=json.loads(checked(profile_name).read_text()) if profile_name in hashes else None
-    base_input=output=0.0
+    if profile is not None and profile.get('profile')!=model_pool:
+        raise ValueError('Transport profile does not match the executed model pool')
+    if alternate and admissions:
+        if not profile or profile.get('version')!='1.1.0' or any(event.get('policyVersion')!=profile['version'] for event in starts):
+            raise ValueError('Missing or inconsistent Google/OpenAI transport policy')
+        for identity,event in admissions.items():
+            if event['model']!='openai':
+                continue
+            cap=event.get('maxOutputTokens')
+            if not count(cap) or not 16<=cap<=16384 or valid_usages.get(identity,{}).get('output',0)>cap:
+                raise ValueError('Invalid OpenAI output capacity')
+    base_input=cached_input=output=0.0
     for identity,event in settlements.items():
         usage=valid_usages.get(identity)
         price=(profile or {}).get('models',{}).get(admissions[identity]['model'])
-        if not usage or usage['cache'] or not price or not all(number(price.get(key)) for key in ('inputUsdPerMillion','outputUsdPerMillion')):
+        if not usage or not price or not all(number(price.get(key)) for key in ('inputUsdPerMillion','outputUsdPerMillion')):
             raise ValueError('Settled estimate lacks matching usage and prices')
-        a=usage['input']*price['inputUsdPerMillion']/1e6
+        cached=0.0
+        if usage['cache']:
+            if admissions[identity]['model']!='openai' or not usage['cacheReported'] or not number(price.get('cachedInputUsdPerMillion')):
+                raise ValueError('Settled estimate lacks a verified cache count or price')
+            cached=usage['cache']*price['cachedInputUsdPerMillion']/1e6
+        a=(usage['input']-usage['cache'])*price['inputUsdPerMillion']/1e6
         b=usage['output']*price['outputUsdPerMillion']/1e6
         claimed=event.get('estimatedUsd')
-        if not number(claimed) or not math.isclose(claimed,a+b,rel_tol=1e-10,abs_tol=1e-12) or identity not in calls or calls[identity].get('settledUsd')!=claimed:
+        if not number(claimed) or not math.isclose(claimed,a+cached+b,rel_tol=1e-10,abs_tol=1e-12) or identity not in calls or calls[identity].get('settledUsd')!=claimed:
             raise ValueError('Cost estimate does not reconcile with usage/prices/ledger')
-        base_input+=a;output+=b
+        base_input+=a;cached_input+=cached;output+=b
+    subtotal=base_input+cached_input+output
     cost_complete=bool(admissions) and ledger is not None and not ledger['retainedUsd'] and set(settlements)==set(admissions) and set(calls)==set(admissions)
     coding=[identity for identity,event in admissions.items() if event['model']!='clef']
     coding_usage=[valid_usages[identity] for identity in coding if identity in valid_usages]
@@ -167,7 +197,7 @@ def derive(directory):
                     if identity in expected_decisions and expected_decisions[identity]!=decision:
                         raise ValueError('Conflicting routing decision copies')
                     expected_decisions[identity]=decision
-    coding_latencies,unmatched=correlate_coding_calls(admissions,assistants)
+    coding_latencies,unmatched=correlate_coding_calls(admissions,assistants,model_pool)
     coding_latency_complete=bool(coding) and not unmatched
     for path in (raw/'agent/router-budget/evidence').glob('*/route-*/*'):
         if path.is_file() and str(path.relative_to(raw)) not in hashes:
@@ -197,7 +227,8 @@ def derive(directory):
     if outcome['status']=='unknown':issues.append('independent verifier outcome is unknown')
     if condition=='Best' and engine not in ('rules','clef-flash'):issues.append('Best engine is unbound')
     timing=result.get('agent_execution') or {}
-    return {'schemaVersion':1,'derivationVersion':'1.0.0','taskId':task,'condition':condition,'purpose':purpose,'engine':engine,'selectionId':kwargs.get('selection_id'),
+    if alternate and condition=='Best' and engine!='rules':issues.append('Google/OpenAI requires the Rules engine')
+    return {**({'modelPool':model_pool} if alternate else {}),'schemaVersion':1,'derivationVersion':'1.0.0','taskId':task,'condition':condition,'purpose':purpose,'engine':engine,'selectionId':kwargs.get('selection_id'),
             'verifierOutcome':outcome,'agentExecutionStarted':bool(timing.get('started_at')),'runtimeFingerprint':runtime.get('runtimeFingerprint') if runtime else None,
             'harborReportedUsage':{key:(result.get('agent_result') or {}).get(key) for key in ('n_input_tokens','n_cache_tokens','n_output_tokens')},
             'harborCatalogEstimateUsd':(result.get('agent_result') or {}).get('cost_usd'),
@@ -205,8 +236,9 @@ def derive(directory):
                      'reportedCalls':len(valid_usages),'unknownCalls':len(admissions)-len(valid_usages) if starts else None,'admittedHttpCalls':len(admissions) if starts else None,
                      'codingInputTokensObserved':cache_input,'codingCacheReadTokensObserved':cache_read,
                      'cacheCountersComplete':cache_complete,'codingCacheHitRate':cache_read/cache_input if cache_complete and cache_input else None},
-            'catalogEstimates':{'settledBaseInputEquivalentUsd':base_input,'settledOutputUsd':output,'knownSettledSubtotalUsd':base_input+output,
-                                'complete':cost_complete,'totalUsd':base_input+output if cost_complete else None,
+            'catalogEstimates':{**({'settledCachedInputUsd':cached_input} if alternate else {}),
+                                'settledBaseInputEquivalentUsd':base_input,'settledOutputUsd':output,'knownSettledSubtotalUsd':subtotal,
+                                'complete':cost_complete,'totalUsd':subtotal if cost_complete else None,
                                 'retainedAllowanceUsd':ledger['retainedUsd'] if ledger else None,
                                 'basis':'published input/output estimates; all unreported-cache input priced at base; not amounts paid'},
             'paidCost':None,'paidCostReason':'No attributable provider billing/free-tier settlement evidence was supplied',
@@ -265,6 +297,8 @@ def aggregate(runs, *, purpose, task_ids, heldout=Path(__file__).resolve().paren
         matrix[key]=metric
     expected={(condition,task) for condition in ('A','B','Best') for task in task_ids}
     if set(matrix)!=expected:raise ValueError('Every task requires exactly one A, B and Best run')
+    if len({metric.get('modelPool') for metric in matrix.values()})!=1:
+        raise ValueError('Cannot compare runs from different model pools')
     if purpose=='heldout':
         for task in task_ids:
             checksums={matrix[condition,task]['provenance']['taskChecksum'] for condition in ('A','B','Best')}
@@ -313,8 +347,11 @@ def aggregate(runs, *, purpose, task_ids, heldout=Path(__file__).resolve().paren
 def render(report):
     value=lambda item:'unknown' if item is None else f'{item:.6g}'
     matrix={(item['condition'],item['taskId']):item for item in report['runs']}
+    pinned=('A pins GPT-5.4 mini at default effort. B pins Gemini 3.1 Flash-Lite at default effort.'
+            if report['runs'][0].get('modelPool')=='google-openai' else
+            'A pins Gemini 3.1 Flash-Lite at default effort. B pins GLM-4.7-Flash.')
     lines=['# '+('Held-out results' if report['purpose']=='heldout' else 'Development results'),'',
-           'A pins Gemini 3.1 Flash-Lite at default effort. B pins GLM-4.7-Flash. Best uses '+(report['bestEngine'] or 'unknown')+'.','',
+           pinned+' Best uses '+(report['bestEngine'] or 'unknown')+'.','',
            'Task order for outcomes and wall times: '+', '.join(report['taskIds'])+'.','',
            '| Condition | Passed/total | Paid $/pass (cached / uncached / output) | Catalog estimate $/pass | Coding cache hit | Median coding LLM call ms | Median HTTP attempt ms | Outcome and wall ms (in order) | Routing switches (model / effort) |',
            '|---|---|---|---|---|---|---|---|---|']

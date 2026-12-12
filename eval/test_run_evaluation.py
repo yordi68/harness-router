@@ -29,6 +29,27 @@ class EvaluationPlanChecks(unittest.TestCase):
     def prepare(self,engine=None):
         return prepare(self.list,self.tasks,self.destination,purpose='development',engine=engine,root=self.root)
 
+    def test_google_openai_plan_uses_its_own_models_and_requires_spend_opt_in(self):
+        prepare(self.list, self.tasks, self.destination, purpose='development',
+                model_pool='google-openai', root=self.root)
+        plan = verify_plan(self.destination, root=self.root)
+        self.assertEqual(plan['modelPool'], 'google-openai')
+        for condition, model in [('A', 'openai/gpt-5.4-mini'),
+                                 ('B', 'google/gemini-3.1-flash-lite'),
+                                 ('Best', 'google/gemini-3.1-flash-lite')]:
+            job = json.loads((self.destination/f'{condition}.job.json').read_text())
+            agent = job['agents'][0]
+            self.assertEqual(agent['model_name'], model)
+            self.assertEqual(agent['kwargs']['model_pool'], 'google-openai')
+            self.assertNotIn('reasoning_effort', agent['kwargs'])
+            self.assertTrue(job['environment']['extra_docker_compose'][1].endswith(
+                f'harbor-google-openai-{condition}.compose.yaml'))
+        with patch.dict('os.environ', {'ROUTER_ALLOW_OPENAI_API': ''}):
+            with patch('eval.run_evaluation.subprocess.run') as launch:
+                with self.assertRaisesRegex(RuntimeError, 'explicit ROUTER_ALLOW_OPENAI_API'):
+                    run(self.destination, 'A', root=self.root)
+                launch.assert_not_called()
+
     def test_snapshots_inputs_and_builds_three_distinct_conditions_without_mutating_sources(self):
         self.prepare(engine='clef-flash')
         plan=verify_plan(self.destination)

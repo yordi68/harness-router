@@ -1,4 +1,5 @@
 """Stage only evaluation credentials into private Docker volumes. Never print values."""
+import argparse
 from pathlib import Path
 import json
 import subprocess
@@ -7,6 +8,44 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 IMAGE = 'node:22.23.5-slim'
 VOLUMES = ['router-harness-google-credentials','router-harness-cloudflare-credentials']
+
+def stage_google_openai():
+    fields = {}
+    for line in (ROOT/'.env').read_text().splitlines():
+        name, sep, value = line.partition('=')
+        if sep and name.strip() in ('GEMINI_API_KEY', 'OPENAI_API_KEY'):
+            fields[name.strip()] = value.strip().strip(chr(34)+chr(39))
+    google, openai = (fields.get(name, '') for name in ('GEMINI_API_KEY', 'OPENAI_API_KEY'))
+    if not re.fullmatch(r'AIza[A-Za-z0-9_-]+', google) or not re.fullmatch(r'sk-[A-Za-z0-9_-]+', openai):
+        raise SystemExit('Expected valid-looking GEMINI_API_KEY and OPENAI_API_KEY entries in .env.')
+    credentials = {
+        'A': {'openai': {'type': 'api_key', 'key': openai}},
+        'B': {'google': {'type': 'api_key', 'key': google}},
+    }
+    credentials['Best'] = {**credentials['A'], **credentials['B']}
+    names = {condition: 'router-google-openai-'+condition.lower() for condition in credentials}
+    existing = subprocess.check_output(['docker','volume','ls','--format','{{.Name}}'],text=True).splitlines()
+    if any(name in existing for name in names.values()):
+        raise SystemExit('An evaluation volume already exists. Inspect ownership before replacing it.')
+    write_auth = (
+        "const fs=require('node:fs'); "
+        "fs.writeFileSync('/target/auth.json',fs.readFileSync(0),{flag:'wx',mode:0o600});"
+    )
+    created = []
+    try:
+        for condition, name in names.items():
+            subprocess.run(['docker','volume','create','--label','router-harness=evaluation',name],
+                           check=True,stdout=subprocess.DEVNULL)
+            created.append(name)
+            subprocess.run(['docker','run','--rm','-i','--network','none','--pull','never',
+                            '-v',name+':/target',IMAGE,'node','-e',write_auth],
+                           input=json.dumps(credentials[condition]),text=True,check=True)
+    except BaseException:
+        for name in created:
+            subprocess.run(['docker','volume','rm',name],stdout=subprocess.DEVNULL)
+        raise
+    print('Staged separate private credentials for Google/OpenAI A, B and Best.')
+
 
 def stage():
     existing = subprocess.check_output(['docker','volume','ls','--format','{{.Name}}'],text=True).splitlines()

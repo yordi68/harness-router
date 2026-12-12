@@ -14,6 +14,9 @@ def runtime_manifest(root, *, condition, purpose):
     for name in ['harbor_heldout.py','provenance.py','harbor-heldout.ts','harbor-cloudflare.ts',
                  'harbor-credentials.ts','guarded-pi.mjs','transport-guard.mjs','transport-policy.json']:
         files.add(root/'eval'/name)
+    alternate = root/'eval/transport-policy-google-openai.json'
+    if alternate.exists():
+        files.add(alternate)
     hashes = {}
     comparable = {}
     for path in sorted(files):

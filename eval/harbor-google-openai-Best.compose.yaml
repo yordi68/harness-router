@@ -1,0 +1,11 @@
+services:
+  main:
+    volumes:
+      - type: volume
+        source: router-development-keys
+        target: /run/router-credentials
+        read_only: true
+volumes:
+  router-development-keys:
+    external: true
+    name: router-google-openai-best

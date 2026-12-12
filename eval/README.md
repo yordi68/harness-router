@@ -1,3 +1,33 @@
+## Google and OpenAI development runs
+
+After staging the pinned runtime below and downloading the development task,
+prepare the plan. Preparation and verification are offline.
+
+```sh
+python3 eval/run_evaluation.py prepare --task-list eval/DEVELOPMENT_TASKS.md --task-root .cache/harbor-dev --purpose development --model-pool google-openai --output .cache/evaluation/google-openai-dev
+python3 eval/run_evaluation.py verify .cache/evaluation/google-openai-dev
+```
+
+When ready to make live provider calls, stage credentials from the ignored
+project `.env` and launch one condition.
+
+```sh
+python3 eval/stage_credentials.py --model-pool google-openai
+ROUTER_ALLOW_OPENAI_API=1 python3 eval/run_evaluation.py run .cache/evaluation/google-openai-dev --configuration Best
+```
+
+A uses pinned GPT-5.4 mini, B uses pinned Gemini 3.1 Flash-Lite and Best
+uses the Rules router. Each job mounts only its provider keys. After the
+jobs finish, remove the three temporary credential volumes.
+
+```sh
+docker volume rm router-google-openai-a router-google-openai-b router-google-openai-best
+```
+
+The alternate profile is for development only. A new held-out comparison
+requires a development freeze for its own model pool and engine comparison.
+The original held-out artifacts verify with `python3 scripts/verify_submission.py`.
+
 ## December 12 evaluation setup
 
 The live evaluation resumed. The original development B launch failed during

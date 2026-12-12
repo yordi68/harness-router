@@ -47,8 +47,13 @@ def source_files(root):
     return sorted(path for path in files if path.is_file())
 
 
-def prepare(task_list, task_root, destination, *, purpose, engine=None, selection=None, root=ROOT):
+def prepare(task_list, task_root, destination, *, purpose, engine=None, selection=None, root=ROOT, model_pool=None):
     root, task_list, task_root, destination = (Path(path).resolve() for path in (root, task_list, task_root, destination))
+    alternate = model_pool == 'google-openai'
+    if model_pool is not None and (not alternate or purpose != 'development' or engine not in (None, 'rules')):
+        raise ValueError('Google/OpenAI supports Rules development only')
+    if alternate:
+        engine = 'rules'
     if purpose not in ('development', 'heldout') or engine not in (None, 'rules', 'clef-flash'):
         raise ValueError('Invalid evaluation purpose or engine')
     if destination.exists():
@@ -96,17 +101,22 @@ def prepare(task_list, task_root, destination, *, purpose, engine=None, selectio
         shutil.copyfile(task_list, pending / 'TASKS.md')
         runtime_hashes = {str(path.relative_to(snapshot)): digest(path) for path in sorted(snapshot.rglob('*')) if path.is_file()}
         jobs = {}
-        for condition, model in MODELS.items():
+        models = {'A':'openai/gpt-5.4-mini','B':MODELS['A'],'Best':MODELS['Best']} if alternate else MODELS
+        for condition, model in models.items():
             kwargs = {'version': '1.8.0', 'evaluation_purpose': purpose}
             if selection_record is not None:kwargs['selection_id']=selection_record['selectionId']
-            if condition == 'B':
+            if alternate:
+                kwargs['model_pool'] = model_pool
+            elif condition == 'B':
                 kwargs['reasoning_effort'] = 'off'
             if condition == 'Best':
                 kwargs['routing'] = True
             overlays = [str(destination / 'snapshot/eval/harbor-runtime.compose.yaml')]
-            if condition != 'B':
+            if alternate:
+                overlays.append(str(destination / f'snapshot/eval/harbor-google-openai-{condition}.compose.yaml'))
+            elif condition != 'B':
                 overlays.append(str(destination / 'snapshot/eval/harbor-google-credentials.compose.yaml'))
-            if condition != 'A':
+            if not alternate and condition != 'A':
                 overlays.append(str(destination / 'snapshot/eval/harbor-cloudflare-credentials.compose.yaml'))
             job = {'schema_version': 2, 'job_name': 'evaluation-'+condition.lower()+'-'+hashlib.sha256(str(destination).encode()).hexdigest()[:10],
                    'jobs_dir': str(destination / 'jobs'), 'n_samples': 1, 'n_concurrent_trials': 1,
@@ -124,6 +134,8 @@ def prepare(task_list, task_root, destination, *, purpose, engine=None, selectio
                     'taskTreeSha256': {str(path): tree_digest(path) for path in paths},
                     'selectionStatus': 'development comparison still required before held-out execution',
                     'executionPaused': EXECUTION_PAUSED}
+        if alternate:
+            manifest['modelPool'] = model_pool
         if selection_record is not None:
             shutil.copyfile(selection,pending/'selection.json')
             manifest['selectionSha256']=digest(pending/'selection.json')
@@ -181,6 +193,8 @@ def run(directory, condition, *, harbor=ROOT/'eval/.venv/bin/harbor', root=ROOT,
     if plan['purpose'] == 'heldout' and not plan.get('selectionSha256'):
         raise RuntimeError('Held-out execution additionally requires a completed development comparison and engine selection record.')
     job=json.loads((directory/f'{condition}.job.json').read_text())
+    if job['agents'][0]['kwargs'].get('model_pool') == 'google-openai' and os.environ.get('ROUTER_ALLOW_OPENAI_API') != '1':
+        raise RuntimeError('API development runs require explicit ROUTER_ALLOW_OPENAI_API=1')
     if (Path(job['jobs_dir'])/job['job_name']).exists():raise FileExistsError('Job already exists; inspect or collect it instead of restarting')
     output=None
     if collect_after:
@@ -217,6 +231,7 @@ def main():
     prep.add_argument('--task-root', type=Path, required=True)
     prep.add_argument('--output', type=Path, required=True)
     prep.add_argument('--purpose', choices=['development','heldout'], required=True)
+    prep.add_argument('--model-pool',choices=['google-openai'])
     prep.add_argument('--engine', choices=['rules','clef-flash'])
     prep.add_argument('--selection',type=Path,help='Verified development engine-selection record for held-out freezing')
     check = commands.add_parser('verify')
@@ -227,7 +242,7 @@ def main():
     execute.add_argument('--collection-output',type=Path)
     args = parser.parse_args()
     if args.action == 'prepare':
-        plan = prepare(args.task_list,args.task_root,args.output,purpose=args.purpose,engine=args.engine,selection=args.selection)
+        plan = prepare(args.task_list,args.task_root,args.output,purpose=args.purpose,engine=args.engine,selection=args.selection,model_pool=args.model_pool)
         print(json.dumps({'plan': str(args.output.resolve()), 'purpose': plan['purpose'], 'taskIds': plan['taskIds'], 'engine': plan['engine'], 'snapshotFiles': len(plan['snapshotSha256']), 'executionPaused': EXECUTION_PAUSED}))
     elif args.action == 'verify':
         plan = verify_plan(args.plan)

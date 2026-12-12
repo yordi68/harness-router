@@ -1,7 +1,7 @@
 import type { ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-agent";
 import { readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { recommendRoute, type EffortState } from "./routing/rules-engine.ts";
-import { evaluatePolicy, sensitiveDirectory, validatePolicy } from "./routing/policy.ts";
+import { evaluatePolicy, sensitiveDirectory } from "./routing/policy.ts";
 import { effortLevels, isEffortLevel } from "./routing/request-boundary.ts";
 import { taskBudgetUsed, type PricedModel } from "./routing/budget.ts";
 import { taskExcerpt, rulesEngine, type EngineResult } from "./routing/decision-engine.ts";
@@ -12,25 +12,31 @@ import { join, resolve, basename } from "node:path";
 import { fileURLToPath } from "node:url";
 import { runSubtask, validateSubtaskSpec } from "./routing/subtask.ts";
 import { tmpdir } from "node:os";
-import { buildEvidence, exportEvidence, formatReceipt, latestTaskOutcome, validateReportingSettings } from "./routing/reporting.ts";
-import { allowedEfforts, selectPhysicalModel, validateRoutingSettings, type CodingChoice } from "./routing/model-selection.ts";
+import { buildEvidence, exportEvidence, formatReceipt, latestTaskOutcome } from "./routing/reporting.ts";
+import { allowedEfforts, selectPhysicalModel, type CodingChoice } from "./routing/model-selection.ts";
 import { googleToolContinuationAdapter } from "./providers/google-tool-continuation.ts";
+import { boundedModel, capResponsesPayload, codingAuthReady, loadModelPool } from "./routing/model-pool.ts";
 import { registerCloudflareCoding } from "./providers/cloudflare-coding.ts";
 import { latencyObservation } from "./routing/switch-policy.ts";
 import { initialSignalState, restoreSignalState, validateSignalState, worktreeRevision, classifyQuotaError, retryAfterTime, type PendingTest, type SignalState } from "./routing/session-state.ts";
 import { CLEF_MODEL, CLEF_CALL_ALLOWANCE_USD } from "./routing/clef-engine.ts";
 import { evaluationTransportControl, resumeRoutingQuota } from "./routing/evaluation-transport.ts";
 import { SharedBudget, SharedBudgetError } from "./routing/shared-budget.ts";
-import { CacheTracker, estimateCacheCall, reserveCacheCallUsd, reportedCacheUsageUsd, loadCacheProfiles, modelKey, unknownCacheProfile, type CacheRequest } from "./routing/cache.ts";
+import { CacheTracker, estimateCacheCall, reserveCacheCallUsd, reportedCacheUsageUsd, modelKey, unknownCacheProfile, type CacheRequest } from "./routing/cache.ts";
 
 export default function (pi: ExtensionAPI) {
-  const policy = validatePolicy(JSON.parse(
-    readFileSync(new URL("../config/policy.json", import.meta.url), "utf8"),
-  ));
+  const pool = loadModelPool(process.env.ROUTER_MODEL_POOL, file =>
+    JSON.parse(readFileSync(new URL(`../config/${file}`, import.meta.url), "utf8")), process.env.ROUTER_ALLOW_OPENAI_API);
+  const { policy, reporting, routing, cacheProfiles, openaiMaxOutputTokens } = pool;
+  function codingModel(ctx: ExtensionContext, config: CodingChoice) {
+    const model = ctx.modelRegistry.find(config.provider, config.model);
+    return model && boundedModel(model, openaiMaxOutputTokens);
+  }
+  const useCloudflare = pool.name === "cloudflare-google";
   const engineSettings = validateEngineSettings(JSON.parse(
     readFileSync(new URL("../config/decision-engine.json", import.meta.url), "utf8"),
   ));
-  const reporting = validateReportingSettings(JSON.parse(readFileSync(new URL("../config/reporting.json", import.meta.url), "utf8")));
+  if (!useCloudflare && engineSettings.selected === "clef-flash") throw new Error("The Google/OpenAI pool requires local Rules.");
   function evidenceKind(ctx: ExtensionContext): "development" | "scripted-offline" {
     const metadata = ctx.sessionManager.getEntries().find((e) => e.type === "custom" && e.customType === "routed-harness-task-metadata");
     const saved = metadata?.type === "custom" ? (metadata.data as { evidenceKind?: unknown })?.evidenceKind : undefined;
@@ -90,13 +96,15 @@ export default function (pi: ExtensionAPI) {
   let lastEngineResult: EngineResult | undefined;
   let earlyEscalationAvailable = true;
   const floorEntryType = "routed-harness-sensitive-floor";
-  const routing = validateRoutingSettings(JSON.parse(readFileSync(new URL("../config/request-routing.json", import.meta.url), "utf8")));
-  registerCloudflareCoding(pi, process.env);
+  if (useCloudflare) registerCloudflareCoding(pi, process.env);
   let adaptGoogleToolHistory: ReturnType<typeof googleToolContinuationAdapter>;
   pi.on("before_provider_request", (event) => {
     const adapted = adaptGoogleToolHistory?.(event.payload);
-    if (!childId) return adapted;
     const payload = (adapted ?? event.payload) as any;
+    if (openaiMaxOutputTokens && payload?.model === "gpt-5.4-mini") {
+      return capResponsesPayload(payload, childId ? policy.subtasks.maxOutputTokens : openaiMaxOutputTokens);
+    }
+    if (!childId) return adapted;
     if (payload.model === "@cf/zai-org/glm-4.7-flash") {
       const next = { ...payload, max_tokens: policy.subtasks.maxOutputTokens };
       delete next.max_completion_tokens;
@@ -104,7 +112,6 @@ export default function (pi: ExtensionAPI) {
     }
     return { ...payload, config: { ...payload.config, maxOutputTokens: policy.subtasks.maxOutputTokens } };
   });
-  const cacheProfiles = loadCacheProfiles(JSON.parse(readFileSync(new URL("../config/models.json", import.meta.url), "utf8")));
   const cacheProfile = (model: { provider: string; id: string }) => cacheProfiles.get(modelKey(model)) ?? unknownCacheProfile(model);
   const reservePhysical = (model: PricedModel) => reserveCacheCallUsd(model, cacheProfile(model));
   const cacheTracker = new CacheTracker();
@@ -286,7 +293,7 @@ export default function (pi: ExtensionAPI) {
         const reference = protectedChoice ? { provider: protectedChoice.config.provider, id: protectedChoice.config.model } : request.state?.model ?? request.previous?.model ?? { provider: routing.provider, id: routing.model };
         const currentConfig = routing.candidates.find((c) => c.provider === reference.provider && c.model === reference.id);
         if (!currentConfig) throw new Error("Saved physical model is not in the configured pool. Reconcile routing state before continuing.");
-        const model = ctx.modelRegistry.find(currentConfig.provider, currentConfig.model);
+        const model = codingModel(ctx, currentConfig);
         if (!model) throw new Error("Current physical model is not in Pi's catalog.");
         const { getSupportedThinkingLevels } = await import("@earendil-works/pi-ai/compat");
         const current = protectedChoice?.effort ?? (request.state && request.state.selectedEffort === request.thinkingLevel
@@ -297,9 +304,9 @@ export default function (pi: ExtensionAPI) {
           : signals();
         const available = ctx.modelRegistry.getAvailable();
         const candidates = routing.candidates.flatMap((config) => {
-          const physical = ctx.modelRegistry.find(config.provider, config.model);
+          const physical = codingModel(ctx, config);
           return physical ? [{ config, model: physical, supported: getSupportedThinkingLevels(physical),
-            ready: available.some((m) => m.provider === physical.provider && m.id === physical.id) }] : [];
+            ready: codingAuthReady(physical, available, m => ctx.modelRegistry.isUsingOAuth(m), process.env) }] : [];
         });
         const source = candidates.find((c) => c.config.provider === currentConfig.provider && c.config.model === currentConfig.model)!;
         const effort = { current, supported: allowedEfforts(currentConfig, getSupportedThinkingLevels(model)) };
@@ -378,7 +385,8 @@ export default function (pi: ExtensionAPI) {
           previousModel: { provider: model.provider, id: model.id }, switched: choice.switched,
           contextIntegrity: { modelChanged: choice.switched,
             foreignThinking: choice.switched ? "Pi drops thinking from a different provider/API/model; it is not transferred" : "same physical model",
-            tools: choice.switched ? "Pi normalizes tool IDs/results; imported GLM calls receive only a wire-level Google marker when needed" : "Pi tool history retained",
+            tools: choice.switched ? (useCloudflare ? "Pi normalizes tool IDs/results; imported GLM calls receive only a wire-level Google marker when needed" :
+              "Pi normalizes imported Google tool IDs and results for OpenAI Responses.") : "Pi tool history retained",
             cacheGeneration: stayCache.snapshot.generation,
             contextOwner: "Pi; plugin does not replace ordinary prompts/history" },
           cacheComparison, switchPolicy: choice.switchPolicy, latencyTargetMs: request.reason === "direct" ? null : policy.latency.targetMsPerCall,
@@ -450,7 +458,7 @@ export default function (pi: ExtensionAPI) {
         evidenceKind: evidenceKind(ctx), baselineModel: reporting.baselineModel, atMs: Date.now() });
     }
     pi.appendEntry("routed-harness-configuration", { atMs: Date.now(), testedPiVersion: "1.8.0", policy, routing,
-      decisionEngine: engineSettings, reporting, cacheProfiles: [...cacheProfiles.values()] });
+      decisionEngine: engineSettings, reporting, cacheProfiles: [...cacheProfiles.values()], modelPool: pool.name, openaiMaxOutputTokens });
     earlyEscalationAvailable = !allEntries.some((entry) => entry.type === "custom" && entry.customType === "routed-harness-effort-increased");
     selectedEngine = engineSettings.selected;
     pausedEngine = undefined;
@@ -459,7 +467,7 @@ export default function (pi: ExtensionAPI) {
       if (entry.type !== "custom") continue;
       if (entry.customType === "routed-harness-engine-selection") {
         const data = entry.data as { selected?: unknown };
-        if (data?.selected === "rules" || data?.selected === "clef-flash") { selectedEngine = data.selected; pausedEngine = undefined; }
+        if (data?.selected === "rules" || (useCloudflare && data?.selected === "clef-flash")) { selectedEngine = data.selected; pausedEngine = undefined; }
       }
       if (entry.customType === "routed-harness-engine-pause") {
         const data = entry.data as { code?: unknown };
@@ -769,13 +777,13 @@ export default function (pi: ExtensionAPI) {
         if (!pause && !transportPause) { ctx.ui.notify("Task is not paused for quota. No state or allowance was cleared.", "info"); return; }
         checkFreshness(ctx);
         const configured = lastBoundaryDecision?.config ?? routing;
-        const model = ctx.modelRegistry.find(configured.provider, configured.model);
+        const model = codingModel(ctx, configured);
         if (!model) throw new Error("Current coding model is unavailable; cannot resume.");
         const { getSupportedThinkingLevels } = await import("@earendil-works/pi-ai/compat");
         const ready = ctx.modelRegistry.getAvailable();
         const candidates = routing.candidates.flatMap(config => {
-          const physical = ctx.modelRegistry.find(config.provider, config.model);
-          return physical ? [{ config, model: physical, supported: getSupportedThinkingLevels(physical), ready: ready.some(m=>m.provider===physical.provider&&m.id===physical.id) }] : [];
+          const physical = codingModel(ctx, config);
+          return physical ? [{ config, model: physical, supported: getSupportedThinkingLevels(physical), ready: codingAuthReady(physical, ready, m => ctx.modelRegistry.isUsingOAuth(m), process.env) }] : [];
         });
         const current = candidates.find(c=>c.model.provider===model.provider&&c.model.id===model.id)!;
         const effort = { current: lastBoundaryDecision?.effort ?? configured.initialEffort, supported: allowedEfforts(configured, getSupportedThinkingLevels(model)) };
@@ -812,6 +820,7 @@ export default function (pi: ExtensionAPI) {
       if (command.startsWith("engine ")) {
         const name = command.slice(7).trim();
         if (name !== "rules" && name !== "clef-flash") throw new Error("Choose /route engine rules or /route engine clef-flash.");
+        if (name === "clef-flash" && !useCloudflare) throw new Error("Clef is disabled in the Google/OpenAI pool.");
         if (name === "clef-flash" && (!process.env.CLOUDFLARE_ACCOUNT_ID || !process.env.CLOUDFLARE_API_TOKEN)) {
           throw new Error("Cloudflare credentials are missing from this container's environment.");
         }
@@ -828,7 +837,11 @@ export default function (pi: ExtensionAPI) {
         }
         const model = command === "on"
           ? ctx.modelRegistry.find("routed-harness", "auto")
-          : ctx.modelRegistry.find(pinned.provider, pinned.model);
+          : codingModel(ctx, pinned);
+        if (model?.provider === "openai" && !codingAuthReady(model, ctx.modelRegistry.getAvailable(),
+            m => ctx.modelRegistry.isUsingOAuth(m), process.env)) {
+          throw new Error("Pinning OpenAI requires API-key access and ROUTER_ALLOW_OPENAI_API=1.");
+        }
         if (!model || !await pi.setModel(model)) throw new Error("Could not select the requested model; check provider readiness.");
         let level = lastBoundaryDecision?.effort ?? (command === "on" ? routing.initialEffort : pi.getThinkingLevel());
         if (command === "off" && sensitivePathSeen && effortLevels.indexOf(level as typeof effortLevels[number]) < effortLevels.indexOf(policy.sensitivePaths.minimumEffort)) {

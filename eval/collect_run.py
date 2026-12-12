@@ -15,6 +15,15 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def expected_model(condition, purpose, model_pool):
+    """Resolve the outer adapter identity from the recorded job, never the host env."""
+    if model_pool is None:
+        return "cloudflare-workers-ai/@cf/zai-org/glm-4.7-flash" if condition == "B" else "google/gemini-3.1-flash-lite"
+    if model_pool != "google-openai" or purpose != "development":
+        raise ValueError("Unsupported model pool for this evaluation purpose")
+    return "openai/gpt-5.4-mini" if condition == "A" else "google/gemini-3.1-flash-lite"
+
+
 def read_json(path):
     return json.loads(path.read_text())
 
@@ -111,18 +120,19 @@ def collect(trial, destination, *, condition, task_id, purpose, heldout=ROOT / "
         raise ValueError("Trial is still incomplete; collection requires terminal evidence")
     if (result.get("config") or {}).get("agent", {}).get("name") == "oracle" or (result.get("agent_info") or {}).get("name") == "oracle":
         raise ValueError("Oracle is infrastructure evidence, not an A/B/Best Pi run")
-    if purpose == "heldout":
-        config = result.get("config", {}).get("agent", {})
-        kwargs = config.get("kwargs") or {}
-        expected = "cloudflare-workers-ai/@cf/zai-org/glm-4.7-flash" if condition == "B" else "google/gemini-3.1-flash-lite"
+    config = (result.get("config") or {}).get("agent") or {}
+    kwargs = config.get("kwargs") or {}
+    model_pool = kwargs.get("model_pool")
+    if purpose == "heldout" or model_pool is not None:
+        expected = expected_model(condition, purpose, model_pool)
         if (config.get("import_path") != "eval.harbor_heldout:HeldoutPi"
                 or config.get("model_name") != expected
-                or kwargs.get("evaluation_purpose") != "heldout"
+                or kwargs.get("evaluation_purpose") != purpose
                 or kwargs.get("routing", False) is not (condition == "Best")
                 or kwargs.get("max_turns") is not None
-                or (condition == "A" and kwargs.get("reasoning_effort") is not None)):
-            raise ValueError("Held-out condition does not match its pinned adapter configuration")
-    recorded_purpose = ((result.get("config") or {}).get("agent") or {}).get("kwargs", {}).get("evaluation_purpose")
+                or ((condition == "A" or model_pool is not None) and kwargs.get("reasoning_effort") is not None)):
+            raise ValueError("Evaluation condition does not match its pinned adapter configuration")
+    recorded_purpose = kwargs.get("evaluation_purpose")
     if recorded_purpose is not None and recorded_purpose != purpose:
         raise ValueError("Collection purpose does not match recorded run purpose")
     outcome = verifier_outcome(result)

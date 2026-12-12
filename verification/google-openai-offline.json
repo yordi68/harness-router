@@ -1,0 +1,26 @@
+{
+  "piVersion": "1.8.0",
+  "dockerNetwork": "none",
+  "liveProviderRequests": 0,
+  "realCredentialsLoaded": false,
+  "evidence": "scripted-offline, actual Pi CLI, serializers and guarded fetch. No proof of provider acceptance.",
+  "reservedUsd": [
+    0.360448,
+    0.373728
+  ],
+  "checks": {
+    "type": "fixture_observed",
+    "matchingToolResult": true,
+    "outputCap": 16384,
+    "effort": "medium",
+    "foreignSignatureExcluded": true
+  },
+  "models": [
+    "gemini-3.1-flash-lite",
+    "gpt-5.4-mini"
+  ],
+  "reply": "SWITCH_OK_84",
+  "requests": 2,
+  "retainedUsd": 0,
+  "estimatedUsd": 0.000615
+}

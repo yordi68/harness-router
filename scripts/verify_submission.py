@@ -7,7 +7,6 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from eval.outputs import verify_bundle
 from scripts.prediction_score import score
 
 META = ROOT / 'verification/heldout-bundle'
@@ -19,7 +18,8 @@ def source(name):
     if name == 'selection.json':
         return ROOT / 'development-selection.json'
     if name.startswith('derivation/'):
-        return ROOT / 'eval' / Path(name).name
+        archived = META / name
+        return archived if archived.exists() else ROOT / 'eval' / Path(name).name
     if name.startswith('frozen-runtime/'):
         snapshot = META / name
         return snapshot if snapshot.exists() else ROOT / name.removeprefix('frozen-runtime/')
@@ -45,7 +45,12 @@ def main():
                 raise ValueError('Path outside evidence root')
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(source(name), target)
-        index = verify_bundle(directory)
+        # Verify with the published derivation code and its matching imports.
+        import subprocess
+        output = subprocess.check_output(
+            [sys.executable, 'derivation/outputs.py', 'verify', '.'], cwd=directory, text=True,
+        )
+        index = json.loads(output)
     evidence = ROOT / 'verification'
     result = score(evidence / 'interim-recovery.json', evidence / 'prediction-outcomes.json')
     if result['status'] != 'complete' or result != json.loads((evidence / 'prediction-score.json').read_bytes()):

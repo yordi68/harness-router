@@ -28,6 +28,27 @@ The live command for Rules is
 The saved comparison needs no rerun. Our adapter extends Harbor's bundled
 Pi adapter with staged runtime, model selection, transport limits and evidence capture.
 
+## Google and OpenAI development profile
+
+This profile starts on Gemini 3.1 Flash-Lite and escalates to GPT-5.4 mini
+using the local Rules engine. GPT-5.4 mini uses the funded OpenAI API key and
+caps each reply at 16,384 tokens. Its ordinary input and output catalog
+rates are both 3× Gemini's. The existing $0.50 ceiling is a task estimate.
+The independent HTTP guard also applies when launched through Harbor.
+
+With `GEMINI_API_KEY` and `OPENAI_API_KEY` in the ignored `.env` file, start
+interactive Pi using:
+
+```sh
+ROUTER_ALLOW_OPENAI_API=1 docker compose -f compose.yaml -f compose.google-openai.yaml run --rm pi
+```
+
+Use `/route on` to enable routing. The profile has its own default budget
+identity and session directory. See [evaluation setup](eval/README.md) for
+the separate Harbor development plan and [offline Pi evidence](verification/google-openai-offline.json)
+for the simulated provider handoff. Both providers accepted minimal live
+requests using API keys. The complete routed handoff has offline coverage.
+
 ## Current behavior
 
 The extension registers routed-harness/auto, a Pi virtual model. When it is

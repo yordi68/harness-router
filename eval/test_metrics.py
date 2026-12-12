@@ -30,6 +30,49 @@ class MetricChecks(unittest.TestCase):
         self.assertFalse(metric['usage']['cacheCountersComplete'])
         self.assertIsNotNone(metric['catalogEstimates']['totalUsd'])
 
+    def test_google_openai_cached_subset_is_not_double_counted_or_labelled_paid(self):
+        run=synthetic_run(self.root,condition='A',model_pool='google-openai',cached=30)
+        metric=derive(run)
+        self.assertFalse(metric['selectionEligible'])
+        self.assertEqual(metric['usage']['codingCacheHitRate'],0.3)
+        self.assertEqual(metric['timing']['medianCodingCallLatencyMs'],12)
+        costs=metric['catalogEstimates']
+        self.assertAlmostEqual(costs['settledCachedInputUsd'],30*0.075/1e6)
+        self.assertAlmostEqual(costs['settledBaseInputEquivalentUsd'],70*0.75/1e6)
+        self.assertAlmostEqual(costs['totalUsd'],(70*0.75+30*0.075+20*4.5)/1e6)
+        self.assertIsNone(metric['paidCost'])
+        gemini=derive(synthetic_run(self.root,condition='B',model_pool='google-openai',cached=30))
+        self.assertIsNone(gemini['catalogEstimates']['totalUsd'])
+        self.assertGreater(gemini['catalogEstimates']['retainedAllowanceUsd'],0)
+
+    def test_google_openai_matrix_correlates_both_models_and_rejects_mixed_pools(self):
+        runs=[synthetic_run(self.root,condition=condition,model_pool='google-openai',latencies=(10,20))
+              for condition in ('A','B','Best')]
+        report=aggregate(runs,purpose='development',task_ids=['development-fixture'])
+        for metric in report['runs']:
+            self.assertEqual(metric['eligibilityIssues'],['Google/OpenAI is a Rules-only development profile outside the two-engine freeze'])
+        self.assertIn('A pins GPT-5.4 mini',render(report))
+        self.assertIn('B pins Gemini',render(report))
+        self.assertEqual(report['rows'][2]['committedPhysicalModelSwitches'],1)
+        self.assertEqual(report['rows'][2]['medianCodingCallLatencyMs'],17)
+        runs[1]=synthetic_run(self.root,condition='B')
+        with self.assertRaisesRegex(ValueError,'different model pools'):
+            aggregate(runs,purpose='development',task_ids=['development-fixture'])
+
+    def test_google_openai_rejects_unbound_caps_versions_and_wrong_provider(self):
+        for field,value,reason in [('maxOutputTokens',16385,'output capacity'),('model','google','pinned condition'),
+                                   ('policyVersion','1.0.0','transport policy')]:
+            with self.subTest(field=field):
+                run=synthetic_run(self.root,condition='A',model_pool='google-openai')
+                path=run/'raw/agent/router-budget/http-events.jsonl'
+                events=list(map(json.loads,path.read_text().splitlines()))
+                next(row for row in events if field in row)[field]=value
+                path.write_text(''.join(json.dumps(row)+'\n' for row in events))
+                manifest=json.loads((run/'run.json').read_text())
+                manifest['sourceFiles'][str(path.relative_to(run/'raw'))]=hashlib.sha256(path.read_bytes()).hexdigest()
+                (run/'run.json').write_text(json.dumps(manifest))
+                with self.assertRaisesRegex(ValueError,reason):derive(run)
+
     def test_reported_cache_can_be_counted_without_assigning_an_unknown_price(self):
         metric=derive(synthetic_run(self.root,cached=10))
         self.assertEqual(metric['usage']['codingCacheHitRate'],0.1)

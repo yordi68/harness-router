@@ -95,6 +95,26 @@ class CollectionChecks(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'official'):
             collect(self.trial, self.destination, condition='A', task_id='synthetic-task', purpose='heldout', heldout=heldout)
 
+    def test_google_openai_development_pool_requires_its_own_baselines_and_cannot_enter_frozen_report(self):
+        agent = {'import_path':'eval.harbor_heldout:HeldoutPi', 'model_name':'openai/gpt-5.4-mini',
+                 'kwargs':{'evaluation_purpose':'development','model_pool':'google-openai'}}
+        self.result['config']['agent']=agent
+        self.save()
+        with self.assertRaisesRegex(ValueError,'configuration'):
+            collect(self.trial,self.destination,condition='B',task_id='synthetic-task',purpose='development')
+        agent['model_name']='google/gemini-3.1-flash-lite'
+        agent['kwargs']['reasoning_effort']='off'
+        self.save()
+        with self.assertRaisesRegex(ValueError,'configuration'):
+            collect(self.trial,self.destination,condition='B',task_id='synthetic-task',purpose='development')
+        del agent['kwargs']['reasoning_effort']
+        agent['kwargs']['evaluation_purpose']='heldout'
+        self.save()
+        heldout=self.root/'HELDOUT.md'
+        heldout.write_text('synthetic-task: https://example.invalid/task\n')
+        with self.assertRaisesRegex(ValueError,'Unsupported model pool'):
+            collect(self.trial,self.destination,condition='A',task_id='synthetic-task',purpose='heldout',heldout=heldout)
+
     def test_heldout_baseline_labels_require_the_matching_adapter_configuration(self):
         heldout = self.root / 'HELDOUT.md'
         heldout.write_text('synthetic-task: https://example.invalid/task\n')

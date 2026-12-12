@@ -29,6 +29,28 @@ class HeldoutAdapterChecks(unittest.IsolatedAsyncioTestCase):
         self.logs = Path(self.temp.name) / "trial" / "agent"
         self.logs.mkdir(parents=True)
 
+    async def test_google_openai_adapter_stages_its_policy_without_cloudflare(self):
+        for condition, model, routed in [('A', 'openai/gpt-5.4-mini', False),
+                                         ('B', BEST_OUTER_MODEL, False),
+                                         ('Best', BEST_OUTER_MODEL, True)]:
+            agent = HeldoutPi(logs_dir=self.logs, model_name=model, routing=routed,
+                              model_pool='google-openai', evaluation_purpose='development')
+            self.assertEqual(agent.condition, condition)
+            self.assertNotIn('harbor-cloudflare.ts', agent.build_cli_flags())
+            if routed:
+                self.assertEqual(agent._initial_effort(), 'minimal')
+            environment = AsyncMock()
+            agent._detect_version = AsyncMock(return_value='1.8.0')
+            agent.exec_as_agent = AsyncMock()
+            await agent.configure(environment)
+            commands = [call.kwargs['command'] for call in agent.exec_as_agent.call_args_list]
+            self.assertTrue(any('cp /run/router-credentials/auth.json' in cmd for cmd in commands))
+            self.assertFalse(any('/run/router-cloudflare' in cmd for cmd in commands))
+            policy = 'transport-policy-google-openai.json'
+            environment.upload_file.assert_any_await(ROOT/'eval'/policy, f'{REMOTE}/eval/{policy}')
+            self.assertEqual((self.logs/'router-inputs/transport-policy.json').read_bytes(),
+                             (ROOT/'eval'/policy).read_bytes())
+
     def test_best_selects_the_router_and_keeps_task_timeout(self):
         agent = HeldoutPi(logs_dir=self.logs, model_name=BEST_OUTER_MODEL, routing=True)
         self.assertEqual(agent.version(), "1.8.0")
