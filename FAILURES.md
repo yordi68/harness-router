@@ -223,3 +223,35 @@ mechanical similarity is not retrofitted into a successful prediction.
 Machine labels remain null in verification/prediction-outcomes.json and the
 Brier result is null in verification/prediction-score.json. Close/adjudicate the
 actual run window before producing the final score.
+
+## F10 — Development installation failed before inference
+
+The December 12 GLM development setup failed while downloading NVM from
+raw.githubusercontent.com. Harbor returned process exit zero and reported
+NetworkConnectionError. No provider or verifier outcome was available.
+The collector kept the setup failure in
+`verification/evaluations/development-78be3a550d6b/B/`. The next plan mounted
+Node 22.23.5 and Pi 1.8.0 from a read-only Docker volume for every condition.
+The original setup attempt stays outside the comparison. No forecast matches.
+
+## F11 — Development Google response accounting remained incomplete
+
+In ASPP__pelita-875 both routed candidates passed the independent verifier.
+Each had a Google HTTP 200 with a missing_or_invalid_usage audit entry.
+Pi recorded 9,390 input and 467 output tokens for the Rules tool call and
+7,624 input and 586 output for the final Clef-routed call. The raw stream
+was not saved, so the precise field or event that failed validation is
+unknown. Each transport ledger retained $0.360448. The Rules next request
+was denied by the budget gate. A verifier pass does not establish that the
+agent finished normally. See the Best runs in
+`verification/evaluations/development-6157c9970e20/` and
+`verification/evaluations/development-4721040bd37d/`.
+
+Pinned Google had a separate 503 after three HTTP 200 responses. The next
+attempt was blocked by the same budget rule. The verifier passed nine tests
+and failed one, yielding reward zero. See development-6157c9970e20/A.
+Neither symptom establishes the predicted cached-token rename or daily
+spend exhaustion. No cost total was inferred from a retained allowance.
+
+The F6 signature repair also passed two live December 12 read-tool checks.
+See verification/guarded-live-switch/ and verification/guarded-live-clef/.

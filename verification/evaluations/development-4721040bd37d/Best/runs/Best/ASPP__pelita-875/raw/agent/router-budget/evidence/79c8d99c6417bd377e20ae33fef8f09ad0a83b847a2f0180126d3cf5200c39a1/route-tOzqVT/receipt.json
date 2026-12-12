@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "taskId": "01a268a7-bde6-7798-b845-e4bf9a1379bc",
+  "generatedAtMs": 1797052191742,
+  "evidenceKind": "development",
+  "scope": "all branches of one Pi session; routed requests only",
+  "outcome": {
+    "status": "unknown",
+    "source": "not_reported",
+    "atMs": null
+  },
+  "decisions": {
+    "total": 13,
+    "dispatched": 13,
+    "dispatchCountBasis": "unblocked routing choices; not verified HTTP requests",
+    "blocked": 0,
+    "committedModelSwitches": 1,
+    "successfulModelSwitches": 1
+  },
+  "modelMix": [
+    {
+      "provider": "cloudflare-workers-ai",
+      "id": "@cf/zai-org/glm-4.7-flash",
+      "requests": 12,
+      "successfulResponses": 12,
+      "errorResponses": 0,
+      "abortedResponses": 0,
+      "missingOrAmbiguousResponses": 0,
+      "efforts": {
+        "off": 12
+      },
+      "input": 56122,
+      "output": 1496,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "settledEstimatedUsd": 0.003993781,
+      "retainedAllowanceUsd": 0
+    },
+    {
+      "provider": "google",
+      "id": "gemini-3.1-flash-lite",
+      "requests": 1,
+      "successfulResponses": 1,
+      "errorResponses": 0,
+      "abortedResponses": 0,
+      "missingOrAmbiguousResponses": 0,
+      "efforts": {
+        "low": 1
+      },
+      "input": 7624,
+      "output": 586,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "settledEstimatedUsd": 0.002785,
+      "retainedAllowanceUsd": 0
+    }
+  ],
+  "decisionModelMix": [
+    {
+      "provider": "cloudflare-workers-ai",
+      "id": "@cf/cloudflare/clef-flash",
+      "calls": 12,
+      "settledEstimatedUsd": 0.000234384,
+      "retainedAllowanceUsd": 0
+    }
+  ],
+  "accounting": {
+    "basis": "published/catalog estimates; not a verified bill",
+    "ledgerValid": true,
+    "routedLedgerReconciled": true,
+    "settledEstimatedUsd": 0.007013165000000001,
+    "knownSettledSubtotalUsd": 0.007013165000000001,
+    "codingSettledEstimatedUsd": 0.006778781,
+    "hostedDecisionSettledEstimatedUsd": 0.000234384,
+    "retainedAllowanceUsd": 0,
+    "knownRetainedSubtotalUsd": 0,
+    "retainedCalls": 0,
+    "ledgerTotalUsd": 0.007013165000000001
+  },
+  "usage": {
+    "input": 63746,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "output": 2082,
+    "missingOrUntrustedCalls": 0,
+    "totalsValid": true,
+    "cacheHitRate": 0,
+    "basis": "successful Pi-normalized usage; zero fields may mean provider omission"
+  },
+  "latencyTarget": {
+    "targetMs": 30000,
+    "observedCalls": 13,
+    "metCalls": 13,
+    "missedCalls": 0,
+    "unknownCalls": 0,
+    "basis": "routing start to correlated message_end; record-only target, not a deadline or SLA"
+  },
+  "timing": {
+    "medianCallLatencyMs": 1543,
+    "measuredCalls": 13,
+    "missingCalls": 0,
+    "latencyBasis": "routing choice to correlated message_end; includes provider preparation and compaction",
+    "sessionWallClockMs": 36411,
+    "wallClockBasis": "first recorded routing attempt to reported outcome or snapshot; includes idle/wait time"
+  },
+  "pinnedBaseline": {
+    "model": {
+      "provider": "google",
+      "id": "gemini-3.1-flash-lite"
+    },
+    "estimatedUsd": 0.019059499999999997,
+    "knownSubtotalEstimatedUsd": 0.019059499999999997,
+    "missingCalls": 0,
+    "basis": "same successful observed token counts at the pinned model's recorded catalog rates; all input at base input price; estimate only",
+    "limitations": "not a pinned-model run; ignores changed behavior, reasoning length, cache reuse and task success"
+  },
+  "coverage": {
+    "assistantMessagesInSession": 13,
+    "correlatedResponseRecords": 13,
+    "possiblyUntrackedAssistantMessages": 0,
+    "configurationRecords": 1,
+    "hostedCallsMissingParent": 0,
+    "orphanEngineRecords": 0,
+    "note": "physical selection (/route off) bypasses routed accounting; direct calls may retain uncorrelated allowances"
+  },
+  "sharedBudget": {
+    "taskId": "ASPP__pelita-875__2bbCGuD",
+    "limitUsd": 0.5,
+    "usedUsd": 0.007013165000000001,
+    "retainedUsd": 0,
+    "sensitiveFloor": false,
+    "pause": null,
+    "basis": "all participating sessions; published/catalog estimates, not a bill"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "evidence": "saved development provider usage; no new requests; Pi-normalized counts may conceal omitted fields",
+  "samples": 4,
+  "rows": [
+    {
+      "file": "verification/guarded-live-switch/decisions.jsonl",
+      "decisionId": "70a2e161-89d0-4408-b062-c0899221379d",
+      "provider": "cloudflare-workers-ai",
+      "model": "@cf/zai-org/glm-4.7-flash",
+      "estimatedInputTokens": 661,
+      "reportedInputTokens": 671,
+      "signedErrorTokens": -10,
+      "absoluteRelativeError": 0.014903129657228018
+    },
+    {
+      "file": "verification/guarded-live-switch/decisions.jsonl",
+      "decisionId": "97a3b0e6-24ac-4aa2-953d-0d49910e7fd7",
+      "provider": "google",
+      "model": "gemini-3.1-flash-lite",
+      "estimatedInputTokens": 947,
+      "reportedInputTokens": 684,
+      "signedErrorTokens": 263,
+      "absoluteRelativeError": 0.3845029239766082
+    },
+    {
+      "file": "verification/guarded-live-clef/decisions.jsonl",
+      "decisionId": "ffcc1966-ca94-4701-a641-ef91a9f03848",
+      "provider": "cloudflare-workers-ai",
+      "model": "@cf/zai-org/glm-4.7-flash",
+      "estimatedInputTokens": 661,
+      "reportedInputTokens": 671,
+      "signedErrorTokens": -10,
+      "absoluteRelativeError": 0.014903129657228018
+    },
+    {
+      "file": "verification/guarded-live-clef/decisions.jsonl",
+      "decisionId": "d8a3db11-c65a-4301-bb34-f934c2779a50",
+      "provider": "google",
+      "model": "gemini-3.1-flash-lite",
+      "estimatedInputTokens": 922,
+      "reportedInputTokens": 684,
+      "signedErrorTokens": 238,
+      "absoluteRelativeError": 0.347953216374269
+    }
+  ],
+  "meanAbsoluteErrorTokens": 130.25,
+  "meanAbsoluteRelativeError": 0.19056559991633332,
+  "calibrationAppliedToRouting": false,
+  "limitations": "Two repetitions of one public fixture are not independent tasks or enough to fit a tokenizer correction. Pi system/tool formatting and future tool-loadout changes affect drift. Shared budget uses full catalog capacities, not these estimates."
+}

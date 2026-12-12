@@ -145,3 +145,18 @@ in cacheReported. Restarted processes' denied messages do not become LLM calls.
 The fixture remains network-disabled and synthetic, not a development benchmark.
 Evidence: evaluation-transport-check.json, evaluation-transport-audit.jsonl,
 evaluation-transport-sessions/ and metrics-selection-offline-check.json.
+
+## Development selection amendment before held-out execution
+
+The first real development comparison exposed an unhandled case. Both
+routed engines solved ASPP__pelita-875, and both had incomplete HTTP usage
+evidence. The original selector refused this tie. Version 2 preserves the
+existing local Rules default when both totals are unavailable and quality
+ties. A single missing price still prevents a cost comparison. This amendment
+was made after seeing development results and before any held-out A/B/Best
+trial. It does not change the evaluated router, pricing or any task outcome.
+
+Clef was faster on that development task (73.461 s versus 102.208 s).
+Rules requires no hosted decision request. The choice preserves the default
+without claiming that Rules was faster or cheaper. Both had $0.360448 in
+unresolved allowances. See F11 in FAILURES.md for the underlying evidence.

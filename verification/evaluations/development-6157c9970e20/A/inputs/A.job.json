@@ -1,0 +1,34 @@
+{
+  "schema_version": 2,
+  "job_name": "evaluation-a-01952da00b",
+  "jobs_dir": "/Users/yordanosyirgu/Documents/new-code/router_harness/.cache/evaluation/development-rules-05/jobs",
+  "n_samples": 1,
+  "n_concurrent_trials": 1,
+  "skip_credential_checks": true,
+  "retry": {
+    "max_retries": 0
+  },
+  "agents": [
+    {
+      "import_path": "eval.harbor_heldout:HeldoutPi",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "kwargs": {
+        "version": "1.8.0",
+        "evaluation_purpose": "development"
+      }
+    }
+  ],
+  "environment": {
+    "type": "docker",
+    "delete": true,
+    "extra_docker_compose": [
+      "/Users/yordanosyirgu/Documents/new-code/router_harness/.cache/evaluation/development-rules-05/snapshot/eval/harbor-runtime.compose.yaml",
+      "/Users/yordanosyirgu/Documents/new-code/router_harness/.cache/evaluation/development-rules-05/snapshot/eval/harbor-google-credentials.compose.yaml"
+    ]
+  },
+  "tasks": [
+    {
+      "path": "/Users/yordanosyirgu/Documents/new-code/router_harness/.cache/harbor-dev/ASPP__pelita-875"
+    }
+  ]
+}

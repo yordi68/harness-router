@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "taskId": "ASPP__pelita-875",
+  "condition": "A",
+  "purpose": "development",
+  "trialName": "ASPP__pelita-875__hWuwFAB",
+  "verifierOutcome": {
+    "status": "failed",
+    "source": "harbor-verifier",
+    "reward": 0.0,
+    "rewardValid": true,
+    "exceptionType": null
+  },
+  "usage": {
+    "n_input_tokens": 9735,
+    "n_cache_tokens": 0,
+    "n_output_tokens": 418
+  },
+  "harborReportedCostUsd": 0.00306075,
+  "billedUsd": null,
+  "costBasis": "Harbor/Pi catalog estimate; not a verified provider bill",
+  "transportAccounting": {
+    "schemaVersion": 1,
+    "condition": "A",
+    "purpose": "development",
+    "evidenceKind": "provider",
+    "selectionId": null,
+    "policyVersion": "1.0.0",
+    "basis": "independent HTTP catalog-estimate gate; do not sum with router ledger; not a bill",
+    "taskId": "ASPP__pelita-875__hWuwFAB:transport",
+    "limitUsd": 0.5,
+    "usedUsd": 0.36350875,
+    "retainedUsd": 0.360448,
+    "requests": 4,
+    "maxRequests": 200,
+    "sensitive": false,
+    "sensitiveMinimumEffort": null,
+    "pause": null,
+    "entries": [
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-reserved",
+        "data": {
+          "decisionId": "ee586395-bcdb-407f-99c4-ee60dc8a9731",
+          "usd": 0.360448
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-settled",
+        "data": {
+          "decisionId": "ee586395-bcdb-407f-99c4-ee60dc8a9731",
+          "usd": 0.00059175
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-reserved",
+        "data": {
+          "decisionId": "4a66f74e-3aca-47d6-8036-809516489d62",
+          "usd": 0.360448
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-settled",
+        "data": {
+          "decisionId": "4a66f74e-3aca-47d6-8036-809516489d62",
+          "usd": 0.00085875
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-reserved",
+        "data": {
+          "decisionId": "abdb318c-1d0f-41ec-b1a2-babf4b7a501e",
+          "usd": 0.360448
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-settled",
+        "data": {
+          "decisionId": "abdb318c-1d0f-41ec-b1a2-babf4b7a501e",
+          "usd": 0.00161025
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-reserved",
+        "data": {
+          "decisionId": "bf45b0e5-302e-4319-8556-d75d036fd5ea",
+          "usd": 0.360448
+        }
+      }
+    ]
+  },
+  "transportReceiptMissing": false,
+  "transportLedger": {
+    "taskId": "ASPP__pelita-875__hWuwFAB:transport",
+    "limitUsd": 0.5,
+    "maxRequests": 200,
+    "usedUsd": 0.36350875,
+    "retainedUsd": 0.360448,
+    "requests": 4
+  },
+  "transportReceiptReconciled": true,
+  "taskWallClockMs": 49701.622,
+  "agentWallClockMs": 22827.415,
+  "traceCoverage": {
+    "sessionsExported": 0,
+    "decisions": 0,
+    "bestReceiptMissing": false
+  },
+  "sourceFiles": {
+    "result.json": "114ed57f21e10b511ae91c36320b00623fdbd79bdb1a57295b45ed2af16564b9",
+    "agent/pi/sessions/2026-12-12T05-07-28-376Z_01a268a6-23f5-7194-9769-cfc63508458d.jsonl": "8c47660e827bebedba35e2c485c5d2cf0cc65e2ae1c3625dfb46f63633b07f56",
+    "agent/router-inputs/runtime-manifest.json": "bc72662d56cbbe57801fc15a6420831f7a1aac0c2a0d57b19de5da049b223de7",
+    "agent/router-inputs/transport-policy.json": "fb2f90a7766c6fbec00b1d4d4e6b25659b99476834cebd1b198a2282c8e01fe7",
+    "agent/router-budget/transport-receipt.json": "475215b071dc0e8548e4ba54ca97e7961cb97c09c5ce6157f116af04133b1867",
+    "agent/router-budget/http-events.jsonl": "51705baba7a9a1b3fc06dc107d502acb056e59215952b8004b51bcc38a346bf5",
+    "agent/router-budget/8a3ab60f4ef1ac94fd7ce395ee9e02949421993be009fbd3dde48f06ed3afa91.json": "aa78a1ffb668e4c05dfe034b69179685405bb05a8df740c8977ed98be44c62bf",
+    "verifier/test-stdout.txt": "043083a34f7d06d31144379123c59b29a16371b3179d3fe1c1b0633bf8159d47",
+    "verifier/report.json": "ab18f8140bc58ba0edeb26280eab2c6217f2370cdf0ee68377f53d50f026edf5",
+    "verifier/reward.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  }
+}

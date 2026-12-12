@@ -4,6 +4,21 @@ We are rebuilding a Pi model router in small steps. The assignment is in
 docs/guide.md. The old docs/summary.md describes another project and is not
 evidence of this rebuild's implementation.
 
+## Install and evaluate
+
+Build the plugin runtime from the repository root with
+`docker compose build pi`. Launch it with `docker compose run --rm pi`
+and use `/route on`. Compose loads this checkout as a read-only extension.
+Both host-native and linux/amd64 builds reported Pi 1.8.0 on December 12.
+
+For Harbor 0.28.0 use the [staging instructions](eval/README.md) and
+the custom HeldoutPi adapter. Prepare an immutable development plan with
+`python3 eval/run_evaluation.py prepare --task-list eval/DEVELOPMENT_TASKS.md --task-root .cache/harbor-dev --purpose development --engine rules --output .cache/evaluation/dev-new`.
+Run one configuration on that entire task list with
+`python3 eval/run_evaluation.py run .cache/evaluation/dev-new --configuration B`.
+A, B and Best share the same task list. Use a fresh plan path and preserve
+each job. Held-out plans require a verified development selection before execution.
+
 ## Current behavior
 
 The extension registers routed-harness/auto, a Pi virtual model. When it is

@@ -1,0 +1,8 @@
+{
+  "selected": "clef-flash",
+  "clef": {
+    "escalationProbabilityThreshold": 0.8,
+    "timeoutMs": 5000,
+    "maxTaskExcerptChars": 2000
+  }
+}

@@ -1,0 +1,142 @@
+{
+    "schema_version": 1,
+    "id": "7d41d853-3081-46e5-ba6b-395e5a1263c3",
+    "task_name": "swe-rebench/ASPP__pelita-875",
+    "trial_name": "ASPP__pelita-875__wizSenk",
+    "trial_uri": "file:///Users/yordanosyirgu/Documents/new-code/router_harness/.cache/evaluation/development-rules-05/jobs/evaluation-b-01952da00b/ASPP__pelita-875__wizSenk",
+    "task_id": {
+        "path": "/Users/yordanosyirgu/Documents/new-code/router_harness/.cache/harbor-dev/ASPP__pelita-875"
+    },
+    "source": null,
+    "task_checksum": "323521d0dba5ba629f8bdf20ace1a22b850f85ff77794b418f31524cde6e7dff",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "/Users/yordanosyirgu/Documents/new-code/router_harness/.cache/harbor-dev/ASPP__pelita-875",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "ASPP__pelita-875__wizSenk",
+        "trials_dir": "/Users/yordanosyirgu/Documents/new-code/router_harness/.cache/evaluation/development-rules-05/jobs/evaluation-b-01952da00b",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": null,
+            "import_path": "eval.harbor_heldout:HeldoutPi",
+            "model_name": "cloudflare-workers-ai/@cf/zai-org/glm-4.7-flash",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "version": "1.8.0",
+                "evaluation_purpose": "development",
+                "reasoning_effort": "off"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [
+                "/Users/yordanosyirgu/Documents/new-code/router_harness/.cache/evaluation/development-rules-05/snapshot/eval/harbor-runtime.compose.yaml",
+                "/Users/yordanosyirgu/Documents/new-code/router_harness/.cache/evaluation/development-rules-05/snapshot/eval/harbor-cloudflare-credentials.compose.yaml"
+            ],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "773e0460-202c-4086-a458-b2cb6256ae88",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "pi",
+        "version": "1.8.0",
+        "model_info": {
+            "name": "@cf/zai-org/glm-4.7-flash",
+            "provider": "cloudflare-workers-ai"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 322588,
+        "n_cache_tokens": 0,
+        "n_output_tokens": 4496,
+        "cost_usd": 0.021314973999999997,
+        "model_usage": {
+            "cloudflare-workers-ai/@cf/zai-org/glm-4.7-flash": {
+                "n_input_tokens": 322588,
+                "n_cache_tokens": 0,
+                "n_output_tokens": 4496,
+                "cost_usd": 0.021314973999999993
+            }
+        },
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-12T05:06:13.037260Z",
+    "finished_at": "2026-12-12T05:11:19.029758Z",
+    "environment_setup": {
+        "started_at": "2026-12-12T05:06:13.302419Z",
+        "finished_at": "2026-12-12T05:06:17.493163Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-12T05:06:17.493330Z",
+        "finished_at": "2026-12-12T05:06:22.527219Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-12T05:06:22.527541Z",
+        "finished_at": "2026-12-12T05:10:59.119918Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-12T05:10:59.879346Z",
+        "finished_at": "2026-12-12T05:11:07.903012Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

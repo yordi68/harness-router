@@ -38,6 +38,14 @@ class SelectionChecks(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'missing cost evidence'):self.choose()
         self.assertFalse(self.output.exists())
 
+    def test_two_unpriced_successes_preserve_default_without_a_savings_claim(self):
+        self.candidates={engine:[synthetic_run(self.root,engine=engine,settled=False)] for engine in ('rules','clef-flash')}
+        record=self.choose()
+        self.assertEqual(record['selectedEngine'],'rules')
+        self.assertIn('both costs unavailable',record['basis'])
+        self.assertTrue(all(score['catalogEstimatedTotalUsd'] is None for score in record['scores'].values()))
+        self.assertEqual(verify_selection(self.output,root=self.root),record)
+
     def test_scripted_heldout_and_missing_baseline_evidence_are_rejected(self):
         self.candidates['rules']=[synthetic_run(self.root,engine='rules',native=False)]
         with self.assertRaisesRegex(ValueError,'native'):self.choose()

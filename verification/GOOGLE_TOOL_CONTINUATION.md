@@ -112,3 +112,13 @@ synthetic contract into signature-transport.ts. Strict Pi typechecking passes.
 This closes guarded-launcher continuation coverage. Live acceptance, guarded
 child/compaction integration, and transport-quota recovery through `/route
 resume` remain separate unverified or incomplete work.
+
+
+## December 12 live follow-up
+
+The earlier live acceptance gap is closed for the public read-tool fixture.
+Both Rules and Clef selected GLM, executed read on auth/note.txt and then
+used Google at medium. Gemini returned SWITCH_OK_84 in both cases. See
+[Rules](guarded-live-switch/summary.json) and [Clef](guarded-live-clef/summary.json).
+The negative control remains synthetic. The earlier failed run is preserved.
+Guarded children, compaction and quota recovery have since passed offline.

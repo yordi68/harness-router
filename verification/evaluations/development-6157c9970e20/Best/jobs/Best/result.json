@@ -1,0 +1,40 @@
+{
+    "schema_version": 1,
+    "id": "8fc12317-59da-4e3d-af81-7a9b12a16217",
+    "started_at": "2026-12-12T08:08:16.416664",
+    "updated_at": "2026-12-12T08:09:58.675862",
+    "finished_at": "2026-12-12T08:09:58.675862",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "pi__auto__adhoc": {
+                "n_trials": 1,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "mean": 1.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "1.0": [
+                            "ASPP__pelita-875__u45zAbZ"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": 129877,
+        "n_cache_tokens": 0,
+        "n_output_tokens": 3077,
+        "cost_usd": 0.0113814635
+    }
+}

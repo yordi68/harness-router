@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "purpose": "development",
+  "taskIds": [
+    "ASPP__pelita-875"
+  ],
+  "conditions": [
+    "Best"
+  ],
+  "selectionId": null,
+  "engine": "rules",
+  "planSha256": "6157c9970e20225574a64e7f53a0251430a940b7fe859cbb4cd014970617b7a0",
+  "members": [
+    {
+      "condition": "Best",
+      "taskId": "ASPP__pelita-875",
+      "run": "runs/Best/ASPP__pelita-875",
+      "runtimeInputsVerified": true,
+      "verifierOutcome": {
+        "status": "passed",
+        "source": "harbor-verifier",
+        "reward": 1.0,
+        "rewardValid": true,
+        "exceptionType": null
+      }
+    }
+  ],
+  "files": {
+    "inputs/Best.job.json": "957bbaad938a3e93b6daacfdc051eaf9aa60133775f4bb2f75c9c3de099f40e0",
+    "inputs/TASKS.md": "1f29dc47f1c166d3ddcfad6672a737b31e5fe4db1576ae8b3717a9ebeb1209fd",
+    "inputs/plan.json": "6157c9970e20225574a64e7f53a0251430a940b7fe859cbb4cd014970617b7a0",
+    "jobs/Best/config.json": "8409b6a77260aa4c40b510db1cb0acac41f8134b5e62a587eb0d432e0f5da363",
+    "jobs/Best/job.log": "be6effd233c1151ddde014bf759996f81fded0d5572ce4321179b29e90f5f971",
+    "jobs/Best/result.json": "74ff4ac31115b60b5fba2db823beefb99f0fd6690a261c72b3b9bf4bdeeee396",
+    "runs/Best/ASPP__pelita-875/decisions.jsonl": "cee0cb8e3b959bf1a01694aca52bc52b9b27c6ca80af30bd9dadf5c4c87e1b84",
+    "runs/Best/ASPP__pelita-875/raw/agent/pi/sessions/2026-12-12T05-08-28-793Z_01a268a7-0ff6-70e0-a896-0cc4e071a86f.jsonl": "3f5529b428ea3bd0c8dc6fb455c52b62e62620b05a513e1d746c2525d96ab11e",
+    "runs/Best/ASPP__pelita-875/raw/agent/router-budget/7d8056b5ce3d4b6cd674625e2276d6fd9c3f9fbb0448a4df65ebb4c443783905.json": "2a7ea468547551d73d70e38d64f1fc6ab1263d2ad8a2fa2ab203129a17611509",
+    "runs/Best/ASPP__pelita-875/raw/agent/router-budget/evidence/99e6d8fb8c5d315bbb5334790c8b260845db423e0cc35cbd35aed3a197881d09/route-0ycxru/decisions.jsonl": "ec4c8982a5b35fe9afa53de81235cb0f5312ca12f703047858ceee58e8ef3640",
+    "runs/Best/ASPP__pelita-875/raw/agent/router-budget/evidence/99e6d8fb8c5d315bbb5334790c8b260845db423e0cc35cbd35aed3a197881d09/route-0ycxru/events.jsonl": "08c7cb98a4373c738f01b8a316e373e237df4e9b9d52b016dd16d7fa7fb4562e",
+    "runs/Best/ASPP__pelita-875/raw/agent/router-budget/evidence/99e6d8fb8c5d315bbb5334790c8b260845db423e0cc35cbd35aed3a197881d09/route-0ycxru/receipt.json": "bed901904cb782b1f9756d40e7e29bfd12efe787b11b9eb9fbb07895bb185fe9",
+    "runs/Best/ASPP__pelita-875/raw/agent/router-budget/http-events.jsonl": "4b253cf02e596b5859882c9456f3b5e0307541ac6ac926445751c11aca239032",
+    "runs/Best/ASPP__pelita-875/raw/agent/router-budget/transport-receipt.json": "7406a8ab66abdfe22260b293d01465237e83eceacefb68a025130de7e18da2ae",
+    "runs/Best/ASPP__pelita-875/raw/agent/router-inputs/decision-engine.json": "f35ae5e4086ba4d1fe07355827dc73eb8e6a7ead456cf940dc066aae663cc497",
+    "runs/Best/ASPP__pelita-875/raw/agent/router-inputs/models.json": "d2778da36f848c3a00cf657c61e235c8eb1efc1c0f41946cbbffab0f470cc85b",
+    "runs/Best/ASPP__pelita-875/raw/agent/router-inputs/policy.json": "4156ae90b57f550763db8adb9e4c33c78bcb561ed2e6d2f7e1df12557cacbc90",
+    "runs/Best/ASPP__pelita-875/raw/agent/router-inputs/reporting.json": "72aa14eb6d9dea22c69391fb3208db5b37bd65ab9905b95e2a6f463fa21f6aa1",
+    "runs/Best/ASPP__pelita-875/raw/agent/router-inputs/request-routing.json": "d43cf1d2b44aa89b96a9d21f19105881909d2d6516d8218cd3b29f8dc7858157",
+    "runs/Best/ASPP__pelita-875/raw/agent/router-inputs/runtime-manifest.json": "8f1e30acf2aebb99be6cc11aa70627613f9196d491606b7fe44fdf1c49a8c1f8",
+    "runs/Best/ASPP__pelita-875/raw/agent/router-inputs/signals.json": "2b3125b3f57351526a582915abb114a81805258d602983a07fccf2b97b5401e3",
+    "runs/Best/ASPP__pelita-875/raw/agent/router-inputs/transport-policy.json": "fb2f90a7766c6fbec00b1d4d4e6b25659b99476834cebd1b198a2282c8e01fe7",
+    "runs/Best/ASPP__pelita-875/raw/result.json": "344675fe51b63d229de180fcc67674653ec782ff1657ba335e78cf14e52150f5",
+    "runs/Best/ASPP__pelita-875/raw/verifier/report.json": "fdafe848c3724b550a86f616a928454cef758f89192562ecb3e3e74decb8cec9",
+    "runs/Best/ASPP__pelita-875/raw/verifier/reward.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "runs/Best/ASPP__pelita-875/raw/verifier/test-stdout.txt": "c7b130f7e5216306a181f5a4bbcf2403a465e424cf7ea12337218441960af0df",
+    "runs/Best/ASPP__pelita-875/receipts.json": "5d9fcf34e9b4bb68f08ab96973059b24e82393193f7cde7342f3298899835955",
+    "runs/Best/ASPP__pelita-875/run.json": "5284d6f7e5a94d72f73bc1e33c14596fca90ea25f0b81d892b31646fc9e19908"
+  },
+  "contentId": "33cc7200a95ac6870d901a11a5893f972a564130709b98e0c816584770e175fe"
+}

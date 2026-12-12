@@ -2,11 +2,10 @@
 
 This is an incomplete development build, not the final assignment submission.
 
-- Physical model switching now resolves GLM economy to Gemini higher and is
-  verified with scripted Pi providers only. Cloudflare coding transport has
-  offline serializer/tool/usage/abort checks; actual Cloudflare inference and
-  completed live cross-provider switching remains unverified. Live GLM read-tool
-  generation/execution has been observed. Written-spec read-only sub-tasks now
+- Live GLM-to-Gemini switching succeeded on one short read-tool task with
+  each engine. See verification/guarded-live-switch/ and
+  verification/guarded-live-clef/. Broader task quality remains open.
+  Written-spec read-only sub-tasks now
   run in fresh Pi processes with shared budget/floors and saved evidence; live
   sub-task quality remains unverified. See verification/SUBTASK_ROUTING.md.
 - The higher-tier model label is provisional. No tuning or task-success
@@ -22,7 +21,7 @@ This is an incomplete development build, not the final assignment submission.
   in policy and independently gates engine-requested decreases.
 - Clef's HTTP client is verified by one live synthetic decision. Real-Pi
   early escalation is verified with a scripted Cloudflare response only;
-  combined live Clef-plus-coding-provider dispatch remains unverified. Free
+  combined live Clef and coding dispatch passed the read-tool check. Free
   plan status is user-confirmed, not API-verified. No remaining-quota probe or
   automated reset scheduling exists. Errors pause with no automatic fallback.
 - Policy now has an explicit model allowlist and a user-selected USD 0.50

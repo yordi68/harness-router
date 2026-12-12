@@ -1,0 +1,472 @@
+{
+  "schemaVersion": 1,
+  "taskId": "ASPP__pelita-875",
+  "condition": "Best",
+  "purpose": "development",
+  "trialName": "ASPP__pelita-875__2bbCGuD",
+  "verifierOutcome": {
+    "status": "passed",
+    "source": "harbor-verifier",
+    "reward": 1.0,
+    "rewardValid": true,
+    "exceptionType": null
+  },
+  "usage": {
+    "n_input_tokens": 63746,
+    "n_cache_tokens": 0,
+    "n_output_tokens": 2082
+  },
+  "harborReportedCostUsd": 0.006778780999999999,
+  "billedUsd": null,
+  "costBasis": "Harbor/Pi catalog estimate; not a verified provider bill",
+  "transportAccounting": {
+    "schemaVersion": 1,
+    "condition": "Best",
+    "purpose": "development",
+    "evidenceKind": "provider",
+    "selectionId": null,
+    "policyVersion": "1.0.0",
+    "basis": "independent HTTP catalog-estimate gate; do not sum with router ledger; not a bill",
+    "taskId": "ASPP__pelita-875__2bbCGuD:transport",
+    "limitUsd": 0.5,
+    "usedUsd": 0.364676165,
+    "retainedUsd": 0.360448,
+    "requests": 25,
+    "maxRequests": 200,
+    "sensitive": false,
+    "sensitiveMinimumEffort": null,
+    "pause": null,
+    "entries": [
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-reserved",
+        "data": {
+          "decisionId": "55a26920-7d9b-437f-909a-aeb27df7fbee",
+          "usd": 0.0009338879999999999
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-settled",
+        "data": {
+          "decisionId": "55a26920-7d9b-437f-909a-aeb27df7fbee",
+          "usd": 1.9532e-05
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-reserved",
+        "data": {
+          "decisionId": "79492616-8b85-4543-b98e-2ac2d9f80446",
+          "usd": 0.060358656000000004
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-settled",
+        "data": {
+          "decisionId": "79492616-8b85-4543-b98e-2ac2d9f80446",
+          "usd": 0.000140655
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-reserved",
+        "data": {
+          "decisionId": "a9769eec-2352-4f60-a15e-023440729546",
+          "usd": 0.0009338879999999999
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-settled",
+        "data": {
+          "decisionId": "a9769eec-2352-4f60-a15e-023440729546",
+          "usd": 1.9532e-05
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-reserved",
+        "data": {
+          "decisionId": "5d9de4eb-84d7-4b84-9840-16a3cabb7340",
+          "usd": 0.060358656000000004
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-settled",
+        "data": {
+          "decisionId": "5d9de4eb-84d7-4b84-9840-16a3cabb7340",
+          "usd": 0.0001274915
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-reserved",
+        "data": {
+          "decisionId": "c05a6a8c-7002-4c46-b5bd-0a611ee41de0",
+          "usd": 0.0009338879999999999
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-settled",
+        "data": {
+          "decisionId": "c05a6a8c-7002-4c46-b5bd-0a611ee41de0",
+          "usd": 1.9532e-05
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-reserved",
+        "data": {
+          "decisionId": "892337ff-3815-4f69-a9fe-9de367ad65b7",
+          "usd": 0.060358656000000004
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-settled",
+        "data": {
+          "decisionId": "892337ff-3815-4f69-a9fe-9de367ad65b7",
+          "usd": 0.000127619
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-reserved",
+        "data": {
+          "decisionId": "6861607f-3818-4ed2-a690-db60ebe1a6a2",
+          "usd": 0.0009338879999999999
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-settled",
+        "data": {
+          "decisionId": "6861607f-3818-4ed2-a690-db60ebe1a6a2",
+          "usd": 1.9532e-05
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-reserved",
+        "data": {
+          "decisionId": "37ea7b4e-b756-4074-a99c-8c32b3423a75",
+          "usd": 0.060358656000000004
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-settled",
+        "data": {
+          "decisionId": "37ea7b4e-b756-4074-a99c-8c32b3423a75",
+          "usd": 0.000374738
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-reserved",
+        "data": {
+          "decisionId": "7a204c39-954d-4859-be2c-7888b3069ea0",
+          "usd": 0.0009338879999999999
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-settled",
+        "data": {
+          "decisionId": "7a204c39-954d-4859-be2c-7888b3069ea0",
+          "usd": 1.9532e-05
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-reserved",
+        "data": {
+          "decisionId": "b978eebc-a817-4243-920e-5e31de5eb65b",
+          "usd": 0.060358656000000004
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-settled",
+        "data": {
+          "decisionId": "b978eebc-a817-4243-920e-5e31de5eb65b",
+          "usd": 0.00041956700000000003
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-reserved",
+        "data": {
+          "decisionId": "e17cf89a-0e1c-41ae-b0f3-fbe9c93f1976",
+          "usd": 0.0009338879999999999
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-settled",
+        "data": {
+          "decisionId": "e17cf89a-0e1c-41ae-b0f3-fbe9c93f1976",
+          "usd": 1.9532e-05
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-reserved",
+        "data": {
+          "decisionId": "eac3cb63-b394-43ee-b87b-9436e7beca1d",
+          "usd": 0.060358656000000004
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-settled",
+        "data": {
+          "decisionId": "eac3cb63-b394-43ee-b87b-9436e7beca1d",
+          "usd": 0.00033251
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-reserved",
+        "data": {
+          "decisionId": "bae46635-95bc-41e3-9182-4650513dca02",
+          "usd": 0.0009338879999999999
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-settled",
+        "data": {
+          "decisionId": "bae46635-95bc-41e3-9182-4650513dca02",
+          "usd": 1.9532e-05
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-reserved",
+        "data": {
+          "decisionId": "0163a073-673f-4d36-90ad-e1d527bb0f62",
+          "usd": 0.060358656000000004
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-settled",
+        "data": {
+          "decisionId": "0163a073-673f-4d36-90ad-e1d527bb0f62",
+          "usd": 0.0003605735
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-reserved",
+        "data": {
+          "decisionId": "6380bf23-1caa-41f2-a2c1-0e843163fea2",
+          "usd": 0.0009338879999999999
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-settled",
+        "data": {
+          "decisionId": "6380bf23-1caa-41f2-a2c1-0e843163fea2",
+          "usd": 1.9532e-05
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-reserved",
+        "data": {
+          "decisionId": "36e7be57-5a7b-450a-b33c-2da7c63f8902",
+          "usd": 0.060358656000000004
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-settled",
+        "data": {
+          "decisionId": "36e7be57-5a7b-450a-b33c-2da7c63f8902",
+          "usd": 0.0003502195
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-reserved",
+        "data": {
+          "decisionId": "aa864511-8a5e-48d8-aa84-d5b99fe60f00",
+          "usd": 0.0009338879999999999
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-settled",
+        "data": {
+          "decisionId": "aa864511-8a5e-48d8-aa84-d5b99fe60f00",
+          "usd": 1.9532e-05
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-reserved",
+        "data": {
+          "decisionId": "9f069d61-c921-45f8-8c20-d5182ea75275",
+          "usd": 0.060358656000000004
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-settled",
+        "data": {
+          "decisionId": "9f069d61-c921-45f8-8c20-d5182ea75275",
+          "usd": 0.00034351649999999994
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-reserved",
+        "data": {
+          "decisionId": "546f5a59-9635-465e-aade-085818184ccf",
+          "usd": 0.0009338879999999999
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-settled",
+        "data": {
+          "decisionId": "546f5a59-9635-465e-aade-085818184ccf",
+          "usd": 1.9532e-05
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-reserved",
+        "data": {
+          "decisionId": "04a1d257-dfb8-48ba-bd0b-9a25a87ce4f5",
+          "usd": 0.060358656000000004
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-settled",
+        "data": {
+          "decisionId": "04a1d257-dfb8-48ba-bd0b-9a25a87ce4f5",
+          "usd": 0.00044363549999999996
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-reserved",
+        "data": {
+          "decisionId": "393e0ea7-9eda-4471-a527-5d5a5b59916e",
+          "usd": 0.0009338879999999999
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-settled",
+        "data": {
+          "decisionId": "393e0ea7-9eda-4471-a527-5d5a5b59916e",
+          "usd": 1.9532e-05
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-reserved",
+        "data": {
+          "decisionId": "5ba4d2bb-c5b4-4763-8fd1-2f0eddd93344",
+          "usd": 0.060358656000000004
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-settled",
+        "data": {
+          "decisionId": "5ba4d2bb-c5b4-4763-8fd1-2f0eddd93344",
+          "usd": 0.00048014600000000003
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-reserved",
+        "data": {
+          "decisionId": "5d2274ac-4108-4c9c-9277-6f064f024376",
+          "usd": 0.0009338879999999999
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-settled",
+        "data": {
+          "decisionId": "5d2274ac-4108-4c9c-9277-6f064f024376",
+          "usd": 1.9532e-05
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-reserved",
+        "data": {
+          "decisionId": "89866207-3542-49d2-967e-959eab21f322",
+          "usd": 0.060358656000000004
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-settled",
+        "data": {
+          "decisionId": "89866207-3542-49d2-967e-959eab21f322",
+          "usd": 0.0004931095
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-reserved",
+        "data": {
+          "decisionId": "d2fe2558-9e9b-4306-a646-bd085551bba7",
+          "usd": 0.360448
+        }
+      }
+    ]
+  },
+  "transportReceiptMissing": false,
+  "transportLedger": {
+    "taskId": "ASPP__pelita-875__2bbCGuD:transport",
+    "limitUsd": 0.5,
+    "maxRequests": 200,
+    "usedUsd": 0.364676165,
+    "retainedUsd": 0.360448,
+    "requests": 25
+  },
+  "transportReceiptReconciled": true,
+  "taskWallClockMs": 73461.266,
+  "agentWallClockMs": 44123.884,
+  "traceCoverage": {
+    "sessionsExported": 1,
+    "decisions": 13,
+    "bestReceiptMissing": false
+  },
+  "sourceFiles": {
+    "result.json": "a3d5c7f65fc2718338e929b4ddc24ab82ca92a909ea3592a1d23adf4e2b3873b",
+    "agent/pi/sessions/2026-12-12T05-09-13-321Z_01a268a7-bde6-7798-b845-e4bf9a1379bc.jsonl": "33658f9f412a1c620694b7e72e14bd7ccbc62130d95d28af0fdd263b57fde849",
+    "agent/router-inputs/policy.json": "4156ae90b57f550763db8adb9e4c33c78bcb561ed2e6d2f7e1df12557cacbc90",
+    "agent/router-inputs/models.json": "d2778da36f848c3a00cf657c61e235c8eb1efc1c0f41946cbbffab0f470cc85b",
+    "agent/router-inputs/decision-engine.json": "5dcad8969bbba778ba1f35ed6f7ed1eadd4febc69be6ac148e2a0d2e808c924a",
+    "agent/router-inputs/request-routing.json": "d43cf1d2b44aa89b96a9d21f19105881909d2d6516d8218cd3b29f8dc7858157",
+    "agent/router-inputs/runtime-manifest.json": "0f2f281b5a592114dcbbb9cb5d97969efb042ad07a9f5cea99366050dd07e15f",
+    "agent/router-inputs/reporting.json": "72aa14eb6d9dea22c69391fb3208db5b37bd65ab9905b95e2a6f463fa21f6aa1",
+    "agent/router-inputs/signals.json": "2b3125b3f57351526a582915abb114a81805258d602983a07fccf2b97b5401e3",
+    "agent/router-inputs/transport-policy.json": "fb2f90a7766c6fbec00b1d4d4e6b25659b99476834cebd1b198a2282c8e01fe7",
+    "agent/router-budget/evidence/79c8d99c6417bd377e20ae33fef8f09ad0a83b847a2f0180126d3cf5200c39a1/route-tOzqVT/decisions.jsonl": "22a6747580b660bf5c1ac21b65aaae1341382b96a3d639b3679ceca840fb40de",
+    "agent/router-budget/evidence/79c8d99c6417bd377e20ae33fef8f09ad0a83b847a2f0180126d3cf5200c39a1/route-tOzqVT/events.jsonl": "4c8318eaf33a42990411db949606c61043b991ae6350fd00e7cf91967f2d4b4b",
+    "agent/router-budget/evidence/79c8d99c6417bd377e20ae33fef8f09ad0a83b847a2f0180126d3cf5200c39a1/route-tOzqVT/receipt.json": "42888dd9b430f46ccc3c5e16354d2b600ec109cb2ed837deb467299bf5f1eaba",
+    "agent/router-budget/transport-receipt.json": "2c0dac9a7232e1ef094aaf02df5824a33b14e01937ac105ac23eb64f05da49f2",
+    "agent/router-budget/http-events.jsonl": "0496a4b5946ab17c4a4283598951d7220c180c0c8c9f2625b4156f8653b2fadb",
+    "agent/router-budget/f3a91b1cfb3b64a1975e02f5531d6f17023b2614917a2b206dd7fbbfee74b53f.json": "d9a72e94c8cf3d213c75d20ee0f113894fd3cb959c9ad25f3b291ebd84e19ddc",
+    "verifier/test-stdout.txt": "6a4b28814984c128b62d1e7e083882b2b9a94ca530063d2b780daaaf21b63cbf",
+    "verifier/report.json": "fdafe848c3724b550a86f616a928454cef758f89192562ecb3e3e74decb8cec9",
+    "verifier/reward.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+  }
+}

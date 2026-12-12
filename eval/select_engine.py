@@ -11,7 +11,7 @@ except ImportError:
     from provenance import canonical_digest
 
 ROOT=Path(__file__).resolve().parents[1]
-RULE='quality, complete catalog-estimated task cost rounded to 9 USD decimals, task wall time, default rules on exact tie; v1'
+RULE='quality, complete catalog-estimated task cost rounded to 9 USD decimals, task wall time, default rules on exact tie or when both costs are unavailable at equal quality; v2'
 
 
 def selection_data(baselines, candidates, *, root=ROOT):
@@ -61,6 +61,12 @@ def selection_data(baselines, candidates, *, root=ROOT):
     if quality==0:raise ValueError('No routed engine has solved a development task; pipeline not yet proven')
     winners=[engine for engine,score in scores.items() if score['tasksPassed']==quality]
     basis='highest independent verifier pass count'
+    # Development exposed a symmetric gap: both successful runs retained a
+    # Google allowance. Keep the existing local default without inferring price
+    # or ranking speed when the preceding cost comparison cannot be made.
+    if len(winners)>1 and all(scores[engine]['catalogEstimatedTotalUsd'] is None for engine in winners):
+        winners=['rules']
+        basis+='; both costs unavailable, retain local default rules without a cost or speed claim'
     if len(winners)>1:
         if any(scores[engine]['catalogEstimatedTotalUsd'] is None for engine in winners):
             raise ValueError('Quality tie cannot be broken with missing cost evidence')
