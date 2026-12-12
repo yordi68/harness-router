@@ -14,22 +14,38 @@ Build the plugin runtime from the repository root with
 and use `/route on`. Compose loads this checkout as a read-only extension.
 Both host-native and linux/amd64 builds reported Pi 1.8.0 on December 12.
 
-For Harbor 0.28.0 use the [staging instructions](eval/README.md) and
-the custom HeldoutPi adapter. Prepare an immutable development plan with
-`python3 eval/run_evaluation.py prepare --task-list eval/DEVELOPMENT_TASKS.md --task-root .cache/harbor-dev --purpose development --engine rules --output .cache/evaluation/dev-new`.
-Run one configuration on that entire task list with
-`python3 eval/run_evaluation.py run .cache/evaluation/dev-new --configuration B`.
-A, B and Best share the same task list. Use a fresh plan path and preserve
-each job. Held-out plans require a verified development selection before execution.
+The final comparison uses Harbor 0.28.0 and our `HeldoutPi` adapter,
+which extends Harbor's bundled Pi adapter with staged runtime, model
+selection, transport limits and evidence capture. Follow the
+[staging instructions](eval/README.md) for the pinned runtime and task downloads.
 
-For a new held-out plan after staging the same tasks and credentials, use
-`python3 eval/run_evaluation.py prepare --task-list HELDOUT.md --task-root .cache/harbor-heldout --purpose heldout --selection development-selection.json --output .cache/evaluation/heldout-new`.
-The live command for Rules is
-`python3 eval/run_evaluation.py run .cache/evaluation/heldout-new --configuration Best`.
-The saved comparison needs no rerun. Our adapter extends Harbor's bundled
-Pi adapter with staged runtime, model selection, transport limits and evidence capture.
+Prepare and verify a new plan for the current Google/OpenAI profile offline.
+Choose a fresh output directory for each plan.
 
-## Google and OpenAI development profile
+```sh
+python3 eval/run_evaluation.py prepare \
+  --task-list HELDOUT.md \
+  --task-root .cache/harbor-heldout \
+  --purpose heldout \
+  --model-pool google-openai \
+  --selection verification/google-openai-dollar-selection.json \
+  --output .cache/evaluation/google-openai-heldout-new
+python3 eval/run_evaluation.py verify .cache/evaluation/google-openai-heldout-new
+```
+
+To run one configuration live on the entire list, stage credentials from
+the ignored `.env` file, then choose `A`, `B` or `Best`.
+
+```sh
+python3 eval/stage_credentials.py --model-pool google-openai
+ROUTER_ALLOW_OPENAI_API=1 python3 eval/run_evaluation.py run \
+  .cache/evaluation/google-openai-heldout-new --configuration Best
+```
+
+For development, use the [development plan commands](eval/README.md).
+Verify the published results offline with `python3 scripts/verify_submission.py`.
+
+## Google and OpenAI profile
 
 This profile starts on Gemini 3.1 Flash-Lite and escalates to GPT-5.4 mini
 using the local Rules engine by default. `/route engine failure-evidence`
@@ -47,12 +63,14 @@ ROUTER_ALLOW_OPENAI_API=1 docker compose -f compose.yaml -f compose.google-opena
 
 Use `/route on` to enable routing. The profile has its own default budget
 identity and session directory. Use a fresh task identity when starting a new task
-under 0.14.0. Earlier ledgers retain their original limits and usage. See [evaluation setup](eval/README.md) for
-the separate Harbor development plan and [offline Pi evidence](verification/google-openai-offline.json)
-for the simulated provider handoff. Both providers accepted minimal live
-requests using API keys. The complete routed handoff has offline coverage.
+under 0.14.0. Earlier ledgers retain their original limits and usage.
+Pi's Gemini-to-GPT tool continuation passed both an
+[offline fixture](verification/google-openai-offline.json) and a
+[live two-request check](verification/google-openai-live/README.md).
 
-## Current behavior
+## Original Cloudflare and Google profile
+
+The sections below describe the original configuration and earlier verification.
 
 The extension registers routed-harness/auto, a Pi virtual model. When it is
 selected, Pi invokes our engine and policy before each request. Ordinary work
