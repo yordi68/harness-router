@@ -19,6 +19,9 @@ class PredictionChecks(unittest.TestCase):
         for name in self.metadata['files']:
             target=self.root/name;target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/name,target)
         self.labels=json.loads((ROOT/'verification/prediction-outcomes.json').read_text())
+        self.labels['windowClosed']=False
+        for item in self.labels['outcomes']:
+            item.update(occurred=None,evidence=[])
         (self.root/'evidence.txt').write_text('synthetic adjudication evidence for arithmetic tests only')
         self.evidence={'path':'evidence.txt','sha256':hashlib.sha256((self.root/'evidence.txt').read_bytes()).hexdigest()}
 

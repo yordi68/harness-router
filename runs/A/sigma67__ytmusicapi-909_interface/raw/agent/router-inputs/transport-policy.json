@@ -1,0 +1,12 @@
+{
+  "version": "1.0.0",
+  "estimatedTaskLimitUsd": 0.5,
+  "maxHttpRequests": 200,
+  "maxRequestBytes": 4194304,
+  "maxUsageEventBytes": 262144,
+  "models": {
+    "glm": { "contextWindow": 131072, "maxOutputTokens": 131072, "inputUsdPerMillion": 0.0605, "outputUsdPerMillion": 0.4 },
+    "google": { "contextWindow": 1048576, "maxOutputTokens": 65536, "inputUsdPerMillion": 0.25, "outputUsdPerMillion": 1.5 },
+    "clef": { "contextWindow": 24576, "maxOutputTokens": 0, "inputUsdPerMillion": 0.038, "outputUsdPerMillion": 0 }
+  }
+}

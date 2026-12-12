@@ -1,0 +1,143 @@
+{
+    "schema_version": 1,
+    "id": "b65e0db6-cee8-42c5-8e78-e40455f87c97",
+    "task_name": "swe-rebench/nesquena__hermes-webui-330_interface",
+    "trial_name": "nesquena__hermes-webui-330_inter__LfhCGvA",
+    "trial_uri": "file:///Users/yordanosyirgu/Documents/new-code/router_harness/.cache/evaluation/heldout-frozen-01/jobs/evaluation-b-40224b61e1/nesquena__hermes-webui-330_inter__LfhCGvA",
+    "task_id": {
+        "path": "/Users/yordanosyirgu/Documents/new-code/router_harness/.cache/harbor-heldout/nesquena__hermes-webui-330_interface"
+    },
+    "source": null,
+    "task_checksum": "dcfc40e1088b04ac60781a040226322d983ce08a1877172c9a1f602b512998c5",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "/Users/yordanosyirgu/Documents/new-code/router_harness/.cache/harbor-heldout/nesquena__hermes-webui-330_interface",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "nesquena__hermes-webui-330_inter__LfhCGvA",
+        "trials_dir": "/Users/yordanosyirgu/Documents/new-code/router_harness/.cache/evaluation/heldout-frozen-01/jobs/evaluation-b-40224b61e1",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": null,
+            "import_path": "eval.harbor_heldout:HeldoutPi",
+            "model_name": "cloudflare-workers-ai/@cf/zai-org/glm-4.7-flash",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "version": "1.8.0",
+                "evaluation_purpose": "heldout",
+                "selection_id": "127aff2515b22a18752f1f9a6d9a52ee40eb26944c59b33269a564fbd5d7a078",
+                "reasoning_effort": "off"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [
+                "/Users/yordanosyirgu/Documents/new-code/router_harness/.cache/evaluation/heldout-frozen-01/snapshot/eval/harbor-runtime.compose.yaml",
+                "/Users/yordanosyirgu/Documents/new-code/router_harness/.cache/evaluation/heldout-frozen-01/snapshot/eval/harbor-cloudflare-credentials.compose.yaml"
+            ],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "2183582a-352d-44f2-9bac-c3f101dbf9c9",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "pi",
+        "version": "1.8.0",
+        "model_info": {
+            "name": "@cf/zai-org/glm-4.7-flash",
+            "provider": "cloudflare-workers-ai"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 1938404,
+        "n_cache_tokens": 0,
+        "n_output_tokens": 25148,
+        "cost_usd": 0.127332642,
+        "model_usage": {
+            "cloudflare-workers-ai/@cf/zai-org/glm-4.7-flash": {
+                "n_input_tokens": 1938404,
+                "n_cache_tokens": 0,
+                "n_output_tokens": 25148,
+                "cost_usd": 0.12733264199999994
+            }
+        },
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-12T05:12:23.905008Z",
+    "finished_at": "2026-12-12T05:30:37.179233Z",
+    "environment_setup": {
+        "started_at": "2026-12-12T05:12:24.191755Z",
+        "finished_at": "2026-12-12T05:20:42.889805Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-12T05:20:42.890234Z",
+        "finished_at": "2026-12-12T05:20:51.825427Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-12T05:20:51.827020Z",
+        "finished_at": "2026-12-12T05:30:22.023812Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-12T05:30:22.647323Z",
+        "finished_at": "2026-12-12T05:30:26.618339Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

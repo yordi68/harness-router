@@ -2,14 +2,29 @@
   "schemaVersion": 1,
   "sourceCommit": "02244640a930bfbc8a31c93861984d617e36c517",
   "predictionSha256": "39b7f0fbaa39c4438b9e1f8180e7ffb3a7675863015b53cb84eea1ee8571b9bd",
-  "windowClosed": false,
-  "pendingScenarios": [
-    "s1-policy-field-renamed",
-    "s2-usage-fields-renamed",
-    "s3-traffic-spike"
+  "windowClosed": true,
+  "pendingScenarios": [],
+  "terms": [
+    {
+      "scenarioId": "s1-policy-field-renamed",
+      "probability": 0.6,
+      "occurred": false,
+      "squaredError": 0.36
+    },
+    {
+      "scenarioId": "s2-usage-fields-renamed",
+      "probability": 0.25,
+      "occurred": false,
+      "squaredError": 0.0625
+    },
+    {
+      "scenarioId": "s3-traffic-spike",
+      "probability": 0.15,
+      "occurred": false,
+      "squaredError": 0.0225
+    }
   ],
-  "terms": [],
-  "brierScore": null,
-  "status": "pending",
+  "brierScore": 0.14833333333333334,
+  "status": "complete",
   "basis": "mean squared error over the three unchanged interim forecasts; explicit manual event adjudication"
 }

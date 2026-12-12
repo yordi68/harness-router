@@ -1,8 +1,10 @@
 # Routed Harness
 
-We are rebuilding a Pi model router in small steps. The assignment is in
-docs/guide.md. The old docs/summary.md describes another project and is not
-evidence of this rebuild's implementation.
+Pi 1.8.0 routes ordinary work to GLM and escalates to Gemini. The frozen
+[held-out comparison](RESULTS.md) returned 0/5 in each condition. See
+[limits](KNOWN_GAPS.md), [failure analysis](FAILURES.md) and
+[interview examples](verification/INTERVIEW.md). Verify the results, traces
+and predictions offline with `python3 scripts/verify_submission.py`.
 
 ## Install and evaluate
 
@@ -18,6 +20,13 @@ Run one configuration on that entire task list with
 `python3 eval/run_evaluation.py run .cache/evaluation/dev-new --configuration B`.
 A, B and Best share the same task list. Use a fresh plan path and preserve
 each job. Held-out plans require a verified development selection before execution.
+
+For a new held-out plan after staging the same tasks and credentials, use
+`python3 eval/run_evaluation.py prepare --task-list HELDOUT.md --task-root .cache/harbor-heldout --purpose heldout --selection development-selection.json --output .cache/evaluation/heldout-new`.
+The live command for Rules is
+`python3 eval/run_evaluation.py run .cache/evaluation/heldout-new --configuration Best`.
+The saved comparison needs no rerun. Our adapter extends Harbor's bundled
+Pi adapter with staged runtime, model selection, transport limits and evidence capture.
 
 ## Current behavior
 
@@ -309,9 +318,8 @@ and a further request preserving the physical model/effort. See verification/MOD
 
 A separate network-disabled check uses Pi's actual compatible serializer
 with synthetic fetch responses, verifying a GLM tool round trip, usage and
-abort behavior. This is not real Cloudflare inference. Cloudflare coding,
-live cross-provider switching and combined live Clef-plus-coding dispatch
-remain unverified. Google credentials must also be available inside Pi's
+abort behavior. This is not real Cloudflare inference. Separate live development checks verified Cloudflare coding,
+GLM-to-Google continuation and Clef with coding. Google credentials must also be available inside Pi's
 container for escalation; a Cloudflare token alone does not provide them.
 Credential readiness does not establish remaining free quota.
 
@@ -403,7 +411,7 @@ Cache-economic no-switch rules, a recorded latency target, real-Pi compaction,
 written-spec child routing, lifecycle recovery, quota checkpoint/resume and
 bounded Pi-level retries are implemented and tested offline. Cloudflare cache
 metadata, broad provider calibration, physical-model accounting,
-provider/SDK-internal retries and portable packaging remain open.
+provider/SDK-internal retries outside the guarded launcher and cross-host portability remain open.
 Live development evaluation resumed on December 12.
 Harbor 0.28.0 is installed locally. The development oracle completed with
 valid reward 1 and no trial exception (10 verifier tests passed); see
@@ -463,8 +471,7 @@ Receipts add task-wide `sharedBudget` figures beside session accounting.
 covers independent sessions, failed-call retention and real Pi hitting a
 loopback HTTP server exactly three times. A fourth attempt and a fresh process
 are blocked before HTTP dispatch. These are offline checks, not live-provider
-evidence. Earlier live allowances remain over budget; live calls and Harbor
-remain paused. The HTTP guard is explicit pool-check instrumentation.
+evidence. Earlier live allowances remain over budget. Subsequent Harbor jobs used separate task ledgers. The HTTP guard is explicit pool-check instrumentation.
 
 ## Written-spec child routing
 
@@ -483,7 +490,7 @@ nor user-reported outcomes establish benchmark success.
 Policy 0.12.0 and [DESIGN.md](DESIGN.md) document current switch economics,
 latency observations, compaction accounting, lifecycle recovery and bounded
 provider attempts. Physical-model accounting, provider/SDK-internal retries
-and portable packaging remain open; see
+and cross-host portability remain open. See
 [SUBMISSION_STATUS.md](SUBMISSION_STATUS.md).
 
 
@@ -493,5 +500,5 @@ jobs. The evaluation adapter now applies an HTTP budget gate to all conditions.
 See [evaluation setup](eval/README.md) and
 [boundary evidence](verification/EVALUATION_HTTP_BUDGET.md). The four-way development comparison is archived.
 [The frozen selection](development-selection.json) retained Rules. Provider
-billing evidence and final held-out publication remain outstanding. See
+billing evidence is unavailable. All 15 held-out trials are archived. See
 [metric definitions](verification/EVALUATION_METRICS.md).

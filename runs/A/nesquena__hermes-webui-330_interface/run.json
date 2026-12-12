@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "taskId": "nesquena__hermes-webui-330_interface",
+  "condition": "A",
+  "purpose": "heldout",
+  "trialName": "nesquena__hermes-webui-330_inter__thSdt6Y",
+  "verifierOutcome": {
+    "status": "failed",
+    "source": "harbor-verifier",
+    "reward": 0.0,
+    "rewardValid": true,
+    "exceptionType": null
+  },
+  "usage": {
+    "n_input_tokens": 30214,
+    "n_cache_tokens": 0,
+    "n_output_tokens": 686
+  },
+  "harborReportedCostUsd": 0.0085825,
+  "billedUsd": null,
+  "costBasis": "Harbor/Pi catalog estimate; not a verified provider bill",
+  "transportAccounting": {
+    "schemaVersion": 1,
+    "condition": "A",
+    "purpose": "heldout",
+    "evidenceKind": "provider",
+    "selectionId": "127aff2515b22a18752f1f9a6d9a52ee40eb26944c59b33269a564fbd5d7a078",
+    "policyVersion": "1.0.0",
+    "basis": "independent HTTP catalog-estimate gate; do not sum with router ledger; not a bill",
+    "taskId": "nesquena__hermes-webui-330_inter__thSdt6Y:transport",
+    "limitUsd": 0.5,
+    "usedUsd": 0.36360875,
+    "retainedUsd": 0.360448,
+    "requests": 4,
+    "maxRequests": 200,
+    "sensitive": false,
+    "sensitiveMinimumEffort": null,
+    "pause": null,
+    "entries": [
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-reserved",
+        "data": {
+          "decisionId": "ecd4caa8-8a86-419e-a390-7cb21290e1f3",
+          "usd": 0.360448
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-settled",
+        "data": {
+          "decisionId": "ecd4caa8-8a86-419e-a390-7cb21290e1f3",
+          "usd": 0.000535
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-reserved",
+        "data": {
+          "decisionId": "4b5d740a-8238-42b8-b924-28596a529403",
+          "usd": 0.360448
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-settled",
+        "data": {
+          "decisionId": "4b5d740a-8238-42b8-b924-28596a529403",
+          "usd": 0.0007405
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-reserved",
+        "data": {
+          "decisionId": "0d60b8d4-53f2-40e3-a918-ae0b29da134e",
+          "usd": 0.360448
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-settled",
+        "data": {
+          "decisionId": "0d60b8d4-53f2-40e3-a918-ae0b29da134e",
+          "usd": 0.00188525
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-reserved",
+        "data": {
+          "decisionId": "e60ee722-3392-42a3-9486-f8195d9a0570",
+          "usd": 0.360448
+        }
+      }
+    ]
+  },
+  "transportReceiptMissing": false,
+  "transportLedger": {
+    "taskId": "nesquena__hermes-webui-330_inter__thSdt6Y:transport",
+    "limitUsd": 0.5,
+    "maxRequests": 200,
+    "usedUsd": 0.36360875,
+    "retainedUsd": 0.360448,
+    "requests": 4
+  },
+  "transportReceiptReconciled": true,
+  "taskWallClockMs": 572109.217,
+  "agentWallClockMs": 26568.507,
+  "traceCoverage": {
+    "sessionsExported": 0,
+    "decisions": 0,
+    "bestReceiptMissing": false
+  },
+  "sourceFiles": {
+    "result.json": "06052a147d1407d89e1bc3f486018fae6a6985482528646767a00572b10c632f",
+    "agent/pi/sessions/2026-12-12T05-20-57-134Z_01a268b2-7b2c-743f-b5ce-8a266a82dad1.jsonl": "46a7a4032e72c6abcb9a4d3d03dfafe346d38a05a50e6ed7bb260f54c0f6d305",
+    "agent/router-inputs/runtime-manifest.json": "a1419d77a6b4f634f70267abc28340d04de9a0dfd756067e71347feed55f2e3a",
+    "agent/router-inputs/transport-policy.json": "fb2f90a7766c6fbec00b1d4d4e6b25659b99476834cebd1b198a2282c8e01fe7",
+    "agent/router-budget/transport-receipt.json": "fe065399144b7139407c434ec30d6086ca744b6a0426f17ff0656aeb0e239b3e",
+    "agent/router-budget/http-events.jsonl": "124b43bc168b9b60ee9a2007cad0ad00804c858d6ab5a1e9fe7ea6373d66c2cb",
+    "agent/router-budget/4caf6f0c8fb652df71f81035be31ea49627348eb852735d15cb6f3784ce07b0b.json": "da4bce62494112191ba8d9d56742a31cb7415b92ec2c6bde3d88adf09f0e546d",
+    "verifier/test-stdout.txt": "5e39fdd75d544e9bf66dc879459b1277c77ffb3769305fa5621ee9f2a2edfbae",
+    "verifier/report.json": "5db8fc36444b50a9c6d4c3e605e8a5bf73d32bc9c1a06bbd9b22d6e66bab62fd",
+    "verifier/reward.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  }
+}

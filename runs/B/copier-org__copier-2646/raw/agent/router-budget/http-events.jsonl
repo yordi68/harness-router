@@ -1,0 +1,9 @@
+{"atMs":1797053488821,"kind":"guard_ready","condition":"B","purpose":"heldout","evidenceKind":"provider","selectionId":"127aff2515b22a18752f1f9a6d9a52ee40eb26944c59b33269a564fbd5d7a078","policyVersion":"1.0.0","maxRequests":200,"limitUsd":0.5}
+{"atMs":1797053490966,"kind":"http_admitted","requestId":"6fd4751a-2445-457c-ab10-bff9fce2bb55","model":"glm","reservedUsd":0.060358656000000004}
+{"atMs":1797053491331,"kind":"http_status","requestId":"6fd4751a-2445-457c-ab10-bff9fce2bb55","status":429}
+{"atMs":1797053491342,"kind":"http_quota_paused","requestId":"6fd4751a-2445-457c-ab10-bff9fce2bb55","pause":{"id":"27d043b9-8f51-43da-877e-ef58fa271691","reason":"quota_or_rate_limit","provider":"cloudflare-workers-ai","model":"glm","atMs":1797053491338,"nextCheckAtMs":null}}
+{"atMs":1797053491355,"kind":"http_end","requestId":"6fd4751a-2445-457c-ab10-bff9fce2bb55","model":"glm","reason":"error_response","status":429,"elapsedMs":389}
+{"atMs":1797053491361,"kind":"http_unsettled","requestId":"6fd4751a-2445-457c-ab10-bff9fce2bb55","reason":"http_error"}
+{"atMs":1797053493419,"kind":"http_denied","reason":"task_paused"}
+{"atMs":1797053497478,"kind":"http_denied","reason":"task_paused"}
+{"atMs":1797053505566,"kind":"http_denied","reason":"task_paused"}

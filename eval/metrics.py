@@ -314,16 +314,20 @@ def render(report):
     value=lambda item:'unknown' if item is None else f'{item:.6g}'
     matrix={(item['condition'],item['taskId']):item for item in report['runs']}
     lines=['# '+('Held-out results' if report['purpose']=='heldout' else 'Development results'),'',
-           'Best engine: '+(report['bestEngine'] or 'unknown')+'.','',
+           'A pins Gemini 3.1 Flash-Lite at default effort. B pins GLM-4.7-Flash. Best uses '+(report['bestEngine'] or 'unknown')+'.','',
            'Task order for outcomes and wall times: '+', '.join(report['taskIds'])+'.','',
            '| Condition | Passed/total | Paid $/pass (cached / uncached / output) | Catalog estimate $/pass | Coding cache hit | Median coding LLM call ms | Median HTTP attempt ms | Outcome and wall ms (in order) | Routing switches (model / effort) |',
            '|---|---|---|---|---|---|---|---|---|']
     for row in report['rows']:
-        lines.append('| '+' | '.join([row['condition'],f"{row['tasksPassed']}/{row['tasksTotal']} ({row['unknownOutcomes']} unknown)",'unknown / unknown / unknown',
-            value(row['catalogEstimatedCostPerPassedTaskUsd']),value(row['codingCacheHitRate']*100)+'%' if row['codingCacheHitRate'] is not None else 'unknown',value(row['medianCodingCallLatencyMs']),value(row['medianHttpAttemptLatencyMs'])+' ('+value(row['unknownHttpAttempts'])+' unmeasured)',
+        lines.append('| '+' | '.join([row['condition'],f"{row['tasksPassed']}/{row['tasksTotal']} ({row['unknownOutcomes']} unknown)",('unknown / unknown / unknown' if row['tasksPassed'] else 'undefined / undefined / undefined'),
+            value(row['catalogEstimatedCostPerPassedTaskUsd']) if row['tasksPassed'] else 'undefined',value(row['codingCacheHitRate']*100)+'%' if row['codingCacheHitRate'] is not None else 'unknown',value(row['medianCodingCallLatencyMs']),value(row['medianHttpAttemptLatencyMs'])+' ('+value(row['unknownHttpAttempts'])+' unmeasured)',
             ', '.join(matrix[row['condition'],task]['verifierOutcome']['status']+' '+value(row['taskWallClockMs'][task]) for task in report['taskIds']),value(row['committedPhysicalModelSwitches'])+' / '+value(row['committedRoutingEffortChanges'])])+' |')
     lines+=['','Best failed where A passed: '+(', '.join(report['bestFailedWhereAPassed']) or 'none in the recorded verifier outcomes')+'.',
             'Best outcome unknown where A passed: '+(', '.join(report['bestUnknownWhereAPassed']) or 'none')+'.','']+report['limitations']
+    if any(row['tasksPassed']==0 for row in report['rows']):
+        lines+=['','Cost per pass is undefined for any configuration with zero passes.']
+    if report['purpose']=='heldout':
+        lines+=['','The three jobs overlapped. Setup and resource contention affect wall times. A short failed run can reflect an early stop.']
     slower=[]
     for task in report['taskIds']:
         pinned=matrix['A',task]['timing']['taskWallClockMs']

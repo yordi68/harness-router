@@ -1,0 +1,6 @@
+{"atMs":1797053087739,"kind":"guard_ready","condition":"A","purpose":"heldout","evidenceKind":"provider","selectionId":"127aff2515b22a18752f1f9a6d9a52ee40eb26944c59b33269a564fbd5d7a078","policyVersion":"1.0.0","maxRequests":200,"limitUsd":0.5}
+{"atMs":1797053089413,"kind":"http_admitted","requestId":"418aeca1-68d4-4848-a7a7-f9aea9583716","model":"google","reservedUsd":0.360448}
+{"atMs":1797053092090,"kind":"http_status","requestId":"418aeca1-68d4-4848-a7a7-f9aea9583716","status":200}
+{"atMs":1797053092211,"kind":"http_end","requestId":"418aeca1-68d4-4848-a7a7-f9aea9583716","model":"google","reason":"completed","status":200,"elapsedMs":2798}
+{"atMs":1797053092215,"kind":"http_unsettled","requestId":"418aeca1-68d4-4848-a7a7-f9aea9583716","reason":"missing_or_invalid_usage"}
+{"atMs":1797053092357,"kind":"http_denied","reason":"task_budget_limit"}

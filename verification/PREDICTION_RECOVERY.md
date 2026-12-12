@@ -57,26 +57,12 @@ FAILURES.md now maps every logged failure to these strict predicates where a
 mechanism is related, and explains the non-matches. This is manual adjudication
 of observed events; the recovered toy world's assumptions do not automatically
 map to the finished Pi implementation. No calibrated reliability claim follows
-from three forecasts or from a paused/incomplete run window.
+from three forecasts.
 
 ## Scoring status
 
-All three occurrence labels remain null in prediction-outcomes.json because the
-actual evaluation window is still open. prediction-score.json therefore has
-`brierScore: null`. This is not a final score of zero, and it does not mean that
-all events have been adjudicated false.
-
-After reviewing the complete actual run set, each label needs an explicit
-boolean, rationale and hashes of its supporting evidence. Close the window only
-when that evaluation is complete. The scorer checks the original source proof,
-unchanged forecast bytes, exact scenario set and evidence hashes, then computes
-`mean((probability - occurred)^2)`. An open window or unresolved label cannot
-produce a final score. Arithmetic and integrity tests use synthetic labels only.
-
-```sh
-python3 scripts/prediction_score.py
-```
-
-No probabilities, scenario definitions, outcomes or historical submission dates
-were invented to repair the earlier missing-artifact gap. The user will push the
-repository themselves; no push or remote modification was performed.
+The December 12 review closed after 15 held-out trials. All three strict
+events were adjudicated false. FAILURES.md explains the near misses.
+The Brier score is 0.148333 rounded. Run `python3 scripts/prediction_score.py`
+to verify the original source proof, evidence hashes and arithmetic.
+These checks cannot independently validate manual labels or upload time.

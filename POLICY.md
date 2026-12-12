@@ -197,8 +197,16 @@ cleared only by the explicit `/route resume quota-available` command after
 floor, credential and budget checks. There is no automatic quota reset probe,
 paid fallback or weaker floor. Clef errors already pause that adviser with no
 automatic fallback. Do not infer a quota reset time from a network error.
-Portable package installation and the fresh Docker build remain unverified.
 
-Current evidence and excluded benchmark work are tracked in
-SUBMISSION_STATUS.md. SWE rebench, Harbor and live provider calls remain
-paused by the user's instruction. No benchmark success or savings is claimed.
+## Evaluation safeguards
+
+Harbor applies a second gate to A, B and Best under eval/transport-policy.json
+version 1.0.0. Each task allows at most 200 model HTTP requests and $0.50
+in estimated commitments. Each admitted request reserves capacity. If usage
+or cache prices cannot be reconciled, that reservation stays in place. For
+Google a $0.360448 reservation alone can prevent another request. HTTP 429
+pauses the task. Pinned baselines have no router resume command. The two
+ledgers track overlapping work and should never be added together.
+
+The native and amd64 Pi builds passed on this host. See SUBMISSION_STATUS.md
+for the completed trials and KNOWN_GAPS.md for portability limits.

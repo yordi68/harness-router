@@ -1,0 +1,121 @@
+[
+  {
+    "source": "agent/router-budget/evidence/2b89a988990cda1d41e48f5b9a0e862c71ac32a07312ee7075f1e755a64d6651/route-6KUXwg/receipt.json",
+    "receipt": {
+      "schemaVersion": 1,
+      "taskId": "01a268b2-7b2d-731b-9f9b-dfc79072d81b",
+      "generatedAtMs": 1797053412584,
+      "evidenceKind": "development",
+      "scope": "all branches of one Pi session; routed requests only",
+      "outcome": {
+        "status": "unknown",
+        "source": "not_reported",
+        "atMs": null
+      },
+      "decisions": {
+        "total": 52,
+        "dispatched": 52,
+        "dispatchCountBasis": "unblocked routing choices; not verified HTTP requests",
+        "blocked": 0,
+        "committedModelSwitches": 0,
+        "successfulModelSwitches": 0
+      },
+      "modelMix": [
+        {
+          "provider": "cloudflare-workers-ai",
+          "id": "@cf/zai-org/glm-4.7-flash",
+          "requests": 52,
+          "successfulResponses": 51,
+          "errorResponses": 0,
+          "abortedResponses": 1,
+          "missingOrAmbiguousResponses": 0,
+          "efforts": {
+            "off": 52
+          },
+          "input": 2655804,
+          "output": 16960,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "settledEstimatedUsd": 0.16746014199999995,
+          "retainedAllowanceUsd": 0.060358656000000004
+        }
+      ],
+      "decisionModelMix": [],
+      "accounting": {
+        "basis": "published/catalog estimates; not a verified bill",
+        "ledgerValid": true,
+        "routedLedgerReconciled": false,
+        "settledEstimatedUsd": 0.16746014199999995,
+        "knownSettledSubtotalUsd": 0.16746014199999995,
+        "codingSettledEstimatedUsd": 0.16746014199999995,
+        "hostedDecisionSettledEstimatedUsd": 0,
+        "retainedAllowanceUsd": 0.060358656000000004,
+        "knownRetainedSubtotalUsd": 0.060358656000000004,
+        "retainedCalls": 1,
+        "ledgerTotalUsd": 0.22781879799999996
+      },
+      "usage": {
+        "input": 2655804,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "output": 16960,
+        "missingOrUntrustedCalls": 1,
+        "totalsValid": true,
+        "cacheHitRate": null,
+        "basis": "successful Pi-normalized usage; zero fields may mean provider omission"
+      },
+      "latencyTarget": {
+        "targetMs": 30000,
+        "observedCalls": 52,
+        "metCalls": 50,
+        "missedCalls": 2,
+        "unknownCalls": 0,
+        "basis": "routing start to correlated message_end; record-only target, not a deadline or SLA"
+      },
+      "timing": {
+        "medianCallLatencyMs": 7721,
+        "measuredCalls": 52,
+        "missingCalls": 0,
+        "latencyBasis": "routing choice to correlated message_end; includes provider preparation and compaction",
+        "sessionWallClockMs": 552901,
+        "wallClockBasis": "first recorded routing attempt to reported outcome or snapshot; includes idle/wait time"
+      },
+      "pinnedBaseline": {
+        "model": {
+          "provider": "google",
+          "id": "gemini-3.1-flash-lite"
+        },
+        "estimatedUsd": null,
+        "knownSubtotalEstimatedUsd": 0.6893909999999999,
+        "missingCalls": 1,
+        "basis": "same successful observed token counts at the pinned model's recorded catalog rates; all input at base input price; estimate only",
+        "limitations": "not a pinned-model run; ignores changed behavior, reasoning length, cache reuse and task success"
+      },
+      "coverage": {
+        "assistantMessagesInSession": 52,
+        "correlatedResponseRecords": 52,
+        "possiblyUntrackedAssistantMessages": 0,
+        "configurationRecords": 1,
+        "hostedCallsMissingParent": 0,
+        "orphanEngineRecords": 0,
+        "note": "physical selection (/route off) bypasses routed accounting; direct calls may retain uncorrelated allowances"
+      },
+      "sharedBudget": {
+        "taskId": "nesquena__hermes-webui-330_inter__qvmjSqy",
+        "limitUsd": 0.5,
+        "usedUsd": 0.22781879799999996,
+        "retainedUsd": 0.060358656000000004,
+        "sensitiveFloor": false,
+        "pause": {
+          "id": "c28db85c-2f24-46c9-a38d-2b500dabf6c7",
+          "reason": "quota_or_rate_limit",
+          "provider": "cloudflare-workers-ai",
+          "model": "@cf/zai-org/glm-4.7-flash",
+          "atMs": 1797053412355,
+          "nextCheckAtMs": null
+        },
+        "basis": "all participating sessions; published/catalog estimates, not a bill"
+      }
+    }
+  }
+]

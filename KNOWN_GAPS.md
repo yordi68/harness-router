@@ -1,6 +1,13 @@
 # Known gaps
 
-This is an incomplete development build, not the final assignment submission.
+All 15 held-out trials failed. Each GLM configuration hit a 429 immediately
+on four tasks and later on Hermes. Google stopped at the budget gate in
+every trial. Job overlap may have affected quota and timing. There were
+no held-out switches or usable cost-per-pass denominators. Missing counters
+prevent complete cache rates. The positive cached-token counts on three
+Google tasks do not establish price or account tier. See FAILURES.md F12–F14.
+Best traces retain the plugin's development label. Use the collector's
+evaluation metadata and frozen plan for provenance.
 
 - Live GLM-to-Gemini switching succeeded on one short read-tool task with
   each engine. See verification/guarded-live-switch/ and
@@ -52,10 +59,8 @@ This is an incomplete development build, not the final assignment submission.
   unverified. See verification/CACHE_SWITCH_POLICY.md.
 - Quota/rate errors now pause the task, save a checkpoint and survive restart.
   `/route resume quota-available` rechecks the floor, credentials and budget
-  after the engineer confirms availability. Live quota detection, automatic
-  reset checks and a complete live fallback workflow remain unverified.
-  Paid fallback is not implemented. Automatic routing is experimental until
-  live acceptance is resumed.
+  after the engineer confirms availability. Live 429s occurred. Automatic reset checks and a full live resume remain unverified.
+  Paid fallback is not implemented. Automatic routing is experimental pending wider evidence.
 - The sensitive floor observes tool `path` arguments only. Task text, shell
   commands, symlinks, indirect accesses, and custom tool path conventions can
   evade detection. A detected path cannot retroactively change the model
@@ -79,7 +84,7 @@ This is an incomplete development build, not the final assignment submission.
   correlated usage, ledger accounting, configuration snapshots and reported
   outcomes. End-of-agent-run receipts are snapshots; success/failure is a
   user report. The offline Harbor collector adds independent verifier outcomes
-  as separate fields; live Best collection is unverified. The pinned baseline
+  as separate fields for all five Best runs. The pinned baseline
   is same-observed-token catalog arithmetic, not an A run or proven savings.
   Default compaction reserves two summary calls per attempt and settles known
   aggregate usage. Compaction's Pi-level retries are bounded by the attempt
@@ -89,62 +94,26 @@ This is an incomplete development build, not the final assignment submission.
   persistent budget store. eval/collect_run.py can join final exported snapshots
   with a terminal Harbor verifier result. Synthetic join tests and collection of
   a historical development failure pass; that old run lacks exported receipts.
-  Complete live Harbor export coverage is unverified. Pi catalog cost is not a bill.
+  Export completeness after abrupt termination is unverified. Pi catalog cost is not a bill.
 - Automatic initial staying at low effort is verified by one live call.
   Failure-driven escalation and cooldown remain verified with scripted
   responses only. The automatic live call failed exact-response compliance.
   A separate earlier live call verified explicit manual effort selection.
   None of these checks is benchmark evidence. See FAILURES.md.
-- The clean Docker build stalled and was stopped. Verification uses an
-  existing local image containing Pi 1.8.0, so portable install/run commands
-  and a fresh authenticated setup through Compose still need verification.
-  Harbor has separately installed Pi 1.8.0 in fresh task containers.
-- Harbor 0.28.0 and its dependencies are installed and pinned in eval/.
-  The development oracle completed with valid reward 1 and no trial exception
-  (10 verifier tests passed). This confirms the reference fix only.
-  A small subclass of Harbor's bundled Pi adapter now loads this extension.
-  The 3.1 smoke attempt returned 503; the 2.5 attempt returned 404 due to an
-  access restriction. A 3.5 Flash-Lite smoke run then produced three successful
-  low-effort responses, followed by an additional aborted routing attempt.
-  A real-Pi offline reproduction of that abort boundary now blocks the extra
-  callback before engine/budget/provider work, and a separate retry probe
-  blocks the fourth provider attempt. The saved Harbor trace was not rerun, so
-  a strict Harbor decision cap, live escalation, physical switching and full
-  task completion remain unverified. See verification/abort-boundary-check.json,
-  verification/retry-boundary-check.json and FAILURES.md F3–F5.
-  The five official held-out IDs are saved verbatim in HELDOUT.md.
-  There are no A/B/Best runs, results tables or task outcomes, and final failure
-  prediction scoring awaits the complete evaluation window. Original interim
-  predictions have been recovered unchanged. MEMO.md is a development recommendation, not benchmark
-  evidence. The old handoff and tutorial examples are not evidence that this
-  rebuild has measured results.
-
-
-The evaluation adapter now wraps model fetches for A/B/Best with a separate
-persistent budget/request gate (eval/transport-policy.json). Five real-Pi
-offline scenarios and guarded Best/B startup pass. It uses Pi 1.8.0's source CLI,
-not its bundled executable, and does not cover tool-shell/other HTTP clients.
-Guarded GLM-to-Google tool continuations now pass both synthetic signature
-controls in real Pi; see verification/GOOGLE_TOOL_CONTINUATION.md.
-Guarded child and compaction tests passed offline. Both live engines completed
-the short read-tool check. Full Harbor execution remains unverified. Guarded Best quota recovery is connected to `/route resume` and tested
-in Node across processes. Its real Pi restart check passed with a scripted 429. Pinned baselines
-have no router command or automatic resume. The normal
-plugin's physical-selection gap remains. These evaluation estimates and the
-router ledger cover the same work and must never be summed as spending.
-Evaluation plans can be snapshotted and verified offline; development engine
-comparison and actual final publication remain incomplete. Automatic full-matrix
-collection and portable publication are tested offline; no
-real comparison or chosen engine record exists. Paid-price inputs are not yet
-available/integrated, so paid costs remain unknown. Logical Pi latency is
-unknown if time/model correlation to actual admitted requests is ambiguous.
-Historical Pi-normalized cache zeroes are not measured cache misses. No engine is declared best from held-out
-outcomes or from these scripted fixtures.
-
-
-The original interim prediction artifact is no longer missing: PREDICTIONS.md
-and interim/ are exact blobs from local pre-deadline commit 0224464. The local
-Git proof is verifiable offline (verification/PREDICTION_RECOVERY.md). Official
-submission/upload identity remains unconfirmed, and the final Brier score is
-pending the complete actual evaluation window. Related allowance/retry bugs do
-not establish the forecast's actual daily-spend/dashboard predicates.
+- Clean native and amd64 Pi builds passed on this host. The Harbor adapter
+  uses a staged runtime and temporary credential volumes. A fresh machine
+  still requires Docker, task downloads and account setup. An earlier NVM
+  setup failure is preserved in F10. The old F5 smoke run was never replayed
+  under identical conditions. Its abort-boundary fix was tested offline.
+- The evaluation launcher gates model fetches for all three configurations.
+  Tool shells and unrelated HTTP clients are outside that boundary. The
+  transport ledger and plugin ledger cover overlapping requests. Never sum
+  them as spending. Paid-price inputs are unavailable. Pi-normalized zeroes
+  alone cannot establish misses.
+- Selection used one development task and an amended tie rule before the
+  held-out freeze. Rules has no demonstrated superiority. A's strongest-model
+  designation follows the configured tier. Free access and provider quotas
+  prevented a clean quality comparison.
+- Original interim bytes and local commit proof are verified. Official upload
+  identity remains unconfirmed. The three negative event labels are manual
+  judgments about the observed runs, with limited visibility into billing.

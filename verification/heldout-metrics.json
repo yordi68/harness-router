@@ -1,0 +1,1697 @@
+{
+  "schemaVersion": 1,
+  "purpose": "heldout",
+  "taskIds": [
+    "nesquena__hermes-webui-330_interface",
+    "pyinfra-dev__pyinfra-1679_interface",
+    "copier-org__copier-2646",
+    "olofk__fusesoc-776_interface",
+    "sigma67__ytmusicapi-909_interface"
+  ],
+  "rows": [
+    {
+      "condition": "A",
+      "tasksPassed": 0,
+      "tasksTotal": 5,
+      "unknownOutcomes": 0,
+      "paidCostPerPassedTask": null,
+      "paidCostSplitUsd": {
+        "cachedInput": null,
+        "uncachedInput": null,
+        "output": null
+      },
+      "catalogEstimatedCostPerPassedTaskUsd": null,
+      "codingCacheHitRate": null,
+      "medianCodingCallLatencyMs": 3659,
+      "unmatchedCodingHttpAttempts": 0,
+      "medianHttpAttemptLatencyMs": 3630,
+      "unknownHttpAttempts": 0,
+      "taskWallClockMs": {
+        "nesquena__hermes-webui-330_interface": 572109.217,
+        "pyinfra-dev__pyinfra-1679_interface": 90201.109,
+        "copier-org__copier-2646": 93512.748,
+        "olofk__fusesoc-776_interface": 36622.278,
+        "sigma67__ytmusicapi-909_interface": 105558.136
+      },
+      "committedPhysicalModelSwitches": 0,
+      "committedRoutingEffortChanges": 0
+    },
+    {
+      "condition": "B",
+      "tasksPassed": 0,
+      "tasksTotal": 5,
+      "unknownOutcomes": 0,
+      "paidCostPerPassedTask": null,
+      "paidCostSplitUsd": {
+        "cachedInput": null,
+        "uncachedInput": null,
+        "output": null
+      },
+      "catalogEstimatedCostPerPassedTaskUsd": null,
+      "codingCacheHitRate": null,
+      "medianCodingCallLatencyMs": 7845.5,
+      "unmatchedCodingHttpAttempts": 0,
+      "medianHttpAttemptLatencyMs": 7791.5,
+      "unknownHttpAttempts": 0,
+      "taskWallClockMs": {
+        "nesquena__hermes-webui-330_interface": 1093274.225,
+        "pyinfra-dev__pyinfra-1679_interface": 41040.76,
+        "copier-org__copier-2646": 80673.756,
+        "olofk__fusesoc-776_interface": 47273.263,
+        "sigma67__ytmusicapi-909_interface": 46892.168
+      },
+      "committedPhysicalModelSwitches": 0,
+      "committedRoutingEffortChanges": 0
+    },
+    {
+      "condition": "Best",
+      "tasksPassed": 0,
+      "tasksTotal": 5,
+      "unknownOutcomes": 0,
+      "paidCostPerPassedTask": null,
+      "paidCostSplitUsd": {
+        "cachedInput": null,
+        "uncachedInput": null,
+        "output": null
+      },
+      "catalogEstimatedCostPerPassedTaskUsd": null,
+      "codingCacheHitRate": null,
+      "medianCodingCallLatencyMs": 7458.0,
+      "unmatchedCodingHttpAttempts": 0,
+      "medianHttpAttemptLatencyMs": 7381.5,
+      "unknownHttpAttempts": 0,
+      "taskWallClockMs": {
+        "nesquena__hermes-webui-330_interface": 1079256.538,
+        "pyinfra-dev__pyinfra-1679_interface": 31796.134,
+        "copier-org__copier-2646": 75269.138,
+        "olofk__fusesoc-776_interface": 39046.521,
+        "sigma67__ytmusicapi-909_interface": 30687.581
+      },
+      "committedPhysicalModelSwitches": 0,
+      "committedRoutingEffortChanges": 0
+    }
+  ],
+  "bestFailedWhereAPassed": [],
+  "bestUnknownWhereAPassed": [],
+  "bestEngine": "rules",
+  "selectionId": "127aff2515b22a18752f1f9a6d9a52ee40eb26944c59b33269a564fbd5d7a078",
+  "developmentFreezeVerified": true,
+  "runs": [
+    {
+      "schemaVersion": 1,
+      "derivationVersion": "1.0.0",
+      "taskId": "nesquena__hermes-webui-330_interface",
+      "condition": "A",
+      "purpose": "heldout",
+      "engine": null,
+      "selectionId": "127aff2515b22a18752f1f9a6d9a52ee40eb26944c59b33269a564fbd5d7a078",
+      "verifierOutcome": {
+        "status": "failed",
+        "source": "harbor-verifier",
+        "reward": 0.0,
+        "rewardValid": true,
+        "exceptionType": null
+      },
+      "agentExecutionStarted": true,
+      "runtimeFingerprint": "d110ff46baa9ba4495dddca09b3fedd163d25bf4a85cac57180cd688ac76fb83",
+      "harborReportedUsage": {
+        "n_input_tokens": 30214,
+        "n_cache_tokens": 0,
+        "n_output_tokens": 686
+      },
+      "harborCatalogEstimateUsd": 0.0085825,
+      "usage": {
+        "knownInputTokens": 10927,
+        "knownOutputTokens": 286,
+        "reportedCalls": 3,
+        "unknownCalls": 1,
+        "admittedHttpCalls": 4,
+        "codingInputTokensObserved": 10927,
+        "codingCacheReadTokensObserved": 0,
+        "cacheCountersComplete": false,
+        "codingCacheHitRate": null
+      },
+      "catalogEstimates": {
+        "settledBaseInputEquivalentUsd": 0.00273175,
+        "settledOutputUsd": 0.000429,
+        "knownSettledSubtotalUsd": 0.00316075,
+        "complete": false,
+        "totalUsd": null,
+        "retainedAllowanceUsd": 0.360448,
+        "basis": "published input/output estimates; all unreported-cache input priced at base; not amounts paid"
+      },
+      "paidCost": null,
+      "paidCostReason": "No attributable provider billing/free-tier settlement evidence was supplied",
+      "timing": {
+        "codingCallLatenciesMs": [
+          3119,
+          10407,
+          2882,
+          3659
+        ],
+        "codingCallLatencyComplete": true,
+        "medianCodingCallLatencyMs": 3389.0,
+        "unmatchedCodingHttpAttempts": 0,
+        "codingLatencyBasis": "Pi assistant.durationMs for uniquely time/model-correlated admitted coding requests; one logical message may include SDK retries",
+        "httpAttemptLatenciesMs": [
+          2983,
+          10358,
+          2825,
+          3630
+        ],
+        "medianHttpAttemptLatencyMs": 3306.5,
+        "unknownHttpAttempts": 0,
+        "basis": "HTTP admission to wire completion/failure/cancellation; includes retries and hosted decisions, excludes retry backoff",
+        "taskWallClockMs": 572109.217,
+        "agentWallClockMs": 26568.507
+      },
+      "switches": {
+        "committedPhysicalModelSwitches": 0,
+        "committedRoutingEffortChanges": 0,
+        "traceDecisions": 0,
+        "complete": true
+      },
+      "selectionEligible": true,
+      "eligibilityIssues": [],
+      "provenance": {
+        "collectedRunSha256": "fa158fb8765c87b13384530864a4d1c386e936f970b2b321144cfb79a1a0c9dd",
+        "rawResultSha256": "06052a147d1407d89e1bc3f486018fae6a6985482528646767a00572b10c632f",
+        "taskChecksum": "dcfc40e1088b04ac60781a040226322d983ce08a1877172c9a1f602b512998c5",
+        "rawSourceSha256": {
+          "result.json": "06052a147d1407d89e1bc3f486018fae6a6985482528646767a00572b10c632f",
+          "agent/pi/sessions/2026-12-12T05-20-57-134Z_01a268b2-7b2c-743f-b5ce-8a266a82dad1.jsonl": "46a7a4032e72c6abcb9a4d3d03dfafe346d38a05a50e6ed7bb260f54c0f6d305",
+          "agent/router-inputs/runtime-manifest.json": "a1419d77a6b4f634f70267abc28340d04de9a0dfd756067e71347feed55f2e3a",
+          "agent/router-inputs/transport-policy.json": "fb2f90a7766c6fbec00b1d4d4e6b25659b99476834cebd1b198a2282c8e01fe7",
+          "agent/router-budget/transport-receipt.json": "fe065399144b7139407c434ec30d6086ca744b6a0426f17ff0656aeb0e239b3e",
+          "agent/router-budget/http-events.jsonl": "124b43bc168b9b60ee9a2007cad0ad00804c858d6ab5a1e9fe7ea6373d66c2cb",
+          "agent/router-budget/4caf6f0c8fb652df71f81035be31ea49627348eb852735d15cb6f3784ce07b0b.json": "da4bce62494112191ba8d9d56742a31cb7415b92ec2c6bde3d88adf09f0e546d",
+          "verifier/test-stdout.txt": "5e39fdd75d544e9bf66dc879459b1277c77ffb3769305fa5621ee9f2a2edfbae",
+          "verifier/report.json": "5db8fc36444b50a9c6d4c3e605e8a5bf73d32bc9c1a06bbd9b22d6e66bab62fd",
+          "verifier/reward.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "derivationVersion": "1.0.0",
+      "taskId": "pyinfra-dev__pyinfra-1679_interface",
+      "condition": "A",
+      "purpose": "heldout",
+      "engine": null,
+      "selectionId": "127aff2515b22a18752f1f9a6d9a52ee40eb26944c59b33269a564fbd5d7a078",
+      "verifierOutcome": {
+        "status": "failed",
+        "source": "harbor-verifier",
+        "reward": 0.0,
+        "rewardValid": true,
+        "exceptionType": null
+      },
+      "agentExecutionStarted": true,
+      "runtimeFingerprint": "d110ff46baa9ba4495dddca09b3fedd163d25bf4a85cac57180cd688ac76fb83",
+      "harborReportedUsage": {
+        "n_input_tokens": 49601,
+        "n_cache_tokens": 12226,
+        "n_output_tokens": 332
+      },
+      "harborCatalogEstimateUsd": 0.010147399999999999,
+      "usage": {
+        "knownInputTokens": 49601,
+        "knownOutputTokens": 332,
+        "reportedCalls": 4,
+        "unknownCalls": 0,
+        "admittedHttpCalls": 4,
+        "codingInputTokensObserved": 49601,
+        "codingCacheReadTokensObserved": 12226,
+        "cacheCountersComplete": false,
+        "codingCacheHitRate": null
+      },
+      "catalogEstimates": {
+        "settledBaseInputEquivalentUsd": 0.0083495,
+        "settledOutputUsd": 0.00040799999999999994,
+        "knownSettledSubtotalUsd": 0.0087575,
+        "complete": false,
+        "totalUsd": null,
+        "retainedAllowanceUsd": 0.360448,
+        "basis": "published input/output estimates; all unreported-cache input priced at base; not amounts paid"
+      },
+      "paidCost": null,
+      "paidCostReason": "No attributable provider billing/free-tier settlement evidence was supplied",
+      "timing": {
+        "codingCallLatenciesMs": [
+          4011,
+          8003,
+          7796,
+          6676
+        ],
+        "codingCallLatencyComplete": true,
+        "medianCodingCallLatencyMs": 7236.0,
+        "unmatchedCodingHttpAttempts": 0,
+        "codingLatencyBasis": "Pi assistant.durationMs for uniquely time/model-correlated admitted coding requests; one logical message may include SDK retries",
+        "httpAttemptLatenciesMs": [
+          3940,
+          7969,
+          7763,
+          6648
+        ],
+        "medianHttpAttemptLatencyMs": 7205.5,
+        "unknownHttpAttempts": 0,
+        "basis": "HTTP admission to wire completion/failure/cancellation; includes retries and hosted decisions, excludes retry backoff",
+        "taskWallClockMs": 90201.109,
+        "agentWallClockMs": 30967.045
+      },
+      "switches": {
+        "committedPhysicalModelSwitches": 0,
+        "committedRoutingEffortChanges": 0,
+        "traceDecisions": 0,
+        "complete": true
+      },
+      "selectionEligible": true,
+      "eligibilityIssues": [],
+      "provenance": {
+        "collectedRunSha256": "13448ecfc77ae97582bc574038cb0afab0e6cb51b9212c3e5a547ad92343e7d5",
+        "rawResultSha256": "8c6c74a5f423bae618010570ebde53a1e531455156d1d42478ce6b2046026dbd",
+        "taskChecksum": "2a4a48d37133860ecbd3d6c907d526b0f308b73a72bfee561407ba170ecf6241",
+        "rawSourceSha256": {
+          "result.json": "8c6c74a5f423bae618010570ebde53a1e531455156d1d42478ce6b2046026dbd",
+          "agent/pi/sessions/2026-12-12T05-22-21-016Z_01a268b3-c2d5-766b-818e-57f224c0ce54.jsonl": "78ce8e7fb0f27eee1619ad6df237c767dadb91abf2a080f4de7dbdc073760d06",
+          "agent/router-inputs/runtime-manifest.json": "a1419d77a6b4f634f70267abc28340d04de9a0dfd756067e71347feed55f2e3a",
+          "agent/router-inputs/transport-policy.json": "fb2f90a7766c6fbec00b1d4d4e6b25659b99476834cebd1b198a2282c8e01fe7",
+          "agent/router-budget/transport-receipt.json": "89e4330719ac84d23aa587ced3ced77995a2daa1dca9108340b36fa74d66a068",
+          "agent/router-budget/http-events.jsonl": "9d0f15b89ff9d28389e9129118b55b4c371ad90e59b56648ed03f8cd5eb90c7c",
+          "agent/router-budget/6ace6418157a0741a79b064216fe63d2818612488a5de1443923f6fc9a455055.json": "bf678661e48e942d5610205dfe07b4faf371177b18d95ef6cf9daa9630102479",
+          "verifier/test-stdout.txt": "16b1a446b9dd8a4fad0b90db7ed9aed69a715ee99beff4fccb2374bb99a22761",
+          "verifier/report.json": "ea6c806dfd87a1b6e944eb14bf086c3436550e7524fe10c264c08a94b0b98751",
+          "verifier/reward.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "derivationVersion": "1.0.0",
+      "taskId": "copier-org__copier-2646",
+      "condition": "A",
+      "purpose": "heldout",
+      "engine": null,
+      "selectionId": "127aff2515b22a18752f1f9a6d9a52ee40eb26944c59b33269a564fbd5d7a078",
+      "verifierOutcome": {
+        "status": "failed",
+        "source": "harbor-verifier",
+        "reward": 0.0,
+        "rewardValid": true,
+        "exceptionType": null
+      },
+      "agentExecutionStarted": true,
+      "runtimeFingerprint": "d110ff46baa9ba4495dddca09b3fedd163d25bf4a85cac57180cd688ac76fb83",
+      "harborReportedUsage": {
+        "n_input_tokens": 16433,
+        "n_cache_tokens": 2020,
+        "n_output_tokens": 474
+      },
+      "harborCatalogEstimateUsd": 0.00436475,
+      "usage": {
+        "knownInputTokens": 16433,
+        "knownOutputTokens": 474,
+        "reportedCalls": 4,
+        "unknownCalls": 0,
+        "admittedHttpCalls": 4,
+        "codingInputTokensObserved": 16433,
+        "codingCacheReadTokensObserved": 2020,
+        "cacheCountersComplete": false,
+        "codingCacheHitRate": null
+      },
+      "catalogEstimates": {
+        "settledBaseInputEquivalentUsd": 0.00261925,
+        "settledOutputUsd": 0.000606,
+        "knownSettledSubtotalUsd": 0.00322525,
+        "complete": false,
+        "totalUsd": null,
+        "retainedAllowanceUsd": 0.360448,
+        "basis": "published input/output estimates; all unreported-cache input priced at base; not amounts paid"
+      },
+      "paidCost": null,
+      "paidCostReason": "No attributable provider billing/free-tier settlement evidence was supplied",
+      "timing": {
+        "codingCallLatenciesMs": [
+          4991,
+          6433,
+          2459,
+          1367
+        ],
+        "codingCallLatencyComplete": true,
+        "medianCodingCallLatencyMs": 3725.0,
+        "unmatchedCodingHttpAttempts": 0,
+        "codingLatencyBasis": "Pi assistant.durationMs for uniquely time/model-correlated admitted coding requests; one logical message may include SDK retries",
+        "httpAttemptLatenciesMs": [
+          4834,
+          6389,
+          2429,
+          1333
+        ],
+        "medianHttpAttemptLatencyMs": 3631.5,
+        "unknownHttpAttempts": 0,
+        "basis": "HTTP admission to wire completion/failure/cancellation; includes retries and hosted decisions, excludes retry backoff",
+        "taskWallClockMs": 93512.748,
+        "agentWallClockMs": 20210.584
+      },
+      "switches": {
+        "committedPhysicalModelSwitches": 0,
+        "committedRoutingEffortChanges": 0,
+        "traceDecisions": 0,
+        "complete": true
+      },
+      "selectionEligible": true,
+      "eligibilityIssues": [],
+      "provenance": {
+        "collectedRunSha256": "a41dfdcbebb230186bd634d12c7fcd742760752e66cf4f2f92dfb8ec277773e2",
+        "rawResultSha256": "662b4f137c1e90776585f10805640cea35962702903679c5d942d0d42719c9a1",
+        "taskChecksum": "4bee14f80da5327e02eb8c2d20117510127b29725a52c2972518605e9b3b0cdb",
+        "rawSourceSha256": {
+          "result.json": "662b4f137c1e90776585f10805640cea35962702903679c5d942d0d42719c9a1",
+          "agent/pi/sessions/2026-12-12T05-23-16-266Z_01a268b4-9aa8-7738-9f23-56ef99ad25f6.jsonl": "b513064e2dd621e36235285c86c5aa5150e426793923cc13cc69ab49c3e815cd",
+          "agent/router-inputs/runtime-manifest.json": "a1419d77a6b4f634f70267abc28340d04de9a0dfd756067e71347feed55f2e3a",
+          "agent/router-inputs/transport-policy.json": "fb2f90a7766c6fbec00b1d4d4e6b25659b99476834cebd1b198a2282c8e01fe7",
+          "agent/router-budget/transport-receipt.json": "c8a372bedbd8ec0cb7acd876f20d98af88ccc7856f8da114474ce17853e5fae5",
+          "agent/router-budget/http-events.jsonl": "0aaec19836dff27d5ee40a54ffc8f4b2cb7a57044c245ee1c0c803065040ea6a",
+          "agent/router-budget/5618a4edddfbf6a43c8b12ad386c7882ed44034502a098f3c4db5a1713f1c797.json": "743d22afeb968c310d10a7fd29da56a46d0a1c5b3d1fd901588737fe06c881c3",
+          "verifier/test-stdout.txt": "62e1c2cf487542809341053e4731b8531129e86f5881e97c6ff3515643bbb29c",
+          "verifier/report.json": "4143c1b648a6ccf56388d6b96168494a74a7de3f8c5ceec93e56ba59acffd7bc",
+          "verifier/reward.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "derivationVersion": "1.0.0",
+      "taskId": "olofk__fusesoc-776_interface",
+      "condition": "A",
+      "purpose": "heldout",
+      "engine": null,
+      "selectionId": "127aff2515b22a18752f1f9a6d9a52ee40eb26944c59b33269a564fbd5d7a078",
+      "verifierOutcome": {
+        "status": "failed",
+        "source": "harbor-verifier",
+        "reward": 0.0,
+        "rewardValid": true,
+        "exceptionType": null
+      },
+      "agentExecutionStarted": true,
+      "runtimeFingerprint": "d110ff46baa9ba4495dddca09b3fedd163d25bf4a85cac57180cd688ac76fb83",
+      "harborReportedUsage": {
+        "n_input_tokens": 1716,
+        "n_cache_tokens": 0,
+        "n_output_tokens": 246
+      },
+      "harborCatalogEstimateUsd": 0.000798,
+      "usage": {
+        "knownInputTokens": 0,
+        "knownOutputTokens": 0,
+        "reportedCalls": 0,
+        "unknownCalls": 1,
+        "admittedHttpCalls": 1,
+        "codingInputTokensObserved": 0,
+        "codingCacheReadTokensObserved": 0,
+        "cacheCountersComplete": false,
+        "codingCacheHitRate": null
+      },
+      "catalogEstimates": {
+        "settledBaseInputEquivalentUsd": 0.0,
+        "settledOutputUsd": 0.0,
+        "knownSettledSubtotalUsd": 0.0,
+        "complete": false,
+        "totalUsd": null,
+        "retainedAllowanceUsd": 0.360448,
+        "basis": "published input/output estimates; all unreported-cache input priced at base; not amounts paid"
+      },
+      "paidCost": null,
+      "paidCostReason": "No attributable provider billing/free-tier settlement evidence was supplied",
+      "timing": {
+        "codingCallLatenciesMs": [
+          2843
+        ],
+        "codingCallLatencyComplete": true,
+        "medianCodingCallLatencyMs": 2843,
+        "unmatchedCodingHttpAttempts": 0,
+        "codingLatencyBasis": "Pi assistant.durationMs for uniquely time/model-correlated admitted coding requests; one logical message may include SDK retries",
+        "httpAttemptLatenciesMs": [
+          2798
+        ],
+        "medianHttpAttemptLatencyMs": 2798,
+        "unknownHttpAttempts": 0,
+        "basis": "HTTP admission to wire completion/failure/cancellation; includes retries and hosted decisions, excludes retry backoff",
+        "taskWallClockMs": 36622.278,
+        "agentWallClockMs": 6849.121
+      },
+      "switches": {
+        "committedPhysicalModelSwitches": 0,
+        "committedRoutingEffortChanges": 0,
+        "traceDecisions": 0,
+        "complete": true
+      },
+      "selectionEligible": true,
+      "eligibilityIssues": [],
+      "provenance": {
+        "collectedRunSha256": "f2874ba9def1fc38ad02190271a2f7d10dfa0877d8799c39028e77ea0169444b",
+        "rawResultSha256": "88eee92509553e594355ce408de0696236ef6cc526c3178dca28eb2279837f8c",
+        "taskChecksum": "62fd9c4efc2c3c01c38d0979f9adb8bede0d9e3dc71062e894c2938b39ad8833",
+        "rawSourceSha256": {
+          "result.json": "88eee92509553e594355ce408de0696236ef6cc526c3178dca28eb2279837f8c",
+          "agent/pi/sessions/2026-12-12T05-24-49-114Z_01a268b6-0557-7348-9a2d-7e9b52fdba3d.jsonl": "6148732418683ddcfcf022ce44c044dd71f4b88968a65f46c4a41f05b52f6c5e",
+          "agent/router-inputs/runtime-manifest.json": "a1419d77a6b4f634f70267abc28340d04de9a0dfd756067e71347feed55f2e3a",
+          "agent/router-inputs/transport-policy.json": "fb2f90a7766c6fbec00b1d4d4e6b25659b99476834cebd1b198a2282c8e01fe7",
+          "agent/router-budget/transport-receipt.json": "19b62b4bbc26d2db136e62bf307b90163de473e103ea66bc5cc51259fbe1ccdb",
+          "agent/router-budget/http-events.jsonl": "329e92b330c4ef2c9d81ced9ba81a65b7c611beb669366cfaf973bca9188329c",
+          "agent/router-budget/4acb32431b68abfad1354c19fbb4266f1ad34db1f1e242cf662cc48eef2b91ab.json": "a0426000809a02298f296dfaef15b41ac8328b81c13469999f331b1022e8b3c4",
+          "verifier/test-stdout.txt": "0926c409c2153d68344fd740794f1d38147b24a7cd0213bdc630ab2f68215e34",
+          "verifier/report.json": "b0d33b3505c4eb3a2bc8935a5ee011ae5bdb1de968c813837731e531d3c5405b",
+          "verifier/reward.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "derivationVersion": "1.0.0",
+      "taskId": "sigma67__ytmusicapi-909_interface",
+      "condition": "A",
+      "purpose": "heldout",
+      "engine": null,
+      "selectionId": "127aff2515b22a18752f1f9a6d9a52ee40eb26944c59b33269a564fbd5d7a078",
+      "verifierOutcome": {
+        "status": "failed",
+        "source": "harbor-verifier",
+        "reward": 0.0,
+        "rewardValid": true,
+        "exceptionType": null
+      },
+      "agentExecutionStarted": true,
+      "runtimeFingerprint": "d110ff46baa9ba4495dddca09b3fedd163d25bf4a85cac57180cd688ac76fb83",
+      "harborReportedUsage": {
+        "n_input_tokens": 19837,
+        "n_cache_tokens": 4054,
+        "n_output_tokens": 502
+      },
+      "harborCatalogEstimateUsd": 0.0048001,
+      "usage": {
+        "knownInputTokens": 19837,
+        "knownOutputTokens": 502,
+        "reportedCalls": 4,
+        "unknownCalls": 0,
+        "admittedHttpCalls": 4,
+        "codingInputTokensObserved": 19837,
+        "codingCacheReadTokensObserved": 4054,
+        "cacheCountersComplete": false,
+        "codingCacheHitRate": null
+      },
+      "catalogEstimates": {
+        "settledBaseInputEquivalentUsd": 0.002974,
+        "settledOutputUsd": 0.0006855,
+        "knownSettledSubtotalUsd": 0.0036595,
+        "complete": false,
+        "totalUsd": null,
+        "retainedAllowanceUsd": 0.360448,
+        "basis": "published input/output estimates; all unreported-cache input priced at base; not amounts paid"
+      },
+      "paidCost": null,
+      "paidCostReason": "No attributable provider billing/free-tier settlement evidence was supplied",
+      "timing": {
+        "codingCallLatenciesMs": [
+          63465,
+          1048,
+          1683,
+          1608
+        ],
+        "codingCallLatencyComplete": true,
+        "medianCodingCallLatencyMs": 1645.5,
+        "unmatchedCodingHttpAttempts": 0,
+        "codingLatencyBasis": "Pi assistant.durationMs for uniquely time/model-correlated admitted coding requests; one logical message may include SDK retries",
+        "httpAttemptLatenciesMs": [
+          63369,
+          991,
+          1633,
+          1576
+        ],
+        "medianHttpAttemptLatencyMs": 1604.5,
+        "unknownHttpAttempts": 0,
+        "basis": "HTTP admission to wire completion/failure/cancellation; includes retries and hosted decisions, excludes retry backoff",
+        "taskWallClockMs": 105558.136,
+        "agentWallClockMs": 77692.807
+      },
+      "switches": {
+        "committedPhysicalModelSwitches": 0,
+        "committedRoutingEffortChanges": 0,
+        "traceDecisions": 0,
+        "complete": true
+      },
+      "selectionEligible": true,
+      "eligibilityIssues": [],
+      "provenance": {
+        "collectedRunSha256": "3ab854c49e0cc16eb2c58e3bd4c57aeedcfe5fc37c0c7d6410ce229af0f65ac2",
+        "rawResultSha256": "763ff56b7b28ff490bba0d109b1bb2e761a3f5bfbfad093b6a37993352b163b1",
+        "taskChecksum": "30375d64af3679e013b1a8aa5e2862d695bb9db11168fa223ba85e745ee5c5ae",
+        "rawSourceSha256": {
+          "result.json": "763ff56b7b28ff490bba0d109b1bb2e761a3f5bfbfad093b6a37993352b163b1",
+          "agent/pi/sessions/2026-12-12T05-25-34-541Z_01a268b6-b6cb-7569-ba58-b6ec2efe19eb.jsonl": "f4dffa7dd4eb9edf01280f10db851d24b9b7a98192e424118ade567275681639",
+          "agent/router-inputs/runtime-manifest.json": "a1419d77a6b4f634f70267abc28340d04de9a0dfd756067e71347feed55f2e3a",
+          "agent/router-inputs/transport-policy.json": "fb2f90a7766c6fbec00b1d4d4e6b25659b99476834cebd1b198a2282c8e01fe7",
+          "agent/router-budget/transport-receipt.json": "4d4cdd056827cd72b8750104f1a46de85fe9583896de2f67f2b5d0c37cba1fae",
+          "agent/router-budget/http-events.jsonl": "8d46beb39054485d1f7cdbc53579211249e4e140e77be163a2a345a4da83ac31",
+          "agent/router-budget/8f763bc504977189f4b1f44cd9274917a5106608f1f56882753ec07d317ff5e1.json": "508a86ebd0518bca432d5c96ac71e6cdca553400fe7e7a809cf1163994e7c866",
+          "verifier/test-stdout.txt": "0c8b1c6e6f02ffddb9a7d86b6247b55f2656a181e1c44a258939a21fe5718a24",
+          "verifier/report.json": "f7c6f14f134db6871d1e1eab6909bed0a0b6635310fd3f8120b86e74810fa917",
+          "verifier/reward.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "derivationVersion": "1.0.0",
+      "taskId": "nesquena__hermes-webui-330_interface",
+      "condition": "B",
+      "purpose": "heldout",
+      "engine": null,
+      "selectionId": "127aff2515b22a18752f1f9a6d9a52ee40eb26944c59b33269a564fbd5d7a078",
+      "verifierOutcome": {
+        "status": "failed",
+        "source": "harbor-verifier",
+        "reward": 0.0,
+        "rewardValid": true,
+        "exceptionType": null
+      },
+      "agentExecutionStarted": true,
+      "runtimeFingerprint": "d110ff46baa9ba4495dddca09b3fedd163d25bf4a85cac57180cd688ac76fb83",
+      "harborReportedUsage": {
+        "n_input_tokens": 1938404,
+        "n_cache_tokens": 0,
+        "n_output_tokens": 25148
+      },
+      "harborCatalogEstimateUsd": 0.127332642,
+      "usage": {
+        "knownInputTokens": 1938404,
+        "knownOutputTokens": 25148,
+        "reportedCalls": 49,
+        "unknownCalls": 1,
+        "admittedHttpCalls": 50,
+        "codingInputTokensObserved": 1938404,
+        "codingCacheReadTokensObserved": 0,
+        "cacheCountersComplete": false,
+        "codingCacheHitRate": null
+      },
+      "catalogEstimates": {
+        "settledBaseInputEquivalentUsd": 0.11727344200000003,
+        "settledOutputUsd": 0.010059199999999999,
+        "knownSettledSubtotalUsd": 0.12733264200000002,
+        "complete": false,
+        "totalUsd": null,
+        "retainedAllowanceUsd": 0.060358656000000004,
+        "basis": "published input/output estimates; all unreported-cache input priced at base; not amounts paid"
+      },
+      "paidCost": null,
+      "paidCostReason": "No attributable provider billing/free-tier settlement evidence was supplied",
+      "timing": {
+        "codingCallLatenciesMs": [
+          2607,
+          1589,
+          1542,
+          1102,
+          10163,
+          10439,
+          2322,
+          3777,
+          2541,
+          4381,
+          8701,
+          21246,
+          3182,
+          40823,
+          4926,
+          4163,
+          19927,
+          6168,
+          6374,
+          4737,
+          18843,
+          12033,
+          19312,
+          13550,
+          4997,
+          14471,
+          19203,
+          8955,
+          7191,
+          9675,
+          18336,
+          10624,
+          8500,
+          13882,
+          12572,
+          13991,
+          14955,
+          2376,
+          2278,
+          20059,
+          9989,
+          2941,
+          2557,
+          3958,
+          6337,
+          22335,
+          18897,
+          33140,
+          14474,
+          2583
+        ],
+        "codingCallLatencyComplete": true,
+        "medianCodingCallLatencyMs": 8828.0,
+        "unmatchedCodingHttpAttempts": 0,
+        "codingLatencyBasis": "Pi assistant.durationMs for uniquely time/model-correlated admitted coding requests; one logical message may include SDK retries",
+        "httpAttemptLatenciesMs": [
+          2540,
+          1496,
+          1495,
+          1068,
+          10113,
+          10277,
+          2270,
+          3746,
+          2500,
+          4326,
+          8658,
+          21206,
+          3142,
+          40780,
+          4890,
+          4117,
+          19870,
+          6137,
+          6321,
+          4701,
+          18812,
+          11989,
+          19269,
+          13497,
+          4942,
+          14429,
+          19142,
+          8905,
+          7128,
+          9606,
+          18244,
+          10563,
+          8455,
+          13822,
+          12504,
+          13934,
+          14861,
+          2293,
+          2236,
+          20004,
+          9937,
+          2864,
+          2503,
+          3862,
+          6284,
+          22272,
+          18844,
+          33089,
+          14335,
+          2498
+        ],
+        "medianHttpAttemptLatencyMs": 8781.5,
+        "unknownHttpAttempts": 0,
+        "basis": "HTTP admission to wire completion/failure/cancellation; includes retries and hosted decisions, excludes retry backoff",
+        "taskWallClockMs": 1093274.225,
+        "agentWallClockMs": 570196.792
+      },
+      "switches": {
+        "committedPhysicalModelSwitches": 0,
+        "committedRoutingEffortChanges": 0,
+        "traceDecisions": 0,
+        "complete": true
+      },
+      "selectionEligible": true,
+      "eligibilityIssues": [],
+      "provenance": {
+        "collectedRunSha256": "19de1866dc43c94e03337eca63dbb1084157e66553ce229819ff7bb0275af9b6",
+        "rawResultSha256": "1932cb18f0fc849713f0d62e967fcebdd607e228e5341be3ab587034718c4f8e",
+        "taskChecksum": "dcfc40e1088b04ac60781a040226322d983ce08a1877172c9a1f602b512998c5",
+        "rawSourceSha256": {
+          "result.json": "1932cb18f0fc849713f0d62e967fcebdd607e228e5341be3ab587034718c4f8e",
+          "agent/pi/sessions/2026-12-12T05-20-57-135Z_01a268b2-7b2c-70d2-a4f4-c851778d70dd.jsonl": "629faaf48f70a28caefeafb67236d0dff283e3eefecfa92b8fe006c5cdcc91c4",
+          "agent/router-inputs/runtime-manifest.json": "96943f1cb9ce33f807105ad6d4346c98145e9b5d3a1b4d787e54e5e2c1747856",
+          "agent/router-inputs/transport-policy.json": "fb2f90a7766c6fbec00b1d4d4e6b25659b99476834cebd1b198a2282c8e01fe7",
+          "agent/router-budget/transport-receipt.json": "08206c8d6d936b3168e68663af2c305dca7d55416bf1707ab65ceefc155c6885",
+          "agent/router-budget/http-events.jsonl": "2e4cadb8d38a69691b0ce9e00df5625fa11c730e6998c9b95024a77f736b0b36",
+          "agent/router-budget/e8f580041067f8e325cd9a5310df6360a467fab6dfc710a78192c5fec6105748.json": "2ec0c9658114fef7d5fa9db97734ff93193eb9bd61a4ebecdde4edf3a4e79074",
+          "verifier/test-stdout.txt": "2b0794227fe21d6f1d022a6c58a2f6df3d6d93f7149264b724c35a77f3aac2f9",
+          "verifier/report.json": "4b56917146a2433019313b17377b1b95a22a1e33a60420c935db01eceec19261",
+          "verifier/reward.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "derivationVersion": "1.0.0",
+      "taskId": "pyinfra-dev__pyinfra-1679_interface",
+      "condition": "B",
+      "purpose": "heldout",
+      "engine": null,
+      "selectionId": "127aff2515b22a18752f1f9a6d9a52ee40eb26944c59b33269a564fbd5d7a078",
+      "verifierOutcome": {
+        "status": "failed",
+        "source": "harbor-verifier",
+        "reward": 0.0,
+        "rewardValid": true,
+        "exceptionType": null
+      },
+      "agentExecutionStarted": true,
+      "runtimeFingerprint": "d110ff46baa9ba4495dddca09b3fedd163d25bf4a85cac57180cd688ac76fb83",
+      "harborReportedUsage": {
+        "n_input_tokens": 0,
+        "n_cache_tokens": 0,
+        "n_output_tokens": 0
+      },
+      "harborCatalogEstimateUsd": null,
+      "usage": {
+        "knownInputTokens": 0,
+        "knownOutputTokens": 0,
+        "reportedCalls": 0,
+        "unknownCalls": 1,
+        "admittedHttpCalls": 1,
+        "codingInputTokensObserved": 0,
+        "codingCacheReadTokensObserved": 0,
+        "cacheCountersComplete": false,
+        "codingCacheHitRate": null
+      },
+      "catalogEstimates": {
+        "settledBaseInputEquivalentUsd": 0.0,
+        "settledOutputUsd": 0.0,
+        "knownSettledSubtotalUsd": 0.0,
+        "complete": false,
+        "totalUsd": null,
+        "retainedAllowanceUsd": 0.060358656000000004,
+        "basis": "published input/output estimates; all unreported-cache input priced at base; not amounts paid"
+      },
+      "paidCost": null,
+      "paidCostReason": "No attributable provider billing/free-tier settlement evidence was supplied",
+      "timing": {
+        "codingCallLatenciesMs": [
+          704
+        ],
+        "codingCallLatencyComplete": true,
+        "medianCodingCallLatencyMs": 704,
+        "unmatchedCodingHttpAttempts": 0,
+        "codingLatencyBasis": "Pi assistant.durationMs for uniquely time/model-correlated admitted coding requests; one logical message may include SDK retries",
+        "httpAttemptLatenciesMs": [
+          657
+        ],
+        "medianHttpAttemptLatencyMs": 657,
+        "unknownHttpAttempts": 0,
+        "basis": "HTTP admission to wire completion/failure/cancellation; includes retries and hosted decisions, excludes retry backoff",
+        "taskWallClockMs": 41040.76,
+        "agentWallClockMs": 18879.525
+      },
+      "switches": {
+        "committedPhysicalModelSwitches": 0,
+        "committedRoutingEffortChanges": 0,
+        "traceDecisions": 0,
+        "complete": true
+      },
+      "selectionEligible": true,
+      "eligibilityIssues": [],
+      "provenance": {
+        "collectedRunSha256": "9b0b536b7f7ff3020c4db9af62b124d861b05be53b4a46ed3e87e1eea0405f50",
+        "rawResultSha256": "ee41868117316bf42a140d06777a9b9f3c43b1d2d3a260ae52a336ca28594bf0",
+        "taskChecksum": "2a4a48d37133860ecbd3d6c907d526b0f308b73a72bfee561407ba170ecf6241",
+        "rawSourceSha256": {
+          "result.json": "ee41868117316bf42a140d06777a9b9f3c43b1d2d3a260ae52a336ca28594bf0",
+          "agent/pi/sessions/2026-12-12T05-30-47-894Z_01a268bb-7ed4-7175-b765-676627a68832.jsonl": "39f723ab6c397ddadcecf1204b8a25a0ae78e096648fdd3e5c1719f19e896c13",
+          "agent/router-inputs/runtime-manifest.json": "96943f1cb9ce33f807105ad6d4346c98145e9b5d3a1b4d787e54e5e2c1747856",
+          "agent/router-inputs/transport-policy.json": "fb2f90a7766c6fbec00b1d4d4e6b25659b99476834cebd1b198a2282c8e01fe7",
+          "agent/router-budget/transport-receipt.json": "570505c28eb554d40b4fe6f5a9821e47f489833f30e2b038205233cc0f11aee7",
+          "agent/router-budget/http-events.jsonl": "c8a0a8a2110fe1ebbd6157ce2650efc82b783a99e548e940c8314b8f3d09f485",
+          "agent/router-budget/b1c47be62237a6613d5af909ce44093a089188e78a6aa5b90d39e5bf75591133.json": "84c80d9c2cec231c9b896e2f747a5f00fb4614d33aa81af0764841552cafe9b2",
+          "verifier/test-stdout.txt": "a99de5bcfe95a9b0275473d720c376ae04eccf7573f19c67812867e5fae1ffb6",
+          "verifier/report.json": "ea6c806dfd87a1b6e944eb14bf086c3436550e7524fe10c264c08a94b0b98751",
+          "verifier/reward.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "derivationVersion": "1.0.0",
+      "taskId": "copier-org__copier-2646",
+      "condition": "B",
+      "purpose": "heldout",
+      "engine": null,
+      "selectionId": "127aff2515b22a18752f1f9a6d9a52ee40eb26944c59b33269a564fbd5d7a078",
+      "verifierOutcome": {
+        "status": "failed",
+        "source": "harbor-verifier",
+        "reward": 0.0,
+        "rewardValid": true,
+        "exceptionType": null
+      },
+      "agentExecutionStarted": true,
+      "runtimeFingerprint": "d110ff46baa9ba4495dddca09b3fedd163d25bf4a85cac57180cd688ac76fb83",
+      "harborReportedUsage": {
+        "n_input_tokens": 0,
+        "n_cache_tokens": 0,
+        "n_output_tokens": 0
+      },
+      "harborCatalogEstimateUsd": null,
+      "usage": {
+        "knownInputTokens": 0,
+        "knownOutputTokens": 0,
+        "reportedCalls": 0,
+        "unknownCalls": 1,
+        "admittedHttpCalls": 1,
+        "codingInputTokensObserved": 0,
+        "codingCacheReadTokensObserved": 0,
+        "cacheCountersComplete": false,
+        "codingCacheHitRate": null
+      },
+      "catalogEstimates": {
+        "settledBaseInputEquivalentUsd": 0.0,
+        "settledOutputUsd": 0.0,
+        "knownSettledSubtotalUsd": 0.0,
+        "complete": false,
+        "totalUsd": null,
+        "retainedAllowanceUsd": 0.060358656000000004,
+        "basis": "published input/output estimates; all unreported-cache input priced at base; not amounts paid"
+      },
+      "paidCost": null,
+      "paidCostReason": "No attributable provider billing/free-tier settlement evidence was supplied",
+      "timing": {
+        "codingCallLatenciesMs": [
+          533
+        ],
+        "codingCallLatencyComplete": true,
+        "medianCodingCallLatencyMs": 533,
+        "unmatchedCodingHttpAttempts": 0,
+        "codingLatencyBasis": "Pi assistant.durationMs for uniquely time/model-correlated admitted coding requests; one logical message may include SDK retries",
+        "httpAttemptLatenciesMs": [
+          389
+        ],
+        "medianHttpAttemptLatencyMs": 389,
+        "unknownHttpAttempts": 0,
+        "basis": "HTTP admission to wire completion/failure/cancellation; includes retries and hosted decisions, excludes retry backoff",
+        "taskWallClockMs": 80673.756,
+        "agentWallClockMs": 19314.951
+      },
+      "switches": {
+        "committedPhysicalModelSwitches": 0,
+        "committedRoutingEffortChanges": 0,
+        "traceDecisions": 0,
+        "complete": true
+      },
+      "selectionEligible": true,
+      "eligibilityIssues": [],
+      "provenance": {
+        "collectedRunSha256": "fe35787a91c352d83286778b9db742143047019c48e06e816e032b95beca36db",
+        "rawResultSha256": "c38396ecc6de09c3cbe0da33b42f1a1d8df11fc91633822e153bedeecf5cbc1e",
+        "taskChecksum": "4bee14f80da5327e02eb8c2d20117510127b29725a52c2972518605e9b3b0cdb",
+        "rawSourceSha256": {
+          "result.json": "c38396ecc6de09c3cbe0da33b42f1a1d8df11fc91633822e153bedeecf5cbc1e",
+          "agent/pi/sessions/2026-12-12T05-31-30-091Z_01a268bc-23a9-751c-9353-f53af4fa13eb.jsonl": "0aea4a846704dbab647be36ccfd23cc0f582b7025d4ca0ff114873f399a30175",
+          "agent/router-inputs/runtime-manifest.json": "96943f1cb9ce33f807105ad6d4346c98145e9b5d3a1b4d787e54e5e2c1747856",
+          "agent/router-inputs/transport-policy.json": "fb2f90a7766c6fbec00b1d4d4e6b25659b99476834cebd1b198a2282c8e01fe7",
+          "agent/router-budget/transport-receipt.json": "5b94213838fe1c0818edbe3a2be81a69503302eb8540708c631f82a408793117",
+          "agent/router-budget/http-events.jsonl": "4b50c1bd59276435d84aea0461d6cfb34bfbe82a02d39627a472b7ca1c1d14fc",
+          "agent/router-budget/2207ab28bfef714a70ed768fddf307e0c4ccf72a0a81cfc3a765fdee75f0a1b3.json": "c1e08e69854c81a6f5aa9355bfdd8688289c16d521a6f02a5978430431aedc88",
+          "verifier/test-stdout.txt": "abd9b0b36fbe948f6e025d4709a8188a3ea5ed2fab8b1c795dc9b209e548852d",
+          "verifier/report.json": "4143c1b648a6ccf56388d6b96168494a74a7de3f8c5ceec93e56ba59acffd7bc",
+          "verifier/reward.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "derivationVersion": "1.0.0",
+      "taskId": "olofk__fusesoc-776_interface",
+      "condition": "B",
+      "purpose": "heldout",
+      "engine": null,
+      "selectionId": "127aff2515b22a18752f1f9a6d9a52ee40eb26944c59b33269a564fbd5d7a078",
+      "verifierOutcome": {
+        "status": "failed",
+        "source": "harbor-verifier",
+        "reward": 0.0,
+        "rewardValid": true,
+        "exceptionType": null
+      },
+      "agentExecutionStarted": true,
+      "runtimeFingerprint": "d110ff46baa9ba4495dddca09b3fedd163d25bf4a85cac57180cd688ac76fb83",
+      "harborReportedUsage": {
+        "n_input_tokens": 0,
+        "n_cache_tokens": 0,
+        "n_output_tokens": 0
+      },
+      "harborCatalogEstimateUsd": null,
+      "usage": {
+        "knownInputTokens": 0,
+        "knownOutputTokens": 0,
+        "reportedCalls": 0,
+        "unknownCalls": 1,
+        "admittedHttpCalls": 1,
+        "codingInputTokensObserved": 0,
+        "codingCacheReadTokensObserved": 0,
+        "cacheCountersComplete": false,
+        "codingCacheHitRate": null
+      },
+      "catalogEstimates": {
+        "settledBaseInputEquivalentUsd": 0.0,
+        "settledOutputUsd": 0.0,
+        "knownSettledSubtotalUsd": 0.0,
+        "complete": false,
+        "totalUsd": null,
+        "retainedAllowanceUsd": 0.060358656000000004,
+        "basis": "published input/output estimates; all unreported-cache input priced at base; not amounts paid"
+      },
+      "paidCost": null,
+      "paidCostReason": "No attributable provider billing/free-tier settlement evidence was supplied",
+      "timing": {
+        "codingCallLatenciesMs": [
+          676
+        ],
+        "codingCallLatencyComplete": true,
+        "medianCodingCallLatencyMs": 676,
+        "unmatchedCodingHttpAttempts": 0,
+        "codingLatencyBasis": "Pi assistant.durationMs for uniquely time/model-correlated admitted coding requests; one logical message may include SDK retries",
+        "httpAttemptLatenciesMs": [
+          605
+        ],
+        "medianHttpAttemptLatencyMs": 605,
+        "unknownHttpAttempts": 0,
+        "basis": "HTTP admission to wire completion/failure/cancellation; includes retries and hosted decisions, excludes retry backoff",
+        "taskWallClockMs": 47273.263,
+        "agentWallClockMs": 18642.002
+      },
+      "switches": {
+        "committedPhysicalModelSwitches": 0,
+        "committedRoutingEffortChanges": 0,
+        "traceDecisions": 0,
+        "complete": true
+      },
+      "selectionEligible": true,
+      "eligibilityIssues": [],
+      "provenance": {
+        "collectedRunSha256": "a8d0d824f7e6a245427fb457a4b8fb13009a14795385653555ae1574cbef76b2",
+        "rawResultSha256": "5ce0b084db273b9584dc6802efd95ce8ced3c000dae127784cfa58e7c3159e65",
+        "taskChecksum": "62fd9c4efc2c3c01c38d0979f9adb8bede0d9e3dc71062e894c2938b39ad8833",
+        "rawSourceSha256": {
+          "result.json": "5ce0b084db273b9584dc6802efd95ce8ced3c000dae127784cfa58e7c3159e65",
+          "agent/pi/sessions/2026-12-12T05-32-49-471Z_01a268bd-59bd-73bb-8ea4-36bd608c8b5e.jsonl": "95d74dc7a2b847d738a797d3398c29a9610093fc409f6f8a267dd551672567d3",
+          "agent/router-inputs/runtime-manifest.json": "96943f1cb9ce33f807105ad6d4346c98145e9b5d3a1b4d787e54e5e2c1747856",
+          "agent/router-inputs/transport-policy.json": "fb2f90a7766c6fbec00b1d4d4e6b25659b99476834cebd1b198a2282c8e01fe7",
+          "agent/router-budget/transport-receipt.json": "0144a74b7cddfc42c60d34a5cb3694badb1b840501f24903874e7fb75b0c8da0",
+          "agent/router-budget/http-events.jsonl": "b083fe8e94fbc7772d5919a74a464c48cefbe6471324e5d71d0075c03f249b90",
+          "agent/router-budget/c18fb98fc65ec00a09734d2a49f553fd3a67736a3dd89f2d9030e5aad8b8aa9c.json": "3468976165344a50ddc889886e659f716c7d6c20fdb51caf58a78822572bafaa",
+          "verifier/test-stdout.txt": "496c35bf9949d0b2c1bd0b6fcb3d90bd4d45c1dc8e73d846e157f58dfccf00e0",
+          "verifier/report.json": "b0d33b3505c4eb3a2bc8935a5ee011ae5bdb1de968c813837731e531d3c5405b",
+          "verifier/reward.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "derivationVersion": "1.0.0",
+      "taskId": "sigma67__ytmusicapi-909_interface",
+      "condition": "B",
+      "purpose": "heldout",
+      "engine": null,
+      "selectionId": "127aff2515b22a18752f1f9a6d9a52ee40eb26944c59b33269a564fbd5d7a078",
+      "verifierOutcome": {
+        "status": "failed",
+        "source": "harbor-verifier",
+        "reward": 0.0,
+        "rewardValid": true,
+        "exceptionType": null
+      },
+      "agentExecutionStarted": true,
+      "runtimeFingerprint": "d110ff46baa9ba4495dddca09b3fedd163d25bf4a85cac57180cd688ac76fb83",
+      "harborReportedUsage": {
+        "n_input_tokens": 0,
+        "n_cache_tokens": 0,
+        "n_output_tokens": 0
+      },
+      "harborCatalogEstimateUsd": null,
+      "usage": {
+        "knownInputTokens": 0,
+        "knownOutputTokens": 0,
+        "reportedCalls": 0,
+        "unknownCalls": 1,
+        "admittedHttpCalls": 1,
+        "codingInputTokensObserved": 0,
+        "codingCacheReadTokensObserved": 0,
+        "cacheCountersComplete": false,
+        "codingCacheHitRate": null
+      },
+      "catalogEstimates": {
+        "settledBaseInputEquivalentUsd": 0.0,
+        "settledOutputUsd": 0.0,
+        "knownSettledSubtotalUsd": 0.0,
+        "complete": false,
+        "totalUsd": null,
+        "retainedAllowanceUsd": 0.060358656000000004,
+        "basis": "published input/output estimates; all unreported-cache input priced at base; not amounts paid"
+      },
+      "paidCost": null,
+      "paidCostReason": "No attributable provider billing/free-tier settlement evidence was supplied",
+      "timing": {
+        "codingCallLatenciesMs": [
+          490
+        ],
+        "codingCallLatencyComplete": true,
+        "medianCodingCallLatencyMs": 490,
+        "unmatchedCodingHttpAttempts": 0,
+        "codingLatencyBasis": "Pi assistant.durationMs for uniquely time/model-correlated admitted coding requests; one logical message may include SDK retries",
+        "httpAttemptLatenciesMs": [
+          439
+        ],
+        "medianHttpAttemptLatencyMs": 439,
+        "unknownHttpAttempts": 0,
+        "basis": "HTTP admission to wire completion/failure/cancellation; includes retries and hosted decisions, excludes retry backoff",
+        "taskWallClockMs": 46892.168,
+        "agentWallClockMs": 19012.292
+      },
+      "switches": {
+        "committedPhysicalModelSwitches": 0,
+        "committedRoutingEffortChanges": 0,
+        "traceDecisions": 0,
+        "complete": true
+      },
+      "selectionEligible": true,
+      "eligibilityIssues": [],
+      "provenance": {
+        "collectedRunSha256": "33b10e01c0fa3d1ae562a477960b7f7e0857563d0471fff56c4f0ea0180e2f43",
+        "rawResultSha256": "2ed96a4d2140fe1dd3fc191f10727885a5b8b8bb8988dae37e9af171e3948149",
+        "taskChecksum": "30375d64af3679e013b1a8aa5e2862d695bb9db11168fa223ba85e745ee5c5ae",
+        "rawSourceSha256": {
+          "result.json": "2ed96a4d2140fe1dd3fc191f10727885a5b8b8bb8988dae37e9af171e3948149",
+          "agent/pi/sessions/2026-12-12T05-33-42-383Z_01a268be-286d-7090-b348-0c3481115874.jsonl": "39c6c6d3c9cb5e1becb57da8a825f91768a6b028ef89b8e1989f9667de5157e6",
+          "agent/router-inputs/runtime-manifest.json": "96943f1cb9ce33f807105ad6d4346c98145e9b5d3a1b4d787e54e5e2c1747856",
+          "agent/router-inputs/transport-policy.json": "fb2f90a7766c6fbec00b1d4d4e6b25659b99476834cebd1b198a2282c8e01fe7",
+          "agent/router-budget/transport-receipt.json": "c500f958ff44df150eee999383dd7ac983e983cb2290aa806ef18c7c082ee9c7",
+          "agent/router-budget/http-events.jsonl": "1c6e4f46d49cb2a4c41db9e6fa3365167b8bfe0f0e07542b5722b8c2f0c338bf",
+          "agent/router-budget/418c405f1c39636b7bea12975bd956d3cfb4affa7483a68d8628476466b74fa9.json": "1e4a93666898078489e920ec2dabaae4bf7f094cc02b516dc5d55289179aaeec",
+          "verifier/test-stdout.txt": "bc1b58d8beef6722ad55a595d8c9bc77f129de778473314f53df13483e9f456c",
+          "verifier/report.json": "f7c6f14f134db6871d1e1eab6909bed0a0b6635310fd3f8120b86e74810fa917",
+          "verifier/reward.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "derivationVersion": "1.0.0",
+      "taskId": "nesquena__hermes-webui-330_interface",
+      "condition": "Best",
+      "purpose": "heldout",
+      "engine": "rules",
+      "selectionId": "127aff2515b22a18752f1f9a6d9a52ee40eb26944c59b33269a564fbd5d7a078",
+      "verifierOutcome": {
+        "status": "failed",
+        "source": "harbor-verifier",
+        "reward": 0.0,
+        "rewardValid": true,
+        "exceptionType": null
+      },
+      "agentExecutionStarted": true,
+      "runtimeFingerprint": "d110ff46baa9ba4495dddca09b3fedd163d25bf4a85cac57180cd688ac76fb83",
+      "harborReportedUsage": {
+        "n_input_tokens": 2655804,
+        "n_cache_tokens": 0,
+        "n_output_tokens": 16960
+      },
+      "harborCatalogEstimateUsd": 0.16746014199999998,
+      "usage": {
+        "knownInputTokens": 2655804,
+        "knownOutputTokens": 16960,
+        "reportedCalls": 51,
+        "unknownCalls": 1,
+        "admittedHttpCalls": 52,
+        "codingInputTokensObserved": 2655804,
+        "codingCacheReadTokensObserved": 0,
+        "cacheCountersComplete": false,
+        "codingCacheHitRate": null
+      },
+      "catalogEstimates": {
+        "settledBaseInputEquivalentUsd": 0.160676142,
+        "settledOutputUsd": 0.006783999999999999,
+        "knownSettledSubtotalUsd": 0.167460142,
+        "complete": false,
+        "totalUsd": null,
+        "retainedAllowanceUsd": 0.060358656000000004,
+        "basis": "published input/output estimates; all unreported-cache input priced at base; not amounts paid"
+      },
+      "paidCost": null,
+      "paidCostReason": "No attributable provider billing/free-tier settlement evidence was supplied",
+      "timing": {
+        "codingCallLatenciesMs": [
+          3827,
+          707,
+          1186,
+          9919,
+          2290,
+          3468,
+          25033,
+          9211,
+          7517,
+          13954,
+          29279,
+          3975,
+          4757,
+          6689,
+          6142,
+          32893,
+          7695,
+          2060,
+          9093,
+          6139,
+          7627,
+          31351,
+          10873,
+          7723,
+          8613,
+          6646,
+          7901,
+          11460,
+          7141,
+          2700,
+          7939,
+          14430,
+          2219,
+          2490,
+          23293,
+          3369,
+          13396,
+          6012,
+          4333,
+          10650,
+          14053,
+          10430,
+          7399,
+          20955,
+          18548,
+          14903,
+          11512,
+          2285,
+          2548,
+          3541,
+          11851,
+          2262
+        ],
+        "codingCallLatencyComplete": true,
+        "medianCodingCallLatencyMs": 7661.0,
+        "unmatchedCodingHttpAttempts": 0,
+        "codingLatencyBasis": "Pi assistant.durationMs for uniquely time/model-correlated admitted coding requests; one logical message may include SDK retries",
+        "httpAttemptLatenciesMs": [
+          3757,
+          671,
+          1122,
+          9877,
+          2244,
+          3414,
+          24969,
+          9154,
+          7413,
+          13897,
+          29224,
+          3930,
+          4720,
+          6620,
+          6104,
+          32846,
+          7639,
+          2024,
+          9046,
+          6072,
+          7596,
+          31272,
+          10790,
+          7671,
+          8569,
+          6584,
+          7848,
+          11422,
+          7076,
+          2653,
+          7884,
+          14374,
+          2162,
+          2431,
+          23240,
+          3289,
+          13339,
+          5940,
+          4274,
+          10608,
+          13985,
+          10378,
+          7350,
+          20908,
+          18500,
+          14851,
+          11463,
+          2198,
+          2493,
+          3483,
+          11796,
+          1986
+        ],
+        "medianHttpAttemptLatencyMs": 7617.5,
+        "unknownHttpAttempts": 0,
+        "basis": "HTTP admission to wire completion/failure/cancellation; includes retries and hosted decisions, excludes retry backoff",
+        "taskWallClockMs": 1079256.538,
+        "agentWallClockMs": 561408.106
+      },
+      "switches": {
+        "committedPhysicalModelSwitches": 0,
+        "committedRoutingEffortChanges": 0,
+        "traceDecisions": 52,
+        "complete": true
+      },
+      "selectionEligible": true,
+      "eligibilityIssues": [],
+      "provenance": {
+        "collectedRunSha256": "940a3c971267e11e9f1190dbf49b869aab08762035b7e2097d21890bd3ec952c",
+        "rawResultSha256": "4bb335d4e4e4ba0b436c52bad31b9fec44f8ffc83c72516e9dc166abfdbe49f2",
+        "taskChecksum": "dcfc40e1088b04ac60781a040226322d983ce08a1877172c9a1f602b512998c5",
+        "rawSourceSha256": {
+          "result.json": "4bb335d4e4e4ba0b436c52bad31b9fec44f8ffc83c72516e9dc166abfdbe49f2",
+          "agent/pi/sessions/2026-12-12T05-20-57-136Z_01a268b2-7b2d-731b-9f9b-dfc79072d81b.jsonl": "0920ee20e1113f229426d244a888e3aa66aae92deeadc9358909a16d1f5e1782",
+          "agent/router-inputs/policy.json": "4156ae90b57f550763db8adb9e4c33c78bcb561ed2e6d2f7e1df12557cacbc90",
+          "agent/router-inputs/models.json": "d2778da36f848c3a00cf657c61e235c8eb1efc1c0f41946cbbffab0f470cc85b",
+          "agent/router-inputs/decision-engine.json": "f35ae5e4086ba4d1fe07355827dc73eb8e6a7ead456cf940dc066aae663cc497",
+          "agent/router-inputs/request-routing.json": "d43cf1d2b44aa89b96a9d21f19105881909d2d6516d8218cd3b29f8dc7858157",
+          "agent/router-inputs/runtime-manifest.json": "9cecd8e013c3a461b25730ba4397e2f7ea5d4df86441859d045905d152fc9f36",
+          "agent/router-inputs/reporting.json": "72aa14eb6d9dea22c69391fb3208db5b37bd65ab9905b95e2a6f463fa21f6aa1",
+          "agent/router-inputs/signals.json": "2b3125b3f57351526a582915abb114a81805258d602983a07fccf2b97b5401e3",
+          "agent/router-inputs/transport-policy.json": "fb2f90a7766c6fbec00b1d4d4e6b25659b99476834cebd1b198a2282c8e01fe7",
+          "agent/router-budget/evidence/2b89a988990cda1d41e48f5b9a0e862c71ac32a07312ee7075f1e755a64d6651/route-6KUXwg/decisions.jsonl": "2a0a2b07ca116c91495ed5d66907e6773334894117cd2290565f44df5f5a1076",
+          "agent/router-budget/evidence/2b89a988990cda1d41e48f5b9a0e862c71ac32a07312ee7075f1e755a64d6651/route-6KUXwg/events.jsonl": "0de1940d12179922bf525a1b0baa1b0274d76fb4efc04f584b0a1499dd8cb90f",
+          "agent/router-budget/evidence/2b89a988990cda1d41e48f5b9a0e862c71ac32a07312ee7075f1e755a64d6651/route-6KUXwg/receipt.json": "09c21912b8513ce9a6038389369ef0c3c7b2fe4fa499fb128a7c1f419a0a0359",
+          "agent/router-budget/transport-receipt.json": "a315b5acd77e7c8c60fd39cd10a566bfaf7cdeba27b381a87329c1c8e9acec61",
+          "agent/router-budget/http-events.jsonl": "21d759df3a1526a5361ce7dbe09742de295d7b5f7b01b753512550e2804cbb7d",
+          "agent/router-budget/85d29a0ff91dabcc30bf16156004e914be6d1edd3108ded2cedabd66d07e9bc5.json": "2feb18c6329878e1dcee86c14f5a9cc9d4aa16fec1eb382c83d2ed35886721ab",
+          "verifier/test-stdout.txt": "5e39fdd75d544e9bf66dc879459b1277c77ffb3769305fa5621ee9f2a2edfbae",
+          "verifier/report.json": "5db8fc36444b50a9c6d4c3e605e8a5bf73d32bc9c1a06bbd9b22d6e66bab62fd",
+          "verifier/reward.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "derivationVersion": "1.0.0",
+      "taskId": "pyinfra-dev__pyinfra-1679_interface",
+      "condition": "Best",
+      "purpose": "heldout",
+      "engine": "rules",
+      "selectionId": "127aff2515b22a18752f1f9a6d9a52ee40eb26944c59b33269a564fbd5d7a078",
+      "verifierOutcome": {
+        "status": "failed",
+        "source": "harbor-verifier",
+        "reward": 0.0,
+        "rewardValid": true,
+        "exceptionType": null
+      },
+      "agentExecutionStarted": true,
+      "runtimeFingerprint": "d110ff46baa9ba4495dddca09b3fedd163d25bf4a85cac57180cd688ac76fb83",
+      "harborReportedUsage": {
+        "n_input_tokens": 0,
+        "n_cache_tokens": 0,
+        "n_output_tokens": 0
+      },
+      "harborCatalogEstimateUsd": null,
+      "usage": {
+        "knownInputTokens": 0,
+        "knownOutputTokens": 0,
+        "reportedCalls": 0,
+        "unknownCalls": 1,
+        "admittedHttpCalls": 1,
+        "codingInputTokensObserved": 0,
+        "codingCacheReadTokensObserved": 0,
+        "cacheCountersComplete": false,
+        "codingCacheHitRate": null
+      },
+      "catalogEstimates": {
+        "settledBaseInputEquivalentUsd": 0.0,
+        "settledOutputUsd": 0.0,
+        "knownSettledSubtotalUsd": 0.0,
+        "complete": false,
+        "totalUsd": null,
+        "retainedAllowanceUsd": 0.060358656000000004,
+        "basis": "published input/output estimates; all unreported-cache input priced at base; not amounts paid"
+      },
+      "paidCost": null,
+      "paidCostReason": "No attributable provider billing/free-tier settlement evidence was supplied",
+      "timing": {
+        "codingCallLatenciesMs": [
+          533
+        ],
+        "codingCallLatencyComplete": true,
+        "medianCodingCallLatencyMs": 533,
+        "unmatchedCodingHttpAttempts": 0,
+        "codingLatencyBasis": "Pi assistant.durationMs for uniquely time/model-correlated admitted coding requests; one logical message may include SDK retries",
+        "httpAttemptLatenciesMs": [
+          463
+        ],
+        "medianHttpAttemptLatencyMs": 463,
+        "unknownHttpAttempts": 0,
+        "basis": "HTTP admission to wire completion/failure/cancellation; includes retries and hosted decisions, excludes retry backoff",
+        "taskWallClockMs": 31796.134,
+        "agentWallClockMs": 6948.453
+      },
+      "switches": {
+        "committedPhysicalModelSwitches": 0,
+        "committedRoutingEffortChanges": 0,
+        "traceDecisions": 1,
+        "complete": true
+      },
+      "selectionEligible": true,
+      "eligibilityIssues": [],
+      "provenance": {
+        "collectedRunSha256": "e1835938efdab4abd9c1965845ac15c95616d9823267e33d590d781b12a9359e",
+        "rawResultSha256": "e01e2c2de507ec966cfb30272149c7e533c3714740035679107e5f74a7b055a7",
+        "taskChecksum": "2a4a48d37133860ecbd3d6c907d526b0f308b73a72bfee561407ba170ecf6241",
+        "rawSourceSha256": {
+          "result.json": "e01e2c2de507ec966cfb30272149c7e533c3714740035679107e5f74a7b055a7",
+          "agent/pi/sessions/2026-12-12T05-30-43-824Z_01a268bb-6eee-709d-b268-34b1942cba79.jsonl": "c8562d7f3f949e5709cb800fed3ca0e3376b7079038a72f9bbf1774dd20cacc1",
+          "agent/router-inputs/policy.json": "4156ae90b57f550763db8adb9e4c33c78bcb561ed2e6d2f7e1df12557cacbc90",
+          "agent/router-inputs/models.json": "d2778da36f848c3a00cf657c61e235c8eb1efc1c0f41946cbbffab0f470cc85b",
+          "agent/router-inputs/decision-engine.json": "f35ae5e4086ba4d1fe07355827dc73eb8e6a7ead456cf940dc066aae663cc497",
+          "agent/router-inputs/request-routing.json": "d43cf1d2b44aa89b96a9d21f19105881909d2d6516d8218cd3b29f8dc7858157",
+          "agent/router-inputs/runtime-manifest.json": "9cecd8e013c3a461b25730ba4397e2f7ea5d4df86441859d045905d152fc9f36",
+          "agent/router-inputs/reporting.json": "72aa14eb6d9dea22c69391fb3208db5b37bd65ab9905b95e2a6f463fa21f6aa1",
+          "agent/router-inputs/signals.json": "2b3125b3f57351526a582915abb114a81805258d602983a07fccf2b97b5401e3",
+          "agent/router-inputs/transport-policy.json": "fb2f90a7766c6fbec00b1d4d4e6b25659b99476834cebd1b198a2282c8e01fe7",
+          "agent/router-budget/evidence/370a79b6a8e369ea9c729694b0ef8c3b8a98673197324f64171bd35e88b145ca/route-amYiCc/decisions.jsonl": "6147b62ac005f809c0ff4c2950309bd536d496ccdd6c6cf2d2c1112279aac8dd",
+          "agent/router-budget/evidence/370a79b6a8e369ea9c729694b0ef8c3b8a98673197324f64171bd35e88b145ca/route-amYiCc/events.jsonl": "7952e0484be9e32aef33c5b08986c8466898ec985e14a502d174726b01880e79",
+          "agent/router-budget/evidence/370a79b6a8e369ea9c729694b0ef8c3b8a98673197324f64171bd35e88b145ca/route-amYiCc/receipt.json": "f216159a512d82f7a3f04d87aab612dbb4b0420a485a6bf58de8588d6c65e74c",
+          "agent/router-budget/transport-receipt.json": "e6c7b7b4970952fecbaa8c156996d87be31f9ed5d404020968fc0d1d5691baa6",
+          "agent/router-budget/http-events.jsonl": "edc3c307d39ffcdd254edfef682cc07f2e53fe2846be943335144fe3677e8ad2",
+          "agent/router-budget/664339adfa4cc2af89c58bd66e8bc3bd38854ba6813fe9d383808ead0ab204d4.json": "43d40881df8b800be53361672dfdbf240e48630e2ca6a8e7ff3b797b9a36f336",
+          "verifier/test-stdout.txt": "ad3bc4f5fca655550f3c7b29209c331a85eec38146e94496fbd450ab6b6547d4",
+          "verifier/report.json": "ea6c806dfd87a1b6e944eb14bf086c3436550e7524fe10c264c08a94b0b98751",
+          "verifier/reward.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "derivationVersion": "1.0.0",
+      "taskId": "copier-org__copier-2646",
+      "condition": "Best",
+      "purpose": "heldout",
+      "engine": "rules",
+      "selectionId": "127aff2515b22a18752f1f9a6d9a52ee40eb26944c59b33269a564fbd5d7a078",
+      "verifierOutcome": {
+        "status": "failed",
+        "source": "harbor-verifier",
+        "reward": 0.0,
+        "rewardValid": true,
+        "exceptionType": null
+      },
+      "agentExecutionStarted": true,
+      "runtimeFingerprint": "d110ff46baa9ba4495dddca09b3fedd163d25bf4a85cac57180cd688ac76fb83",
+      "harborReportedUsage": {
+        "n_input_tokens": 0,
+        "n_cache_tokens": 0,
+        "n_output_tokens": 0
+      },
+      "harborCatalogEstimateUsd": null,
+      "usage": {
+        "knownInputTokens": 0,
+        "knownOutputTokens": 0,
+        "reportedCalls": 0,
+        "unknownCalls": 1,
+        "admittedHttpCalls": 1,
+        "codingInputTokensObserved": 0,
+        "codingCacheReadTokensObserved": 0,
+        "cacheCountersComplete": false,
+        "codingCacheHitRate": null
+      },
+      "catalogEstimates": {
+        "settledBaseInputEquivalentUsd": 0.0,
+        "settledOutputUsd": 0.0,
+        "knownSettledSubtotalUsd": 0.0,
+        "complete": false,
+        "totalUsd": null,
+        "retainedAllowanceUsd": 0.060358656000000004,
+        "basis": "published input/output estimates; all unreported-cache input priced at base; not amounts paid"
+      },
+      "paidCost": null,
+      "paidCostReason": "No attributable provider billing/free-tier settlement evidence was supplied",
+      "timing": {
+        "codingCallLatenciesMs": [
+          409
+        ],
+        "codingCallLatencyComplete": true,
+        "medianCodingCallLatencyMs": 409,
+        "unmatchedCodingHttpAttempts": 0,
+        "codingLatencyBasis": "Pi assistant.durationMs for uniquely time/model-correlated admitted coding requests; one logical message may include SDK retries",
+        "httpAttemptLatenciesMs": [
+          277
+        ],
+        "medianHttpAttemptLatencyMs": 277,
+        "unknownHttpAttempts": 0,
+        "basis": "HTTP admission to wire completion/failure/cancellation; includes retries and hosted decisions, excludes retry backoff",
+        "taskWallClockMs": 75269.138,
+        "agentWallClockMs": 6596.402
+      },
+      "switches": {
+        "committedPhysicalModelSwitches": 0,
+        "committedRoutingEffortChanges": 0,
+        "traceDecisions": 1,
+        "complete": true
+      },
+      "selectionEligible": true,
+      "eligibilityIssues": [],
+      "provenance": {
+        "collectedRunSha256": "fd444410c1888c7accd88588f1ddf918831a31aaf5a8115a1d4ceb5bde4fe88b",
+        "rawResultSha256": "aff269d24bf2f6e0645cc17c1a215a1378638c56ab5b5b0319f4760cc2017e1f",
+        "taskChecksum": "4bee14f80da5327e02eb8c2d20117510127b29725a52c2972518605e9b3b0cdb",
+        "rawSourceSha256": {
+          "result.json": "aff269d24bf2f6e0645cc17c1a215a1378638c56ab5b5b0319f4760cc2017e1f",
+          "agent/pi/sessions/2026-12-12T05-31-15-056Z_01a268bb-e8ed-71c1-8239-c06b33c7542c.jsonl": "d9e922920cf2fcf0dec257a9fa7af7df61b5d695ef6e6f1c3ce771ca649b321a",
+          "agent/router-inputs/policy.json": "4156ae90b57f550763db8adb9e4c33c78bcb561ed2e6d2f7e1df12557cacbc90",
+          "agent/router-inputs/models.json": "d2778da36f848c3a00cf657c61e235c8eb1efc1c0f41946cbbffab0f470cc85b",
+          "agent/router-inputs/decision-engine.json": "f35ae5e4086ba4d1fe07355827dc73eb8e6a7ead456cf940dc066aae663cc497",
+          "agent/router-inputs/request-routing.json": "d43cf1d2b44aa89b96a9d21f19105881909d2d6516d8218cd3b29f8dc7858157",
+          "agent/router-inputs/runtime-manifest.json": "9cecd8e013c3a461b25730ba4397e2f7ea5d4df86441859d045905d152fc9f36",
+          "agent/router-inputs/reporting.json": "72aa14eb6d9dea22c69391fb3208db5b37bd65ab9905b95e2a6f463fa21f6aa1",
+          "agent/router-inputs/signals.json": "2b3125b3f57351526a582915abb114a81805258d602983a07fccf2b97b5401e3",
+          "agent/router-inputs/transport-policy.json": "fb2f90a7766c6fbec00b1d4d4e6b25659b99476834cebd1b198a2282c8e01fe7",
+          "agent/router-budget/evidence/364ef292d050843b970e7770db4bd63b9fce0f25ac2c59689b12d2edc1694b8a/route-GqMGE3/decisions.jsonl": "79a2b11e7add77f3cef1e1d119d8b4390050826e485b8a6941d6c927c7ce6ca8",
+          "agent/router-budget/evidence/364ef292d050843b970e7770db4bd63b9fce0f25ac2c59689b12d2edc1694b8a/route-GqMGE3/events.jsonl": "bdc8303879e4cee09dc60e4f239e6d0eb264838765dbb7322ccece1a3a570230",
+          "agent/router-budget/evidence/364ef292d050843b970e7770db4bd63b9fce0f25ac2c59689b12d2edc1694b8a/route-GqMGE3/receipt.json": "ee2d8f70bd5eb61120972926af4e88828455e752abf9c7d926377198b76c1bd4",
+          "agent/router-budget/transport-receipt.json": "6b4f062168fc8907dae9c0963c115ea9eaefac8f6cde5f5543332a782e67d247",
+          "agent/router-budget/http-events.jsonl": "b8865e492885fb419b990ff1528bb203ada6c0210a388d4313fcd6ca29f55540",
+          "agent/router-budget/7649c6e5ee730dfd47c38747a9071e646f376882d61c1e9557610fa80f68d557.json": "88e67ffcfabb81440046d32e135ca29d6db05feb6e85a74d0d9ad56a0da9ec13",
+          "verifier/test-stdout.txt": "b516c19cd3e25a02ba53d04a1160d3a34a0fb20587f704f01b84b34ecf487bf1",
+          "verifier/report.json": "4143c1b648a6ccf56388d6b96168494a74a7de3f8c5ceec93e56ba59acffd7bc",
+          "verifier/reward.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "derivationVersion": "1.0.0",
+      "taskId": "olofk__fusesoc-776_interface",
+      "condition": "Best",
+      "purpose": "heldout",
+      "engine": "rules",
+      "selectionId": "127aff2515b22a18752f1f9a6d9a52ee40eb26944c59b33269a564fbd5d7a078",
+      "verifierOutcome": {
+        "status": "failed",
+        "source": "harbor-verifier",
+        "reward": 0.0,
+        "rewardValid": true,
+        "exceptionType": null
+      },
+      "agentExecutionStarted": true,
+      "runtimeFingerprint": "d110ff46baa9ba4495dddca09b3fedd163d25bf4a85cac57180cd688ac76fb83",
+      "harborReportedUsage": {
+        "n_input_tokens": 0,
+        "n_cache_tokens": 0,
+        "n_output_tokens": 0
+      },
+      "harborCatalogEstimateUsd": null,
+      "usage": {
+        "knownInputTokens": 0,
+        "knownOutputTokens": 0,
+        "reportedCalls": 0,
+        "unknownCalls": 1,
+        "admittedHttpCalls": 1,
+        "codingInputTokensObserved": 0,
+        "codingCacheReadTokensObserved": 0,
+        "cacheCountersComplete": false,
+        "codingCacheHitRate": null
+      },
+      "catalogEstimates": {
+        "settledBaseInputEquivalentUsd": 0.0,
+        "settledOutputUsd": 0.0,
+        "knownSettledSubtotalUsd": 0.0,
+        "complete": false,
+        "totalUsd": null,
+        "retainedAllowanceUsd": 0.060358656000000004,
+        "basis": "published input/output estimates; all unreported-cache input priced at base; not amounts paid"
+      },
+      "paidCost": null,
+      "paidCostReason": "No attributable provider billing/free-tier settlement evidence was supplied",
+      "timing": {
+        "codingCallLatenciesMs": [
+          416
+        ],
+        "codingCallLatencyComplete": true,
+        "medianCodingCallLatencyMs": 416,
+        "unmatchedCodingHttpAttempts": 0,
+        "codingLatencyBasis": "Pi assistant.durationMs for uniquely time/model-correlated admitted coding requests; one logical message may include SDK retries",
+        "httpAttemptLatenciesMs": [
+          303
+        ],
+        "medianHttpAttemptLatencyMs": 303,
+        "unknownHttpAttempts": 0,
+        "basis": "HTTP admission to wire completion/failure/cancellation; includes retries and hosted decisions, excludes retry backoff",
+        "taskWallClockMs": 39046.521,
+        "agentWallClockMs": 6583.41
+      },
+      "switches": {
+        "committedPhysicalModelSwitches": 0,
+        "committedRoutingEffortChanges": 0,
+        "traceDecisions": 1,
+        "complete": true
+      },
+      "selectionEligible": true,
+      "eligibilityIssues": [],
+      "provenance": {
+        "collectedRunSha256": "cae77b1e714bc9316674bf5311b55fa89108c7ed7d8819e1ec7dd4ad89e80e5a",
+        "rawResultSha256": "c2641e435bff09630efa6beac31bd50f27bc159941fe4e7961baf2833f2ddfed",
+        "taskChecksum": "62fd9c4efc2c3c01c38d0979f9adb8bede0d9e3dc71062e894c2938b39ad8833",
+        "rawSourceSha256": {
+          "result.json": "c2641e435bff09630efa6beac31bd50f27bc159941fe4e7961baf2833f2ddfed",
+          "agent/pi/sessions/2026-12-12T05-32-31-950Z_01a268bd-154c-70d7-aeef-c92e967b2fbc.jsonl": "b1d65d9b54a3b69b71a7a02d8d7b98616675d4a234ad412ab0ce29a1b79a758b",
+          "agent/router-inputs/policy.json": "4156ae90b57f550763db8adb9e4c33c78bcb561ed2e6d2f7e1df12557cacbc90",
+          "agent/router-inputs/models.json": "d2778da36f848c3a00cf657c61e235c8eb1efc1c0f41946cbbffab0f470cc85b",
+          "agent/router-inputs/decision-engine.json": "f35ae5e4086ba4d1fe07355827dc73eb8e6a7ead456cf940dc066aae663cc497",
+          "agent/router-inputs/request-routing.json": "d43cf1d2b44aa89b96a9d21f19105881909d2d6516d8218cd3b29f8dc7858157",
+          "agent/router-inputs/runtime-manifest.json": "9cecd8e013c3a461b25730ba4397e2f7ea5d4df86441859d045905d152fc9f36",
+          "agent/router-inputs/reporting.json": "72aa14eb6d9dea22c69391fb3208db5b37bd65ab9905b95e2a6f463fa21f6aa1",
+          "agent/router-inputs/signals.json": "2b3125b3f57351526a582915abb114a81805258d602983a07fccf2b97b5401e3",
+          "agent/router-inputs/transport-policy.json": "fb2f90a7766c6fbec00b1d4d4e6b25659b99476834cebd1b198a2282c8e01fe7",
+          "agent/router-budget/evidence/5bc7b4ed7e07bec8ef396f68349ecf100cdae6b19d1cca90a27eb04fc2dcb7aa/route-VmlBYl/decisions.jsonl": "2bf08ff7b4765b8ef6cb6cedefb74cb65df2fb64597c639bb798402f76b84aef",
+          "agent/router-budget/evidence/5bc7b4ed7e07bec8ef396f68349ecf100cdae6b19d1cca90a27eb04fc2dcb7aa/route-VmlBYl/events.jsonl": "442daa02c73623d3bfa699b3a8b4d3977fc319092bbf2b3cef25ce9829cdb377",
+          "agent/router-budget/evidence/5bc7b4ed7e07bec8ef396f68349ecf100cdae6b19d1cca90a27eb04fc2dcb7aa/route-VmlBYl/receipt.json": "acaad6b054e656186ee528105ad15490a145ceb56ed83e52e12e9263c96573d8",
+          "agent/router-budget/transport-receipt.json": "f5d48c0353faa98620c07067e3eb9575d66523fcb63d35b80c0ffe528257d657",
+          "agent/router-budget/http-events.jsonl": "3775e597f0ebbffbd19899ed7fc1a3728a80749fea9fbb9c3cf09a7dc5c5185b",
+          "agent/router-budget/014d34003587ec9a816944859122d8dde6a04182d03140a2a195ef2c423bd962.json": "a32bf047d5de87ea5332f8bee76d6051fa110a663c742df2e7d375c43c4ea490",
+          "verifier/test-stdout.txt": "1bec0c384abf0f31abb8573522c7721a3a60e16a8f3a01c2a9a30f487f4ff744",
+          "verifier/report.json": "b0d33b3505c4eb3a2bc8935a5ee011ae5bdb1de968c813837731e531d3c5405b",
+          "verifier/reward.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "derivationVersion": "1.0.0",
+      "taskId": "sigma67__ytmusicapi-909_interface",
+      "condition": "Best",
+      "purpose": "heldout",
+      "engine": "rules",
+      "selectionId": "127aff2515b22a18752f1f9a6d9a52ee40eb26944c59b33269a564fbd5d7a078",
+      "verifierOutcome": {
+        "status": "failed",
+        "source": "harbor-verifier",
+        "reward": 0.0,
+        "rewardValid": true,
+        "exceptionType": null
+      },
+      "agentExecutionStarted": true,
+      "runtimeFingerprint": "d110ff46baa9ba4495dddca09b3fedd163d25bf4a85cac57180cd688ac76fb83",
+      "harborReportedUsage": {
+        "n_input_tokens": 0,
+        "n_cache_tokens": 0,
+        "n_output_tokens": 0
+      },
+      "harborCatalogEstimateUsd": null,
+      "usage": {
+        "knownInputTokens": 0,
+        "knownOutputTokens": 0,
+        "reportedCalls": 0,
+        "unknownCalls": 1,
+        "admittedHttpCalls": 1,
+        "codingInputTokensObserved": 0,
+        "codingCacheReadTokensObserved": 0,
+        "cacheCountersComplete": false,
+        "codingCacheHitRate": null
+      },
+      "catalogEstimates": {
+        "settledBaseInputEquivalentUsd": 0.0,
+        "settledOutputUsd": 0.0,
+        "knownSettledSubtotalUsd": 0.0,
+        "complete": false,
+        "totalUsd": null,
+        "retainedAllowanceUsd": 0.060358656000000004,
+        "basis": "published input/output estimates; all unreported-cache input priced at base; not amounts paid"
+      },
+      "paidCost": null,
+      "paidCostReason": "No attributable provider billing/free-tier settlement evidence was supplied",
+      "timing": {
+        "codingCallLatenciesMs": [
+          513
+        ],
+        "codingCallLatencyComplete": true,
+        "medianCodingCallLatencyMs": 513,
+        "unmatchedCodingHttpAttempts": 0,
+        "codingLatencyBasis": "Pi assistant.durationMs for uniquely time/model-correlated admitted coding requests; one logical message may include SDK retries",
+        "httpAttemptLatenciesMs": [
+          440
+        ],
+        "medianHttpAttemptLatencyMs": 440,
+        "unknownHttpAttempts": 0,
+        "basis": "HTTP admission to wire completion/failure/cancellation; includes retries and hosted decisions, excludes retry backoff",
+        "taskWallClockMs": 30687.581,
+        "agentWallClockMs": 6221.116
+      },
+      "switches": {
+        "committedPhysicalModelSwitches": 0,
+        "committedRoutingEffortChanges": 0,
+        "traceDecisions": 1,
+        "complete": true
+      },
+      "selectionEligible": true,
+      "eligibilityIssues": [],
+      "provenance": {
+        "collectedRunSha256": "b8951864ad6e34fcecf756994927bb08cd663d690f8bbd8d2dc5be0339521626",
+        "rawResultSha256": "5694dd531a68cc4d77beb2f139987ae72e63c01e11bac4840e947b9f532106ba",
+        "taskChecksum": "30375d64af3679e013b1a8aa5e2862d695bb9db11168fa223ba85e745ee5c5ae",
+        "rawSourceSha256": {
+          "result.json": "5694dd531a68cc4d77beb2f139987ae72e63c01e11bac4840e947b9f532106ba",
+          "agent/pi/sessions/2026-12-12T05-33-09-338Z_01a268bd-a758-759f-ba52-ea9eee800449.jsonl": "1bab70528cc33b19587783f20a8db3c0470333709003e03d8d7280b7655afdcb",
+          "agent/router-inputs/policy.json": "4156ae90b57f550763db8adb9e4c33c78bcb561ed2e6d2f7e1df12557cacbc90",
+          "agent/router-inputs/models.json": "d2778da36f848c3a00cf657c61e235c8eb1efc1c0f41946cbbffab0f470cc85b",
+          "agent/router-inputs/decision-engine.json": "f35ae5e4086ba4d1fe07355827dc73eb8e6a7ead456cf940dc066aae663cc497",
+          "agent/router-inputs/request-routing.json": "d43cf1d2b44aa89b96a9d21f19105881909d2d6516d8218cd3b29f8dc7858157",
+          "agent/router-inputs/runtime-manifest.json": "9cecd8e013c3a461b25730ba4397e2f7ea5d4df86441859d045905d152fc9f36",
+          "agent/router-inputs/reporting.json": "72aa14eb6d9dea22c69391fb3208db5b37bd65ab9905b95e2a6f463fa21f6aa1",
+          "agent/router-inputs/signals.json": "2b3125b3f57351526a582915abb114a81805258d602983a07fccf2b97b5401e3",
+          "agent/router-inputs/transport-policy.json": "fb2f90a7766c6fbec00b1d4d4e6b25659b99476834cebd1b198a2282c8e01fe7",
+          "agent/router-budget/evidence/bdb5740f539a3af2ab71c08cec0cff83c6230f5d4939b40156054182c1b32c4c/route-d25bCn/decisions.jsonl": "025130742997c936cd2d2b553f503fbd9b945fd5b0747bb191a8197b5ed777e7",
+          "agent/router-budget/evidence/bdb5740f539a3af2ab71c08cec0cff83c6230f5d4939b40156054182c1b32c4c/route-d25bCn/events.jsonl": "f0b538c11b0b761fc6f55aefad0a699ca339d358bccaf88dfc5ac93f47780418",
+          "agent/router-budget/evidence/bdb5740f539a3af2ab71c08cec0cff83c6230f5d4939b40156054182c1b32c4c/route-d25bCn/receipt.json": "7b55472fede253736a2cc04bbb4d881d9e6f5cb2a123299294cdb1c424d25af6",
+          "agent/router-budget/transport-receipt.json": "5ec1d66f25337c235200deeb5aa58deb93a4f27ec3b5a2f11743d51c552615c7",
+          "agent/router-budget/http-events.jsonl": "d900ba3ed97e142f75b72f60155aeeab1011c974f08056c3ab412064d5ba43a4",
+          "agent/router-budget/1d4aa2760809e7ce58c9e1d0535d3b7a664b78e946ff75d9bdae01ff26df4583.json": "cacc21edc35d61b177d0bf6d8018471fdd33babadfa103d33b101e5869574131",
+          "verifier/test-stdout.txt": "bbb662c383b949dec0a2aa6073a5c9b9f5be4e445c6262a31c064e7be98c8f8b",
+          "verifier/report.json": "f7c6f14f134db6871d1e1eab6909bed0a0b6635310fd3f8120b86e74810fa917",
+          "verifier/reward.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Paid prices/costs are unknown; catalog estimates and retained allowances are not bills.",
+    "Cache hit rate is unknown when any coding call omits a cache counter or usage.",
+    "Held-out figures are bound to the verified development selection and frozen runtime.",
+    "Coding-call latency uses Pi durations with unique time/model correlation; ambiguous or absent correlations make the full median unknown.",
+    "HTTP latency is also pooled across observed attempts, including retries/hosted decisions; unknown attempts are counted separately."
+  ]
+}

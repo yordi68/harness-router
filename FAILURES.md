@@ -1,11 +1,10 @@
 # Observed failures and limits
 
-These are development observations, not held-out benchmark results. The original
+F1–F11 cover development. F12–F14 cover the frozen held-out runs. The original
 interim forecasts and supporting artifacts have now been recovered unchanged
 from local pre-deadline commit 02244640a930bfbc8a31c93861984d617e36c517.
 See verification/PREDICTION_RECOVERY.md for byte/Git proof and strict event
-reconciliation. The evaluation window remains open, so no final Brier score is
-claimed. Related mechanisms do not automatically satisfy a forecast's event.
+reconciliation. The evaluation window closed after all 15 trials. Related mechanisms do not automatically satisfy a forecast's event.
 
 ## F1: test commands were not recognized in real Pi — fixed
 
@@ -141,8 +140,7 @@ stops before Docker starts. A persistent locked budget is mandatory for new
 routed calls; the explicit HTTP guard installs after startup and persists its
 three-request count. Real Pi against an offline loopback server now proves
 three admitted HTTP requests, a denied fourth and zero admitted requests in
-a fresh process. See verification/SHARED_BUDGET_HTTP_CAP.md. Live validation
-and all Harbor work remain paused. The recovered s3 forecast is mechanically related, but its strict event
+a fresh process. See verification/SHARED_BUDGET_HTTP_CAP.md. Subsequent checks used separate task identities. The recovered s3 forecast is mechanically related, but its strict event
 requires actual shared per-key/daily-plan consumption and dashboard-first
 discovery. Retained task estimates do not establish either condition; it is not
 counted as a confirmed s3 occurrence. See verification/PREDICTION_RECOVERY.md.
@@ -204,25 +202,28 @@ settles at most once, and prevents a cancelled pull from settling afterwards.
 Receipts are also published under the shared ledger lock so an older writer
 cannot replace a newer snapshot. Ten transport tests and the five real-Pi
 loopback scenarios pass; see verification/EVALUATION_HTTP_BUDGET.md and
-verification/evaluation-transport-check.json. The recovered forecasts do not cover this cancellation race. No final Brier
-score is claimed while the evaluation window is open.
+verification/evaluation-transport-check.json. The recovered forecasts do not cover this cancellation race.
 
 
-## Original forecast reconciliation (window still open)
+## Original forecast reconciliation (closed December 12)
 
 | Original scenario | Related records | Strict occurrence status |
 |---|---|---|
-| s1-policy-field-renamed | Policy validation and floor regressions; no F1–F9 match | No available record establishes silent derive.floor=0 plus below-tier-3 review/plan dispatch without an assertion. Pending final adjudication. |
-| s2-usage-fields-renamed | F6/F9 concern other adapter/accounting defects | Signature/cancellation errors and omitted counters are not a v1/v2 cached-token rename discovered through a cost dashboard. Pending final adjudication. |
-| s3-traffic-spike | F5/F7/F8 share request/load-boundary mechanisms | F7 is an estimated task-allowance overrun, not verified shared per-key/daily spend discovered through a dashboard. Synthetic retry probes cannot establish that event. Pending final adjudication. |
+| s1-policy-field-renamed | Policy validation and floor regressions; no F1–F9 match | No available record establishes silent derive.floor=0 plus below-tier-3 review/plan dispatch without an assertion. **False.** |
+| s2-usage-fields-renamed | F6/F9 concern other adapter/accounting defects | Signature/cancellation errors and omitted counters are not a v1/v2 cached-token rename discovered through a cost dashboard. **False.** |
+| s3-traffic-spike | F5/F7/F8 share request/load-boundary mechanisms | F7 is an estimated task-allowance overrun, not verified shared per-key/daily spend discovered through a dashboard. Synthetic retry probes cannot establish that event. **False.** |
 
 F1 (tool event arguments), F2 (reply compliance), F3 (provider 503), F4 (model
 access) and the offline fixture setup/compaction assumptions have no qualifying
 original forecast. F5/F6/F7/F8/F9 retain their descriptions and evidence above;
 mechanical similarity is not retrofitted into a successful prediction.
-Machine labels remain null in verification/prediction-outcomes.json and the
-Brier result is null in verification/prediction-score.json. Close/adjudicate the
-actual run window before producing the final score.
+The three original probabilities were 0.60, 0.25 and 0.15. All three strict
+events were absent from the reviewed runs. The mean squared error is
+(0.36 + 0.0625 + 0.0225) / 3 = **0.148333** rounded. The largest miss was
+expecting a silent policy change. The rebuild validates its policy at load
+and uses two model tiers, unlike the original scenario. These labels concern
+observable events only. See verification/prediction-outcomes.json and
+verification/prediction-score.json for evidence hashes and arithmetic.
 
 ## F10 — Development installation failed before inference
 
@@ -255,3 +256,35 @@ spend exhaustion. No cost total was inferred from a retained allowance.
 
 The F6 signature repair also passed two live December 12 read-tool checks.
 See verification/guarded-live-switch/ and verification/guarded-live-clef/.
+
+## F12 — Google stopped at the estimate gate on every A task
+
+There were 17 HTTP 200 responses. Each trial retained one $0.360448
+reservation. Another reservation would exceed the $0.50 task limit. Hermes
+and FuseSoC logged missing_or_invalid_usage. The other three recorded
+cache_prices_unknown after positive cache counters of 12,226 on pyinfra,
+2,020 on Copier and 4,054 on YTMusicAPI. The counters challenge an assumption
+that a free-plan request always has zero cached input. They do not establish
+billing tier, paid rates or retention. The gate detected this directly, so
+the s2 field-rename and dashboard predicate fails.
+
+## F13 — Cloudflare rate or quota stops on all B and Best tasks
+
+On Hermes, B had 49 HTTP 200s and Best had 51 before a 429 each. On the
+other four tasks in each configuration the first request returned 429.
+B's three subsequent denied attempts per task did not reach the provider.
+Best stayed on GLM throughout. An exhausted shared daily balance cannot be
+inferred from a 429. The signal arrived at the request boundary, so s3 does
+not match. The jobs overlapped and may have competed for quota. No paid
+fallback or replacement trial was used.
+
+For F12 and F13 inspect each runs/<condition>/<id>/raw tree's
+http-events.jsonl, including http_status, http_usage and http_denied.
+
+## F14 — Every held-out verifier returned zero
+
+Across A, B and Best the YTMusicAPI test suite failed during collection
+because PlaylistSortOrder could not be imported. The other four tasks had
+failing tests. See each raw verifier/test-stdout.txt and result.json.
+A reward of zero stands even when the agent stopped early. These failures
+give little evidence about relative coding quality. None matches s1–s3.

@@ -1,8 +1,7 @@
 # Saved-run metrics and development engine selection
 
-11 December 2026. This is offline implementation evidence. Live provider calls,
-Harbor and image builds remain paused. No real engine comparison or selection
-record has been created, and RESULTS.md has not been populated.
+The December 12 publication supersedes the earlier offline-only status.
+See ../RESULTS.md and ../scripts/verify_submission.py for the frozen comparison.
 
 ## Derivation and provenance
 

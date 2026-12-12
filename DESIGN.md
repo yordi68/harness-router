@@ -88,10 +88,10 @@ Latency has a recorded 30-second target; it is not a deadline or SLA. Outcomes
 are user-reported until independently verified. The pinned-A cost reprices the
 same observed tokens; it is not a measured baseline. Tests prove that a mid-run
 model choice takes effect on the next call in real Pi with scripted providers.
-Live Google continuation and benchmark quality remain unverified. Physical
+Both live read-tool checks switched to Google. Held-out Rules stayed on GLM and solved 0/5. Physical
 model selection still bypasses routed accounting; a paused/over-budget task
 records a warning but cannot block that selection. Provider/SDK-internal
-retries and portable packaging remain open. See SUBMISSION_STATUS.md and
+retries outside the launcher and cross-host portability remain open. See SUBMISSION_STATUS.md and
 KNOWN_GAPS.md.
 
 Evidence: verification/{MODEL_SWITCHING,GOOGLE_TOOL_CONTINUATION,
