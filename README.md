@@ -491,8 +491,7 @@ Offline evaluation preparation is available through `eval/run_evaluation.py`.
 It snapshots inputs and generates A/B/Best Harbor configurations without starting
 jobs. The evaluation adapter now applies an HTTP budget gate to all conditions.
 See [evaluation setup](eval/README.md) and
-[boundary evidence](verification/EVALUATION_HTTP_BUDGET.md). Live/Harbor execution
-remains paused. Saved-run metrics and development selection/freeze code are
-tested offline; actual development comparison, billed-price inputs and final
-whole-matrix publication remain incomplete. See
+[boundary evidence](verification/EVALUATION_HTTP_BUDGET.md). The four-way development comparison is archived.
+[The frozen selection](development-selection.json) retained Rules. Provider
+billing evidence and final held-out publication remain outstanding. See
 [metric definitions](verification/EVALUATION_METRICS.md).

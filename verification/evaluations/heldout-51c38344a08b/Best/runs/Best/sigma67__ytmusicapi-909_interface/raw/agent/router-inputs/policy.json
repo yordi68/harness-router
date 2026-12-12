@@ -1,0 +1,105 @@
+{
+  "version": "0.12.0",
+  "retries": {
+    "maxProviderAttemptsPerDecision": 3,
+    "reserveEachAttempt": true,
+    "onExhaustion": "abort-run"
+  },
+  "quota": {
+    "onExhaustion": "pause",
+    "allowPaidFallback": false,
+    "allowBelowFloor": false,
+    "resumeRequiresAvailabilityAssertion": true,
+    "honorRetryAfter": true
+  },
+  "sensitivePaths": {
+    "directoryNames": [
+      "payments",
+      "auth"
+    ],
+    "minimumTier": "higher",
+    "minimumEffort": "medium",
+    "keepForTask": true
+  },
+  "escalation": {
+    "newFailuresBeforeStepUp": 3,
+    "allowEarlyEscalation": true
+  },
+  "allowedModels": [
+    {
+      "provider": "google",
+      "id": "gemini-3.1-flash-lite"
+    },
+    {
+      "provider": "google",
+      "id": "gemini-3.5-flash-lite"
+    },
+    {
+      "provider": "cloudflare-workers-ai",
+      "id": "@cf/zai-org/glm-4.7-flash"
+    }
+  ],
+  "budget": {
+    "maxEstimatedUsdPerTask": 0.5,
+    "basis": "published-catalog-estimate"
+  },
+  "allowedDecisionModels": [
+    {
+      "provider": "cloudflare-workers-ai",
+      "id": "@cf/cloudflare/clef-flash"
+    }
+  ],
+  "cooldown": {
+    "successfulTurnsBeforeStepDown": 3
+  },
+  "subtasks": {
+    "mode": "read-only",
+    "maxRequests": 3,
+    "maxOutputTokens": 2048,
+    "timeoutMs": 90000,
+    "maxSpecBytes": 8192
+  },
+  "switching": {
+    "unknownCacheEconomics": "deny-discretionary",
+    "maxDiscretionaryNextCallCostRatio": 1,
+    "minimumEstimatedSavingUsd": 0,
+    "mandatoryEscalation": "allow-only-with-full-capacity-budget",
+    "allowModelDowngrades": false
+  },
+  "latency": {
+    "targetMsPerCall": 30000,
+    "scope": "ordinary-routed-agent-calls",
+    "onMiss": "record-only"
+  },
+  "lifecycle": {
+    "signalScope": "all-session-chronology",
+    "preserveFailuresAcrossNavigation": true,
+    "freshness": {
+      "maxFiles": 5000,
+      "maxBytes": 33554432,
+      "ignoredDirectories": [
+        ".git",
+        ".cache",
+        ".aws",
+        ".codex",
+        ".agents",
+        ".pi",
+        "node_modules",
+        ".venv",
+        "venv",
+        "__pycache__",
+        ".pytest_cache",
+        ".mypy_cache",
+        ".ruff_cache",
+        ".next",
+        ".turbo",
+        "coverage",
+        "dist",
+        "build"
+      ],
+      "ignoredFiles": [
+        ".coverage"
+      ]
+    }
+  }
+}

@@ -1,0 +1,137 @@
+Inference credentials: 1 mappings across 5 trials
+pi / gemini (5 trials): native authentication; base URL=https://generativelanguage.googleapis.com (best guess; not injected); API format=google_generate_content (agent_default)
+Skipping image OS validation for hb__55fa1bb14bebe3a91cdcd46eae4152bd: docker inspect returned 1
+Running command: export PATH="/opt/router-pi/bin:$PATH"; test "$(node --version)" = v22.23.5 && test "$(pi --version)" = 1.8.0
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; mkdir -p /tmp/routed-harness-pi /logs/agent/router-budget && chmod 700 /tmp/routed-harness-pi
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; test -s /run/router-credentials/auth.json && cp /run/router-credentials/auth.json /tmp/routed-harness-pi/auth.json && chmod 600 /tmp/routed-harness-pi/auth.json
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; test -s /run/router-cloudflare/cloudflare.json && cp /run/router-cloudflare/cloudflare.json /tmp/routed-harness-pi/cloudflare.json && chmod 600 /tmp/routed-harness-pi/cloudflare.json && mkdir -p /tmp/routed-harness/eval /tmp/routed-harness/src/providers
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; mkdir -p /tmp/routed-harness/src /tmp/routed-harness/config /tmp/routed-harness/eval
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; mkdir -p /tmp/routed-harness/eval /tmp/routed-harness/src/routing
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; pi_instruction_48231cbc20a341c8a51fa9001a533f58="$PI_INSTRUCTION_48231CBC20A341C8A51FA9001A533F58"; unset PI_INSTRUCTION_48231CBC20A341C8A51FA9001A533F58;  mkdir -p /logs/agent/pi/sessions && { status=$(exec 3>&1; { printf "%s" "$pi_instruction_48231cbc20a341c8a51fa9001a533f58" | node /tmp/routed-harness/eval/guarded-pi.mjs --print --mode json --session-dir /logs/agent/pi/sessions --provider routed-harness --model auto  --offline --no-extensions --no-skills --no-prompt-templates --no-context-files --no-themes --no-mcp --extension /tmp/routed-harness/eval/harbor-heldout.ts 3>&- 2>&1; echo "$?" >&3; } | node -e 'const fs = require("node:fs");
+const lines = require("node:readline").createInterface({
+    input: process.stdin, crlfDelay: Infinity,
+});
+lines.on("line", line => {
+    let type;
+    try { type = JSON.parse(line)?.type; } catch { /* plain-text diagnostic */ }
+    if (type !== "message_update" && type !== "tool_execution_update") {
+        fs.writeFileSync(1, line + "\n");
+    }
+});' 3>&- > /logs/agent/pi.txt) || status=$?; if [ "$status" != 0 ]; then tail -c 8192 /logs/agent/pi.txt >&2; exit "${status:-1}"; fi; }
+Command outputs captured
+Wrote Pi trajectory to /Users/yordanosyirgu/Documents/new-code/router_harness/.cache/evaluation/heldout-frozen-01/jobs/evaluation-best-40224b61e1/nesquena__hermes-webui-330_inter__qvmjSqy/agent/trajectory.json
+Collecting main service artifacts
+Skipping image OS validation for hb__1512c8c062012f25805d22a90ae87d49: docker inspect returned 1
+Running command: export PATH="/opt/router-pi/bin:$PATH"; test "$(node --version)" = v22.23.5 && test "$(pi --version)" = 1.8.0
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; mkdir -p /tmp/routed-harness-pi /logs/agent/router-budget && chmod 700 /tmp/routed-harness-pi
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; test -s /run/router-credentials/auth.json && cp /run/router-credentials/auth.json /tmp/routed-harness-pi/auth.json && chmod 600 /tmp/routed-harness-pi/auth.json
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; test -s /run/router-cloudflare/cloudflare.json && cp /run/router-cloudflare/cloudflare.json /tmp/routed-harness-pi/cloudflare.json && chmod 600 /tmp/routed-harness-pi/cloudflare.json && mkdir -p /tmp/routed-harness/eval /tmp/routed-harness/src/providers
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; mkdir -p /tmp/routed-harness/src /tmp/routed-harness/config /tmp/routed-harness/eval
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; mkdir -p /tmp/routed-harness/eval /tmp/routed-harness/src/routing
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; pi_instruction_4f9aefeff5964daf8a578a97a4fea6a3="$PI_INSTRUCTION_4F9AEFEFF5964DAF8A578A97A4FEA6A3"; unset PI_INSTRUCTION_4F9AEFEFF5964DAF8A578A97A4FEA6A3;  mkdir -p /logs/agent/pi/sessions && { status=$(exec 3>&1; { printf "%s" "$pi_instruction_4f9aefeff5964daf8a578a97a4fea6a3" | node /tmp/routed-harness/eval/guarded-pi.mjs --print --mode json --session-dir /logs/agent/pi/sessions --provider routed-harness --model auto  --offline --no-extensions --no-skills --no-prompt-templates --no-context-files --no-themes --no-mcp --extension /tmp/routed-harness/eval/harbor-heldout.ts 3>&- 2>&1; echo "$?" >&3; } | node -e 'const fs = require("node:fs");
+const lines = require("node:readline").createInterface({
+    input: process.stdin, crlfDelay: Infinity,
+});
+lines.on("line", line => {
+    let type;
+    try { type = JSON.parse(line)?.type; } catch { /* plain-text diagnostic */ }
+    if (type !== "message_update" && type !== "tool_execution_update") {
+        fs.writeFileSync(1, line + "\n");
+    }
+});' 3>&- > /logs/agent/pi.txt) || status=$?; if [ "$status" != 0 ]; then tail -c 8192 /logs/agent/pi.txt >&2; exit "${status:-1}"; fi; }
+Command outputs captured
+Wrote Pi trajectory to /Users/yordanosyirgu/Documents/new-code/router_harness/.cache/evaluation/heldout-frozen-01/jobs/evaluation-best-40224b61e1/pyinfra-dev__pyinfra-1679_interf__GXJVUWj/agent/trajectory.json
+Collecting main service artifacts
+Skipping image OS validation for hb__a0bce4e5daa5e2f1d248171de03d56a0: docker inspect returned 1
+Running command: export PATH="/opt/router-pi/bin:$PATH"; test "$(node --version)" = v22.23.5 && test "$(pi --version)" = 1.8.0
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; mkdir -p /tmp/routed-harness-pi /logs/agent/router-budget && chmod 700 /tmp/routed-harness-pi
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; test -s /run/router-credentials/auth.json && cp /run/router-credentials/auth.json /tmp/routed-harness-pi/auth.json && chmod 600 /tmp/routed-harness-pi/auth.json
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; test -s /run/router-cloudflare/cloudflare.json && cp /run/router-cloudflare/cloudflare.json /tmp/routed-harness-pi/cloudflare.json && chmod 600 /tmp/routed-harness-pi/cloudflare.json && mkdir -p /tmp/routed-harness/eval /tmp/routed-harness/src/providers
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; mkdir -p /tmp/routed-harness/src /tmp/routed-harness/config /tmp/routed-harness/eval
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; mkdir -p /tmp/routed-harness/eval /tmp/routed-harness/src/routing
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; pi_instruction_f9036333521143aeacf5bf4a7df69b6d="$PI_INSTRUCTION_F9036333521143AEACF5BF4A7DF69B6D"; unset PI_INSTRUCTION_F9036333521143AEACF5BF4A7DF69B6D;  mkdir -p /logs/agent/pi/sessions && { status=$(exec 3>&1; { printf "%s" "$pi_instruction_f9036333521143aeacf5bf4a7df69b6d" | node /tmp/routed-harness/eval/guarded-pi.mjs --print --mode json --session-dir /logs/agent/pi/sessions --provider routed-harness --model auto  --offline --no-extensions --no-skills --no-prompt-templates --no-context-files --no-themes --no-mcp --extension /tmp/routed-harness/eval/harbor-heldout.ts 3>&- 2>&1; echo "$?" >&3; } | node -e 'const fs = require("node:fs");
+const lines = require("node:readline").createInterface({
+    input: process.stdin, crlfDelay: Infinity,
+});
+lines.on("line", line => {
+    let type;
+    try { type = JSON.parse(line)?.type; } catch { /* plain-text diagnostic */ }
+    if (type !== "message_update" && type !== "tool_execution_update") {
+        fs.writeFileSync(1, line + "\n");
+    }
+});' 3>&- > /logs/agent/pi.txt) || status=$?; if [ "$status" != 0 ]; then tail -c 8192 /logs/agent/pi.txt >&2; exit "${status:-1}"; fi; }
+Command outputs captured
+Wrote Pi trajectory to /Users/yordanosyirgu/Documents/new-code/router_harness/.cache/evaluation/heldout-frozen-01/jobs/evaluation-best-40224b61e1/copier-org__copier-2646__g8ngzad/agent/trajectory.json
+Collecting main service artifacts
+Skipping image OS validation for hb__d57f697c3429cbf93904b920530cb4df: docker inspect returned 1
+Running command: export PATH="/opt/router-pi/bin:$PATH"; test "$(node --version)" = v22.23.5 && test "$(pi --version)" = 1.8.0
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; mkdir -p /tmp/routed-harness-pi /logs/agent/router-budget && chmod 700 /tmp/routed-harness-pi
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; test -s /run/router-credentials/auth.json && cp /run/router-credentials/auth.json /tmp/routed-harness-pi/auth.json && chmod 600 /tmp/routed-harness-pi/auth.json
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; test -s /run/router-cloudflare/cloudflare.json && cp /run/router-cloudflare/cloudflare.json /tmp/routed-harness-pi/cloudflare.json && chmod 600 /tmp/routed-harness-pi/cloudflare.json && mkdir -p /tmp/routed-harness/eval /tmp/routed-harness/src/providers
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; mkdir -p /tmp/routed-harness/src /tmp/routed-harness/config /tmp/routed-harness/eval
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; mkdir -p /tmp/routed-harness/eval /tmp/routed-harness/src/routing
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; pi_instruction_dc424fa6b1dd4e88810a34fb5f930144="$PI_INSTRUCTION_DC424FA6B1DD4E88810A34FB5F930144"; unset PI_INSTRUCTION_DC424FA6B1DD4E88810A34FB5F930144;  mkdir -p /logs/agent/pi/sessions && { status=$(exec 3>&1; { printf "%s" "$pi_instruction_dc424fa6b1dd4e88810a34fb5f930144" | node /tmp/routed-harness/eval/guarded-pi.mjs --print --mode json --session-dir /logs/agent/pi/sessions --provider routed-harness --model auto  --offline --no-extensions --no-skills --no-prompt-templates --no-context-files --no-themes --no-mcp --extension /tmp/routed-harness/eval/harbor-heldout.ts 3>&- 2>&1; echo "$?" >&3; } | node -e 'const fs = require("node:fs");
+const lines = require("node:readline").createInterface({
+    input: process.stdin, crlfDelay: Infinity,
+});
+lines.on("line", line => {
+    let type;
+    try { type = JSON.parse(line)?.type; } catch { /* plain-text diagnostic */ }
+    if (type !== "message_update" && type !== "tool_execution_update") {
+        fs.writeFileSync(1, line + "\n");
+    }
+});' 3>&- > /logs/agent/pi.txt) || status=$?; if [ "$status" != 0 ]; then tail -c 8192 /logs/agent/pi.txt >&2; exit "${status:-1}"; fi; }
+Command outputs captured
+Wrote Pi trajectory to /Users/yordanosyirgu/Documents/new-code/router_harness/.cache/evaluation/heldout-frozen-01/jobs/evaluation-best-40224b61e1/olofk__fusesoc-776_interface__Cyht2hf/agent/trajectory.json
+Collecting main service artifacts
+Skipping image OS validation for hb__2afc6f7942392f324530d47458610a33: docker inspect returned 1
+Running command: export PATH="/opt/router-pi/bin:$PATH"; test "$(node --version)" = v22.23.5 && test "$(pi --version)" = 1.8.0
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; mkdir -p /tmp/routed-harness-pi /logs/agent/router-budget && chmod 700 /tmp/routed-harness-pi
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; test -s /run/router-credentials/auth.json && cp /run/router-credentials/auth.json /tmp/routed-harness-pi/auth.json && chmod 600 /tmp/routed-harness-pi/auth.json
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; test -s /run/router-cloudflare/cloudflare.json && cp /run/router-cloudflare/cloudflare.json /tmp/routed-harness-pi/cloudflare.json && chmod 600 /tmp/routed-harness-pi/cloudflare.json && mkdir -p /tmp/routed-harness/eval /tmp/routed-harness/src/providers
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; mkdir -p /tmp/routed-harness/src /tmp/routed-harness/config /tmp/routed-harness/eval
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; mkdir -p /tmp/routed-harness/eval /tmp/routed-harness/src/routing
+Command outputs captured
+Running command: export PATH="/opt/router-pi/bin:$PATH"; pi_instruction_d55b4e34eae944d9b41223624614aff4="$PI_INSTRUCTION_D55B4E34EAE944D9B41223624614AFF4"; unset PI_INSTRUCTION_D55B4E34EAE944D9B41223624614AFF4;  mkdir -p /logs/agent/pi/sessions && { status=$(exec 3>&1; { printf "%s" "$pi_instruction_d55b4e34eae944d9b41223624614aff4" | node /tmp/routed-harness/eval/guarded-pi.mjs --print --mode json --session-dir /logs/agent/pi/sessions --provider routed-harness --model auto  --offline --no-extensions --no-skills --no-prompt-templates --no-context-files --no-themes --no-mcp --extension /tmp/routed-harness/eval/harbor-heldout.ts 3>&- 2>&1; echo "$?" >&3; } | node -e 'const fs = require("node:fs");
+const lines = require("node:readline").createInterface({
+    input: process.stdin, crlfDelay: Infinity,
+});
+lines.on("line", line => {
+    let type;
+    try { type = JSON.parse(line)?.type; } catch { /* plain-text diagnostic */ }
+    if (type !== "message_update" && type !== "tool_execution_update") {
+        fs.writeFileSync(1, line + "\n");
+    }
+});' 3>&- > /logs/agent/pi.txt) || status=$?; if [ "$status" != 0 ]; then tail -c 8192 /logs/agent/pi.txt >&2; exit "${status:-1}"; fi; }
+Command outputs captured
+Wrote Pi trajectory to /Users/yordanosyirgu/Documents/new-code/router_harness/.cache/evaluation/heldout-frozen-01/jobs/evaluation-best-40224b61e1/sigma67__ytmusicapi-909_interfac__3KGEutc/agent/trajectory.json
+Collecting main service artifacts

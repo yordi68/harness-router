@@ -1,20 +1,19 @@
 # Claims and confidence
 
-Scope: this table covers the development build at policy 0.12.0. Live provider
-calls, SWE rebench and Harbor runs are paused. "High" means repeated offline
+Scope: this table covers the development build at policy 0.12.0. Live development results are available. Held-out evaluation is in progress. "High" means repeated offline
 evidence plus code inspection; it does not mean live production proof. No claim
 of benchmark improvement, savings or model superiority is made.
 
 | # | Claim | Evidence | Confidence | Limit |
 |---|---|---|---|---|
-| 1 | The extension loads in Pi 1.8.0 and routes through the virtual model. | Live calls; real-Pi offline checks; saved Harbor trace | High | Portable fresh install not reverified |
-| 2 | Rules and Clef share one engine contract; policy applies after advice. | src/routing/{decision-engine,run-engine,policy}.ts; unit tests | High | Clef live acceptance limited to one synthetic decision |
+| 1 | The extension loads in Pi 1.8.0 and routes through the virtual model. | Live calls; real-Pi offline checks; saved Harbor trace | High | Pi 1.8.0 verified in native and amd64 builds on this host |
+| 2 | Rules and Clef share one engine contract; policy applies after advice. | src/routing/{decision-engine,run-engine,policy}.ts; unit tests | High | Live Clef evidence includes one solved development task, see development-selection.json |
 | 3 | Ordinary work starts on GLM; failures/sensitive paths select Google. | verification/guarded-live-switch/summary.json and scripted switching checks | Medium | One successful live read-tool continuation, broader task quality unknown |
 | 4 | Sensitive floors persist for the shared task and cannot be lowered. | Unit tests; verification/lifecycle-offline-check.json | High offline | Detector sees path arguments only |
 | 5 | The shared ledger reserves before dispatch and survives sessions. | Unit tests; verification/shared-budget-offline-check.json | High | Physical selection bypasses it; a paused/over-budget task records a warning only |
 | 6 | A logical decision stops after three provider attempts. | Real-Pi scripted retry probe; policy validation | High offline | Provider/SDK-internal retries are separate |
 | 7 | An aborted run cannot create an extra routed decision. | verification/abort-boundary-check.json | High offline | Saved Harbor trace was not rerun |
-| 8 | Cache forecasts gate discretionary switches. | Unit tests; cache-switch evidence | Medium | GLM cache metadata and live calibration unknown |
+| 8 | Cache forecasts gate discretionary switches. | Unit tests; cache-switch evidence | Medium | GLM cache metadata unknown. See verification/guarded-live-calibration.json for four live samples. |
 | 9 | Lifecycle state and quota checkpoints survive reload/restart/tree. | verification/lifecycle-offline-check.json | High offline | No automatic quota reset probe |
 | 10 | Read-only child routing uses a written spec and shared limits. | verification/subtask-offline-check.json | Medium | Live child quality unverified |
 | 11 | Decisions, receipts and joined traces are exported durably. | Unit tests; reporting fixtures | High | Router outcomes are user-reported; collector verifier outcomes stay separate |

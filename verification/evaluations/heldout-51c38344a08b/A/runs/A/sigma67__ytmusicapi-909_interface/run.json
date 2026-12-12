@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "taskId": "sigma67__ytmusicapi-909_interface",
+  "condition": "A",
+  "purpose": "heldout",
+  "trialName": "sigma67__ytmusicapi-909_interfac__NKHvH8A",
+  "verifierOutcome": {
+    "status": "failed",
+    "source": "harbor-verifier",
+    "reward": 0.0,
+    "rewardValid": true,
+    "exceptionType": null
+  },
+  "usage": {
+    "n_input_tokens": 19837,
+    "n_cache_tokens": 4054,
+    "n_output_tokens": 502
+  },
+  "harborReportedCostUsd": 0.0048001,
+  "billedUsd": null,
+  "costBasis": "Harbor/Pi catalog estimate; not a verified provider bill",
+  "transportAccounting": {
+    "schemaVersion": 1,
+    "condition": "A",
+    "purpose": "heldout",
+    "evidenceKind": "provider",
+    "selectionId": "127aff2515b22a18752f1f9a6d9a52ee40eb26944c59b33269a564fbd5d7a078",
+    "policyVersion": "1.0.0",
+    "basis": "independent HTTP catalog-estimate gate; do not sum with router ledger; not a bill",
+    "taskId": "sigma67__ytmusicapi-909_interfac__NKHvH8A:transport",
+    "limitUsd": 0.5,
+    "usedUsd": 0.3641075,
+    "retainedUsd": 0.360448,
+    "requests": 4,
+    "maxRequests": 200,
+    "sensitive": false,
+    "sensitiveMinimumEffort": null,
+    "pause": null,
+    "entries": [
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-reserved",
+        "data": {
+          "decisionId": "68778a51-9b35-43ec-89a0-e7d80ef9189a",
+          "usd": 0.360448
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-settled",
+        "data": {
+          "decisionId": "68778a51-9b35-43ec-89a0-e7d80ef9189a",
+          "usd": 0.0006425
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-reserved",
+        "data": {
+          "decisionId": "ba20c3c6-fd3c-40a8-b45f-a5a335732616",
+          "usd": 0.360448
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-settled",
+        "data": {
+          "decisionId": "ba20c3c6-fd3c-40a8-b45f-a5a335732616",
+          "usd": 0.000723
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-reserved",
+        "data": {
+          "decisionId": "29931ba3-743b-4c71-83e7-c43c6532e241",
+          "usd": 0.360448
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-settled",
+        "data": {
+          "decisionId": "29931ba3-743b-4c71-83e7-c43c6532e241",
+          "usd": 0.002294
+        }
+      },
+      {
+        "type": "custom",
+        "customType": "routed-harness-budget-reserved",
+        "data": {
+          "decisionId": "6d974c34-5042-4877-9b68-ffd7bf19582f",
+          "usd": 0.360448
+        }
+      }
+    ]
+  },
+  "transportReceiptMissing": false,
+  "transportLedger": {
+    "taskId": "sigma67__ytmusicapi-909_interfac__NKHvH8A:transport",
+    "limitUsd": 0.5,
+    "maxRequests": 200,
+    "usedUsd": 0.3641075,
+    "retainedUsd": 0.360448,
+    "requests": 4
+  },
+  "transportReceiptReconciled": true,
+  "taskWallClockMs": 105558.136,
+  "agentWallClockMs": 77692.807,
+  "traceCoverage": {
+    "sessionsExported": 0,
+    "decisions": 0,
+    "bestReceiptMissing": false
+  },
+  "sourceFiles": {
+    "result.json": "763ff56b7b28ff490bba0d109b1bb2e761a3f5bfbfad093b6a37993352b163b1",
+    "agent/pi/sessions/2026-12-12T05-25-34-541Z_01a268b6-b6cb-7569-ba58-b6ec2efe19eb.jsonl": "f4dffa7dd4eb9edf01280f10db851d24b9b7a98192e424118ade567275681639",
+    "agent/router-inputs/runtime-manifest.json": "a1419d77a6b4f634f70267abc28340d04de9a0dfd756067e71347feed55f2e3a",
+    "agent/router-inputs/transport-policy.json": "fb2f90a7766c6fbec00b1d4d4e6b25659b99476834cebd1b198a2282c8e01fe7",
+    "agent/router-budget/transport-receipt.json": "4d4cdd056827cd72b8750104f1a46de85fe9583896de2f67f2b5d0c37cba1fae",
+    "agent/router-budget/http-events.jsonl": "8d46beb39054485d1f7cdbc53579211249e4e140e77be163a2a345a4da83ac31",
+    "agent/router-budget/8f763bc504977189f4b1f44cd9274917a5106608f1f56882753ec07d317ff5e1.json": "508a86ebd0518bca432d5c96ac71e6cdca553400fe7e7a809cf1163994e7c866",
+    "verifier/test-stdout.txt": "0c8b1c6e6f02ffddb9a7d86b6247b55f2656a181e1c44a258939a21fe5718a24",
+    "verifier/report.json": "f7c6f14f134db6871d1e1eab6909bed0a0b6635310fd3f8120b86e74810fa917",
+    "verifier/reward.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  }
+}

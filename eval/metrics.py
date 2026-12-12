@@ -312,17 +312,26 @@ def aggregate(runs, *, purpose, task_ids, heldout=Path(__file__).resolve().paren
 
 def render(report):
     value=lambda item:'unknown' if item is None else f'{item:.6g}'
+    matrix={(item['condition'],item['taskId']):item for item in report['runs']}
     lines=['# '+('Held-out results' if report['purpose']=='heldout' else 'Development results'),'',
            'Best engine: '+(report['bestEngine'] or 'unknown')+'.','',
-           'Task order for wall times: '+', '.join(report['taskIds'])+'.','',
-           '| Condition | Passed/total | Paid $/pass (cached / uncached / output) | Catalog estimate $/pass | Coding cache hit | Median coding LLM call ms | Median HTTP attempt ms | Task wall ms (in order) | Routing switches (model / effort) |',
+           'Task order for outcomes and wall times: '+', '.join(report['taskIds'])+'.','',
+           '| Condition | Passed/total | Paid $/pass (cached / uncached / output) | Catalog estimate $/pass | Coding cache hit | Median coding LLM call ms | Median HTTP attempt ms | Outcome and wall ms (in order) | Routing switches (model / effort) |',
            '|---|---|---|---|---|---|---|---|---|']
     for row in report['rows']:
         lines.append('| '+' | '.join([row['condition'],f"{row['tasksPassed']}/{row['tasksTotal']} ({row['unknownOutcomes']} unknown)",'unknown / unknown / unknown',
             value(row['catalogEstimatedCostPerPassedTaskUsd']),value(row['codingCacheHitRate']*100)+'%' if row['codingCacheHitRate'] is not None else 'unknown',value(row['medianCodingCallLatencyMs']),value(row['medianHttpAttemptLatencyMs'])+' ('+value(row['unknownHttpAttempts'])+' unmeasured)',
-            ', '.join(value(row['taskWallClockMs'][task]) for task in report['taskIds']),value(row['committedPhysicalModelSwitches'])+' / '+value(row['committedRoutingEffortChanges'])])+' |')
+            ', '.join(matrix[row['condition'],task]['verifierOutcome']['status']+' '+value(row['taskWallClockMs'][task]) for task in report['taskIds']),value(row['committedPhysicalModelSwitches'])+' / '+value(row['committedRoutingEffortChanges'])])+' |')
     lines+=['','Best failed where A passed: '+(', '.join(report['bestFailedWhereAPassed']) or 'none in the recorded verifier outcomes')+'.',
             'Best outcome unknown where A passed: '+(', '.join(report['bestUnknownWhereAPassed']) or 'none')+'.','']+report['limitations']
+    slower=[]
+    for task in report['taskIds']:
+        pinned=matrix['A',task]['timing']['taskWallClockMs']
+        routed=matrix['Best',task]['timing']['taskWallClockMs']
+        if pinned is not None and routed is not None and routed>pinned:
+            slower.append(f'{task} (+{(routed-pinned)/1000:.2f} s)')
+    if slower:
+        lines+=['','Best took longer than A on '+', '.join(slower)+'. Wall time includes failed attempts and setup.']
     return '\n'.join(lines)+'\n'
 
 

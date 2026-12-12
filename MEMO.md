@@ -1,27 +1,26 @@
-# Memo: recommendation and limits
+# To Copperline’s VP of Engineering
 
-**Recommendation.** Keep `routed-harness/auto` in supervised use. Keep rules as
-the default engine. Keep the shared $0.50 catalog-estimate ceiling and the
-sensitive-work floor. Do not treat a successful request or a normal child stop
-as task success.
+**Keep routing opt-in for supervised development.** Keep Rules as the
+default engine and defer a rollout to all 220 engineers. We have evidence
+that routing works across providers. We cannot yet put a reliable dollar
+saving on it.
 
-**Why.** The development evidence supports the boundaries we built: policy is
-separate from both engines, routed calls reserve before dispatch, Pi-level
-retries stop at three attempts, an aborted run cannot create an extra decision,
-and lifecycle/quota state survives reload and restart. Those checks are real-Pi
-and network-disabled, not live-provider acceptance.
+On one development issue, pinned GLM and both routers passed the verifier.
+Pinned Gemini failed after a provider error. Clef took 73 seconds and Rules
+took 102 seconds. Each routed run had a Google response whose usage the
+HTTP guard could not settle. The retained $0.360448 per run is an allowance,
+so treating it as spend would distort the comparison. This single issue
+cannot predict team-wide performance. Held-out evaluation is in progress.
 
-**What is not proven.** There are no A/B/Best runs, no held-out results and no
-Harbor rerun under the current pause. We cannot claim savings, better task
-success or a stronger model choice. The saved Harbor smoke trace predates the
-abort-boundary fix. Live GLM-to-Google switching and live child quality remain
-unverified. Cloudflare cache metadata and live token calibration are unknown.
+**What engineers see.** Ordinary work starts on GLM. When a tool touches
+an identified auth or payments path, the next request requires Gemini at
+medium effort or above. The status explains the switch. Use `/route receipt`
+to review model choices, estimated cost and unresolved allowances. Confirm
+success with tests. The receipt keeps an engineer’s reported outcome
+separate from the independent verifier.
 
-**Before unattended use.** Close the physical-model budget bypass. Decide the
-provider/SDK retry policy. Reverify a clean image build and portable install.
-Then, only with explicit approval, run live acceptance and the held-out set.
-Until then, keep live calls, SWE rebench, Harbor and image builds paused.
-
-**One-line recommendation.** Use it as an explainable, budgeted assistant in
-supervised development; do not yet present it as a measured performance or cost
-win.
+**How to opt out.** Use `/route off` to pin the latest physical model and
+effort, subject to the current sensitive-work minimum. Physical selection
+bypasses normal router accounting. The evaluation launcher adds a separate
+HTTP gate. Before wider use, enforce that boundary in everyday sessions and
+reconcile provider usage with paid prices.

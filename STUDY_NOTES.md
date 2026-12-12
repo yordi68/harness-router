@@ -243,7 +243,7 @@ Answer plan:
 - Pi-level retries are capped at three provider attempts per decision, each with
   a fresh reserve. Provider/SDK-internal retries and manual physical calls
   remain outside that cap.
-- We have no A, B and Best runs. We have no results table. We have no memo.
+- All four development runs are archived. MEMO.md is provisional pending held-out results.
 - Sensitive check sees tool `path` values and declared child files only. It
   cannot see shell text or task text. It cannot change the model that made the
   tool call.
@@ -251,8 +251,8 @@ Answer plan:
   a disclosed budget bypass.
 - Live GLM generated a valid read-tool call and Pi executed it. The sensitive
   floor selected Google at medium, but its continuation failed with a signature
-  error. An offline adapter repair now covers that continuation; live
-  acceptance is still paused. See verification/POOL_LIVE_CHECK.md.
+  error. The repaired adapter passed live with both engines on December 12.
+  See verification/guarded-live-switch/ and verification/guarded-live-clef/.
 - Quota errors pause with a durable checkpoint and restart-safe resume command.
   There is no automatic reset probe. Live acceptance of the full pause/resume
   path remains unverified.
@@ -268,7 +268,7 @@ Answer plan:
    after reload. The user must select `rules` to clear it.
 4. Why stop on `budget_unknown`? An unknown cost cannot meet a ceiling.
 5. Why reserve full output capacity? We have no measured token counter.
-   A large reserve cannot miss a real cost.
+   The allowance assumes the configured capacities and prices. It cannot guarantee the bill.
 
 
 Saved-run reporting now has two latency scopes: Pi's coding-call duration and
@@ -280,6 +280,7 @@ Paid costs are separate from catalog estimates and retained allowances.
 Development selection requires A/B plus rules and Clef on the same non-held-out
 tasks and comparable runtime. Quality wins first; complete catalog cost breaks
 a tie, then task wall time, then default rules. The record binds raw evidence;
-held-out preparation rejects later runtime changes. No actual comparison or
-selection record exists while live/Harbor work remains paused. Read
+held-out preparation rejects later runtime changes. Both candidates passed ASPP__pelita-875. Both lacked a complete
+cost total. Version 2 kept Rules as the default despite Clef finishing faster.
+The change followed development and preceded held-out evaluation. Read
 verification/EVALUATION_METRICS.md before describing these as measured savings.
