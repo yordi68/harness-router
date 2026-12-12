@@ -76,21 +76,19 @@ class HeldoutAdapterChecks(unittest.IsolatedAsyncioTestCase):
         self.assertIn("harbor-cloudflare.ts", b.build_cli_flags())
         self.assertNotIn("harbor-heldout.ts", b.build_cli_flags())
 
-    def test_cloudflare_rejects_managed_effort(self):
-        with self.assertRaises(ValueError):
-            HeldoutPi(
-                logs_dir=self.logs, model_name=CHEAPEST_MODEL, reasoning_effort="high",
-            )
-
-    def test_selection_identity_is_validated_and_forwarded_with_the_purpose(self):
-        with self.assertRaisesRegex(ValueError,'selection ID'):
-            HeldoutPi(logs_dir=self.logs,model_name=BEST_OUTER_MODEL,selection_id='not-a-freeze')
-
-    def test_baseline_effort_defaults_are_enforced(self):
-        with self.assertRaisesRegex(ValueError, "default effort"):
-            HeldoutPi(logs_dir=self.logs, model_name=BEST_OUTER_MODEL, reasoning_effort="high")
-        b = HeldoutPi(logs_dir=self.logs, model_name=CHEAPEST_MODEL)
-        self.assertIn("--thinking off", b.build_cli_flags())
+    def test_adapter_rejects_invalid_baseline_effort_and_selection(self):
+        cases = [
+            (CHEAPEST_MODEL, {"reasoning_effort": "high"}, None),
+            (BEST_OUTER_MODEL, {"reasoning_effort": "high"}, "default effort"),
+            (BEST_OUTER_MODEL, {"selection_id": "not-a-freeze"}, "selection ID"),
+        ]
+        for model, options, message in cases:
+            with self.subTest(model=model, options=options):
+                raises = self.assertRaisesRegex(ValueError, message) if message else self.assertRaises(ValueError)
+                with raises:
+                    HeldoutPi(logs_dir=self.logs, model_name=model, **options)
+        baseline = HeldoutPi(logs_dir=self.logs, model_name=CHEAPEST_MODEL)
+        self.assertIn("--thinking off", baseline.build_cli_flags())
 
     async def test_best_configures_router_files_and_credentials(self):
         agent = HeldoutPi(logs_dir=self.logs, model_name=BEST_OUTER_MODEL, routing=True)
@@ -165,40 +163,41 @@ class HeldoutAdapterChecks(unittest.IsolatedAsyncioTestCase):
         environment.upload_dir.assert_not_awaited()
         self.assertFalse((self.logs / "router-inputs").exists())
 
-    async def test_local_runtime_is_used_for_install_version_and_inference(self):
-        agent = HeldoutPi(logs_dir=self.logs, model_name=CHEAPEST_MODEL)
-        self.assertIn('/opt/router-pi/bin',agent.get_version_command())
+    async def test_all_conditions_use_the_pinned_runtime_and_guarded_launcher(self):
+        cases = [
+            (BEST_OUTER_MODEL, False, "A"),
+            (CHEAPEST_MODEL, False, "B"),
+            (BEST_OUTER_MODEL, True, "Best"),
+        ]
         with patch.object(Pi, "exec_as_agent", new_callable=AsyncMock) as inherited:
-            await agent.install(AsyncMock())
-            self.assertIn('v22.23.5',inherited.call_args.args[1])
-            self.assertIn('1.8.0',inherited.call_args.args[1])
-            await agent.exec_as_agent(AsyncMock(), ". ~/.nvm/nvm.sh; pi --print --mode json --model fixture")
-            command=inherited.call_args.args[1]
-            self.assertNotIn('nvm.sh',command)
-            self.assertIn('/opt/router-pi/bin',command)
-            self.assertIn('guarded-pi.mjs',command)
-
-    async def test_all_conditions_execute_the_guarded_launcher(self):
-        for model, routing, condition in [(BEST_OUTER_MODEL, False, "A"), (CHEAPEST_MODEL, False, "B"), (BEST_OUTER_MODEL, True, "Best")]:
-            agent = HeldoutPi(logs_dir=self.logs, model_name=model, routing=routing,evaluation_purpose='heldout',selection_id='f'*64)
-            with patch.object(Pi, "exec_as_agent", new_callable=AsyncMock) as inherited:
-                await agent.exec_as_agent(AsyncMock(), "pi --print --mode json --model fixture")
-            self.assertIn(f"node {REMOTE}/eval/guarded-pi.mjs --print --mode json", inherited.call_args.args[1])
-            self.assertEqual(inherited.call_args.kwargs["env"]["ROUTER_EVAL_CONDITION"], condition)
-            self.assertEqual(inherited.call_args.kwargs["env"]["ROUTER_EVALUATION_PURPOSE"], "heldout")
-            self.assertEqual(inherited.call_args.kwargs["env"]["ROUTER_SELECTION_ID"], "f"*64)
-            self.assertEqual(inherited.call_args.kwargs["env"]["ROUTER_TASK_ID"], self.logs.parent.name)
-
-    async def test_exec_adds_isolated_config_and_router_identity(self):
-        agent = HeldoutPi(logs_dir=self.logs, model_name=BEST_OUTER_MODEL, routing=True)
-        with patch.object(Pi, "exec_as_agent", new_callable=AsyncMock) as inherited:
-            await agent.exec_as_agent(AsyncMock(), "true", env={"EXISTING": "1"})
-        env = inherited.call_args.kwargs["env"]
-        self.assertEqual(env["PI_CODING_AGENT_DIR"], CONFIG_DIR)
-        self.assertEqual(env["EXISTING"], "1")
-        self.assertEqual(env["ROUTER_TASK_ID"], self.logs.parent.name)
-        self.assertEqual(env["ROUTER_BUDGET_DIR"], f"{agent.environment_logs_dir}/router-budget")
-        self.assertEqual(env["ROUTER_HARBOR_INITIAL_EFFORT"], "off")
+            for model, routing, condition in cases:
+                with self.subTest(condition=condition):
+                    agent = HeldoutPi(logs_dir=self.logs, model_name=model, routing=routing,
+                                     evaluation_purpose="heldout", selection_id="f" * 64)
+                    if condition == "B":
+                        self.assertIn("/opt/router-pi/bin", agent.get_version_command())
+                        await agent.install(AsyncMock())
+                        install = inherited.call_args.args[1]
+                        self.assertIn("v22.23.5", install)
+                        self.assertIn("1.8.0", install)
+                    await agent.exec_as_agent(
+                        AsyncMock(), ". ~/.nvm/nvm.sh; pi --print --mode json --model fixture",
+                        env={"EXISTING": "1"},
+                    )
+                    command = inherited.call_args.args[1]
+                    self.assertNotIn("nvm.sh", command)
+                    self.assertIn("/opt/router-pi/bin", command)
+                    self.assertIn(f"node {REMOTE}/eval/guarded-pi.mjs --print --mode json", command)
+                    env = inherited.call_args.kwargs["env"]
+                    self.assertEqual(env["PI_CODING_AGENT_DIR"], CONFIG_DIR)
+                    self.assertEqual(env["EXISTING"], "1")
+                    self.assertEqual(env["ROUTER_EVAL_CONDITION"], condition)
+                    self.assertEqual(env["ROUTER_EVALUATION_PURPOSE"], "heldout")
+                    self.assertEqual(env["ROUTER_SELECTION_ID"], "f" * 64)
+                    self.assertEqual(env["ROUTER_TASK_ID"], self.logs.parent.name)
+                    self.assertEqual(env["ROUTER_BUDGET_DIR"], f"{agent.environment_logs_dir}/router-budget")
+                    if routing:
+                        self.assertEqual(env["ROUTER_HARBOR_INITIAL_EFFORT"], "off")
 
 
 if __name__ == "__main__":

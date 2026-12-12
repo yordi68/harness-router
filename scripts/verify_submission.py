@@ -24,7 +24,11 @@ def source(name, meta, publication):
         return archived if archived.exists() else ROOT / 'eval' / Path(name).name
     if name.startswith('frozen-runtime/'):
         snapshot = meta / name
-        return snapshot if snapshot.exists() else ROOT / name.removeprefix('frozen-runtime/')
+        if snapshot.is_file():
+            return snapshot
+        # Keep archived tests out of discovery while restoring their original names in the bundle.
+        dormant = snapshot.with_suffix(snapshot.suffix + '.snapshot')
+        return dormant if dormant.is_file() else ROOT / name.removeprefix('frozen-runtime/')
     if name.startswith('inputs/') or name == 'BUNDLE_README.md':
         return meta / name
     if name == 'RESULTS.md' or name.startswith(('runs/', 'traces/')):

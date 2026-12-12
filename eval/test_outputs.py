@@ -27,35 +27,65 @@ class OutputChecks(unittest.TestCase):
         collect_plan(self.directory,destination,conditions=conditions,root=self.root)
         return destination
 
-    def test_complete_matrix_publishes_and_verifies_after_relocation_without_task_cache(self):
-        self.finish();collection=self.collection();bundle=self.root/'bundle'
-        index=publish(self.directory,[collection],bundle,root=self.root)
-        self.assertEqual(index['selectionId'],self.plan['selectionId'])
-        self.assertEqual(len(list((bundle/'runs').glob('*/*/run.json'))),6)
-        self.assertEqual(len(list((bundle/'traces').glob('*.jsonl'))),2)
-        self.assertEqual((bundle/'HELDOUT.md').read_bytes(),(self.root/'HELDOUT.md').read_bytes())
-        self.assertEqual(verify_bundle(bundle)['contentId'],index['contentId'])
+    def test_condition_collections_publish_a_complete_portable_bundle(self):
+        self.finish()
+        collections = [self.collection((condition,), condition) for condition in ('A', 'B', 'Best')]
+        collection = collections[0]
+        self.assertEqual(len(indexed(collection, 'collection.json')['members']), 2)
+        with self.assertRaisesRegex(ValueError, 'exactly one'):
+            publish(self.directory, collections[:2], self.root/'partial-bundle', root=self.root)
+        with self.assertRaisesRegex(ValueError, 'Duplicate'):
+            publish(self.directory, collections+[collection], self.root/'duplicate-bundle', root=self.root)
+        with self.assertRaises(FileExistsError):
+            self.collection(('A',), 'A')
+
+        # A stray file can be indexed by collection without being in a run's
+        # source manifest. Publishing must still exclude it.
+        extra = collection/'runs/A/official-one/auth.json'
+        extra.write_text('not-a-real-secret')
+        manifest = collection/'collection.json'
+        index = json.loads(manifest.read_text())
+        index['files'][str(extra.relative_to(collection))] = sha256(extra)
+        index['contentId'] = canonical_digest({key:value for key,value in index.items() if key != 'contentId'})
+        manifest.write_text(json.dumps(index))
+
+        bundle = self.root/'bundle'
+        published = publish(self.directory, collections, bundle, root=self.root)
+        self.assertFalse((bundle/'runs/A/official-one/auth.json').exists())
+        self.assertEqual(published['selectionId'], self.plan['selectionId'])
+        self.assertEqual(len(list((bundle/'runs').glob('*/*/run.json'))), 6)
+        self.assertEqual(len(list((bundle/'traces').glob('*.jsonl'))), 2)
+        self.assertEqual((bundle/'HELDOUT.md').read_bytes(), (self.root/'HELDOUT.md').read_bytes())
         for path in (bundle/'traces').glob('*.jsonl'):
-            row=json.loads(path.read_text().splitlines()[0])
-            self.assertEqual(row['evaluation']['selectionId'],self.plan['selectionId'])
-            self.assertEqual(row['verifierOutcome']['status'],'passed')
-        relocated=self.root/'relocated';shutil.move(str(bundle),relocated)
-        shutil.rmtree(self.root/'task-cache');shutil.rmtree(self.directory)
+            row = json.loads(path.read_text().splitlines()[0])
+            self.assertEqual(row['evaluation']['selectionId'], self.plan['selectionId'])
+            self.assertEqual(row['verifierOutcome']['status'], 'passed')
+
+        relocated = self.root/'relocated'
+        shutil.move(str(bundle), relocated)
+        shutil.rmtree(self.root/'task-cache')
+        shutil.rmtree(self.directory)
         shutil.rmtree(self.root/'verification')
-        result=subprocess.run([sys.executable,str(relocated/'derivation/outputs.py'),'verify',str(relocated)],capture_output=True,text=True,timeout=30)
-        self.assertEqual(result.returncode,0,result.stderr)
+        result = subprocess.run(
+            [sys.executable, str(relocated/'derivation/outputs.py'), 'verify', str(relocated)],
+            capture_output=True, text=True, timeout=30,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue(json.loads(result.stdout)['verified'])
 
-    def test_single_condition_collection_combines_without_repeating_or_relabeling_runs(self):
-        self.finish()
-        collections=[self.collection((condition,),condition) for condition in ('A','B','Best')]
-        self.assertEqual(len(indexed(collections[0],'collection.json')['members']),2)
-        with self.assertRaisesRegex(ValueError,'exactly one'):
-            publish(self.directory,collections[:2],self.root/'partial-bundle',root=self.root)
-        with self.assertRaisesRegex(ValueError,'Duplicate'):
-            publish(self.directory,collections+[collections[0]],self.root/'duplicate-bundle',root=self.root)
-        publish(self.directory,collections,self.root/'complete-bundle',root=self.root)
-        with self.assertRaises(FileExistsError):self.collection(('A',),'A')
+        metrics = relocated/'metrics.json'
+        value = json.loads(metrics.read_text())
+        value['rows'][0]['tasksPassed'] = 999
+        metrics.write_text(json.dumps(value))
+        with self.assertRaisesRegex(ValueError, 'Indexed evidence'):
+            verify_bundle(relocated)
+        manifest = relocated/'bundle.json'
+        index = json.loads(manifest.read_text())
+        index['files']['metrics.json'] = sha256(metrics)
+        index['contentId'] = canonical_digest({key:value for key,value in index.items() if key != 'contentId'})
+        manifest.write_text(json.dumps(index))
+        with self.assertRaisesRegex(ValueError, 'figures differ'):
+            verify_bundle(relocated)
 
     def test_running_missing_and_extra_trials_cannot_publish_a_partial_collection(self):
         jobs=self.finish()
@@ -68,15 +98,31 @@ class OutputChecks(unittest.TestCase):
         shutil.copytree(trial,jobs['A']/'duplicate')
         with self.assertRaisesRegex(ValueError,'duplicate task'):self.collection()
 
-    def test_agent_or_runtime_mismatch_is_not_silently_archived_as_the_requested_condition(self):
-        jobs=self.finish();trial=next(path for path in jobs['A'].iterdir() if path.is_dir())
-        path=trial/'result.json';original=path.read_bytes();result=json.loads(original)
-        result['config']['agent']['kwargs']['reasoning_effort']='high';path.write_text(json.dumps(result))
-        with self.assertRaisesRegex(ValueError,'agent configuration'):self.collection()
-        path.write_bytes(original)
-        runtime=trial/'agent/router-inputs/runtime-manifest.json';value=json.loads(runtime.read_text())
-        value['sourceSha256']['src/index.ts']='0'*64;runtime.write_text(json.dumps(value))
-        with self.assertRaisesRegex(ValueError,'runtime inputs'):self.collection()
+    def test_collection_rejects_wrong_agent_freeze_or_runtime(self):
+        jobs = self.finish()
+        trial_a = next(path for path in jobs['A'].iterdir() if path.is_dir())
+        trial_best = next(path for path in jobs['Best'].iterdir() if path.is_dir())
+        cases = [
+            (trial_a/'result.json', 'agent configuration'),
+            (trial_best/'result.json', 'agent configuration'),
+            (trial_a/'agent/router-inputs/runtime-manifest.json', 'runtime inputs'),
+        ]
+        for path, reason in cases:
+            with self.subTest(path=path):
+                original = path.read_bytes()
+                data = json.loads(original)
+                if path.parent == trial_a:
+                    data['config']['agent']['kwargs']['reasoning_effort'] = 'high'
+                elif path.parent == trial_best:
+                    data['config']['agent']['kwargs']['selection_id'] = '0'*64
+                else:
+                    data['sourceSha256']['src/index.ts'] = '0'*64
+                try:
+                    path.write_text(json.dumps(data))
+                    with self.assertRaisesRegex(ValueError, reason):
+                        self.collection()
+                finally:
+                    path.write_bytes(original)
 
     def test_failed_setup_keeps_unknown_outcome_and_missing_usage_in_the_full_matrix(self):
         jobs=self.finish();trial=next(path for path in jobs['A'].iterdir() if path.is_dir())
@@ -90,18 +136,6 @@ class OutputChecks(unittest.TestCase):
         self.assertEqual(report['rows'][0]['tasksPassed'],1)
         self.assertIsNone(report['rows'][0]['catalogEstimatedCostPerPassedTaskUsd'])
         self.assertIsNone(report['rows'][0]['paidCostPerPassedTask'])
-
-    def test_index_tampering_and_self_consistently_changed_figures_are_both_detected(self):
-        self.finish();collection=self.collection();bundle=self.root/'bundle'
-        publish(self.directory,[collection],bundle,root=self.root)
-        metrics=bundle/'metrics.json';value=json.loads(metrics.read_text());value['rows'][0]['tasksPassed']=999
-        metrics.write_text(json.dumps(value))
-        with self.assertRaisesRegex(ValueError,'Indexed evidence'):verify_bundle(bundle)
-        path=bundle/'bundle.json';index=json.loads(path.read_text())
-        index['files']['metrics.json']=sha256(metrics)
-        index['contentId']=canonical_digest({key:value for key,value in index.items() if key!='contentId'})
-        path.write_text(json.dumps(index))
-        with self.assertRaisesRegex(ValueError,'figures differ'):verify_bundle(bundle)
 
     def test_runner_checks_version_collects_after_exit_and_does_not_restart_an_existing_job(self):
         from .run_evaluation import run
@@ -140,12 +174,6 @@ class OutputChecks(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'task checksums'):
             publish(self.directory,[collection],self.root/'invalid-bundle',root=self.root)
 
-    def test_the_frozen_selection_id_cannot_be_removed_or_changed_in_a_trial(self):
-        jobs=self.finish();trial=next(path for path in jobs['Best'].iterdir() if path.is_dir())
-        path=trial/'result.json';value=json.loads(path.read_text());value['config']['agent']['kwargs']['selection_id']='0'*64
-        path.write_text(json.dumps(value))
-        with self.assertRaisesRegex(ValueError,'agent configuration'):self.collection()
-
     def test_an_existing_output_is_rejected_before_any_harbor_process(self):
         from .run_evaluation import run
         destination=self.root/'existing';destination.mkdir()
@@ -164,18 +192,5 @@ class OutputChecks(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'Scripted'):
             publish(self.directory,[collection],self.root/'invalid-bundle',root=self.root)
         self.assertFalse((self.root/'invalid-bundle').exists())
-
-    def test_unlisted_files_in_a_source_run_are_not_exported(self):
-        self.finish();collection=self.collection()
-        # This models a pre-collection extra file: normalize the collection
-        # index so the test reaches the publication copy allowlist.
-        extra=collection/'runs/A/official-one/auth.json';extra.write_text('not-a-real-secret')
-        path=collection/'collection.json';index=json.loads(path.read_text())
-        index['files'][str(extra.relative_to(collection))]=sha256(extra)
-        index['contentId']=canonical_digest({key:value for key,value in index.items() if key!='contentId'})
-        path.write_text(json.dumps(index))
-        bundle=self.root/'bundle';publish(self.directory,[collection],bundle,root=self.root)
-        self.assertFalse((bundle/'runs/A/official-one/auth.json').exists())
-
 
 if __name__=='__main__':unittest.main()

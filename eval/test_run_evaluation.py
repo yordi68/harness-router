@@ -30,8 +30,13 @@ class EvaluationPlanChecks(unittest.TestCase):
         return prepare(self.list,self.tasks,self.destination,purpose='development',engine=engine,root=self.root)
 
     def test_google_openai_plan_uses_its_own_models_and_requires_spend_opt_in(self):
+        policy = self.root/'eval/transport-policy-google-openai.json'
+        policy.write_text('{"estimatedTaskLimitUsd": 0.5}')
         prepare(self.list, self.tasks, self.destination, purpose='development',
-                model_pool='google-openai', root=self.root)
+                model_pool='google-openai', estimated_task_limit=0.49967, root=self.root)
+        snapshot = self.destination/'snapshot/eval/transport-policy-google-openai.json'
+        self.assertEqual(json.loads(snapshot.read_text())['estimatedTaskLimitUsd'], 0.49967)
+        self.assertEqual(json.loads(policy.read_text())['estimatedTaskLimitUsd'], 0.5)
         plan = verify_plan(self.destination, root=self.root)
         self.assertEqual(plan['modelPool'], 'google-openai')
         for condition, model in [('A', 'openai/gpt-5.4-mini'),
@@ -49,16 +54,6 @@ class EvaluationPlanChecks(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError, 'explicit ROUTER_ALLOW_OPENAI_API'):
                     run(self.destination, 'A', root=self.root)
                 launch.assert_not_called()
-
-    def test_google_openai_plan_snapshots_reduced_remaining_budget(self):
-        policy = self.root/'eval/transport-policy-google-openai.json'
-        policy.write_text('{"estimatedTaskLimitUsd": 0.5}')
-        prepare(self.list, self.tasks, self.destination, purpose='development',
-                model_pool='google-openai', estimated_task_limit=0.49967, root=self.root)
-        verify_plan(self.destination, root=self.root)
-        copy = self.destination/'snapshot/eval/transport-policy-google-openai.json'
-        self.assertEqual(json.loads(copy.read_text())['estimatedTaskLimitUsd'], 0.49967)
-        self.assertEqual(json.loads(policy.read_text())['estimatedTaskLimitUsd'], 0.5)
 
     def test_snapshots_inputs_and_builds_three_distinct_conditions_without_mutating_sources(self):
         self.prepare(engine='clef-flash')
@@ -81,25 +76,27 @@ class EvaluationPlanChecks(unittest.TestCase):
         self.assertEqual(len(jobs['Best']['environment']['extra_docker_compose']),3)
         with self.assertRaises(FileExistsError):self.prepare()
 
-    def test_runtime_or_job_mutation_invalidates_the_plan(self):
+    def test_frozen_plan_rejects_runtime_job_and_task_changes(self):
         self.prepare()
-        runtime=self.destination/'snapshot/src/index.ts'
-        original=runtime.read_bytes()
-        runtime.write_text('changed')
-        with self.assertRaisesRegex(ValueError,'snapshot changed'):verify_plan(self.destination)
-        runtime.write_bytes(original)
-        (self.destination/'B.job.json').write_text('{}')
-        with self.assertRaisesRegex(ValueError,'configuration changed'):verify_plan(self.destination)
-
-    def test_new_runtime_files_cannot_be_injected_after_freezing(self):
-        self.prepare()
-        (self.destination/'snapshot/eval/__init__.py').write_text('unexpected injected initialization')
-        with self.assertRaisesRegex(ValueError,'gained or lost'):verify_plan(self.destination)
-
-    def test_task_bytes_are_verified_without_running_a_task(self):
-        self.prepare()
-        (self.tasks/'development-task/task.toml').write_text('changed metadata')
-        with self.assertRaisesRegex(ValueError,'task files changed'):verify_plan(self.destination)
+        cases = [
+            (self.destination/'snapshot/src/index.ts', 'changed', 'snapshot changed'),
+            (self.destination/'B.job.json', '{}', 'configuration changed'),
+            (self.destination/'snapshot/eval/__init__.py', 'unexpected source', 'gained or lost'),
+            (self.tasks/'development-task/task.toml', 'changed metadata', 'task files changed'),
+        ]
+        for path, changed, message in cases:
+            with self.subTest(path=path):
+                original = path.read_bytes() if path.exists() else None
+                try:
+                    path.write_text(changed)
+                    with self.assertRaisesRegex(ValueError, message):
+                        verify_plan(self.destination)
+                finally:
+                    if original is None:
+                        path.unlink()
+                    else:
+                        path.write_bytes(original)
+        verify_plan(self.destination)
 
     def test_heldout_list_cannot_be_substituted_and_tasks_must_exist(self):
         with self.assertRaisesRegex(ValueError,'official list'):

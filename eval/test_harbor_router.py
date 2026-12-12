@@ -26,10 +26,8 @@ class AdapterChecks(unittest.IsolatedAsyncioTestCase):
             with self.assertRaises(ValueError):
                 RouterSmokePi(logs_dir=Path(self.temp.name), model_name=MODEL, **override)
 
-    def test_native_provider_name_matches_pi(self):
+    async def test_inherited_run_uses_native_provider_and_turn_limit(self):
         self.assertEqual(self.agent.model_connection.provider, "google")
-
-    async def test_inherited_run_loads_both_router_and_turn_limit(self):
         self.agent.exec_as_agent = AsyncMock()
         self.agent._write_max_turns_extension = AsyncMock(return_value="/tmp/max-turns.ts")
         await self.agent.run("Development smoke prompt", AsyncMock(), AgentContext())
