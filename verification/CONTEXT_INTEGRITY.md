@@ -59,5 +59,7 @@ Evidence:
 
 The frozen held-out runs did not use sub-task routing or compaction. The
 evidence above is offline/development evidence and is not presented as a
-held-out result. The held-out result remains the original A/B/Best table in
-[`RESULTS.md`](../RESULTS.md); no post-freeze run is mixed into it.
+held-out result. **Live child quality is not measured**: the checks verify
+scope, the shared ledger, quota handling and the request cap, not whether a
+child answer is good. The held-out result remains the original A/B/Best table
+in [`RESULTS.md`](../RESULTS.md); no post-freeze run is mixed into it.

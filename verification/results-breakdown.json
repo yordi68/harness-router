@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "basis": "published catalog prices applied to Pi-reported token counts; not a provider bill",
+ "basis": "published catalog prices applied to Pi-normalized provider token counts; not a provider bill",
  "taskRows": [
   {
    "condition": "A",
@@ -20,6 +20,8 @@
     "total": 0.1647852
    },
    "reportedCostUsd": 0.1647852,
+   "paidCostUsd": null,
+   "paidCostBasis": "not available; provider did not return a billed amount",
    "models": [
     "gpt-5.4-mini"
    ]
@@ -42,6 +44,8 @@
     "total": 0.0644859
    },
    "reportedCostUsd": 0.0644859,
+   "paidCostUsd": null,
+   "paidCostBasis": "not available; provider did not return a billed amount",
    "models": [
     "gpt-5.4-mini"
    ]
@@ -64,6 +68,8 @@
     "total": 0.08297385
    },
    "reportedCostUsd": 0.08297385,
+   "paidCostUsd": null,
+   "paidCostBasis": "not available; provider did not return a billed amount",
    "models": [
     "gpt-5.4-mini"
    ]
@@ -86,6 +92,8 @@
     "total": 0.17657984999999998
    },
    "reportedCostUsd": 0.17657985,
+   "paidCostUsd": null,
+   "paidCostBasis": "not available; provider did not return a billed amount",
    "models": [
     "gpt-5.4-mini"
    ]
@@ -108,6 +116,8 @@
     "total": 0.18450615
    },
    "reportedCostUsd": 0.18450614999999998,
+   "paidCostUsd": null,
+   "paidCostBasis": "not available; provider did not return a billed amount",
    "models": [
     "gpt-5.4-mini"
    ]
@@ -130,6 +140,8 @@
     "total": 0.01586445
    },
    "reportedCostUsd": 0.01586445,
+   "paidCostUsd": null,
+   "paidCostBasis": "not available; provider did not return a billed amount",
    "models": [
     "gemini-3.1-flash-lite"
    ]
@@ -152,6 +164,8 @@
     "total": 0.010938775
    },
    "reportedCostUsd": 0.010938775,
+   "paidCostUsd": null,
+   "paidCostBasis": "not available; provider did not return a billed amount",
    "models": [
     "gemini-3.1-flash-lite"
    ]
@@ -174,6 +188,8 @@
     "total": 0.017048025
    },
    "reportedCostUsd": 0.017048025,
+   "paidCostUsd": null,
+   "paidCostBasis": "not available; provider did not return a billed amount",
    "models": [
     "gemini-3.1-flash-lite"
    ]
@@ -196,6 +212,8 @@
     "total": 0.011557974999999998
    },
    "reportedCostUsd": 0.011557975,
+   "paidCostUsd": null,
+   "paidCostBasis": "not available; provider did not return a billed amount",
    "models": [
     "gemini-3.1-flash-lite"
    ]
@@ -218,6 +236,8 @@
     "total": 0.011536850000000001
    },
    "reportedCostUsd": 0.01153685,
+   "paidCostUsd": null,
+   "paidCostBasis": "not available; provider did not return a billed amount",
    "models": [
     "gemini-3.1-flash-lite"
    ]
@@ -240,6 +260,8 @@
     "total": 0.019728525
    },
    "reportedCostUsd": 0.019728525,
+   "paidCostUsd": null,
+   "paidCostBasis": "not available; provider did not return a billed amount",
    "models": [
     "gemini-3.1-flash-lite"
    ]
@@ -262,6 +284,8 @@
     "total": 0.016081225
    },
    "reportedCostUsd": 0.016081225,
+   "paidCostUsd": null,
+   "paidCostBasis": "not available; provider did not return a billed amount",
    "models": [
     "gemini-3.1-flash-lite"
    ]
@@ -284,6 +308,8 @@
     "total": 0.021035650000000003
    },
    "reportedCostUsd": 0.02103565,
+   "paidCostUsd": null,
+   "paidCostBasis": "not available; provider did not return a billed amount",
    "models": [
     "gemini-3.1-flash-lite"
    ]
@@ -306,6 +332,8 @@
     "total": 0.014828325
    },
    "reportedCostUsd": 0.014828325,
+   "paidCostUsd": null,
+   "paidCostBasis": "not available; provider did not return a billed amount",
    "models": [
     "gemini-3.1-flash-lite"
    ]
@@ -328,6 +356,8 @@
     "total": 0.040440075000000006
    },
    "reportedCostUsd": 0.040440075,
+   "paidCostUsd": null,
+   "paidCostBasis": "not available; provider did not return a billed amount",
    "models": [
     "gemini-3.1-flash-lite"
    ]

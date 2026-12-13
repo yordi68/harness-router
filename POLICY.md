@@ -1,9 +1,12 @@
-# Routing policy 0.12.0
+# Routing policy
 
-The machine rules are in config/policy.json. They apply after either engine
-gives advice. Task text cannot lower a floor, raise the budget, change the
-allowed model list or remove a required check. Rules remains the default
-engine. Selecting Clef changes the adviser, not these rules.
+This document describes the machine rules in `config/policy.json` and the
+profile overrides. The frozen Google/OpenAI comparison used policy **0.14.0**
+and a **$1.00** estimated ceiling; the current Google/OpenAI profile is
+**0.15.0** and the OpenAI-only profile is **0.16.0**. The base policy in
+`config/policy.json` is the shared floor; profile files override the ceiling
+and candidate list. A rule-by-rule code map is in
+[`verification/POLICY_CODE_MAP.md`](verification/POLICY_CODE_MAP.md).
 
 ## Allowed work and models
 
@@ -24,7 +27,9 @@ Unknown or unsupported effort cannot pass a floor.
 
 ## One estimated budget per task
 
-The ceiling is $0.50 in published/catalog estimates. Every routed attempt,
+The ceiling is $0.50 in published/catalog estimates for the base policy.
+The Google/OpenAI and OpenAI-only profiles override it to $1.00; the frozen
+Google/OpenAI comparison used the $1.00 profile. Every routed attempt,
 including staying, early escalation, required escalation and direct work,
 needs an allowance. ROUTER_TASK_ID and persistent ROUTER_BUDGET_DIR are
 required. All sessions and child tasks on the same task use both unchanged.

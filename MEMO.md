@@ -6,8 +6,8 @@ $1 comparison supports that recommendation: pinned GPT-5.4 mini passed 3/5,
 while the Rules router and pinned Gemini each passed 1/5. The router did not
 demonstrate a quality or dollar advantage on these tasks. Its complete catalog
 estimate was $0.112 across five trials; pinned GPT’s complete catalog estimate
-was $0.224 per successful task. Paid provider cost is unknown, so those are
-estimates, not bills. The quality gap, not the estimate, is the decisive result.
+was $0.224 per successful task. Paid provider cost is not available: the saved
+usage does not include a billed amount. Those are catalog estimates, not bills. The quality gap, not the estimate, is the decisive result.
 
 ## Five Best decisions
 
@@ -45,6 +45,13 @@ task on Gemini.
 passed and Best failed. Nesquena and sigma failed under both. Olofk passed under
 both. The five decisions therefore line up with the table: the router’s default
 choice was cheap per call but did not produce the stronger model’s passes.
+
+**Policy controls.** The $1.00 estimated ceiling is a hard dispatch gate: a
+call that does not fit the full-capacity allowance is blocked before the
+provider. The 30,000 ms latency target is recorded for every ordinary routed
+call; the configured `onMiss` mode is `record-only`, so a miss does not change
+the model, floor or budget. The policy-to-code map is
+[`verification/POLICY_CODE_MAP.md`](verification/POLICY_CODE_MAP.md).
 
 ## What engineers see
 

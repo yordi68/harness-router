@@ -3,7 +3,7 @@
 Derived from the frozen Google/OpenAI held-out collection. Prices are the
 published catalog rates in `config/google-openai.json`; these are estimates,
 not provider bills. `input` excludes cache reads. `cache hit` is
-`cacheRead / (input + cacheRead)` from Pi-reported counters. A provider that
+`cacheRead / (input + cacheRead)` from Pi-normalized provider counters. A provider that
 omits a counter is not distinguishable from a zero counter.
 
 | Condition | Task | Outcome | Uncached input | Cached input | Output | Cache hit | Cached $ | Uncached $ | Output $ | Total $ |
@@ -31,3 +31,6 @@ omits a counter is not distinguishable from a zero counter.
 | A | 3/5 | 340,143 | 2,668,416 | 48,465 | 88.6942% | 0.20013120 | 0.25510725 | 0.21809250 | 0.67333095 | 0.67333095 |
 | B | 1/5 | 197,279 | 198,413 | 8,444 | 50.1433% | 0.00496032 | 0.04931975 | 0.01266600 | 0.06694607 | 0.06694607 |
 | Best | 1/5 | 349,121 | 523,542 | 7,830 | 59.9936% | 0.01308855 | 0.08728025 | 0.01174500 | 0.11211380 | 0.11211380 |
+
+Paid provider cost is not available for any row; `paidCostUsd` is null in the JSON.
+The values above are catalog estimates, not provider bills.

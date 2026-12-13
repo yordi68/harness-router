@@ -87,7 +87,8 @@ def main():
                 "input": input_tokens, "cacheRead": cache_read, "cacheWrite": cache_write, "output": output,
                 "totalInput": input_tokens + cache_read,
                 "cacheHitRate": cache_read / (input_tokens + cache_read) if input_tokens + cache_read else None,
-                "cost": split, "reportedCostUsd": reported,
+                "cost": split, "reportedCostUsd": reported, "paidCostUsd": None,
+                "paidCostBasis": "not available; provider did not return a billed amount",
                 "models": [p["model"] for p in pieces],
             })
             total = totals[condition]
@@ -102,7 +103,7 @@ def main():
 
     (ROOT / "verification/results-breakdown.json").write_text(json.dumps({
         "schemaVersion": 1,
-        "basis": "published catalog prices applied to Pi-reported token counts; not a provider bill",
+        "basis": "published catalog prices applied to Pi-normalized provider token counts; not a provider bill",
         "taskRows": task_rows,
         "totals": totals,
     }, indent=1) + "\n")
@@ -113,7 +114,7 @@ def main():
         "Derived from the frozen Google/OpenAI held-out collection. Prices are the",
         "published catalog rates in `config/google-openai.json`; these are estimates,",
         "not provider bills. `input` excludes cache reads. `cache hit` is",
-        "`cacheRead / (input + cacheRead)` from Pi-reported counters. A provider that",
+        "`cacheRead / (input + cacheRead)` from Pi-normalized provider counters. A provider that",
         "omits a counter is not distinguishable from a zero counter.",
         "",
         "| Condition | Task | Outcome | Uncached input | Cached input | Output | Cache hit | Cached $ | Uncached $ | Output $ | Total $ |",
@@ -131,6 +132,7 @@ def main():
         hit = total["cacheRead"] / (total["input"] + total["cacheRead"]) if total["input"] + total["cacheRead"] else None
         hit_text = "unknown" if hit is None else f"{hit:.4%}"
         lines.append(f"| {condition} | {passed}/5 | {total['input']:,} | {total['cacheRead']:,} | {total['output']:,} | {hit_text} | {total['cachedInput']:.8f} | {total['uncachedInput']:.8f} | {total['outputUsd']:.8f} | {total['total']:.8f} | {total['reported']:.8f} |")
+    lines += ["", "Paid provider cost is not available for any row; `paidCostUsd` is null in the JSON.", "The values above are catalog estimates, not provider bills."]
     (ROOT / "verification/RESULTS_BREAKDOWN.md").write_text("\n".join(lines) + "\n")
 
     economics = []
@@ -160,6 +162,10 @@ def main():
                 "reason": ((decision.get("policyDecision") or {}).get("advice") or {}).get("reason"),
                 "cacheState": (stay.get("cache") or {}).get("state"),
                 "cacheReason": (stay.get("cache") or {}).get("reason"),
+                "cachePrices": (decision.get("dispatchPriceSnapshot") or {}).get("cache"),
+                "usageSource": "Pi-normalized provider usage in the correlated response",
+                "costBasis": "published catalog prices applied to reported tokens; not a provider bill",
+                "paidCostUsd": None,
                 "stayReservedUsd": (decision.get("estimates") or {}).get("stayReservedUsd"),
                 "switchReservedUsd": (decision.get("estimates") or {}).get("switchReservedUsd"),
                 "nextCallEstimatedUsd": stay.get("nextCallEstimatedUsd"),
@@ -210,6 +216,24 @@ def main():
         "The complete per-decision stream is in `verification/decision-economics.jsonl`; it",
         "includes the stay/switch estimates, the correlation of each decision to its actual",
         "response usage and the resulting catalog cost split.",
+        "", "## Calibration and cache-price scope",
+        "",
+        "- **Token calibration:** the serialized-transcript/4 forecast undercounted reported",
+        "  input by 15.6% on two saved live samples (`KNOWN_GAPS.md`, `DESIGN.md`). The router",
+        "  does not apply a universal correction; each decision records `estimatedInputTokens`",
+        "  against `reportedInputTokens`. The actual catalog cost in this table uses reported",
+        "  tokens, so the 15.6% affects the forecast, not the settled cost.",
+        "- **GLM cache metadata:** the frozen A/B/Best matrix contains no Cloudflare GLM calls.",
+        "  The final cost table is Gemini/GPT only. The older GLM profile still has unknown",
+        "  cache lifetime, read/write prices and effort-cache behavior; that limitation is",
+        "  documented in `KNOWN_GAPS.md` and `verification/CACHE_SWITCH_POLICY.md` and is not",
+        "  silently applied to these rows.",
+        "- **Cache price uncertainty:** each row carries the decision's `cachePrices`. A null",
+        "  read/write price or lifetime is an explicit unknown; the router does not invent a",
+        "  cache discount, and unknown cache economics deny discretionary switches.",
+        "- **Paid cost:** every `actualCatalogCost` is a published-catalog estimate from",
+        "  reported tokens. `paidCostUsd` is null for every row because no provider bill is",
+        "  available; the field is present rather than hidden.",
     ]
     (ROOT / "verification/DECISION_ECONOMICS.md").write_text("\n".join(lines) + "\n")
     print(json.dumps({"taskRows": len(task_rows), "decisions": len(economics),

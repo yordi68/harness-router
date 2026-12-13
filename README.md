@@ -8,7 +8,8 @@ pinned GPT, 1/5 for pinned Gemini and 1/5 for Rules. See [results](RESULTS.md),
 separately in RESULTS.md and do not change the graded result. The same file has
 the per-task catalog/cache breakdown, decision economics, context-integrity
 evidence and the Brier score; [the evidence map](verification/FINAL_REVIEW.md)
-points to each final-review fix. Verify both published
+points to each final-review fix, with a [policy-to-code map](verification/POLICY_CODE_MAP.md)
+and [documentation findings](verification/DOC_FINDINGS.md). Verify both published
 matrices and the interim forecasts with `python3 scripts/verify_submission.py`.
 
 ## Offline submission check

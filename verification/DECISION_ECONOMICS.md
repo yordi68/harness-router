@@ -30,3 +30,22 @@ than the per-call premium, but the router did not have a cost-aware reason to sw
 The complete per-decision stream is in `verification/decision-economics.jsonl`; it
 includes the stay/switch estimates, the correlation of each decision to its actual
 response usage and the resulting catalog cost split.
+
+## Calibration and cache-price scope
+
+- **Token calibration:** the serialized-transcript/4 forecast undercounted reported
+  input by 15.6% on two saved live samples (`KNOWN_GAPS.md`, `DESIGN.md`). The router
+  does not apply a universal correction; each decision records `estimatedInputTokens`
+  against `reportedInputTokens`. The actual catalog cost in this table uses reported
+  tokens, so the 15.6% affects the forecast, not the settled cost.
+- **GLM cache metadata:** the frozen A/B/Best matrix contains no Cloudflare GLM calls.
+  The final cost table is Gemini/GPT only. The older GLM profile still has unknown
+  cache lifetime, read/write prices and effort-cache behavior; that limitation is
+  documented in `KNOWN_GAPS.md` and `verification/CACHE_SWITCH_POLICY.md` and is not
+  silently applied to these rows.
+- **Cache price uncertainty:** each row carries the decision's `cachePrices`. A null
+  read/write price or lifetime is an explicit unknown; the router does not invent a
+  cache discount, and unknown cache economics deny discretionary switches.
+- **Paid cost:** every `actualCatalogCost` is a published-catalog estimate from
+  reported tokens. `paidCostUsd` is null for every row because no provider bill is
+  available; the field is present rather than hidden.
