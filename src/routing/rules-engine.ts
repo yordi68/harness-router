@@ -8,6 +8,9 @@ export interface RunSignals {
   // True only while the most recent recognized test pass is still fresh.
   latestTestPassed?: boolean;
   earlyEscalationAvailable?: boolean;
+  // Distinct observations from a bounded recent tool window.
+  recentFailedTests?: number;
+  recentFailedWork?: number;
 }
 
 export interface RouteAdvice {

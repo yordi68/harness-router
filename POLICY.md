@@ -75,7 +75,10 @@ Three new failed recognized tests or three new failed tools require a step
 up. These are independent signals; either can trigger the rule. Successful
 reads are neutral for general failures. A successful non-read tool clears
 that general failure window. A recognized test pass clears its test window.
-Test commands are matched exactly against config/signals.json.
+The command observer recognizes literal test runners listed in config/signals.json,
+including arguments such as `pytest tests/` or `python3 -m unittest discover tests`.
+Shell pipelines, command chains, substitutions and test-listing flags do not
+establish a passing test. The worktree freshness requirement still applies.
 
 Policy raises effort one supported step on the current model first. At that
 model's maximum effort, it requires a stronger configured tier. It never
@@ -200,15 +203,17 @@ automatic fallback. Do not infer a quota reset time from a network error.
 
 ## Google/OpenAI profile
 
-Policy 0.14.0 starts on Gemini 3.1 Flash-Lite at minimal effort and uses
-GPT-5.4 mini for higher-tier work. This profile explicitly opts in to the funded OpenAI API and has a $1.00
-estimated task ceiling. The sensitive path floor stays at medium.
-The OpenAI API profile caps each reply at 16,384 tokens. Clef is available
-in the Cloudflare configuration. Rules and failure-evidence are the two
-local options for Google/OpenAI. The failure-evidence engine may suggest
-one early step-up after two failed tests, or one failed test and one failed
-tool, in the current effort window. The same policy enforces floors and
-gates early escalation, cooldown, switches and dispatch for both engines.
+Policy 0.15.0 starts on Gemini 3.1 Flash-Lite at minimal effort and uses
+GPT-5.4 mini for higher-tier work. The Google/OpenAI profile retains the $1
+estimated task ceiling, the OpenAI output cap and the sensitive-work floor.
+Rules and failure-evidence are local options.
+
+The policy can advance the current model one effort level after two failed
+tests, or one failed test and a separate failed edit, write, build or reproducer,
+in the last eight completed tool calls. Routine search misses do not count as
+corroboration. A fresh passing test clears this evidence. A confirmed step-up
+consumes the early allowance for the task and clears the window. The existing
+three-failure threshold, model-switch rules and quota pause still apply.
 
 ## Evaluation safeguards
 

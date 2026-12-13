@@ -1,4 +1,5 @@
 import { posix } from "node:path";
+import { maxEarlyEvidenceToolWindow } from "./session-state.ts";
 import type { EffortState, RouteAdvice, RunSignals } from "./rules-engine.ts";
 
 const effortOrder = ["off", "minimal", "low", "medium", "high", "xhigh", "max"];
@@ -10,7 +11,7 @@ export interface SensitivePathPolicy {
   latency: { targetMsPerCall: number; scope: "ordinary-routed-agent-calls"; onMiss: "record-only" };
   retries: { maxProviderAttemptsPerDecision: number; reserveEachAttempt: true; onExhaustion: "abort-run" };
   subtasks: { mode: "read-only"; maxRequests: number; maxOutputTokens: number; timeoutMs: number; maxSpecBytes: number };
-  escalation: { newFailuresBeforeStepUp: number; allowEarlyEscalation: boolean };
+  escalation: { newFailuresBeforeStepUp: number; allowEarlyEscalation: boolean; earlyEvidenceToolWindow?: number };
   cooldown: { successfulTurnsBeforeStepDown: number };
   allowedModels: { provider: string; id: string }[];
   allowedDecisionModels: { provider: string; id: string }[];
@@ -52,6 +53,11 @@ export function validatePolicy(value: unknown): SensitivePathPolicy {
   }
   if (!Number.isSafeInteger(p.cooldown?.successfulTurnsBeforeStepDown) || p.cooldown.successfulTurnsBeforeStepDown < 1) {
     throw new Error("Cooldown threshold must be a positive safe integer.");
+  }
+  const evidenceWindow = p.escalation.earlyEvidenceToolWindow;
+  if (evidenceWindow !== undefined && (!Number.isSafeInteger(evidenceWindow) ||
+      evidenceWindow < 2 || evidenceWindow > maxEarlyEvidenceToolWindow)) {
+    throw new Error("Early evidence requires a bounded tool window.");
   }
   if (typeof p.escalation.allowEarlyEscalation !== "boolean") throw new Error("Early escalation must be explicitly enabled or disabled.");
   if (!Array.isArray(p.allowedModels) || p.allowedModels.length === 0 ||
@@ -227,7 +233,15 @@ export function evaluatePolicy(
   const testFailures = signals?.testFailuresInWindow ?? signals?.testFailureStreak ?? 0;
   const toolFailures = signals?.toolFailuresInWindow ?? signals?.toolFailureStreak ?? 0;
   const escalationRequired = testFailures >= threshold || toolFailures >= threshold;
-  const earlyRequested = !escalationRequired && advice.action === "step_up";
+  const recentTests = signals?.recentFailedTests ?? 0;
+  const recentWork = signals?.recentFailedWork ?? 0;
+  const effortIndex = effort?.supported.indexOf(effort.current) ?? -1;
+  // This local evidence can request a single same-model step. It does not
+  // manufacture a model switch when the current model is already at its max.
+  const corroborated = policy.escalation.earlyEvidenceToolWindow !== undefined &&
+    effortIndex >= 0 && effort?.supported[effortIndex + 1] !== undefined &&
+    (recentTests >= 2 || (recentTests >= 1 && recentWork >= 1));
+  const earlyRequested = !escalationRequired && (advice.action === "step_up" || corroborated);
   const earlyAllowed = earlyRequested && policy.escalation.allowEarlyEscalation && signals?.earlyEscalationAvailable !== false;
   let enforced = advice;
   if (earlyRequested && !earlyAllowed) {
@@ -238,6 +252,8 @@ export function evaluatePolicy(
   if (escalationRequired || earlyAllowed) {
     const reason = escalationRequired
       ? `Policy requires escalation after ${threshold} new failures (tests: ${testFailures}, tools: ${toolFailures}).`
+      : corroborated
+      ? `Policy permits one early effort increase after corroborated failures (tests: ${recentTests}, other work: ${recentWork}).`
       : `Policy permits early escalation on engine advice: ${advice.reason}`;
     const index = effort ? effort.supported.indexOf(effort.current) : -1;
     if (!effort || index < 0) {

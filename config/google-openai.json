@@ -1,5 +1,6 @@
 {
-  "policyVersion": "0.14.0",
+  "policyVersion": "0.15.0",
+  "earlyEvidenceToolWindow": 8,
   "allowedModels": [
     {
       "provider": "google",

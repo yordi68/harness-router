@@ -23,3 +23,8 @@ test("one failure or an old failure outside the effort window does not escalate 
   const signals = { ...input.signals, testFailuresInWindow: 0, toolFailuresInWindow: 1 };
   assert.equal(failureEvidenceEngine.decide({ ...input, signals }).advice.action, "stay");
 });
+
+test("a recognized test failure alone cannot count again as failed work", () => {
+  const signals = { ...input.signals, recentFailedTests: 1, recentFailedWork: 0 };
+  assert.equal(failureEvidenceEngine.decide({ ...input, signals }).advice.action, "stay");
+});

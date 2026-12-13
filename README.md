@@ -1,7 +1,7 @@
 # Routed Harness
 
 Pi 1.8.0 routes ordinary work to Gemini and escalates to GPT-5.4 mini in
-the Google/OpenAI profile. The frozen $1 comparison returned 3/5 for
+the Google/OpenAI profile. The frozen $1 comparison used policy 0.14.0 and returned 3/5 for
 pinned GPT, 1/5 for pinned Gemini and 1/5 for Rules. See [results](RESULTS.md),
 [limits](KNOWN_GAPS.md), [failure analysis](FAILURES.md) and
 [interview examples](verification/INTERVIEW.md). Verify both published
@@ -19,8 +19,10 @@ which extends Harbor's bundled Pi adapter with staged runtime, model
 selection, transport limits and evidence capture. Follow the
 [staging instructions](eval/README.md) for the pinned runtime and task downloads.
 
-Prepare and verify a new plan for the current Google/OpenAI profile offline.
-Choose a fresh output directory for each plan.
+To recreate the submitted plan offline, run these commands from a checkout
+of commit `d2889e0`. That revision matches the submitted development
+selection. The newer 0.15.0 profile needs a new development freeze before
+held-out execution. Choose a fresh output path for each plan.
 
 ```sh
 python3 eval/run_evaluation.py prepare \
@@ -51,7 +53,7 @@ This profile starts on Gemini 3.1 Flash-Lite and escalates to GPT-5.4 mini
 using the local Rules engine by default. `/route engine failure-evidence`
 selects a second local engine. GPT-5.4 mini uses the funded OpenAI API key and
 caps each reply at 16,384 tokens. Its ordinary input and output catalog
-rates are both 3× Gemini's. Policy 0.14.0 uses a $1.00 estimated ceiling per task.
+rates are both 3× Gemini's. Policy 0.15.0 uses a $1.00 estimated ceiling per task.
 The independent HTTP guard also applies when launched through Harbor.
 
 With `GEMINI_API_KEY` and `OPENAI_API_KEY` in the ignored `.env` file, start
@@ -63,7 +65,7 @@ ROUTER_ALLOW_OPENAI_API=1 docker compose -f compose.yaml -f compose.google-opena
 
 Use `/route on` to enable routing. The profile has its own default budget
 identity and session directory. Use a fresh task identity when starting a new task
-under 0.14.0. Earlier ledgers retain their original limits and usage.
+under 0.15.0. Earlier ledgers retain their original limits and usage.
 Pi's Gemini-to-GPT tool continuation passed both an
 [offline fixture](verification/google-openai-offline.json) and a
 [live two-request check](verification/google-openai-live/README.md).

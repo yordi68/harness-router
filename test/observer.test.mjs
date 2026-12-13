@@ -1,14 +1,16 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import register from "../src/index.ts";
+import { evaluatePolicy } from "../src/routing/policy.ts";
+import { loadModelPool } from "../src/routing/model-pool.ts";
 import { SharedBudget } from "../src/routing/shared-budget.ts";
 
 // Node strips the type-only Pi import. These checks do not run Pi on the host.
 
-function observer() {
+function observer(googleOpenAI = false) {
   const handlers = new Map();
   const commands = new Map();
   const messages = [];
@@ -18,13 +20,26 @@ function observer() {
     ui: { notify: (message) => messages.push(message), setStatus() {} },
     sessionManager: { getEntries: () => entries, getBranch: () => entries, getSessionId: () => "offline-unit-session" },
   };
-  register({
-    on: (name, handler) => handlers.set(name, handler),
-    registerCommand: (name, command) => commands.set(name, command),
-    appendEntry: (customType, data) => entries.push({ type: "custom", customType, data }),
-    registerVirtualModel() {},
-    registerProvider() {},
-  });
+  const pool = process.env.ROUTER_MODEL_POOL;
+  const allow = process.env.ROUTER_ALLOW_OPENAI_API;
+  if (googleOpenAI) {
+    process.env.ROUTER_MODEL_POOL = "google-openai";
+    process.env.ROUTER_ALLOW_OPENAI_API = "1";
+  }
+  try {
+    register({
+      on: (name, handler) => handlers.set(name, handler),
+      registerCommand: (name, command) => commands.set(name, command),
+      appendEntry: (customType, data) => entries.push({ type: "custom", customType, data }),
+      registerVirtualModel() {},
+      registerProvider() {},
+    });
+  } finally {
+    if (pool === undefined) delete process.env.ROUTER_MODEL_POOL;
+    else process.env.ROUTER_MODEL_POOL = pool;
+    if (allow === undefined) delete process.env.ROUTER_ALLOW_OPENAI_API;
+    else process.env.ROUTER_ALLOW_OPENAI_API = allow;
+  }
   return {
     entries,
     selectEngine: (name) => commands.get("route").handler(`engine ${name}`, ctx),
@@ -100,15 +115,58 @@ test("test failures survive successful reads, edits, and unrelated commands", as
   assert.match(await plugin.status(), /Test-command failure streak: 0\./);
 });
 
-test("unlisted test variants and compound commands cannot change the test counter", async () => {
+test("test arguments are recognized while compound commands cannot clear failures", async () => {
   const plugin = observer();
   plugin.finish("bash", true, "pytest");
-  plugin.finish("bash", false, "pytest -q");
+  plugin.finish("bash", true, "python3 -m unittest discover tests");
   plugin.finish("bash", false, "npm test && echo done");
   plugin.finish("read", false, "pytest");
-  assert.match(await plugin.status(), /Test-command failure streak: 1\./);
-  plugin.finish("bash", false, "  pytest  ");
+  assert.match(await plugin.status(), /Test-command failure streak: 2\./);
+  plugin.finish("bash", false, "  pytest -q tests/  ");
   assert.match(await plugin.status(), /Test-command failure streak: 0\./);
+});
+
+function previewEarlyPolicy(plugin) {
+  const { policy } = loadModelPool("google-openai",
+    file => JSON.parse(readFileSync(new URL(`../config/${file}`, import.meta.url), "utf8")), "1");
+  const { state } = plugin.entries.findLast(entry => entry.customType === "routed-harness-signals").data;
+  return evaluatePolicy(policy, { action: "stay", nextStep: "none", reason: "fixture advice" },
+    false, "economy", { current: "minimal", supported: ["minimal", "low"] }, {
+      ...state,
+      recentFailedTests: state.recentEarlyEvidence.filter(e => e === "test_failure").length,
+      recentFailedWork: state.recentEarlyEvidence.filter(e => e === "work_failure").length,
+    });
+}
+
+test("one test failure and a distinct work failure trigger a single early policy step", async () => {
+  const plugin = observer(true);
+  plugin.finish("bash", true, "python3 -m unittest discover tests");
+  plugin.finish("bash", true, "grep -n pattern file");
+  assert.equal(previewEarlyPolicy(plugin).advice.action, "stay");
+
+  plugin.finish("edit", true);
+  plugin.finish("bash", false, "ls");
+  plugin.start();
+  assert.equal(previewEarlyPolicy(plugin).advice.suggestedEffort, "low");
+  assert.match(previewEarlyPolicy(plugin).advice.reason, /corroborated failures \(tests: 1, other work: 1\)/);
+
+  plugin.changeEffort("minimal", "low");
+  plugin.finish("bash", true, "pytest -q");
+  plugin.finish("write", true);
+  assert.equal(previewEarlyPolicy(plugin).advice.action, "stay");
+});
+
+test("a fresh passing test or expiring the tool window clears early evidence", async () => {
+  const plugin = observer(true);
+  plugin.finish("bash", true, "pytest tests/");
+  for (let i = 0; i < 8; i++) plugin.finish("read", false);
+  plugin.finish("bash", true, "python3 -m unittest discover tests");
+  assert.equal(previewEarlyPolicy(plugin).advice.action, "stay");
+
+  plugin.finish("bash", true, "pytest tests/");
+  assert.equal(previewEarlyPolicy(plugin).advice.suggestedEffort, "low");
+  plugin.finish("bash", false, "pytest tests/");
+  assert.equal(previewEarlyPolicy(plugin).advice.action, "stay");
 });
 
 test("route advice sees test failures across edits and clears after tests pass", async () => {

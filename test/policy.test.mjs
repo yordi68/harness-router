@@ -219,3 +219,12 @@ test("cooldown threshold comes from validated policy configuration", () => {
   }
   assert.throws(() => validatePolicy({ ...policy, cooldown: undefined }));
 });
+
+test("corroborated evidence advances effort once and cannot trigger a model switch at max effort", () => {
+  const updated = { ...policy, escalation: { ...policy.escalation, earlyEvidenceToolWindow: 8 } };
+  const signals = { ...zero, recentFailedTests: 1, recentFailedWork: 1, earlyEscalationAvailable: true };
+  const decide = (effort, state = signals) => evaluatePolicy(updated, stay, false, "economy", effort, state);
+  assert.equal(decide(levels).advice.suggestedEffort, "medium");
+  assert.equal(decide({ ...levels, current: "high" }).advice.nextStep, "none");
+  assert.equal(decide(levels, { ...signals, earlyEscalationAvailable: false }).advice.nextStep, "none");
+});

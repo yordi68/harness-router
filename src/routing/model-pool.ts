@@ -17,9 +17,10 @@ export function loadModelPool(name: string | undefined, read: (file: string) => 
   if (name !== "google-openai") throw new Error("Unknown ROUTER_MODEL_POOL.");
   if (allowOpenAI !== "1") throw new Error("The Google/OpenAI pool requires explicit ROUTER_ALLOW_OPENAI_API=1.");
   const profile = read("google-openai.json") as {
-    policyVersion: string; maxEstimatedUsdPerTask: number; allowedModels: unknown; candidates: unknown[]; openaiMaxOutputTokens: number;
+    policyVersion: string; earlyEvidenceToolWindow: number; maxEstimatedUsdPerTask: number; allowedModels: unknown; candidates: unknown[]; openaiMaxOutputTokens: number;
   };
   const policy = validatePolicy({ ...base, version: profile.policyVersion,
+    escalation: { ...base.escalation, earlyEvidenceToolWindow: profile.earlyEvidenceToolWindow },
     budget: { ...base.budget, maxEstimatedUsdPerTask: profile.maxEstimatedUsdPerTask },
     allowedModels: profile.allowedModels, allowedDecisionModels: [] });
   const routing = validateRoutingSettings({ ...profile.candidates[0] as object, candidates: profile.candidates });

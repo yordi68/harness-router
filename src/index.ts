@@ -15,10 +15,11 @@ import { tmpdir } from "node:os";
 import { buildEvidence, exportEvidence, formatReceipt, latestTaskOutcome } from "./routing/reporting.ts";
 import { allowedEfforts, selectPhysicalModel, type CodingChoice } from "./routing/model-selection.ts";
 import { googleToolContinuationAdapter } from "./providers/google-tool-continuation.ts";
+import { createTestCommandRecognizer, isWorkFailure } from "./routing/test-command.ts";
 import { boundedModel, capResponsesPayload, codingAuthReady, loadModelPool } from "./routing/model-pool.ts";
 import { registerCloudflareCoding } from "./providers/cloudflare-coding.ts";
 import { latencyObservation } from "./routing/switch-policy.ts";
-import { initialSignalState, restoreSignalState, validateSignalState, worktreeRevision, classifyQuotaError, retryAfterTime, type PendingTest, type SignalState } from "./routing/session-state.ts";
+import { initialSignalState, restoreSignalState, validateSignalState, worktreeRevision, classifyQuotaError, retryAfterTime, type EarlyObservation, type PendingTest, type SignalState } from "./routing/session-state.ts";
 import { CLEF_MODEL, CLEF_CALL_ALLOWANCE_USD } from "./routing/clef-engine.ts";
 import { evaluationTransportControl, resumeRoutingQuota } from "./routing/evaluation-transport.ts";
 import { SharedBudget, SharedBudgetError } from "./routing/shared-budget.ts";
@@ -141,8 +142,9 @@ export default function (pi: ExtensionAPI) {
   ) {
     throw new Error("signals.json must contain a testCommands array of non-empty strings.");
   }
-  const testCommands = new Set<string>(config.testCommands.map((command: string) => command.trim()));
+  const isTestCommand = createTestCommandRecognizer(config.testCommands);
   let completedToolCalls = 0;
+  let recentEarlyEvidence: EarlyObservation[] = [];
   let toolFailureStreak = 0;
   let toolFailuresInWindow = 0;
   let testFailureStreak = 0;
@@ -166,7 +168,7 @@ export default function (pi: ExtensionAPI) {
   }
   function signalSnapshot(): SignalState {
     return validateSignalState({ completedToolCalls, toolFailureStreak, toolFailuresInWindow, testFailureStreak, testFailuresInWindow,
-      successfulTurns, latestTestPassed, turnHadToolError, earlyEscalationAvailable, mutationEpoch, testRevision, pendingTests: [...pendingTests.values()] });
+      successfulTurns, latestTestPassed, turnHadToolError, earlyEscalationAvailable, mutationEpoch, testRevision, recentEarlyEvidence, pendingTests: [...pendingTests.values()] });
   }
   function saveSignals(ctx: ExtensionContext, reason: string) {
     pi.appendEntry("routed-harness-signals", { schemaVersion: 1, policyVersion: policy.version,
@@ -175,7 +177,7 @@ export default function (pi: ExtensionAPI) {
   function restoreSignals(ctx: ExtensionContext) {
     const result = restoreSignalState(ctx.sessionManager.getEntries(), policy.version, currentRevision(ctx));
     ({ completedToolCalls, toolFailureStreak, toolFailuresInWindow, testFailureStreak, testFailuresInWindow,
-      successfulTurns, latestTestPassed, turnHadToolError, earlyEscalationAvailable, mutationEpoch, testRevision } = result.state);
+      successfulTurns, latestTestPassed, turnHadToolError, earlyEscalationAvailable, mutationEpoch, testRevision, recentEarlyEvidence } = result.state);
     pendingTests.clear(); for (const t of result.state.pendingTests) pendingTests.set(t.id, t);
     signalRestoreError = undefined;
     saveSignals(ctx, `restored: ${result.source}; revision ${result.revision.reason}`);
@@ -225,7 +227,14 @@ export default function (pi: ExtensionAPI) {
   }
 
   function signals() {
-    return { toolFailureStreak, toolFailuresInWindow, testFailureStreak, testFailuresInWindow, successfulTurns, latestTestPassed, earlyEscalationAvailable };
+    const window = policy.escalation.earlyEvidenceToolWindow;
+    const recent = window ? recentEarlyEvidence.slice(-window) : [];
+    return { toolFailureStreak, toolFailuresInWindow, testFailureStreak, testFailuresInWindow, successfulTurns,
+      latestTestPassed, earlyEscalationAvailable,
+      ...(window ? {
+        recentFailedTests: recent.filter(item => item === "test_failure").length,
+        recentFailedWork: recent.filter(item => item === "work_failure").length,
+      } : {}) };
   }
 
   function effortChanged(previous: string, next: string) {
@@ -233,6 +242,7 @@ export default function (pi: ExtensionAPI) {
     if (effortLevels.indexOf(next as typeof effortLevels[number]) > effortLevels.indexOf(previous as typeof effortLevels[number])) {
       testFailuresInWindow = 0;
       toolFailuresInWindow = 0;
+      recentEarlyEvidence = [];
       earlyEscalationAvailable = false;
       pi.appendEntry("routed-harness-effort-increased", { earlyEscalationAvailable: false });
     }
@@ -410,6 +420,7 @@ export default function (pi: ExtensionAPI) {
             successfulTurns = 0;
             toolFailuresInWindow = 0;
             testFailuresInWindow = 0;
+            recentEarlyEvidence = [];
             earlyEscalationAvailable = false;
             pi.appendEntry("routed-harness-effort-increased", { earlyEscalationAvailable: false, reason: "model_escalation" });
           }
@@ -579,7 +590,7 @@ export default function (pi: ExtensionAPI) {
     const args: unknown = event.args;
     if (event.toolName === "bash" && args && typeof args === "object" && "command" in args && typeof args.command === "string") {
       toolCommands.set(event.toolCallId, args.command);
-      if (testCommands.has(args.command.trim())) {
+      if (isTestCommand(args.command)) {
         pendingTests.set(event.toolCallId, { id: event.toolCallId, digest: currentRevision(ctx).digest, mutationEpoch });
         latestTestPassed = undefined;
       }
@@ -700,15 +711,23 @@ export default function (pi: ExtensionAPI) {
     const command = toolCommands.get(event.toolCallId);
     toolCommands.delete(event.toolCallId);
     const pending = pendingTests.get(event.toolCallId);
-    if (event.toolName === "bash" && (pending || typeof command === "string" && testCommands.has(command.trim()))) {
+    const recognizedTest = event.toolName === "bash" && (!!pending || typeof command === "string" && isTestCommand(command));
+    let observation: EarlyObservation = "other";
+    if (recognizedTest) {
       const after = event.isError ? null : currentRevision(ctx).digest;
       const fresh = !event.isError && !!pending?.digest && pending.digest === after && pending.mutationEpoch === mutationEpoch;
       testFailureStreak = event.isError ? testFailureStreak + 1 : fresh ? 0 : testFailureStreak;
       testFailuresInWindow = event.isError ? testFailuresInWindow + 1 : fresh ? 0 : testFailuresInWindow;
       latestTestPassed = event.isError ? false : fresh ? true : undefined;
       testRevision = fresh ? after : null;
+      if (fresh) recentEarlyEvidence = [];
       if (!fresh) successfulTurns = 0;
+      if (event.isError) observation = "test_failure";
+    } else if (event.isError && isWorkFailure(event.toolName, command)) {
+      observation = "work_failure";
     }
+    const window = policy.escalation.earlyEvidenceToolWindow;
+    if (window) recentEarlyEvidence = [...recentEarlyEvidence, observation].slice(-window);
     pendingTests.delete(event.toolCallId);
     saveSignals(ctx, "tool_finished");
     // A successful read supplies information. It does not prove recovery.

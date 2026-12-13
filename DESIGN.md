@@ -1,6 +1,6 @@
 # Routed Harness design
 
-Pi 1.8.0 runs in a container. Policy 0.14.0 starts on Gemini 3.1 Flash-Lite
+Pi 1.8.0 runs in a container. Policy 0.15.0 starts on Gemini 3.1 Flash-Lite
 and escalates to GPT-5.4 mini. Ordinary OpenAI catalog token prices are 3×
 the Gemini rates. GPT output is capped at 16,384 tokens. The HTTP gate
 reserves the enforced output cap plus full input capacity under the $1
@@ -20,7 +20,9 @@ Dispatch rechecks credentials, allowlist, shared budget and switch economics.
 **Between calls.** `routed-harness/auto` uses Pi's virtual-model callback before
 each routed call. Pi owns its system prompt, tools, history, compaction and
 loop. Three new failed tests or tool failures require one supported effort
-increase, then a stronger tier at the current model's maximum. A decrease
+increase, then a stronger tier at the current model's maximum. In 0.15.0,
+the policy can grant one earlier same-model increase when two failed tests,
+or a failed test and separate failed work, appear in the last eight tools. A decrease
 needs three clean turns with fresh passing tests and is one effort step only.
 No model downgrade is permitted. Optional upgrades also need a known next-call
 forecast that is no dearer than staying. Mandatory floors/failures may override

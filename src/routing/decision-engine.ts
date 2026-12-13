@@ -44,14 +44,21 @@ export const failureEvidenceEngine: DecisionEngine = {
     const { signals } = input;
     const tests = signals.testFailuresInWindow ?? signals.testFailureStreak;
     const tools = signals.toolFailuresInWindow ?? signals.toolFailureStreak;
-    const corroborated = tests >= 2 || (tests >= 1 && tools >= 1);
+    const hasDistinctEvidence = signals.recentFailedTests !== undefined && signals.recentFailedWork !== undefined;
+    const evidencedTests = signals.recentFailedTests ?? tests;
+    const evidencedWork = signals.recentFailedWork ?? tools;
+    const effortIndex = input.effort.supported.indexOf(input.effort.current);
+    const canRaiseEffort = effortIndex >= 0 && input.effort.supported[effortIndex + 1] !== undefined;
+    const corroborated = (!hasDistinctEvidence || canRaiseEffort) &&
+      (evidencedTests >= 2 || (evidencedTests >= 1 && evidencedWork >= 1));
+    const observedThreshold = Math.max(1, tests, tools);
     const advice = recommendRoute(signals, input.effort,
-      corroborated ? Math.min(input.failureThreshold, Math.max(tests, tools)) : input.failureThreshold,
+      corroborated ? Math.min(input.failureThreshold, observedThreshold) : input.failureThreshold,
       input.cooldownThreshold);
     return {
       engineId: "failure-evidence",
       advice: corroborated && advice.action === "step_up"
-        ? { ...advice, reason: `Failure evidence in this effort window: ${tests} failed test commands and ${tools} failed tools. ${advice.nextStep === "increase_effort" ? "Recommend one higher effort level." : "Recommend considering a stronger model if available."}` }
+        ? { ...advice, reason: `Failure evidence in this effort window: ${evidencedTests} failed test commands and ${evidencedWork} other failed tools. ${advice.nextStep === "increase_effort" ? "Recommend one higher effort level." : "Recommend considering a stronger model if available."}` }
         : advice,
       confidence: null,
       confidenceBasis: "uncalibrated-failure-evidence",

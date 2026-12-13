@@ -36,28 +36,36 @@ export function worktreeRevision(cwd: string, policy: FreshnessPolicy, budgetDir
     return { digest: null, reason, files, bytes };
   }
 }
+export type EarlyObservation = "test_failure" | "work_failure" | "other";
+export const maxEarlyEvidenceToolWindow = 32;
+
 export interface PendingTest { id: string; digest: string | null; mutationEpoch: number }
 export interface SignalState {
   completedToolCalls: number; toolFailureStreak: number; toolFailuresInWindow: number;
   testFailureStreak: number; testFailuresInWindow: number; successfulTurns: number;
   latestTestPassed?: boolean; turnHadToolError: boolean; earlyEscalationAvailable: boolean;
+  recentEarlyEvidence: EarlyObservation[];
   mutationEpoch: number; testRevision: string | null; pendingTests: PendingTest[];
 }
 export function initialSignalState(): SignalState {
   return { completedToolCalls: 0, toolFailureStreak: 0, toolFailuresInWindow: 0, testFailureStreak: 0,
     testFailuresInWindow: 0, successfulTurns: 0, latestTestPassed: undefined, turnHadToolError: false,
-    earlyEscalationAvailable: true, mutationEpoch: 0, testRevision: null, pendingTests: [] };
+    earlyEscalationAvailable: true, recentEarlyEvidence: [], mutationEpoch: 0, testRevision: null, pendingTests: [] };
 }
 const nonnegative = (value: unknown) => Number.isSafeInteger(value) && Number(value) >= 0;
 export function validateSignalState(value: unknown): SignalState {
   const s = value as SignalState;
-  if (!s || ![s.completedToolCalls, s.toolFailureStreak, s.toolFailuresInWindow, s.testFailureStreak, s.testFailuresInWindow, s.successfulTurns, s.mutationEpoch].every(nonnegative) ||
+  // Stored sessions before this change have no distinct early evidence.
+  const recent = s?.recentEarlyEvidence === undefined ? [] : s.recentEarlyEvidence;
+  if (!s || !Array.isArray(recent) || recent.length > maxEarlyEvidenceToolWindow ||
+      !recent.every(item => ["test_failure","work_failure","other"].includes(item)) ||
+      ![s.completedToolCalls, s.toolFailureStreak, s.toolFailuresInWindow, s.testFailureStreak, s.testFailuresInWindow, s.successfulTurns, s.mutationEpoch].every(nonnegative) ||
       ![undefined, true, false].includes(s.latestTestPassed) || typeof s.turnHadToolError !== "boolean" || typeof s.earlyEscalationAvailable !== "boolean" ||
       !(s.testRevision === null || typeof s.testRevision === "string" && /^[a-f0-9]{64}$/.test(s.testRevision)) || !Array.isArray(s.pendingTests) || s.pendingTests.length > 64 ||
       !s.pendingTests.every(t => t && typeof t.id === "string" && t.id.length > 0 && t.id.length <= 256 && nonnegative(t.mutationEpoch) && (t.digest === null || typeof t.digest === "string" && /^[a-f0-9]{64}$/.test(t.digest)))) {
     throw new Error("Invalid persisted routing signal state; reconcile before dispatch.");
   }
-  return { ...s, pendingTests: s.pendingTests.map(t=>({...t})) };
+  return { ...s, recentEarlyEvidence: [...recent], pendingTests: s.pendingTests.map(t=>({...t})) };
 }
 export function restoreSignalState(entries: readonly BudgetEntry[], policyVersion: string, revision: Revision) {
   const rows = entries.filter(e=>e.type === "custom" && e.customType === "routed-harness-signals");
@@ -68,6 +76,7 @@ export function restoreSignalState(entries: readonly BudgetEntry[], policyVersio
     if (last.schemaVersion !== 1) throw new Error("Unsupported persisted routing signal schema.");
     state = validateSignalState(last.state);
     source = "all-session-chronology; navigation cannot discard failures";
+    if (last.policyVersion !== policyVersion) state.recentEarlyEvidence = [];
     if (last.policyVersion !== policyVersion || state.pendingTests.length > 0) {
       state.latestTestPassed = undefined; state.successfulTurns = 0; state.testRevision = null;
       state.pendingTests = state.pendingTests.map(t=>({...t,digest:null}));

@@ -1,0 +1,131 @@
+{
+  "piVersion": "1.8.0",
+  "policyVersion": "0.15.0",
+  "evidence": "live development",
+  "dockerExitCode": 0,
+  "tests": [
+    {
+      "command": "npm test -- add",
+      "failed": true,
+      "passedMarker": false
+    },
+    {
+      "command": "npm test -- subtract",
+      "failed": true,
+      "passedMarker": false
+    },
+    {
+      "command": "npm test",
+      "failed": false,
+      "passedMarker": true
+    }
+  ],
+  "wire": [],
+  "decisions": [
+    {
+      "rule": "default_floor",
+      "effort": "minimal",
+      "reason": "user",
+      "blocked": false,
+      "recentFailedTests": 0
+    },
+    {
+      "rule": "default_floor",
+      "effort": "minimal",
+      "reason": "continuation",
+      "blocked": false,
+      "recentFailedTests": 1
+    },
+    {
+      "rule": "early_escalation",
+      "effort": "low",
+      "reason": "continuation",
+      "blocked": false,
+      "recentFailedTests": 2
+    },
+    {
+      "rule": "default_floor",
+      "effort": "low",
+      "reason": "continuation",
+      "blocked": false,
+      "recentFailedTests": 0
+    },
+    {
+      "rule": "default_floor",
+      "effort": "low",
+      "reason": "continuation",
+      "blocked": false,
+      "recentFailedTests": 0
+    },
+    {
+      "rule": "default_floor",
+      "effort": "low",
+      "reason": "continuation",
+      "blocked": false,
+      "recentFailedTests": 0
+    }
+  ],
+  "estimatedLimitUsd": 1,
+  "usedUsd": 0.00260525,
+  "retainedUsd": 0,
+  "peakEstimatedCommitmentUsd": 0.3624245,
+  "admittedRequests": 6,
+  "admissionOrDenial": [
+    {
+      "kind": "http_admitted",
+      "model": "google"
+    },
+    {
+      "kind": "http_status",
+      "status": 200
+    },
+    {
+      "kind": "http_admitted",
+      "model": "google"
+    },
+    {
+      "kind": "http_status",
+      "status": 200
+    },
+    {
+      "kind": "http_admitted",
+      "model": "google"
+    },
+    {
+      "kind": "http_status",
+      "status": 200
+    },
+    {
+      "kind": "http_admitted",
+      "model": "google"
+    },
+    {
+      "kind": "http_status",
+      "status": 200
+    },
+    {
+      "kind": "http_admitted",
+      "model": "google"
+    },
+    {
+      "kind": "http_status",
+      "status": 200
+    },
+    {
+      "kind": "http_admitted",
+      "model": "google"
+    },
+    {
+      "kind": "http_status",
+      "status": 200
+    }
+  ],
+  "runtimeSha256": {
+    "config/google-openai.json": "5cdbec012a70fb7cacaebd9e43d5795dfc4a7854b1ba54c025ddab8a0fa17cf0",
+    "config/signals.json": "5210aeecc768a662d74acd4f5415aacb4cbeb8346977965c426203d8ed579bd8",
+    "src/index.ts": "8646a93f49e758479317e6824e3c7cca4c1357631c72528597113538651635d9",
+    "src/routing/test-command.ts": "941a5384915083512f6bf1236668b55a77e668aebcca536d131467e3e037a116",
+    "src/routing/policy.ts": "0af179c0bc9149bdd92c1aa7b9522a4bf71b5f2bbc21a7eb443cc80c6ce178e7"
+  },
+  "effortEvidence": "Live Pi dispatch decisions and corresponding successful HTTP requests. The separate live wire capture did not emit records. The network-disabled Pi fixture verified the serialized thinking level."
+}
