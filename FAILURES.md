@@ -207,6 +207,9 @@ verification/evaluation-transport-check.json. The recovered forecasts do not cov
 
 ## Original forecast reconciliation (closed December 12)
 
+The standalone score, miss-by-miss explanation and arithmetic are in
+[`verification/PREDICTION_SCORE.md`](verification/PREDICTION_SCORE.md).
+
 | Original scenario | Related records | Strict occurrence status |
 |---|---|---|
 | s1-policy-field-renamed | Policy validation and floor regressions; no F1–F9 match | No available record establishes silent derive.floor=0 plus below-tier-3 review/plan dispatch without an assertion. **False.** |

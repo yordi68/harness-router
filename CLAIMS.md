@@ -24,3 +24,10 @@ of benchmark improvement, savings or model superiority is made.
 
 The weakest proposed benefit is cheaper successful work. Best lost two tasks that A passed, and the Gemini conditions experienced early stops. The measured
 latency difference cannot isolate router overhead. See KNOWN_GAPS.md.
+
+Derived evidence added for the final review: per-task catalog/cache breakdown
+(`verification/RESULTS_BREAKDOWN.md`), per-decision economics
+(`verification/traces/decision-economics.jsonl`), context integrity
+(`verification/CONTEXT_INTEGRITY.md`) and the prediction score
+(`verification/PREDICTION_SCORE.md`). These are estimates and offline traces,
+not paid bills or held-out sub-task results. Claim 12 remains unsupported.

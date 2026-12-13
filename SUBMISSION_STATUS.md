@@ -7,6 +7,10 @@ engines passed the development task and the tie rule encountered incomplete
 cost evidence. No configuration had a Harbor trial exception.
 
 - RESULTS.md, runs/ and traces/ contain the final matrix and 94 Best decisions.
+  RESULTS.md also contains the per-task catalog/cache breakdown, decision
+  economics, context-integrity note and Brier-score explanation; these are
+  derived from the same frozen runs and do not change the original result.
+  See verification/FINAL_REVIEW.md for the evidence map.
 - verification/google-openai-dollar-audit.json records all four development
   and 15 held-out runs under the revised policy. The peak per-trial estimated
   commitment was $0.783403525. Across all 19, terminal commitments totalled

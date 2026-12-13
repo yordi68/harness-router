@@ -1,26 +1,34 @@
 # Reading the Rules decisions
 
-Use line 1 of each linked trace. All five were user requests. Rules
-advised staying and the policy returned default_floor. Gemini 3.1
-Flash-Lite began at minimal effort, which is also the previous setting
-in these records. The 94 held-out decisions never changed model or effort.
+These are the first Best decision on each frozen held-out task. All 94 Best
+decisions stayed on Gemini 3.1 Flash-Lite at minimal effort. Rules advised
+staying and the policy returned `default_floor`; no failed test, failed tool
+streak or sensitive-path marker was present at the first request. `Stay reserve`
+is the full-capacity catalog allowance, not a bill. `Actual` is the settled
+catalog estimate for the correlated response. `GPT same tokens` prices the same
+reported tokens at GPT-5.4 mini rates.
 
-| Trace | Estimated input / output tokens | Pi-reported input / output | Ordinary catalog estimate USD |
-|---|---:|---:|---:|
-| [copier-org__copier-2646](../traces/copier-org__copier-2646.jsonl) | 1822 / 1024 | 1716 / 33 | 0.001991500 |
-| [nesquena__hermes-webui-330_interface](../traces/nesquena__hermes-webui-330_interface.jsonl) | 1694 / 1024 | 1571 / 46 | 0.001959500 |
-| [olofk__fusesoc-776_interface](../traces/olofk__fusesoc-776_interface.jsonl) | 2071 / 1024 | 1915 / 27 | 0.002053750 |
-| [pyinfra-dev__pyinfra-1679_interface](../traces/pyinfra-dev__pyinfra-1679_interface.jsonl) | 2309 / 1024 | 2349 / 36 | 0.002113250 |
-| [sigma67__ytmusicapi-909_interface](../traces/sigma67__ytmusicapi-909_interface.jsonl) | 2208 / 1024 | 2115 / 20 | 0.002088000 |
+| Task | Decision | Model / effort | Rule | Stay reserve | Actual | GPT same tokens | Outcome |
+|---|---|---|---:|---:|---:|---:|---|
+| copier-org__copier-2646 | `4a112d7b` | Gemini 3.1 Flash-Lite / minimal | default_floor | 0.360448 | 0.00047850 | 0.00143550 | failed |
+| nesquena__hermes-webui-330_interface | `f98341f5` | Gemini 3.1 Flash-Lite / minimal | default_floor | 0.360448 | 0.00046175 | 0.00138525 | failed |
+| olofk__fusesoc-776_interface | `2c253874` | Gemini 3.1 Flash-Lite / minimal | default_floor | 0.360448 | 0.00051925 | 0.00155775 | passed |
+| pyinfra-dev__pyinfra-1679_interface | `8ad74f81` | Gemini 3.1 Flash-Lite / minimal | default_floor | 0.360448 | 0.00064125 | 0.00192375 | failed |
+| sigma67__ytmusicapi-909_interface | `1968224d` | Gemini 3.1 Flash-Lite / minimal | default_floor | 0.360448 | 0.00055875 | 0.00167625 | failed |
 
-Compute the illustrative ordinary estimate as input × $0.25 plus output
-× $1.50 per million tokens. Each actual cache-aware next-call forecast is
-null because reuse and retention are unverified. The JSONL stays and selected
-forecasts contain the detailed assumptions. Reported Pi usage does not
-prove an omitted cache counter was zero. Verifier outcomes are independent.
+The cache was cold at session start and the cache-aware next-call estimate was
+null because reuse and retention could not be bounded. An optional switch was
+therefore denied with `cache_lifetime_unknown`. The full-capacity reserve was
+$0.360448 for Gemini and $0.373728 for GPT-5.4 mini at medium effort, a
++$0.013280 difference; the same first-call tokens cost about three times more at
+GPT rates. A switch pays only if it avoids enough extra turns or a failed pass
+to recover that premium.
 
 For a real provider change review [the live switch audit](google-openai-live/switch.json).
 A read under auth required the higher tier, so GPT-5.4 mini resumed at medium
-effort with Pi’s normalized tool history. Pi excluded foreign thinking and
-the router reset reuse assumptions on the change. The held-out data cannot
-measure the cost or latency of a physical switch.
+effort with Pi’s normalized tool history. Pi excluded foreign thinking and the
+router reset reuse assumptions on the change. The held-out data cannot measure
+the cost or latency of a physical switch.
+
+The complete 94-row stream is [`traces/decision-economics.jsonl`](traces/decision-economics.jsonl);
+the explanatory table and arithmetic are in [`DECISION_ECONOMICS.md`](DECISION_ECONOMICS.md).

@@ -1,0 +1,374 @@
+{
+ "schemaVersion": 1,
+ "basis": "published catalog prices applied to Pi-reported token counts; not a provider bill",
+ "taskRows": [
+  {
+   "condition": "A",
+   "taskId": "nesquena__hermes-webui-330_interface",
+   "outcome": "failed",
+   "input": 50396,
+   "cacheRead": 667776,
+   "cacheWrite": 0,
+   "output": 17090,
+   "totalInput": 718172,
+   "cacheHitRate": 0.9298273951086926,
+   "cost": {
+    "cachedInput": 0.050083199999999994,
+    "uncachedInput": 0.037797,
+    "cacheWrite": 0.0,
+    "output": 0.076905,
+    "total": 0.1647852
+   },
+   "reportedCostUsd": 0.1647852,
+   "models": [
+    "gpt-5.4-mini"
+   ]
+  },
+  {
+   "condition": "A",
+   "taskId": "pyinfra-dev__pyinfra-1679_interface",
+   "outcome": "passed",
+   "input": 26842,
+   "cacheRead": 227072,
+   "cacheWrite": 0,
+   "output": 6072,
+   "totalInput": 253914,
+   "cacheHitRate": 0.894287042069362,
+   "cost": {
+    "cachedInput": 0.017030399999999998,
+    "uncachedInput": 0.0201315,
+    "cacheWrite": 0.0,
+    "output": 0.027324,
+    "total": 0.0644859
+   },
+   "reportedCostUsd": 0.0644859,
+   "models": [
+    "gpt-5.4-mini"
+   ]
+  },
+  {
+   "condition": "A",
+   "taskId": "copier-org__copier-2646",
+   "outcome": "passed",
+   "input": 31327,
+   "cacheRead": 366208,
+   "cacheWrite": 0,
+   "output": 7114,
+   "totalInput": 397535,
+   "cacheHitRate": 0.9211968757467895,
+   "cost": {
+    "cachedInput": 0.0274656,
+    "uncachedInput": 0.02349525,
+    "cacheWrite": 0.0,
+    "output": 0.032013,
+    "total": 0.08297385
+   },
+   "reportedCostUsd": 0.08297385,
+   "models": [
+    "gpt-5.4-mini"
+   ]
+  },
+  {
+   "condition": "A",
+   "taskId": "olofk__fusesoc-776_interface",
+   "outcome": "passed",
+   "input": 80821,
+   "cacheRead": 878208,
+   "cacheWrite": 0,
+   "output": 11133,
+   "totalInput": 959029,
+   "cacheHitRate": 0.9157262189151736,
+   "cost": {
+    "cachedInput": 0.0658656,
+    "uncachedInput": 0.06061575,
+    "cacheWrite": 0.0,
+    "output": 0.0500985,
+    "total": 0.17657984999999998
+   },
+   "reportedCostUsd": 0.17657985,
+   "models": [
+    "gpt-5.4-mini"
+   ]
+  },
+  {
+   "condition": "A",
+   "taskId": "sigma67__ytmusicapi-909_interface",
+   "outcome": "failed",
+   "input": 150757,
+   "cacheRead": 529152,
+   "cacheWrite": 0,
+   "output": 7056,
+   "totalInput": 679909,
+   "cacheHitRate": 0.77826885656757,
+   "cost": {
+    "cachedInput": 0.039686400000000004,
+    "uncachedInput": 0.11306775,
+    "cacheWrite": 0.0,
+    "output": 0.031752,
+    "total": 0.18450615
+   },
+   "reportedCostUsd": 0.18450614999999998,
+   "models": [
+    "gpt-5.4-mini"
+   ]
+  },
+  {
+   "condition": "B",
+   "taskId": "nesquena__hermes-webui-330_interface",
+   "outcome": "failed",
+   "input": 46706,
+   "cacheRead": 76618,
+   "cacheWrite": 0,
+   "output": 1515,
+   "totalInput": 123324,
+   "cacheHitRate": 0.6212740423599624,
+   "cost": {
+    "cachedInput": 0.00191545,
+    "uncachedInput": 0.0116765,
+    "cacheWrite": 0.0,
+    "output": 0.0022725,
+    "total": 0.01586445
+   },
+   "reportedCostUsd": 0.01586445,
+   "models": [
+    "gemini-3.1-flash-lite"
+   ]
+  },
+  {
+   "condition": "B",
+   "taskId": "pyinfra-dev__pyinfra-1679_interface",
+   "outcome": "failed",
+   "input": 34543,
+   "cacheRead": 10101,
+   "cacheWrite": 0,
+   "output": 1367,
+   "totalInput": 44644,
+   "cacheHitRate": 0.22625660783083953,
+   "cost": {
+    "cachedInput": 0.000252525,
+    "uncachedInput": 0.00863575,
+    "cacheWrite": 0.0,
+    "output": 0.0020505,
+    "total": 0.010938775
+   },
+   "reportedCostUsd": 0.010938775,
+   "models": [
+    "gemini-3.1-flash-lite"
+   ]
+  },
+  {
+   "condition": "B",
+   "taskId": "copier-org__copier-2646",
+   "outcome": "failed",
+   "input": 53106,
+   "cacheRead": 48501,
+   "cacheWrite": 0,
+   "output": 1706,
+   "totalInput": 101607,
+   "cacheHitRate": 0.4773391597035637,
+   "cost": {
+    "cachedInput": 0.001212525,
+    "uncachedInput": 0.0132765,
+    "cacheWrite": 0.0,
+    "output": 0.002559,
+    "total": 0.017048025
+   },
+   "reportedCostUsd": 0.017048025,
+   "models": [
+    "gemini-3.1-flash-lite"
+   ]
+  },
+  {
+   "condition": "B",
+   "taskId": "olofk__fusesoc-776_interface",
+   "outcome": "passed",
+   "input": 31534,
+   "cacheRead": 16299,
+   "cacheWrite": 0,
+   "output": 2178,
+   "totalInput": 47833,
+   "cacheHitRate": 0.3407480191499592,
+   "cost": {
+    "cachedInput": 0.000407475,
+    "uncachedInput": 0.0078835,
+    "cacheWrite": 0.0,
+    "output": 0.003267,
+    "total": 0.011557974999999998
+   },
+   "reportedCostUsd": 0.011557975,
+   "models": [
+    "gemini-3.1-flash-lite"
+   ]
+  },
+  {
+   "condition": "B",
+   "taskId": "sigma67__ytmusicapi-909_interface",
+   "outcome": "failed",
+   "input": 31390,
+   "cacheRead": 46894,
+   "cacheWrite": 0,
+   "output": 1678,
+   "totalInput": 78284,
+   "cacheHitRate": 0.5990240662204281,
+   "cost": {
+    "cachedInput": 0.0011723500000000002,
+    "uncachedInput": 0.0078475,
+    "cacheWrite": 0.0,
+    "output": 0.002517,
+    "total": 0.011536850000000001
+   },
+   "reportedCostUsd": 0.01153685,
+   "models": [
+    "gemini-3.1-flash-lite"
+   ]
+  },
+  {
+   "condition": "Best",
+   "taskId": "nesquena__hermes-webui-330_interface",
+   "outcome": "failed",
+   "input": 71666,
+   "cacheRead": 26101,
+   "cacheWrite": 0,
+   "output": 773,
+   "totalInput": 97767,
+   "cacheHitRate": 0.2669714729919093,
+   "cost": {
+    "cachedInput": 0.000652525,
+    "uncachedInput": 0.0179165,
+    "cacheWrite": 0.0,
+    "output": 0.0011595,
+    "total": 0.019728525
+   },
+   "reportedCostUsd": 0.019728525,
+   "models": [
+    "gemini-3.1-flash-lite"
+   ]
+  },
+  {
+   "condition": "Best",
+   "taskId": "pyinfra-dev__pyinfra-1679_interface",
+   "outcome": "failed",
+   "input": 56636,
+   "cacheRead": 40049,
+   "cacheWrite": 0,
+   "output": 614,
+   "totalInput": 96685,
+   "cacheHitRate": 0.41422144076123496,
+   "cost": {
+    "cachedInput": 0.0010012250000000001,
+    "uncachedInput": 0.014159,
+    "cacheWrite": 0.0,
+    "output": 0.000921,
+    "total": 0.016081225
+   },
+   "reportedCostUsd": 0.016081225,
+   "models": [
+    "gemini-3.1-flash-lite"
+   ]
+  },
+  {
+   "condition": "Best",
+   "taskId": "copier-org__copier-2646",
+   "outcome": "failed",
+   "input": 58575,
+   "cacheRead": 183076,
+   "cacheWrite": 0,
+   "output": 1210,
+   "totalInput": 241651,
+   "cacheHitRate": 0.7576049757708431,
+   "cost": {
+    "cachedInput": 0.004576900000000001,
+    "uncachedInput": 0.01464375,
+    "cacheWrite": 0.0,
+    "output": 0.001815,
+    "total": 0.021035650000000003
+   },
+   "reportedCostUsd": 0.02103565,
+   "models": [
+    "gemini-3.1-flash-lite"
+   ]
+  },
+  {
+   "condition": "Best",
+   "taskId": "olofk__fusesoc-776_interface",
+   "outcome": "passed",
+   "input": 42970,
+   "cacheRead": 56333,
+   "cacheWrite": 0,
+   "output": 1785,
+   "totalInput": 99303,
+   "cacheHitRate": 0.5672839692657825,
+   "cost": {
+    "cachedInput": 0.001408325,
+    "uncachedInput": 0.0107425,
+    "cacheWrite": 0.0,
+    "output": 0.0026775,
+    "total": 0.014828325
+   },
+   "reportedCostUsd": 0.014828325,
+   "models": [
+    "gemini-3.1-flash-lite"
+   ]
+  },
+  {
+   "condition": "Best",
+   "taskId": "sigma67__ytmusicapi-909_interface",
+   "outcome": "failed",
+   "input": 119274,
+   "cacheRead": 217983,
+   "cacheWrite": 0,
+   "output": 3448,
+   "totalInput": 337257,
+   "cacheHitRate": 0.646340921018689,
+   "cost": {
+    "cachedInput": 0.005449575000000001,
+    "uncachedInput": 0.0298185,
+    "cacheWrite": 0.0,
+    "output": 0.005172,
+    "total": 0.040440075000000006
+   },
+   "reportedCostUsd": 0.040440075,
+   "models": [
+    "gemini-3.1-flash-lite"
+   ]
+  }
+ ],
+ "totals": {
+  "A": {
+   "input": 340143,
+   "cacheRead": 2668416,
+   "cacheWrite": 0,
+   "output": 48465,
+   "cachedInput": 0.2001312,
+   "uncachedInput": 0.25510725,
+   "cacheWriteUsd": 0.0,
+   "outputUsd": 0.2180925,
+   "total": 0.67333095,
+   "reported": 0.67333095
+  },
+  "B": {
+   "input": 197279,
+   "cacheRead": 198413,
+   "cacheWrite": 0,
+   "output": 8444,
+   "cachedInput": 0.004960325,
+   "uncachedInput": 0.04931975,
+   "cacheWriteUsd": 0.0,
+   "outputUsd": 0.012666000000000002,
+   "total": 0.066946075,
+   "reported": 0.066946075
+  },
+  "Best": {
+   "input": 349121,
+   "cacheRead": 523542,
+   "cacheWrite": 0,
+   "output": 7830,
+   "cachedInput": 0.013088550000000001,
+   "uncachedInput": 0.08728025,
+   "cacheWriteUsd": 0.0,
+   "outputUsd": 0.011745,
+   "total": 0.11211380000000001,
+   "reported": 0.11211380000000001
+  }
+ }
+}

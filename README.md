@@ -5,7 +5,10 @@ the Google/OpenAI profile. The frozen $1 comparison used policy 0.14.0 and retur
 pinned GPT, 1/5 for pinned Gemini and 1/5 for Rules. See [results](RESULTS.md),
 [limits](KNOWN_GAPS.md), [failure analysis](FAILURES.md) and
 [interview examples](verification/INTERVIEW.md). Later Best reruns are listed
-separately in RESULTS.md and do not change the graded result. Verify both published
+separately in RESULTS.md and do not change the graded result. The same file has
+the per-task catalog/cache breakdown, decision economics, context-integrity
+evidence and the Brier score; [the evidence map](verification/FINAL_REVIEW.md)
+points to each final-review fix. Verify both published
 matrices and the interim forecasts with `python3 scripts/verify_submission.py`.
 
 ## Offline submission check
