@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import register from "../src/index.ts";
@@ -10,13 +10,19 @@ import { SharedBudget } from "../src/routing/shared-budget.ts";
 
 // Node strips the type-only Pi import. These checks do not run Pi on the host.
 
-function observer(googleOpenAI = false) {
+function observer(t, googleOpenAI = false) {
+  // The plugin hashes the task worktree to validate test freshness. Use a
+  // real, small worktree fixture independent of the runner's checkout size.
+  const cwd = mkdtempSync(join(tmpdir(), "router-observer-"));
+  t.after(() => rmSync(cwd, { recursive: true, force: true }));
+  writeFileSync(join(cwd, "fixture.js"), "export const value = 1;\n");
   const handlers = new Map();
   const commands = new Map();
   const messages = [];
   const entries = [];
   let toolCallId = 0;
   const ctx = {
+    cwd,
     ui: { notify: (message) => messages.push(message), setStatus() {} },
     sessionManager: { getEntries: () => entries, getBranch: () => entries, getSessionId: () => "offline-unit-session" },
   };
@@ -69,29 +75,24 @@ function observer(googleOpenAI = false) {
   };
 }
 
-test("a successful read between two failures preserves both failures", async () => {
-  const plugin = observer();
+test("reads are neutral and a successful edit resets the tool failure streak", async t => {
+  const plugin = observer(t);
   plugin.start();
   plugin.finish("bash", true);
   plugin.finish("read", false);
   plugin.finish("edit", true);
-  const status = await plugin.status();
+  let status = await plugin.status();
   assert.match(status, /Completed tool calls: 3\./);
   assert.match(status, /Tool failure streak: 2 /);
-});
-
-test("a successful non-read resets the streak before the next failure", async () => {
-  const plugin = observer();
-  plugin.finish("read", true);
-  plugin.finish("bash", true);
   plugin.finish("edit", false);
   assert.match(await plugin.status(), /Tool failure streak: 0 /);
   plugin.finish("write", true);
-  assert.match(await plugin.status(), /Tool failure streak: 1 /);
+  status = await plugin.status();
+  assert.match(status, /Tool failure streak: 1 /);
 });
 
-test("reloading the same session preserves failure counters", async () => {
-  const plugin = observer();
+test("reloading the same session preserves failure counters", async t => {
+  const plugin = observer(t);
   plugin.finish("read", true);
   plugin.finish("bash", true, "npm test");
   plugin.start();
@@ -102,8 +103,8 @@ test("reloading the same session preserves failure counters", async () => {
   assert.match(status, /New test failures in effort window: 1\./);
 });
 
-test("test failures survive successful reads, edits, and unrelated commands", async () => {
-  const plugin = observer();
+test("test failures survive successful reads, edits, and unrelated commands", async t => {
+  const plugin = observer(t);
   plugin.finish("bash", true, "npm test");
   plugin.finish("read", false);
   plugin.finish("edit", false);
@@ -115,8 +116,8 @@ test("test failures survive successful reads, edits, and unrelated commands", as
   assert.match(await plugin.status(), /Test-command failure streak: 0\./);
 });
 
-test("test arguments are recognized while compound commands cannot clear failures", async () => {
-  const plugin = observer();
+test("test arguments are recognized while compound commands cannot clear failures", async t => {
+  const plugin = observer(t);
   plugin.finish("bash", true, "pytest");
   plugin.finish("bash", true, "python3 -m unittest discover tests");
   plugin.finish("bash", false, "npm test && echo done");
@@ -138,8 +139,8 @@ function previewEarlyPolicy(plugin) {
     });
 }
 
-test("one test failure and a distinct work failure trigger a single early policy step", async () => {
-  const plugin = observer(true);
+test("one test failure and a distinct work failure trigger a single early policy step", async t => {
+  const plugin = observer(t, true);
   plugin.finish("bash", true, "python3 -m unittest discover tests");
   plugin.finish("bash", true, "grep -n pattern file");
   assert.equal(previewEarlyPolicy(plugin).advice.action, "stay");
@@ -156,8 +157,8 @@ test("one test failure and a distinct work failure trigger a single early policy
   assert.equal(previewEarlyPolicy(plugin).advice.action, "stay");
 });
 
-test("a fresh passing test or expiring the tool window clears early evidence", async () => {
-  const plugin = observer(true);
+test("a fresh passing test or expiring the tool window clears early evidence", async t => {
+  const plugin = observer(t, true);
   plugin.finish("bash", true, "pytest tests/");
   for (let i = 0; i < 8; i++) plugin.finish("read", false);
   plugin.finish("bash", true, "python3 -m unittest discover tests");
@@ -169,8 +170,8 @@ test("a fresh passing test or expiring the tool window clears early evidence", a
   assert.equal(previewEarlyPolicy(plugin).advice.action, "stay");
 });
 
-test("route advice sees test failures across edits and clears after tests pass", async () => {
-  const plugin = observer();
+test("route advice sees test failures across edits and clears after tests pass", async t => {
+  const plugin = observer(t);
   for (let attempt = 0; attempt < 3; attempt += 1) {
     plugin.finish("bash", true, "npm test");
     plugin.finish("edit", false);
@@ -183,12 +184,15 @@ test("route advice sees test failures across edits and clears after tests pass",
   assert.match(await plugin.status(), /Advice: stay\./);
 });
 
-test("confirmed effort increase requires three fresh failures and preserves the full streak", async () => {
-  const plugin = observer();
+test("confirmed effort increase requires three fresh failures and preserves the full streak", async t => {
+  const plugin = observer(t);
   for (let i = 0; i < 3; i += 1) plugin.finish("bash", true, "npm test");
   assert.match(await plugin.status(), /Advice: step_up\./);
-  // Merely displaying advice must not consume the evidence.
+  // Merely displaying advice, holding, or lowering effort must not consume evidence.
   assert.match(await plugin.status(), /Advice: step_up\./);
+  plugin.changeEffort("medium", "medium");
+  plugin.changeEffort("medium", "low");
+  assert.match(await plugin.status(), /New test failures in effort window: 3\./);
   plugin.changeEffort("low", "medium");
   let status = await plugin.status();
   assert.match(status, /Test-command failure streak: 3\./);
@@ -201,30 +205,15 @@ test("confirmed effort increase requires three fresh failures and preserves the 
   status = await plugin.status();
   assert.match(status, /Test-command failure streak: 6\./);
   assert.match(status, /New test failures in effort window: 3\./);
-  assert.match(status, /Advice: step_up\./);
-});
-
-test("a test pass resets both test counters after an effort increase", async () => {
-  const plugin = observer();
-  plugin.finish("bash", true, "pytest");
-  plugin.changeEffort("low", "high");
-  plugin.finish("bash", true, "pytest");
-  plugin.finish("bash", false, "pytest");
-  const status = await plugin.status();
+  assert.match(status, /Advice: step_up\./);  plugin.finish("bash", false, "pytest");
+  status = await plugin.status();
   assert.match(status, /Test-command failure streak: 0\./);
   assert.match(status, /New test failures in effort window: 0\./);
 });
 
-test("unchanged or decreased effort does not clear new failure evidence", async () => {
-  const plugin = observer();
-  for (let i = 0; i < 3; i += 1) plugin.finish("bash", true, "npm test");
-  plugin.changeEffort("high", "high");
-  plugin.changeEffort("high", "low");
-  assert.match(await plugin.status(), /New test failures in effort window: 3\./);
-});
 
-test("step-down advice requires three completed clean turns with passing tests", async () => {
-  const plugin = observer();
+test("step-down advice requires three completed clean turns with passing tests", async t => {
+  const plugin = observer(t);
   for (let turn = 0; turn < 3; turn += 1) {
     plugin.startTurn();
     plugin.finish("read", false);
@@ -242,8 +231,8 @@ test("step-down advice requires three completed clean turns with passing tests",
   }
 });
 
-test("a tool error interrupts clean turns even if tests pass later in that turn", async () => {
-  const plugin = observer();
+test("a tool error interrupts clean turns even if tests pass later in that turn", async t => {
+  const plugin = observer(t);
   plugin.startTurn();
   plugin.finish("bash", false, "npm test");
   plugin.endTurn();
@@ -258,8 +247,8 @@ test("a tool error interrupts clean turns even if tests pass later in that turn"
   assert.match(await plugin.status(), /Consecutive successful turns: 1\./);
 });
 
-test("failed tests and incomplete turns prevent clean-turn accumulation", async () => {
-  const plugin = observer();
+test("failed tests and incomplete turns prevent clean-turn accumulation", async t => {
+  const plugin = observer(t);
   plugin.startTurn();
   plugin.finish("bash", true, "npm test");
   plugin.endTurn();
@@ -273,8 +262,8 @@ test("failed tests and incomplete turns prevent clean-turn accumulation", async 
   assert.match(await plugin.status(), /Consecutive successful turns: 0\./);
 });
 
-test("a confirmed effort change requires fresh clean turns before another step-down", async () => {
-  const plugin = observer();
+test("a confirmed effort change requires fresh clean turns before another step-down", async t => {
+  const plugin = observer(t);
   plugin.finish("bash", false, "npm test");
   for (let turn = 0; turn < 3; turn += 1) {
     plugin.startTurn();
@@ -286,9 +275,9 @@ test("a confirmed effort change requires fresh clean turns before another step-d
   assert.match(await plugin.status(), /Advice: stay\./);
 });
 
-for (const tool of ["edit", "write"]) {
-  test(`${tool} invalidates a passing test result until a fresh pass`, async () => {
-    const plugin = observer();
+test("edits and writes invalidate passing tests until a fresh pass", async t => {
+  for (const tool of ["edit", "write"]) {
+    const plugin = observer(t);
     plugin.finish("bash", false, "npm test");
     for (let turn = 0; turn < 3; turn += 1) {
       plugin.startTurn();
@@ -315,11 +304,11 @@ for (const tool of ["edit", "write"]) {
     status = await plugin.status();
     assert.match(status, /Latest recognized test result: passed\./);
     assert.match(status, /Advice: step_down\./);
-  });
-}
+  }
+});
 
-test("an edit does not erase earlier test failures, even if the edit fails", async () => {
-  const plugin = observer();
+test("an edit does not erase earlier test failures, even if the edit fails", async t => {
+  const plugin = observer(t);
   plugin.finish("bash", true, "npm test");
   plugin.finish("edit", true);
   const status = await plugin.status();
@@ -328,9 +317,11 @@ test("an edit does not erase earlier test failures, even if the edit fails", asy
   assert.match(status, /Latest recognized test result: unknown or stale\./);
 });
 
-test("a sensitive path keeps the floor through later ordinary work and session reload", async () => {
-  const plugin = observer();
+test("a sensitive path keeps the floor through later ordinary work and session reload", async t => {
+  const plugin = observer(t);
   plugin.start();
+  plugin.touch("src/authorization.ts");
+  assert.match(await plugin.status(), /minimum tier: economy/);
   plugin.touch("src/payments/charge.ts");
   plugin.touch("src/docs/help.md");
   assert.match(await plugin.status(), /minimum tier: higher/);
@@ -338,15 +329,8 @@ test("a sensitive path keeps the floor through later ordinary work and session r
   assert.match(await plugin.status(), /minimum tier: higher/);
 });
 
-test("ordinary paths do not raise the policy floor", async () => {
-  const plugin = observer();
-  plugin.start();
-  plugin.touch("src/authorization.ts");
-  assert.match(await plugin.status(), /minimum tier: economy/);
-});
-
-test("general tool errors with neutral reads can escalate without any test command", async () => {
-  const plugin = observer();
+test("general tool errors with neutral reads can escalate without any test command", async t => {
+  const plugin = observer(t);
   plugin.finish("read", true);
   plugin.finish("read", false);
   plugin.finish("edit", true);
@@ -369,7 +353,7 @@ test("general tool errors with neutral reads can escalate without any test comma
 });
 
 
-test("engine selection is local, persists, and does not make provider requests", async () => {
+test("engine selection is local, persists, and does not make provider requests", async t => {
   const previousId = process.env.CLOUDFLARE_ACCOUNT_ID;
   const previousToken = process.env.CLOUDFLARE_API_TOKEN;
   const originalFetch = globalThis.fetch;
@@ -377,7 +361,7 @@ test("engine selection is local, persists, and does not make provider requests",
   process.env.CLOUDFLARE_API_TOKEN = "offline-selection-fixture";
   globalThis.fetch = () => { throw new Error("Selection must not call a provider"); };
   try {
-    const plugin = observer();
+    const plugin = observer(t);
     await plugin.selectEngine("clef-flash");
     plugin.start();
     assert.match(await plugin.status(), /Engine: clef-flash/);
@@ -395,8 +379,8 @@ test("engine selection is local, persists, and does not make provider requests",
   }
 });
 
-test("an effort increase locks early escalation across session reload", async () => {
-  const plugin = observer();
+test("an effort increase locks early escalation across session reload", async t => {
+  const plugin = observer(t);
   plugin.start();
   assert.match(await plugin.status(), /Early escalation available: yes/);
   plugin.changeEffort("low", "medium");
@@ -404,8 +388,8 @@ test("an effort increase locks early escalation across session reload", async ()
   assert.match(await plugin.status(), /Early escalation available: no; 3 new failures required/);
 });
 
-test("compaction, branch navigation and manual selection record cache resets without erasing task limits", () => {
-  const plugin = observer();
+test("compaction, branch navigation and manual selection record cache resets without erasing task limits", t => {
+  const plugin = observer(t);
   plugin.start();
   plugin.touch("auth/session.ts");
   plugin.entries.push({ type: "custom", customType: "routed-harness-budget-reserved", data: { decisionId: "existing", usd: 0.1 } });
@@ -432,7 +416,7 @@ test("manual physical selection warns when the shared task is paused or over bud
   process.env.ROUTER_BUDGET_DIR = dir;
   const ledger = new SharedBudget(dir, "physical-selection-paused", 0.5);
   ledger.pauseForQuota("cloudflare-workers-ai", "@cf/zai-org/glm-4.7-flash", null, 1000);
-  const paused = observer();
+  const paused = observer(t);
   paused.start();
   paused.selectModel({ provider: "google", id: "gemini-3.1-flash-lite" });
   const warning = paused.entries.find((e) => e.customType === "routed-harness-physical-selection");
@@ -446,7 +430,7 @@ test("manual physical selection warns when the shared task is paused or over bud
   process.env.ROUTER_TASK_ID = "physical-selection-over";
   const spent = new SharedBudget(dir, "physical-selection-over", 0.5);
   spent.reserve("existing", 0.5, "session-a");
-  const over = observer();
+  const over = observer(t);
   over.start();
   over.selectModel({ provider: "cloudflare-workers-ai", id: "@cf/zai-org/glm-4.7-flash" });
   const budgetWarning = over.entries.find((e) => e.customType === "routed-harness-physical-selection");
@@ -455,8 +439,8 @@ test("manual physical selection warns when the shared task is paused or over bud
   assert.equal(budgetWarning.data.usedUsd, 0.5);
 });
 
-test("receipt and outcome commands are local, preserve the ledger and retain user-reported status across reload", async () => {
-  const plugin = observer();
+test("receipt and outcome commands are local, preserve the ledger and retain user-reported status across reload", async t => {
+  const plugin = observer(t);
   const originalFetch = globalThis.fetch;
   globalThis.fetch = () => { throw new Error("Receipt commands must not call providers"); };
   try {
@@ -475,8 +459,8 @@ test("receipt and outcome commands are local, preserve the ledger and retain use
   } finally { globalThis.fetch = originalFetch; }
 });
 
-test("new agent work reopens a reported outcome even with physical routing selected", async () => {
-  const plugin = observer();
+test("new agent work reopens a reported outcome even with physical routing selected", async t => {
+  const plugin = observer(t);
   plugin.start();
   await plugin.route("outcome passed");
   plugin.startAgent();

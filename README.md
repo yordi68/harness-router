@@ -7,6 +7,17 @@ pinned GPT, 1/5 for pinned Gemini and 1/5 for Rules. See [results](RESULTS.md),
 [interview examples](verification/INTERVIEW.md). Verify both published
 matrices and the interim forecasts with `python3 scripts/verify_submission.py`.
 
+## Offline submission check
+
+Run `sh scripts/check_submission.sh` from the repository root. It checks the
+model pool, sensitive floor, shared budget, test recognition and escalation,
+then verifies the saved results. It requires Node 22 and Python 3.12 or newer.
+No provider keys, Docker or Harbor are needed.
+
+For the full development suite, run
+`node --experimental-strip-types --test test/*.test.mjs verification/pool-live-guard.test.mjs`.
+The [evaluation setup](eval/README.md) describes the separate Python checks.
+
 ## Install and evaluate
 
 Build the plugin runtime from the repository root with
@@ -266,7 +277,7 @@ quota/rate, parse and timeout failures pause the selected engine; no automatic
 request retry or silent engine fallback occurs. A pause persists on reload.
 Explicit engine selection clears it; resolve availability/access first.
 
-Current verification: 180 unit checks, one HTTP-guard check and strict Pi 1.8.0
+At this verification checkpoint, 180 unit checks, one HTTP-guard check and strict Pi 1.8.0
 type checking pass. Latest evidence: verification/CACHE_SWITCH_POLICY.md.
 The following reporting scenarios also have historical scripted evidence.
 Eight normal Pi scenarios and one decision-engine rejection scenario passed
