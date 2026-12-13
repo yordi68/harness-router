@@ -16,6 +16,8 @@ import { buildEvidence, exportEvidence, formatReceipt, latestTaskOutcome } from 
 import { allowedEfforts, selectPhysicalModel, type CodingChoice } from "./routing/model-selection.ts";
 import { googleToolContinuationAdapter } from "./providers/google-tool-continuation.ts";
 import { createTestCommandRecognizer, isWorkFailure } from "./routing/test-command.ts";
+import { evaluateSettleGuard } from "./routing/settle-guard.ts";
+import { checkInterfaceContracts, formatInterfaceReminder, parseInterfaceContracts } from "./routing/interface-contract.ts";
 import { boundedModel, capResponsesPayload, codingAuthReady, loadModelPool } from "./routing/model-pool.ts";
 import { registerCloudflareCoding } from "./providers/cloudflare-coding.ts";
 import { latencyObservation } from "./routing/switch-policy.ts";
@@ -31,6 +33,8 @@ export default function (pi: ExtensionAPI) {
   const { policy, reporting, routing, cacheProfiles, openaiMaxOutputTokens } = pool;
   const requireWorkspaceAction = pool.name === "openai-mini" && process.env.ROUTER_REQUIRE_WORKSPACE_ACTION === "1";
   const workspaceEndEntry = "routed-harness-workspace-action";
+  const testGateEntry = "routed-harness-test-gate";
+  const interfaceGateEntry = "routed-harness-interface-gate";
   function codingModel(ctx: ExtensionContext, config: CodingChoice) {
     const model = ctx.modelRegistry.find(config.provider, config.model);
     return model && boundedModel(model, openaiMaxOutputTokens);
@@ -158,6 +162,8 @@ export default function (pi: ExtensionAPI) {
   const pendingTests = new Map<string, PendingTest>();
   let mutationEpoch = 0;
   let testRevision: string | null = null;
+  let settleTestFailurePending = false;
+  let testFailureAfterEdit = false;
   let restoredLifecycle = false;
   // Consecutive provider attempts for the current logical request. Pi retries a
   // failed request through the virtual-model callback with reason "retry"; this
@@ -180,6 +186,7 @@ export default function (pi: ExtensionAPI) {
     const result = restoreSignalState(ctx.sessionManager.getEntries(), policy.version, currentRevision(ctx));
     ({ completedToolCalls, toolFailureStreak, toolFailuresInWindow, testFailureStreak, testFailuresInWindow,
       successfulTurns, latestTestPassed, turnHadToolError, earlyEscalationAvailable, mutationEpoch, testRevision, recentEarlyEvidence } = result.state);
+    testFailureAfterEdit = latestTestPassed === false && mutationEpoch > 0;
     pendingTests.clear(); for (const t of result.state.pendingTests) pendingTests.set(t.id, t);
     signalRestoreError = undefined;
     saveSignals(ctx, `restored: ${result.source}; revision ${result.revision.reason}`);
@@ -232,11 +239,23 @@ export default function (pi: ExtensionAPI) {
     const window = policy.escalation.earlyEvidenceToolWindow;
     const recent = window ? recentEarlyEvidence.slice(-window) : [];
     return { toolFailureStreak, toolFailuresInWindow, testFailureStreak, testFailuresInWindow, successfulTurns,
-      latestTestPassed, earlyEscalationAvailable,
+      latestTestPassed, earlyEscalationAvailable, testFailureAfterEdit,
       ...(window ? {
         recentFailedTests: recent.filter(item => item === "test_failure").length,
         recentFailedWork: recent.filter(item => item === "work_failure").length,
       } : {}) };
+  }
+
+  function messageText(message: any): string {
+    const content = message?.message?.content ?? message?.content;
+    if (typeof content === "string") return content;
+    if (Array.isArray(content)) return content.map(part => typeof part?.text === "string" ? part.text : "").join("\n");
+    return "";
+  }
+
+  function taskText(messages: readonly any[]): string {
+    return messages.filter(message => (message?.role ?? message?.message?.role) === "user")
+      .map(messageText).join("\n");
   }
 
   function effortChanged(previous: string, next: string) {
@@ -314,7 +333,8 @@ export default function (pi: ExtensionAPI) {
           : request.state ? request.thinkingLevel : request.previous?.thinkingLevel ?? currentConfig.initialEffort);
         const input = request.reason === "direct"
           ? { toolFailureStreak: 0, testFailureStreak: 0, successfulTurns: 0 }
-          : { ...signals(), ...(requireWorkspaceAction && !childId && completedToolCalls === 0 &&
+          : { ...signals(), ...(settleTestFailurePending ? { unresolvedTestFailureAtSettle: true } : {}),
+              ...(requireWorkspaceAction && !childId &&
               ctx.sessionManager.getEntries().some(entry => entry.type === "custom" &&
                 entry.customType === workspaceEndEntry && (entry.data as { action?: string })?.action === "escalate")
             ? { noWorkspaceActionAfterReminder: true } : {}) };
@@ -416,6 +436,7 @@ export default function (pi: ExtensionAPI) {
           blocked: choice.effort === undefined,
         });
         decisionRecorded = true;
+        settleTestFailurePending = false;
         if (!choice.effort || !choice.model || !choice.config) throw new Error(choice.reason);
         if (request.reason === "direct" && compaction) Object.assign(compaction, { decisionId: id, model: choice.model, effort: choice.effort });
         // The returned choice is committed to this request, not to virtual selection.
@@ -428,6 +449,7 @@ export default function (pi: ExtensionAPI) {
             testFailuresInWindow = 0;
             recentEarlyEvidence = [];
             earlyEscalationAvailable = false;
+            testFailureAfterEdit = false;
             pi.appendEntry("routed-harness-effort-increased", { earlyEscalationAvailable: false, reason: "model_escalation" });
           }
           lastBoundaryDecision = { id, effort: choice.effort, reason: choice.reason, config: choice.config };
@@ -521,7 +543,7 @@ export default function (pi: ExtensionAPI) {
   });
 
   pi.on("agent_before_settle", (event, ctx) => {
-    if (!requireWorkspaceAction || childId || completedToolCalls !== 0 || event.outcome !== "completed" ||
+    if (!requireWorkspaceAction || childId || mutationEpoch > 0 || event.outcome !== "completed" ||
         event.continue || ctx.signal?.aborted ||
         ctx.model?.provider !== "routed-harness" || ctx.model.id !== "auto" ||
         lastBoundaryDecision?.config.tier !== "economy") return;
@@ -537,6 +559,40 @@ export default function (pi: ExtensionAPI) {
       { type: "custom", customType: workspaceEndEntry, data: { action, decisionId: lastBoundaryDecision.id } },
       { type: "custom_message", customType: workspaceEndEntry, display: true,
         content: "This task requires a change in the workspace. Use the available tools to inspect the files, make the requested change, and run relevant tests before giving your final response." },
+    ] };
+  });
+
+  pi.on("agent_before_settle", (event, ctx) => {
+    if (childId || event.outcome !== "completed" || event.continue || ctx.signal?.aborted) return;
+    if (requireWorkspaceAction && mutationEpoch === 0) return;
+    if (ctx.model?.provider !== "routed-harness" || ctx.model.id !== "auto" || !lastBoundaryDecision) return;
+    const lastMessage = event.context.contextMessages.at(-1);
+    if (lastMessage?.role !== "assistant" || lastMessage.stopReason !== "stop" ||
+        lastMessage.model !== lastBoundaryDecision.config.model) return;
+    const prior = ctx.sessionManager.getEntries()
+      .filter(entry => entry.type === "custom" && entry.customType === testGateEntry)
+      .map(entry => entry.data as { action: string; mutationEpoch: number; decisionId?: string });
+    const promptText = taskText(event.context.contextMessages) || taskText(ctx.sessionManager.getEntries());
+    const contracts = parseInterfaceContracts(promptText);
+    if (contracts.length) {
+      let interfaceFailures: ReturnType<typeof checkInterfaceContracts> = [];
+      try { interfaceFailures = checkInterfaceContracts(ctx.cwd ?? process.cwd(), contracts); } catch { /* skip unreadable tasks */ }
+      const priorInterface = ctx.sessionManager.getEntries()
+        .filter(entry => entry.type === "custom" && entry.customType === interfaceGateEntry);
+      if (interfaceFailures.length && priorInterface.length < 2) return { continue: true, entries: [
+        { type: "custom", customType: interfaceGateEntry, data: { action: "continue", failures: interfaceFailures,
+          decisionId: lastBoundaryDecision.id } },
+        { type: "custom_message", customType: interfaceGateEntry, display: true, content: formatInterfaceReminder(interfaceFailures) },
+      ] };
+    }
+    const gate = evaluateSettleGuard({ mutationEpoch, latestTestPassed, testFailureStreak,
+      decisionId: lastBoundaryDecision.id, prior });
+    if (!gate) return;
+    settleTestFailurePending = true;
+    return { continue: true, entries: [
+      { type: "custom", customType: testGateEntry, data: { action: gate.action, mutationEpoch,
+        decisionId: lastBoundaryDecision.id, reason: gate.reason } },
+      { type: "custom_message", customType: testGateEntry, display: true, content: gate.message },
     ] };
   });
 
@@ -746,7 +802,8 @@ export default function (pi: ExtensionAPI) {
       testFailuresInWindow = event.isError ? testFailuresInWindow + 1 : fresh ? 0 : testFailuresInWindow;
       latestTestPassed = event.isError ? false : fresh ? true : undefined;
       testRevision = fresh ? after : null;
-      if (fresh) recentEarlyEvidence = [];
+      if (fresh) { recentEarlyEvidence = []; testFailureAfterEdit = false; }
+      else if (event.isError && (pending?.mutationEpoch ?? 0) > 0) testFailureAfterEdit = true;
       if (!fresh) successfulTurns = 0;
       if (event.isError) observation = "test_failure";
     } else if (event.isError && isWorkFailure(event.toolName, command)) {

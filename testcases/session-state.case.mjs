@@ -13,6 +13,14 @@ test('revision checks ignore private stores and detect external code changes',t=
  assert.equal(worktreeRevision(cwd,limits).digest,first.digest);
  writeFileSync(join(cwd,'source.txt'),'v2');assert.notEqual(worktreeRevision(cwd,limits).digest,first.digest);
 });
+test('test-run artifacts do not invalidate a fresh pass while source edits do',t=>{
+ const cwd=setup(t);const artifacts=limits;
+ const first=worktreeRevision(cwd,artifacts);
+ writeFileSync(join(cwd,'junit.xml'),'<testsuite/>');writeFileSync(join(cwd,'coverage.xml'),'<coverage/>');
+ assert.equal(worktreeRevision(cwd,artifacts).digest,first.digest);
+ writeFileSync(join(cwd,'result.xml'),'<result/>');assert.notEqual(worktreeRevision(cwd,artifacts).digest,first.digest);
+ writeFileSync(join(cwd,'source.txt'),'v2');assert.notEqual(worktreeRevision(cwd,artifacts).digest,first.digest);
+});
 test('revision limits and symlinks produce unknown freshness rather than a false pass',t=>{
  const cwd=setup(t);assert.equal(worktreeRevision(cwd,{...limits,maxBytes:1}).digest,null);
  symlinkSync('/etc/hosts',join(cwd,'outside'));assert.equal(worktreeRevision(cwd,limits).reason,'symlink_outside_revision_scope');

@@ -5,6 +5,15 @@
     "python -m pytest",
     "python3 -m pytest",
     "python -m unittest",
-    "python3 -m unittest"
+    "python3 -m unittest",
+    "uv run pytest",
+    "uv run --no-sync pytest",
+    "uv run python -m pytest",
+    "poetry run pytest",
+    "pdm run pytest",
+    "hatch run pytest",
+    "make test",
+    "tox",
+    "nox"
   ]
 }

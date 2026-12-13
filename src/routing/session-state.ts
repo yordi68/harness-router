@@ -5,6 +5,9 @@ import type { BudgetEntry } from "./budget.ts";
 
 export interface FreshnessPolicy { maxFiles: number; maxBytes: number; ignoredDirectories: string[]; ignoredFiles: string[] }
 export interface Revision { digest: string | null; reason: string; files: number; bytes: number }
+// Test runners create these files while a test is running. They are not
+// agent edits and must not invalidate a fresh pass.
+const testArtifacts = [".coverage", "coverage.xml", "coverage.json", "junit.xml", "test-results.xml"];
 export function worktreeRevision(cwd: string, policy: FreshnessPolicy, budgetDirectory?: string): Revision {
   let files = 0, bytes = 0;
   const hash = createHash("sha256");
@@ -13,7 +16,8 @@ export function worktreeRevision(cwd: string, policy: FreshnessPolicy, budgetDir
     const budget = budgetDirectory ? resolve(budgetDirectory) : undefined;
     function walk(directory: string) {
       for (const name of readdirSync(directory).sort()) {
-        if (name === ".env" || name.startsWith(".env.") || policy.ignoredFiles.includes(name)) continue;
+        if (name === ".env" || name.startsWith(".env.") || policy.ignoredFiles.includes(name) ||
+            testArtifacts.includes(name)) continue;
         const path = join(directory, name);
         if (path === budget) continue;
         const info = lstatSync(path);

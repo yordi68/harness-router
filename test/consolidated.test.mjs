@@ -32,7 +32,8 @@ const groups = [
   {
     name: "sessions",
     title: "sessions: state, observers, tools and escalation signals",
-    files: ["../testcases/session-state.case.mjs", "../testcases/observer.case.mjs"],
+    files: ["../testcases/session-state.case.mjs", "../testcases/observer.case.mjs", "../testcases/settle-guard.case.mjs",
+      "../testcases/interface-contract.case.mjs"],
   },
   {
     name: "reporting",

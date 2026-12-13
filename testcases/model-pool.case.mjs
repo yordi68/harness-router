@@ -112,11 +112,11 @@ test("OpenAI-only pool starts with effort off and switches on mandatory failures
   assert.equal(pick(0).effort, "off");
   assert.equal(pick(2, false, 0, 2).model.id, economyOpenAI.id);
   assert.equal(pick(3).model.id, openai.id);
-  assert.equal(pick(3).effort, "low");
+  assert.equal(pick(3).effort, "medium");
   assert.equal(pick(0, true).effort, "medium");
   const noWork = pick(0, false, 0, 0, true);
   assert.equal(noWork.model.id, openai.id);
-  assert.equal(noWork.effort, "low");
+  assert.equal(noWork.effort, "medium");
   assert.equal(noWork.policyDecision.rule, "workspace_action_escalation");
   assert.equal(pick(0, false, 0.65, 0, true).model, undefined);
   assert.equal(pick(3, false, 0.65).model, undefined);

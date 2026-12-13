@@ -10,6 +10,7 @@ export interface CodingChoice {
   model: string;
   tier: "economy" | "higher";
   initialEffort: string;
+  defaultEffort?: string;
   allowedEfforts?: string[];
 }
 export interface RoutingSettings extends CodingChoice { candidates: CodingChoice[] }
@@ -18,6 +19,8 @@ export function validateRoutingSettings(value: unknown): RoutingSettings {
   const r = value as CodingChoice & { candidates?: CodingChoice[] };
   const valid = (m: CodingChoice) => m && typeof m.provider === "string" && m.provider.trim() &&
     typeof m.model === "string" && m.model.trim() && ["economy", "higher"].includes(m.tier) && isEffortLevel(m.initialEffort) &&
+    (m.defaultEffort === undefined || (isEffortLevel(m.defaultEffort) &&
+      (m.allowedEfforts === undefined || m.allowedEfforts.includes(m.defaultEffort)))) &&
     (m.allowedEfforts === undefined || (Array.isArray(m.allowedEfforts) && m.allowedEfforts.length > 0 &&
       m.allowedEfforts.every(isEffortLevel) && new Set(m.allowedEfforts).size === m.allowedEfforts.length &&
       m.allowedEfforts.includes(m.initialEffort)));
@@ -59,6 +62,8 @@ export function selectPhysicalModel<M extends PricedModel>(
   const policyDecision = evaluatePolicy(policy, advice, sensitive, current.config.tier, effort, signals);
   const requestedSwitch = policyDecision.advice.nextStep === "change_model";
   const mandatory = sensitive || policyDecision.rules.includes("workspace_action_escalation") ||
+    policyDecision.rules.includes("settle_test_failure_escalation") ||
+    policyDecision.rules.includes("test_failure_after_edit_escalation") ||
     (signals.testFailuresInWindow ?? signals.testFailureStreak) >= policy.escalation.newFailuresBeforeStepUp ||
     (signals.toolFailuresInWindow ?? signals.toolFailureStreak) >= policy.escalation.newFailuresBeforeStepUp;
   const fullAllowance = (model: M) => { const usd = reservationPrice(model); return usd === undefined ? undefined : usd * reservationMultiplier; };
@@ -69,14 +74,18 @@ export function selectPhysicalModel<M extends PricedModel>(
   function choose(candidate: AvailableCodingModel<M>, switching: boolean, fallback = false) {
     const levels = allowedEfforts(candidate.config, candidate.supported);
     // A stronger target starts a new effort window; only recheck its floors.
+    const preferredTarget = switching && mandatory
+      ? candidate.config.defaultEffort ?? candidate.config.initialEffort
+      : switching ? candidate.config.initialEffort : effort.current;
     const checkedTarget = switching
       ? evaluatePolicy(policy, { action: "stay", nextStep: "none", reason: "Check target floor." }, sensitive, candidate.config.tier,
-          { current: candidate.config.initialEffort, supported: levels })
+          { current: preferredTarget, supported: levels })
       : fallback ? evaluatePolicy(policy, { action: "stay", nextStep: "none",
           reason: lastSwitchPolicy?.reason ?? "No permitted optional switch; keep this model." }, sensitive, candidate.config.tier,
           { current: effort.current, supported: levels }, signals)
       : policyDecision;
-    const target = checkedTarget.advice.suggestedEffort ?? (switching ? candidate.config.initialEffort : effort.current);
+    const target = [checkedTarget.advice.suggestedEffort, preferredTarget]
+      .find((value): value is string => !!value && levels.includes(value)) ?? levels[0];
     const reservedUsd = fullAllowance(candidate.model);
     const limits = evaluateDispatchLimits(policy, { model: candidate.model, budget: { usedUsd, nextCallReservedUsd: reservedUsd } });
     const controlsResolved = !["await_model", "change_model"].includes(checkedTarget.advice.nextStep) && isEffortLevel(target) && levels.includes(target);

@@ -228,3 +228,15 @@ test("corroborated evidence advances effort once and cannot trigger a model swit
   assert.equal(decide({ ...levels, current: "high" }).advice.nextStep, "none");
   assert.equal(decide(levels, { ...signals, earlyEscalationAvailable: false }).advice.nextStep, "none");
 });
+
+test("a failed test at settle or after an edit forces a model change at economy", () => {
+  const economy = { current: "off", supported: ["off"] };
+  for (const [key, rule] of [["unresolvedTestFailureAtSettle", "settle_test_failure_escalation"],
+    ["testFailureAfterEdit", "test_failure_after_edit_escalation"]]) {
+    const result = evaluatePolicy(policy, stay, false, "economy", economy, { ...zero, [key]: true });
+    assert.equal(result.advice.nextStep, "change_model");
+    assert.ok(result.rules.includes(rule), result.rules);
+  }
+  assert.equal(evaluatePolicy(policy, stay, false, "higher", { current: "medium", supported: ["low", "medium", "high"] },
+    { ...zero, unresolvedTestFailureAtSettle: true }).advice.nextStep, "none");
+});

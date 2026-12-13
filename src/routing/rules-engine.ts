@@ -12,6 +12,8 @@ export interface RunSignals {
   recentFailedTests?: number;
   recentFailedWork?: number;
   noWorkspaceActionAfterReminder?: boolean;
+  unresolvedTestFailureAtSettle?: boolean;
+  testFailureAfterEdit?: boolean;
 }
 
 export interface RouteAdvice {

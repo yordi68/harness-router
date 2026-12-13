@@ -40,6 +40,38 @@ test("three failures on the economy model resolve to a concrete stronger model",
   assert.equal(result.budget.nextCallReservedUsd, result.estimates.switchReservedUsd);
 });
 
+test("mandatory escalation selects the target's configured default effort", () => {
+  const configured = validateRoutingSettings({
+    provider: "openai", model: "gpt-4o-mini", tier: "economy", initialEffort: "off", allowedEfforts: ["off"],
+    candidates: [
+      { provider: "openai", model: "gpt-4o-mini", tier: "economy", initialEffort: "off", allowedEfforts: ["off"] },
+      { provider: "openai", model: "gpt-5.4-mini", tier: "higher", initialEffort: "low", defaultEffort: "medium",
+        allowedEfforts: ["low", "medium", "high"] },
+    ],
+  });
+  const models = configured.candidates.map((config) => ({ config, ready: true, supported: config.allowedEfforts,
+    model: { provider: config.provider, id: config.model, contextWindow: 1000, maxTokens: 100,
+      cost: { input: config.tier === "economy" ? 0.15 : 0.75, output: config.tier === "economy" ? 0.6 : 4.5 } } }));
+  const openaiPolicy = { ...policy, allowedModels: configured.candidates.map((config) => ({ provider: config.provider, id: config.model })) };
+  const result = selectPhysicalModel(openaiPolicy, { ...zero, testFailureStreak: 3 }, models[0],
+    { current: "off", supported: ["off"] }, false, stay, models, 0);
+  assert.equal(result.model.id, "gpt-5.4-mini");
+  assert.equal(result.effort, "medium");
+  const settle = selectPhysicalModel(openaiPolicy, { ...zero, testFailureStreak: 1, unresolvedTestFailureAtSettle: true },
+    models[0], { current: "off", supported: ["off"] }, false, stay, models, 0);
+  assert.equal(settle.model.id, "gpt-5.4-mini");
+  assert.equal(settle.effort, "medium");
+  assert.equal(settle.policyDecision.rule, "settle_test_failure_escalation");
+  assert.throws(() => validateRoutingSettings({
+    provider: "openai", model: "gpt-4o-mini", tier: "economy", initialEffort: "off", allowedEfforts: ["off"],
+    candidates: [
+      { provider: "openai", model: "gpt-4o-mini", tier: "economy", initialEffort: "off", allowedEfforts: ["off"] },
+      { provider: "openai", model: "gpt-5.4-mini", tier: "higher", initialEffort: "low", defaultEffort: "high",
+        allowedEfforts: ["low", "medium"] },
+    ],
+  }), /Invalid/);
+});
+
 test("sensitive work switches immediately and checks the target's medium effort floor", () => {
   const result = select({ sensitive: true });
   assert.equal(result.model.id, higher.model.id);

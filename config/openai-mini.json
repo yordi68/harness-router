@@ -18,6 +18,7 @@
       "model": "gpt-5.4-mini",
       "tier": "higher",
       "initialEffort": "low",
+      "defaultEffort": "medium",
       "allowedEfforts": ["low", "medium", "high"]
     }
   ],
