@@ -1,5 +1,5 @@
 import test from "node:test";
-import { cases, selectGroup } from "./_collect.mjs";
+import { cases, selectGroup } from "../testcases/_collect.mjs";
 
 // One top-level case per domain. Every legacy case still runs; a failure is
 // collected and the remaining cases in the group still execute.
@@ -7,53 +7,53 @@ const groups = [
   {
     name: "policy",
     title: "policy: dispatch, floors, cooldown and sensitive work",
-    files: ["./policy.case.mjs"],
+    files: ["../testcases/policy.case.mjs"],
   },
   {
     name: "routing",
     title: "routing: rules, switch policy and failure evidence",
-    files: ["./rules-engine.case.mjs", "./switch-policy.case.mjs", "./failure-evidence.case.mjs"],
+    files: ["../testcases/rules-engine.case.mjs", "../testcases/switch-policy.case.mjs", "../testcases/failure-evidence.case.mjs"],
   },
   {
     name: "models",
     title: "models: pool profiles, allowlists and physical selection",
-    files: ["./model-pool.case.mjs", "./model-selection.case.mjs"],
+    files: ["../testcases/model-pool.case.mjs", "../testcases/model-selection.case.mjs"],
   },
   {
     name: "budget",
     title: "budget: task ledger, quota policy and shared spending",
-    files: ["./budget.case.mjs", "./quota-policy.case.mjs", "./shared-budget.case.mjs"],
+    files: ["../testcases/budget.case.mjs", "../testcases/quota-policy.case.mjs", "../testcases/shared-budget.case.mjs"],
   },
   {
     name: "cache",
     title: "cache: tracking, eligibility and switch economics",
-    files: ["./cache.case.mjs"],
+    files: ["../testcases/cache.case.mjs"],
   },
   {
     name: "sessions",
     title: "sessions: state, observers, tools and escalation signals",
-    files: ["./session-state.case.mjs", "./observer.case.mjs"],
+    files: ["../testcases/session-state.case.mjs", "../testcases/observer.case.mjs"],
   },
   {
     name: "reporting",
     title: "reporting: receipts, outcomes and exported sessions",
-    files: ["./reporting.case.mjs"],
+    files: ["../testcases/reporting.case.mjs"],
   },
   {
     name: "transport",
     title: "transport: HTTP guard, evaluation boundary and credentials",
-    files: ["./evaluation-transport.case.mjs", "./request-boundary.case.mjs",
-      "./google-tool-continuation.case.mjs", "./harbor-credentials.case.mjs"],
+    files: ["../testcases/evaluation-transport.case.mjs", "../testcases/request-boundary.case.mjs",
+      "../testcases/google-tool-continuation.case.mjs", "../testcases/harbor-credentials.case.mjs"],
   },
   {
     name: "clef",
     title: "clef: hosted engine advice and fallback",
-    files: ["./clef-engine.case.mjs"],
+    files: ["../testcases/clef-engine.case.mjs"],
   },
   {
     name: "subtasks",
     title: "subtasks: child lifecycle and recognized test commands",
-    files: ["./subtask.case.mjs", "./test-command.case.mjs"],
+    files: ["../testcases/subtask.case.mjs", "../testcases/command-signals.case.mjs"],
   },
   {
     name: "guard",
