@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import test from "node:test";
+import { test } from "./_collect.mjs";
 import { rulesEngine, taskExcerpt } from "../src/routing/decision-engine.ts";
 import { createClefEngine, clefRequest, parseClefResult, validateEngineSettings, CLEF_CALL_ALLOWANCE_USD } from "../src/routing/clef-engine.ts";
 import { runDecisionEngine } from "../src/routing/run-engine.ts";

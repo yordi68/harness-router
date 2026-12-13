@@ -1,6 +1,6 @@
 // Offline only. Simulate Pi replacing fetch before session_start.
 import assert from 'node:assert/strict';
-import test from 'node:test';
+import { test } from "../test/_collect.mjs";
 import {mkdtempSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';

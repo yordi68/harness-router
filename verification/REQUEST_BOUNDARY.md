@@ -174,7 +174,7 @@ unsuccessful turns, and successful-turn reset after an effort change.
 Reproduce the checks:
 
 ```sh
-node --experimental-strip-types --test test/*.test.mjs
+node --experimental-strip-types --test test/consolidated.test.mjs
 python3 verification/offline-boundary-check.py
 python3 verification/offline-boundary-check.py --clef-fixture
 docker run --rm --network none \

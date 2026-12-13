@@ -119,7 +119,7 @@ and doubled compaction reservation. Actual offline Pi scenarios cover:
 - subtask-offline-check.json: all four parent/child scenarios still pass.
 
 ```sh
-node --experimental-strip-types --test test/*.test.mjs verification/pool-live-guard.test.mjs
+node --experimental-strip-types --test test/consolidated.test.mjs
 python3 verification/compaction-offline-check.py
 python3 verification/offline-boundary-check.py --switching-fixture --clef-fixture --reporting-fixture
 python3 verification/shared-budget-offline-check.py

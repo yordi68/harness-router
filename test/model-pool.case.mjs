@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import test from "node:test";
+import { test } from "./_collect.mjs";
 import { boundedModel, capResponsesPayload, codingAuthReady, loadModelPool } from "../src/routing/model-pool.ts";
 import { modelKey, reportedCacheUsageUsd, reserveCacheCallUsd } from "../src/routing/cache.ts";
 import { selectPhysicalModel } from "../src/routing/model-selection.ts";

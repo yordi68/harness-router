@@ -6,6 +6,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from eval.check_suite import run_checks
 from unittest.mock import patch
 from .collect_run import sha256
 from .outputs import collect_plan,indexed,publish,verify_bundle
@@ -27,7 +28,7 @@ class OutputChecks(unittest.TestCase):
         collect_plan(self.directory,destination,conditions=conditions,root=self.root)
         return destination
 
-    def test_condition_collections_publish_a_complete_portable_bundle(self):
+    def check_condition_collections_publish_a_complete_portable_bundle(self):
         self.finish()
         collections = [self.collection((condition,), condition) for condition in ('A', 'B', 'Best')]
         collection = collections[0]
@@ -87,7 +88,7 @@ class OutputChecks(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'figures differ'):
             verify_bundle(relocated)
 
-    def test_running_missing_and_extra_trials_cannot_publish_a_partial_collection(self):
+    def check_running_missing_and_extra_trials_cannot_publish_a_partial_collection(self):
         jobs=self.finish()
         result_path=jobs['A']/'result.json';result=json.loads(result_path.read_text())
         result['finished_at']=None;result_path.write_text(json.dumps(result))
@@ -98,7 +99,7 @@ class OutputChecks(unittest.TestCase):
         shutil.copytree(trial,jobs['A']/'duplicate')
         with self.assertRaisesRegex(ValueError,'duplicate task'):self.collection()
 
-    def test_collection_rejects_wrong_agent_freeze_or_runtime(self):
+    def check_collection_rejects_wrong_agent_freeze_or_runtime(self):
         jobs = self.finish()
         trial_a = next(path for path in jobs['A'].iterdir() if path.is_dir())
         trial_best = next(path for path in jobs['Best'].iterdir() if path.is_dir())
@@ -124,7 +125,7 @@ class OutputChecks(unittest.TestCase):
                 finally:
                     path.write_bytes(original)
 
-    def test_failed_setup_keeps_unknown_outcome_and_missing_usage_in_the_full_matrix(self):
+    def check_failed_setup_keeps_unknown_outcome_and_missing_usage_in_the_full_matrix(self):
         jobs=self.finish();trial=next(path for path in jobs['A'].iterdir() if path.is_dir())
         path=trial/'result.json';result=json.loads(path.read_text())
         result.update(agent_execution=None,agent_result=None,verifier_result=None,reward_valid=False,exception_info={'exception_type':'RuntimeError'})
@@ -137,7 +138,7 @@ class OutputChecks(unittest.TestCase):
         self.assertIsNone(report['rows'][0]['catalogEstimatedCostPerPassedTaskUsd'])
         self.assertIsNone(report['rows'][0]['paidCostPerPassedTask'])
 
-    def test_runner_checks_version_collects_after_exit_and_does_not_restart_an_existing_job(self):
+    def check_runner_checks_version_collects_after_exit_and_does_not_restart_an_existing_job(self):
         from .run_evaluation import run
         def process(command,**kwargs):
             if command[-1]=='--version':return subprocess.CompletedProcess(command,0,stdout='Harbor 0.28.0')
@@ -159,14 +160,14 @@ class OutputChecks(unittest.TestCase):
                 run(self.directory,'A',root=self.root,harbor=self.root/'not-really-run')
             self.assertEqual(mocked.call_count,2)
 
-    def test_wrong_harbor_version_stops_before_a_job_or_collection(self):
+    def check_wrong_harbor_version_stops_before_a_job_or_collection(self):
         from .run_evaluation import run
         with patch('eval.run_evaluation.EXECUTION_PAUSED',False),patch('eval.run_evaluation.subprocess.run',return_value=subprocess.CompletedProcess([],0,stdout='Harbor 0.29.0')) as mocked:
             with self.assertRaisesRegex(RuntimeError,'Harbor 0.28.0'):
                 run(self.directory,'A',root=self.root,harbor=self.root/'not-really-run')
         self.assertEqual(mocked.call_count,1)
 
-    def test_a_different_task_revision_is_not_a_comparable_heldout_run(self):
+    def check_a_different_task_revision_is_not_a_comparable_heldout_run(self):
         jobs=self.finish();trial=next(path for path in jobs['B'].iterdir() if path.is_dir())
         path=trial/'result.json';value=json.loads(path.read_text());value['task_checksum']='different-task-revision'
         path.write_text(json.dumps(value))
@@ -174,7 +175,7 @@ class OutputChecks(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'task checksums'):
             publish(self.directory,[collection],self.root/'invalid-bundle',root=self.root)
 
-    def test_an_existing_output_is_rejected_before_any_harbor_process(self):
+    def check_an_existing_output_is_rejected_before_any_harbor_process(self):
         from .run_evaluation import run
         destination=self.root/'existing';destination.mkdir()
         with patch('eval.run_evaluation.EXECUTION_PAUSED',False),patch('eval.run_evaluation.subprocess.run') as mocked:
@@ -182,7 +183,7 @@ class OutputChecks(unittest.TestCase):
                 run(self.directory,'A',root=self.root,harbor=self.root/'not-really-run',destination=destination)
         mocked.assert_not_called()
 
-    def test_scripted_heldout_attempts_cannot_be_published(self):
+    def check_scripted_heldout_attempts_cannot_be_published(self):
         jobs=self.finish();trial=next(path for path in jobs['Best'].iterdir() if path.is_dir())
         path=trial/'agent/router-budget/http-events.jsonl'
         events=[json.loads(line) for line in path.read_text().splitlines()]
@@ -192,5 +193,8 @@ class OutputChecks(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'Scripted'):
             publish(self.directory,[collection],self.root/'invalid-bundle',root=self.root)
         self.assertFalse((self.root/'invalid-bundle').exists())
+
+    def test_all_checks(self):
+        run_checks(type(self))
 
 if __name__=='__main__':unittest.main()

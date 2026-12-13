@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "./_collect.mjs";
 import { failureEvidenceEngine, rulesEngine } from "../src/routing/decision-engine.ts";
 
 const input = {

@@ -4,6 +4,7 @@ import hashlib
 from pathlib import Path
 import tempfile
 import unittest
+from eval.check_suite import run_checks
 from .metrics import aggregate, derive, render
 from .metrics_fixtures import synthetic_run
 
@@ -13,7 +14,7 @@ class MetricChecks(unittest.TestCase):
         self.temp=tempfile.TemporaryDirectory();self.addCleanup(self.temp.cleanup)
         self.root=Path(self.temp.name)
 
-    def test_cost_and_latency_are_derived_but_paid_cost_is_never_invented(self):
+    def check_cost_and_latency_are_derived_but_paid_cost_is_never_invented(self):
         run=synthetic_run(self.root,latencies=(10,20,90))
         metric=derive(run)
         self.assertTrue(metric['selectionEligible'],metric['eligibilityIssues'])
@@ -24,13 +25,13 @@ class MetricChecks(unittest.TestCase):
         self.assertEqual(metric['usage']['codingCacheHitRate'],0)
         self.assertEqual(metric['switches']['committedPhysicalModelSwitches'],0)
 
-    def test_missing_cache_counter_is_unknown_not_zero(self):
+    def check_missing_cache_counter_is_unknown_not_zero(self):
         metric=derive(synthetic_run(self.root,cache_reported=False))
         self.assertIsNone(metric['usage']['codingCacheHitRate'])
         self.assertFalse(metric['usage']['cacheCountersComplete'])
         self.assertIsNotNone(metric['catalogEstimates']['totalUsd'])
 
-    def test_google_openai_cached_subset_is_not_double_counted_or_labelled_paid(self):
+    def check_google_openai_cached_subset_is_not_double_counted_or_labelled_paid(self):
         run=synthetic_run(self.root,condition='A',model_pool='google-openai',cached=30)
         metric=derive(run)
         self.assertTrue(metric['selectionEligible'],metric['eligibilityIssues'])
@@ -45,7 +46,7 @@ class MetricChecks(unittest.TestCase):
         self.assertAlmostEqual(gemini['catalogEstimates']['totalUsd'],(70*0.25+30*0.025+20*1.5)/1e6)
         self.assertEqual(gemini['catalogEstimates']['retainedAllowanceUsd'],0)
 
-    def test_google_openai_matrix_correlates_both_models_and_rejects_mixed_pools(self):
+    def check_google_openai_matrix_correlates_both_models_and_rejects_mixed_pools(self):
         runs=[synthetic_run(self.root,condition=condition,model_pool='google-openai',latencies=(10,20))
               for condition in ('A','B','Best')]
         report=aggregate(runs,purpose='development',task_ids=['development-fixture'])
@@ -59,7 +60,7 @@ class MetricChecks(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'different model pools'):
             aggregate(runs,purpose='development',task_ids=['development-fixture'])
 
-    def test_google_openai_rejects_unbound_caps_versions_and_wrong_provider(self):
+    def check_google_openai_rejects_unbound_caps_versions_and_wrong_provider(self):
         for field,value,reason in [('maxOutputTokens',16385,'output capacity'),('model','google','pinned condition'),
                                    ('policyVersion','1.0.0','transport policy')]:
             with self.subTest(field=field):
@@ -73,13 +74,13 @@ class MetricChecks(unittest.TestCase):
                 (run/'run.json').write_text(json.dumps(manifest))
                 with self.assertRaisesRegex(ValueError,reason):derive(run)
 
-    def test_reported_cache_can_be_counted_without_assigning_an_unknown_price(self):
+    def check_reported_cache_can_be_counted_without_assigning_an_unknown_price(self):
         metric=derive(synthetic_run(self.root,cached=10))
         self.assertEqual(metric['usage']['codingCacheHitRate'],0.1)
         self.assertIsNone(metric['catalogEstimates']['totalUsd'])
         self.assertGreater(metric['catalogEstimates']['retainedAllowanceUsd'],0)
 
-    def test_raw_edits_and_unhashed_injections_are_rejected(self):
+    def check_raw_edits_and_unhashed_injections_are_rejected(self):
         run=synthetic_run(self.root)
         (run/'raw/result.json').write_text('{}')
         with self.assertRaisesRegex(ValueError,'source changed'):derive(run)
@@ -88,12 +89,12 @@ class MetricChecks(unittest.TestCase):
         extra.mkdir();(extra/'receipt.json').write_text('{}')
         with self.assertRaisesRegex(ValueError,'Unhashed'):derive(run)
 
-    def test_scripted_runs_cannot_be_eligible_engine_evidence(self):
+    def check_scripted_runs_cannot_be_eligible_engine_evidence(self):
         metric=derive(synthetic_run(self.root,native=False))
         self.assertFalse(metric['selectionEligible'])
         self.assertIn('native provider evidence is missing or scripted',metric['eligibilityIssues'])
 
-    def test_aggregate_pools_call_latencies_and_includes_failed_task_cost(self):
+    def check_aggregate_pools_call_latencies_and_includes_failed_task_cost(self):
         runs=[]
         for condition in ('A','B','Best'):
             runs.append(synthetic_run(self.root,condition=condition,task='one',latencies=(1,2,100)))
@@ -109,13 +110,13 @@ class MetricChecks(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'exactly one'):aggregate(runs[:-1],purpose='development',task_ids=['one','two'])
         with self.assertRaisesRegex(ValueError,'Duplicate'):aggregate(runs+[runs[0]],purpose='development',task_ids=['one','two'])
 
-    def test_zero_passes_has_no_defined_cost_per_passed_task(self):
+    def check_zero_passes_has_no_defined_cost_per_passed_task(self):
         runs=[synthetic_run(self.root,condition=condition,passed=False) for condition in ('A','B','Best')]
         report=aggregate(runs,purpose='development',task_ids=['development-fixture'])
         self.assertIsNone(report['rows'][0]['catalogEstimatedCostPerPassedTaskUsd'])
         self.assertIsNone(report['rows'][0]['paidCostPerPassedTask'])
 
-    def test_copied_session_entries_are_deduplicated_and_ambiguous_call_times_stay_unknown(self):
+    def check_copied_session_entries_are_deduplicated_and_ambiguous_call_times_stay_unknown(self):
         run=synthetic_run(self.root)
         main=run/'raw/agent/pi/sessions/fixture.jsonl'
         child=run/'raw/agent/router-budget/subtasks/fixture-child/sessions/copied.jsonl'
@@ -135,7 +136,7 @@ class MetricChecks(unittest.TestCase):
         self.assertIsNone(metric['timing']['medianCodingCallLatencyMs'])
         self.assertEqual(metric['timing']['unmatchedCodingHttpAttempts'],1)
 
-    def test_heldout_requires_exact_official_ids_and_bound_purpose(self):
+    def check_heldout_requires_exact_official_ids_and_bound_purpose(self):
         official=self.root/'HELDOUT.md';official.write_text('official: https://example.invalid/task\n')
         runs=[synthetic_run(self.root,condition=condition,task='official',purpose='heldout') for condition in ('A','B','Best')]
         with self.assertRaisesRegex(ValueError,'verified development selection'):
@@ -145,5 +146,8 @@ class MetricChecks(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'Development data'):
             aggregate(runs,purpose='development',task_ids=['official'],heldout=official)
 
+
+    def test_all_checks(self):
+        run_checks(type(self))
 
 if __name__=='__main__':unittest.main()

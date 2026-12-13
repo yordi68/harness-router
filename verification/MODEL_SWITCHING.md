@@ -86,7 +86,7 @@ inference or authenticate the user's account.
 ## Reproduce
 
 ```sh
-node --experimental-strip-types --test test/*.test.mjs
+node --experimental-strip-types --test test/consolidated.test.mjs
 python3 verification/offline-boundary-check.py
 python3 verification/offline-boundary-check.py --clef-fixture
 python3 verification/offline-boundary-check.py --switching-fixture

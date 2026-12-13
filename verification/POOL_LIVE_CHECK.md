@@ -67,7 +67,7 @@ Resolve accounting and cross-provider compatibility before authorizing another
 bounded development run with a shared ledger.
 
 ```sh
-node --test verification/pool-live-guard.test.mjs
+node --experimental-strip-types --test --test-name-pattern='^guard:' test/consolidated.test.mjs
 python3 -m py_compile verification/pool-live-check.py
 ```
 

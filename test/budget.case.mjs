@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import test from "node:test";
+import { test } from "./_collect.mjs";
 import { readFileSync } from "node:fs";
 import { reserveCallUsd, reportedUsageUsd, taskBudgetUsed } from "../src/routing/budget.ts";
 import { evaluateDispatchLimits } from "../src/routing/dispatch-limits.ts";

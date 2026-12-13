@@ -90,7 +90,7 @@ specs, path/credential-store escapes, cancellation before launch, timeouts
 with process cleanup, policy-limit validation and an exhausted parent budget.
 
 ```sh
-node --experimental-strip-types --test test/*.test.mjs verification/pool-live-guard.test.mjs
+node --experimental-strip-types --test test/consolidated.test.mjs
 python3 verification/subtask-offline-check.py
 ```
 

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import test from "node:test";
+import { test } from "./_collect.mjs";
 import { createTestCommandRecognizer } from "../src/routing/test-command.ts";
 
 const { testCommands } = JSON.parse(readFileSync(new URL("../config/signals.json", import.meta.url), "utf8"));

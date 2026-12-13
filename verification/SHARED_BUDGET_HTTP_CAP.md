@@ -122,7 +122,7 @@ ordinary/sensitive switching plus receipt exports and both Google signature
 regression controls also pass with the required shared-task settings.
 
 ```sh
-node --experimental-strip-types --test test/*.test.mjs verification/pool-live-guard.test.mjs
+node --experimental-strip-types --test test/consolidated.test.mjs
 python3 verification/shared-budget-offline-check.py
 python3 verification/google-tool-continuation-offline-check.py
 python3 verification/offline-boundary-check.py --switching-fixture --clef-fixture --reporting-fixture

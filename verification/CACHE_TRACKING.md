@@ -40,7 +40,7 @@ output forecast. It also records an ordinary-input baseline. Missing metadata
 or nonfinite arithmetic returns null, not zero or an invented cache discount.
 An explicitly unavailable cache uses ordinary input pricing.
 
-The synthetic example in test/cache.test.mjs uses 60,000 tokens: staying with
+The synthetic example in test/cache.case.mjs uses 60,000 tokens: staying with
 a read price of 0.25 per million costs 0.015 USD; switching to a cheaper-base
 model with a cold write price of 1.25 costs 0.075 USD. The fivefold ratio is
 arithmetic from a fictional profile, not either production provider's price.
@@ -87,7 +87,7 @@ All model/effort sequences remain unchanged, including the eighth request
 after /route off then /route on. Fixture usage is scripted, not provider billing.
 
 ```sh
-node --experimental-strip-types --test test/*.test.mjs
+node --experimental-strip-types --test test/consolidated.test.mjs
 python3 verification/offline-boundary-check.py
 python3 verification/offline-boundary-check.py --clef-fixture
 python3 verification/offline-boundary-check.py --switching-fixture

@@ -3,11 +3,12 @@ from pathlib import Path
 import json
 import tempfile
 import unittest
+from eval.check_suite import run_checks
 from .provenance import runtime_manifest
 
 
 class ProvenanceChecks(unittest.TestCase):
-    def test_engine_choice_is_the_only_excluded_configuration_difference(self):
+    def check_engine_choice_is_the_only_excluded_configuration_difference(self):
         with tempfile.TemporaryDirectory() as temporary:
             root=Path(temporary)
             for directory in ['src','config','eval']:(root/directory).mkdir()
@@ -24,5 +25,8 @@ class ProvenanceChecks(unittest.TestCase):
             engine.write_text(json.dumps({'selected':'clef-flash','clef':{'threshold':0.7}}))
             self.assertNotEqual(runtime_manifest(root,condition='Best',purpose='development')['runtimeFingerprint'],rules['runtimeFingerprint'])
 
+
+    def test_all_checks(self):
+        run_checks(type(self))
 
 if __name__=='__main__':unittest.main()

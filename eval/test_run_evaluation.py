@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from eval.check_suite import run_checks
 from unittest.mock import patch
 from eval.run_evaluation import prepare, run, verify_plan, task_ids
 
@@ -29,7 +30,7 @@ class EvaluationPlanChecks(unittest.TestCase):
     def prepare(self,engine=None):
         return prepare(self.list,self.tasks,self.destination,purpose='development',engine=engine,root=self.root)
 
-    def test_google_openai_plan_uses_its_own_models_and_requires_spend_opt_in(self):
+    def check_google_openai_plan_uses_its_own_models_and_requires_spend_opt_in(self):
         policy = self.root/'eval/transport-policy-google-openai.json'
         policy.write_text('{"estimatedTaskLimitUsd": 0.5}')
         prepare(self.list, self.tasks, self.destination, purpose='development',
@@ -55,7 +56,7 @@ class EvaluationPlanChecks(unittest.TestCase):
                     run(self.destination, 'A', root=self.root)
                 launch.assert_not_called()
 
-    def test_snapshots_inputs_and_builds_three_distinct_conditions_without_mutating_sources(self):
+    def check_snapshots_inputs_and_builds_three_distinct_conditions_without_mutating_sources(self):
         self.prepare(engine='clef-flash')
         plan=verify_plan(self.destination)
         self.assertEqual(plan['engine'],'clef-flash')
@@ -76,7 +77,7 @@ class EvaluationPlanChecks(unittest.TestCase):
         self.assertEqual(len(jobs['Best']['environment']['extra_docker_compose']),3)
         with self.assertRaises(FileExistsError):self.prepare()
 
-    def test_frozen_plan_rejects_runtime_job_and_task_changes(self):
+    def check_frozen_plan_rejects_runtime_job_and_task_changes(self):
         self.prepare()
         cases = [
             (self.destination/'snapshot/src/index.ts', 'changed', 'snapshot changed'),
@@ -98,23 +99,23 @@ class EvaluationPlanChecks(unittest.TestCase):
                         path.write_bytes(original)
         verify_plan(self.destination)
 
-    def test_heldout_list_cannot_be_substituted_and_tasks_must_exist(self):
+    def check_heldout_list_cannot_be_substituted_and_tasks_must_exist(self):
         with self.assertRaisesRegex(ValueError,'official list'):
             prepare(self.list,self.tasks,self.destination,purpose='heldout',root=self.root)
         self.list.write_text('missing-task\n')
         with self.assertRaisesRegex(ValueError,'already be downloaded'):self.prepare()
         self.assertFalse(self.destination.exists())
 
-    def test_task_paths_and_duplicate_ids_are_rejected(self):
+    def check_task_paths_and_duplicate_ids_are_rejected(self):
         for text in ['../outside\n','same\nsame\n','']:
             self.list.write_text(text)
             with self.assertRaises(ValueError):task_ids(self.list)
 
-    def test_official_ids_cannot_be_used_for_development_tuning(self):
+    def check_official_ids_cannot_be_used_for_development_tuning(self):
         self.list.write_text('official-task\n')
         with self.assertRaisesRegex(ValueError,'cannot be used for development'):self.prepare()
 
-    def test_heldout_execution_requires_a_selection_even_when_execution_is_unpaused(self):
+    def check_heldout_execution_requires_a_selection_even_when_execution_is_unpaused(self):
         (self.tasks/'official-task').mkdir()
         (self.tasks/'official-task/task.toml').write_text('synthetic metadata')
         prepare(self.root/'HELDOUT.md',self.tasks,self.destination,purpose='heldout',root=self.root)
@@ -123,7 +124,7 @@ class EvaluationPlanChecks(unittest.TestCase):
                 run(self.destination,'Best',root=self.root)
         process.assert_not_called()
 
-    def test_followup_prepares_best_only_and_cannot_publish_as_a_formal_comparison(self):
+    def check_followup_prepares_best_only_and_cannot_publish_as_a_formal_comparison(self):
         from eval.outputs import publish
         task = self.tasks/'official-task'
         task.mkdir()
@@ -144,7 +145,7 @@ class EvaluationPlanChecks(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Publication requires held-out inputs'):
             publish(self.destination, [], self.root/'would-be-bundle', root=self.root)
 
-    def test_openai_mini_plan_is_best_only_with_openai_credentials_and_spend_opt_in(self):
+    def check_openai_mini_plan_is_best_only_with_openai_credentials_and_spend_opt_in(self):
         task = self.tasks/'official-task'
         task.mkdir()
         (task/'task.toml').write_text('fixture metadata')
@@ -163,11 +164,14 @@ class EvaluationPlanChecks(unittest.TestCase):
                     run(self.destination, 'Best', root=self.root)
                 launch.assert_not_called()
 
-    def test_execution_pause_is_checked_before_any_subprocess(self):
+    def check_execution_pause_is_checked_before_any_subprocess(self):
         with patch('eval.run_evaluation.EXECUTION_PAUSED',True), patch('eval.run_evaluation.subprocess.run') as subprocess_run:
             with self.assertRaisesRegex(RuntimeError,'remain paused'):
                 run(self.root/'nonexistent-plan','Best')
         subprocess_run.assert_not_called()
 
+
+    def test_all_checks(self):
+        run_checks(type(self))
 
 if __name__=='__main__':unittest.main()

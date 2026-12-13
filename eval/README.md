@@ -323,7 +323,7 @@ LITELLM_LOCAL_MODEL_COST_MAP=true eval/.venv/bin/python -m unittest eval.test_ha
 python3 eval/check_heldout_loader.py
 ```
 
-The first command passes 16 adapter tests. The second uses the existing Pi
+The first command runs two consolidated adapter tests covering 15 checks. The second uses the existing Pi
 1.8.0 image, dummy credentials, no inference prompt and Docker networking disabled.
 It confirms Best's virtual-model selection, rejects a missing router extension,
 and checks pinned B's physical GLM registration, account endpoint and unmanaged

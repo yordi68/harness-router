@@ -15,7 +15,10 @@ then verifies the saved results. It requires Node 22 and Python 3.12 or newer.
 No provider keys, Docker or Harbor are needed.
 
 For the full development suite, run
-`node --experimental-strip-types --test test/*.test.mjs verification/pool-live-guard.test.mjs`.
+`node --experimental-strip-types --test test/consolidated.test.mjs`.
+The Node suite reports 11 consolidated cases; the Python eval suite adds 9,
+for 20 top-level tests. Each consolidated case still runs every original
+assertion and reports the failing case by name.
 The [evaluation setup](eval/README.md) describes the separate Python checks.
 
 ## Install and evaluate
@@ -339,7 +342,7 @@ mounts only source/configuration and does not configure credentials.
 Unit checks without Pi or network:
 
 ~~~sh
-node --experimental-strip-types --test test/*.test.mjs
+node --experimental-strip-types --test test/consolidated.test.mjs
 ~~~
 
 Real Pi and real tools, with a scripted provider and no network/credentials:

@@ -4,6 +4,7 @@ import subprocess
 from pathlib import Path
 import tempfile
 import unittest
+from eval.check_suite import run_checks
 from unittest.mock import patch
 from .metrics_fixtures import synthetic_run
 from .select_engine import select, verify_selection
@@ -19,7 +20,7 @@ class SelectionChecks(unittest.TestCase):
 
     def choose(self):return select(self.baselines,self.candidates,self.output,root=self.root)
 
-    def test_alternate_pool_uses_two_local_engines_and_its_own_freeze(self):
+    def check_alternate_pool_uses_two_local_engines_and_its_own_freeze(self):
         options = {'model_pool': 'google-openai'}
         self.baselines = [synthetic_run(self.root, condition=c, **options) for c in ('A', 'B')]
         self.candidates = {
@@ -31,26 +32,26 @@ class SelectionChecks(unittest.TestCase):
         self.assertEqual(record['modelPool'], 'google-openai')
         self.assertEqual(verify_selection(self.output, root=self.root), record)
 
-    def test_exact_tie_uses_rules_and_the_record_reverifies(self):
+    def check_exact_tie_uses_rules_and_the_record_reverifies(self):
         record=self.choose();self.assertEqual(record['selectedEngine'],'rules')
         self.assertEqual(verify_selection(self.output,root=self.root),record)
         with self.assertRaises(FileExistsError):self.choose()
 
-    def test_quality_precedes_catalog_cost(self):
+    def check_quality_precedes_catalog_cost(self):
         self.candidates['rules']=[synthetic_run(self.root,engine='rules',passed=False)]
         self.candidates['clef-flash']=[synthetic_run(self.root,engine='clef-flash',latencies=(10,20))]
         self.assertEqual(self.choose()['selectedEngine'],'clef-flash')
 
-    def test_complete_catalog_cost_breaks_quality_tie(self):
+    def check_complete_catalog_cost_breaks_quality_tie(self):
         self.candidates['clef-flash']=[synthetic_run(self.root,engine='clef-flash',latencies=(10,20))]
         self.assertEqual(self.choose()['selectedEngine'],'rules')
 
-    def test_a_quality_tie_with_retained_allowances_cannot_claim_a_cheaper_winner(self):
+    def check_a_quality_tie_with_retained_allowances_cannot_claim_a_cheaper_winner(self):
         self.candidates['rules']=[synthetic_run(self.root,engine='rules',settled=False)]
         with self.assertRaisesRegex(ValueError,'missing cost evidence'):self.choose()
         self.assertFalse(self.output.exists())
 
-    def test_two_unpriced_successes_preserve_default_without_a_savings_claim(self):
+    def check_two_unpriced_successes_preserve_default_without_a_savings_claim(self):
         self.candidates={engine:[synthetic_run(self.root,engine=engine,settled=False)] for engine in ('rules','clef-flash')}
         record=self.choose()
         self.assertEqual(record['selectedEngine'],'rules')
@@ -58,7 +59,7 @@ class SelectionChecks(unittest.TestCase):
         self.assertTrue(all(score['catalogEstimatedTotalUsd'] is None for score in record['scores'].values()))
         self.assertEqual(verify_selection(self.output,root=self.root),record)
 
-    def test_scripted_heldout_and_missing_baseline_evidence_are_rejected(self):
+    def check_scripted_heldout_and_missing_baseline_evidence_are_rejected(self):
         self.candidates['rules']=[synthetic_run(self.root,engine='rules',native=False)]
         with self.assertRaisesRegex(ValueError,'native'):self.choose()
         self.candidates['rules']=[synthetic_run(self.root,engine='rules',purpose='heldout')]
@@ -67,15 +68,15 @@ class SelectionChecks(unittest.TestCase):
         self.baselines=self.baselines[:1]
         with self.assertRaisesRegex(ValueError,'Every development task'):self.choose()
 
-    def test_a_freeze_cannot_reference_ignored_runtime_cache_artifacts(self):
+    def check_a_freeze_cannot_reference_ignored_runtime_cache_artifacts(self):
         self.candidates['rules']=[synthetic_run(self.root/'.cache',engine='rules')]
         with self.assertRaisesRegex(ValueError,'outside runtime caches'):self.choose()
 
-    def test_zero_solves_is_not_a_proven_pipeline(self):
+    def check_zero_solves_is_not_a_proven_pipeline(self):
         self.candidates={engine:[synthetic_run(self.root,engine=engine,passed=False)] for engine in ('rules','clef-flash')}
         with self.assertRaisesRegex(ValueError,'No routed engine has solved'):self.choose()
 
-    def test_selection_freezes_the_actual_runtime_and_cannot_be_applied_after_retuning(self):
+    def check_selection_freezes_the_actual_runtime_and_cannot_be_applied_after_retuning(self):
         from .metrics_fixtures import PROFILE
         from .provenance import runtime_manifest
         from .run_evaluation import prepare,verify_plan,run
@@ -108,10 +109,13 @@ class SelectionChecks(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'Runtime changed'):
             prepare(project/'HELDOUT.md',tasks,project/'invalid-plan',purpose='heldout',selection=selection,root=project)
 
-    def test_freeze_reverification_detects_raw_evidence_changes(self):
+    def check_freeze_reverification_detects_raw_evidence_changes(self):
         self.choose()
         (self.candidates['rules'][0]/'raw/result.json').write_text('{}')
         with self.assertRaises(ValueError):verify_selection(self.output,root=self.root)
 
+
+    def test_all_checks(self):
+        run_checks(type(self))
 
 if __name__=='__main__':unittest.main()

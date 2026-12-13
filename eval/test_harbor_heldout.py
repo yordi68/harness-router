@@ -7,6 +7,7 @@ os.environ["LITELLM_LOCAL_MODEL_COST_MAP"] = "true"
 
 import tempfile
 import unittest
+from eval.check_suite import run_checks
 from pathlib import Path
 from unittest.mock import AsyncMock, patch
 
@@ -29,7 +30,7 @@ class HeldoutAdapterChecks(unittest.IsolatedAsyncioTestCase):
         self.logs = Path(self.temp.name) / "trial" / "agent"
         self.logs.mkdir(parents=True)
 
-    async def test_google_openai_adapter_stages_its_policy_without_cloudflare(self):
+    async def check_google_openai_adapter_stages_its_policy_without_cloudflare(self):
         for condition, model, routed in [('A', 'openai/gpt-5.4-mini', False),
                                          ('B', BEST_OUTER_MODEL, False),
                                          ('Best', BEST_OUTER_MODEL, True)]:
@@ -51,7 +52,7 @@ class HeldoutAdapterChecks(unittest.IsolatedAsyncioTestCase):
             self.assertEqual((self.logs/'router-inputs/transport-policy.json').read_bytes(),
                              (ROOT/'eval'/policy).read_bytes())
 
-    async def test_openai_mini_followup_captures_the_executed_profile(self):
+    async def check_openai_mini_followup_captures_the_executed_profile(self):
         agent = HeldoutPi(logs_dir=self.logs, model_name='openai/gpt-4o-mini', routing=True,
                           model_pool='openai-mini', evaluation_purpose='heldout-followup')
         self.assertEqual(agent._initial_effort(), 'off')
@@ -66,14 +67,14 @@ class HeldoutAdapterChecks(unittest.IsolatedAsyncioTestCase):
         self.assertEqual((self.logs/'router-inputs/openai-mini.json').read_bytes(),
                          (ROOT/'config/openai-mini.json').read_bytes())
 
-    async def test_openai_mini_followup_enables_workspace_completion_check(self):
+    async def check_openai_mini_followup_enables_workspace_completion_check(self):
         agent = HeldoutPi(logs_dir=self.logs, model_name='openai/gpt-4o-mini', routing=True,
                           model_pool='openai-mini', evaluation_purpose='heldout-followup')
         with patch.object(Pi, 'exec_as_agent', new_callable=AsyncMock) as inherited:
             await agent.exec_as_agent(AsyncMock(), 'pi --print --mode json ')
             self.assertEqual(inherited.await_args.kwargs['env']['ROUTER_REQUIRE_WORKSPACE_ACTION'], '1')
 
-    def test_best_selects_the_router_and_keeps_task_timeout(self):
+    def check_best_selects_the_router_and_keeps_task_timeout(self):
         agent = HeldoutPi(logs_dir=self.logs, model_name=BEST_OUTER_MODEL, routing=True)
         self.assertEqual(agent.version(), "1.8.0")
         self.assertTrue(agent.options.routing)
@@ -84,7 +85,7 @@ class HeldoutAdapterChecks(unittest.IsolatedAsyncioTestCase):
         self.assertNotIn("--thinking", flags)
         self.assertEqual(agent._initial_effort(), "off")
 
-    def test_pinned_a_and_b_are_native_and_do_not_load_the_router(self):
+    def check_pinned_a_and_b_are_native_and_do_not_load_the_router(self):
         a = HeldoutPi(logs_dir=self.logs, model_name=BEST_OUTER_MODEL)
         self.assertEqual(a.model_connection.provider, "google")
         self.assertNotIn("--extension", a.build_cli_flags())
@@ -98,7 +99,7 @@ class HeldoutAdapterChecks(unittest.IsolatedAsyncioTestCase):
         self.assertIn("harbor-cloudflare.ts", b.build_cli_flags())
         self.assertNotIn("harbor-heldout.ts", b.build_cli_flags())
 
-    def test_adapter_rejects_invalid_baseline_effort_and_selection(self):
+    def check_adapter_rejects_invalid_baseline_effort_and_selection(self):
         cases = [
             (CHEAPEST_MODEL, {"reasoning_effort": "high"}, None),
             (BEST_OUTER_MODEL, {"reasoning_effort": "high"}, "default effort"),
@@ -112,7 +113,7 @@ class HeldoutAdapterChecks(unittest.IsolatedAsyncioTestCase):
         baseline = HeldoutPi(logs_dir=self.logs, model_name=CHEAPEST_MODEL)
         self.assertIn("--thinking off", baseline.build_cli_flags())
 
-    async def test_best_configures_router_files_and_credentials(self):
+    async def check_best_configures_router_files_and_credentials(self):
         agent = HeldoutPi(logs_dir=self.logs, model_name=BEST_OUTER_MODEL, routing=True)
         environment = AsyncMock()
         agent._detect_version = AsyncMock(return_value="1.8.0")
@@ -129,7 +130,7 @@ class HeldoutAdapterChecks(unittest.IsolatedAsyncioTestCase):
         self.assertTrue((self.logs / "router-inputs/policy.json").exists())
         self.assertTrue((self.logs / "router-inputs/request-routing.json").exists())
 
-    async def test_pinned_b_installs_only_provider_and_cloudflare_credentials(self):
+    async def check_pinned_b_installs_only_provider_and_cloudflare_credentials(self):
         agent = HeldoutPi(logs_dir=self.logs, model_name=CHEAPEST_MODEL, reasoning_effort="off")
         environment = AsyncMock()
         agent._detect_version = AsyncMock(return_value="1.8.0")
@@ -150,7 +151,7 @@ class HeldoutAdapterChecks(unittest.IsolatedAsyncioTestCase):
         self.assertTrue((self.logs / "router-inputs/transport-policy.json").exists())
         self.assertFalse((self.logs / "router-inputs/policy.json").exists())
 
-    async def test_inherited_run_uses_pinned_provider_and_router_extension(self):
+    async def check_inherited_run_uses_pinned_provider_and_router_extension(self):
         agent = HeldoutPi(logs_dir=self.logs, model_name=CHEAPEST_MODEL, reasoning_effort="off")
         agent.exec_as_agent = AsyncMock()
         await agent.run("Held-out prompt", AsyncMock(), AgentContext())
@@ -169,14 +170,14 @@ class HeldoutAdapterChecks(unittest.IsolatedAsyncioTestCase):
         self.assertNotIn("--provider google", best_command)
         self.assertIn(f"--extension {REMOTE}/eval/harbor-heldout.ts", best_command)
 
-    async def test_configuration_rejects_an_unpinned_runtime(self):
+    async def check_configuration_rejects_an_unpinned_runtime(self):
         agent = HeldoutPi(logs_dir=self.logs, model_name=BEST_OUTER_MODEL)
         agent.exec_as_agent = AsyncMock()
         agent._detect_version = AsyncMock(return_value="1.9.0")
         with self.assertRaisesRegex(RuntimeError, "Pi 1.8.0"):
             await agent.configure(AsyncMock())
 
-    async def test_missing_staged_credentials_stop_before_source_upload(self):
+    async def check_missing_staged_credentials_stop_before_source_upload(self):
         agent = HeldoutPi(logs_dir=self.logs, model_name=BEST_OUTER_MODEL, routing=True)
         agent.exec_as_agent = AsyncMock(side_effect=[None, RuntimeError("missing staged auth")])
         environment = AsyncMock()
@@ -185,7 +186,7 @@ class HeldoutAdapterChecks(unittest.IsolatedAsyncioTestCase):
         environment.upload_dir.assert_not_awaited()
         self.assertFalse((self.logs / "router-inputs").exists())
 
-    async def test_all_conditions_use_the_pinned_runtime_and_guarded_launcher(self):
+    async def check_all_conditions_use_the_pinned_runtime_and_guarded_launcher(self):
         cases = [
             (BEST_OUTER_MODEL, False, "A"),
             (CHEAPEST_MODEL, False, "B"),
@@ -221,6 +222,9 @@ class HeldoutAdapterChecks(unittest.IsolatedAsyncioTestCase):
                     if routing:
                         self.assertEqual(env["ROUTER_HARBOR_INITIAL_EFFORT"], "off")
 
+
+    def test_all_checks(self):
+        run_checks(type(self))
 
 if __name__ == "__main__":
     unittest.main()

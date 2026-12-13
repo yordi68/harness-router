@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from eval.check_suite import run_checks
 from eval.collect_run import collect, verifier_outcome
 
 
@@ -36,7 +37,7 @@ class CollectionChecks(unittest.TestCase):
     def collect(self, **kwargs):
         return collect(self.trial, self.destination, condition='Best', task_id='synthetic-task', purpose='development', **kwargs)
 
-    def test_latest_snapshot_is_joined_without_relabelling_user_outcomes(self):
+    def check_latest_snapshot_is_joined_without_relabelling_user_outcomes(self):
         self.bundle('route-first', 1, ['one'])
         self.bundle('route-last', 2, ['one', 'two'])
         original = (self.trial / 'result.json').read_bytes()
@@ -53,7 +54,7 @@ class CollectionChecks(unittest.TestCase):
         with self.assertRaises(FileExistsError):
             self.collect()
 
-    def test_unverified_reward_and_missing_agent_are_preserved_as_unknown(self):
+    def check_unverified_reward_and_missing_agent_are_preserved_as_unknown(self):
         self.result.update(reward_valid=False, agent_result=None, exception_info={'exception_type': 'RuntimeError'})
         self.save()
         manifest = self.collect()
@@ -62,24 +63,24 @@ class CollectionChecks(unittest.TestCase):
         self.assertIsNone(manifest['usage']['n_input_tokens'])
         self.assertEqual(manifest['verifierOutcome']['exceptionType'], 'RuntimeError')
 
-    def test_boolean_or_nonbinary_reward_is_not_a_pass(self):
+    def check_boolean_or_nonbinary_reward_is_not_a_pass(self):
         for reward in [True, False, 0.5, '1', None]:
             result = {**self.result, 'verifier_result': {'rewards': {'reward': reward}}}
             self.assertEqual(verifier_outcome(result)['status'], 'unknown')
 
-    def test_duplicate_decisions_fail_without_publishing_partial_evidence(self):
+    def check_duplicate_decisions_fail_without_publishing_partial_evidence(self):
         self.bundle('route-final', 1, ['one', 'one'])
         with self.assertRaisesRegex(ValueError, 'Duplicate'):
             self.collect()
         self.assertFalse(self.destination.exists())
 
-    def test_missing_oracle_is_not_counted_as_a_baseline(self):
+    def check_missing_oracle_is_not_counted_as_a_baseline(self):
         self.result['config']['agent']['name'] = 'oracle'
         self.save()
         with self.assertRaisesRegex(ValueError, 'Oracle'):
             self.collect()
 
-    def test_incomplete_or_mismatched_trials_are_rejected(self):
+    def check_incomplete_or_mismatched_trials_are_rejected(self):
         self.result['finished_at'] = None
         self.save()
         with self.assertRaisesRegex(ValueError, 'incomplete'):
@@ -89,13 +90,13 @@ class CollectionChecks(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'identity'):
             self.collect()
 
-    def test_heldout_collection_rejects_development_ids(self):
+    def check_heldout_collection_rejects_development_ids(self):
         heldout = self.root / 'HELDOUT.md'
         heldout.write_text('official-task: https://example.invalid/task\n')
         with self.assertRaisesRegex(ValueError, 'official'):
             collect(self.trial, self.destination, condition='A', task_id='synthetic-task', purpose='heldout', heldout=heldout)
 
-    def test_google_openai_development_pool_requires_its_own_baselines_and_heldout_freeze(self):
+    def check_google_openai_development_pool_requires_its_own_baselines_and_heldout_freeze(self):
         agent = {'import_path':'eval.harbor_heldout:HeldoutPi', 'model_name':'openai/gpt-5.4-mini',
                  'kwargs':{'evaluation_purpose':'development','model_pool':'google-openai'}}
         self.result['config']['agent']=agent
@@ -115,7 +116,7 @@ class CollectionChecks(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'freeze'):
             collect(self.trial,self.destination,condition='A',task_id='synthetic-task',purpose='heldout',heldout=heldout)
 
-    def test_heldout_baseline_labels_require_the_matching_adapter_configuration(self):
+    def check_heldout_baseline_labels_require_the_matching_adapter_configuration(self):
         heldout = self.root / 'HELDOUT.md'
         heldout.write_text('synthetic-task: https://example.invalid/task\n')
         with self.assertRaisesRegex(ValueError, 'configuration'):
@@ -130,7 +131,7 @@ class CollectionChecks(unittest.TestCase):
         self.assertEqual(manifest['purpose'], 'heldout')
         self.assertEqual(manifest['condition'], 'B')
 
-    def test_transport_accounting_is_separate_and_identity_checked(self):
+    def check_transport_accounting_is_separate_and_identity_checked(self):
         directory = self.trial / 'agent/router-budget'
         directory.mkdir(parents=True)
         path = directory / 'transport-receipt.json'
@@ -145,7 +146,7 @@ class CollectionChecks(unittest.TestCase):
         self.assertFalse(manifest['transportReceiptMissing'])
         self.assertIsNone(manifest['billedUsd'])
 
-    def test_a_stale_receipt_cannot_hide_a_crash_retained_allowance(self):
+    def check_a_stale_receipt_cannot_hide_a_crash_retained_allowance(self):
         directory = self.trial / 'agent/router-budget'
         directory.mkdir(parents=True)
         identity = 'synthetic-task__fixture:transport'
@@ -159,7 +160,7 @@ class CollectionChecks(unittest.TestCase):
         self.assertEqual(manifest['transportLedger']['retainedUsd'],0.36)
         self.assertEqual((self.destination/'raw'/ledger_path.relative_to(self.trial)).read_bytes(),ledger_path.read_bytes())
 
-    def test_child_specs_results_and_sessions_are_preserved_without_copying_other_child_files(self):
+    def check_child_specs_results_and_sessions_are_preserved_without_copying_other_child_files(self):
         child=self.trial/'agent/router-budget/subtasks/child-fixture'
         (child/'sessions').mkdir(parents=True)
         (child/'spec.json').write_text('{"objective":"synthetic bounded task"}')
@@ -172,12 +173,12 @@ class CollectionChecks(unittest.TestCase):
         self.assertTrue((copied/'sessions/session.jsonl').exists())
         self.assertFalse((copied/'auth.json').exists())
 
-    def test_collection_cannot_relabel_a_bound_development_run_as_heldout(self):
+    def check_collection_cannot_relabel_a_bound_development_run_as_heldout(self):
         self.result['config']['agent']['kwargs']={'evaluation_purpose':'heldout'}
         self.save()
         with self.assertRaisesRegex(ValueError,'recorded run purpose'):self.collect()
 
-    def test_symlink_evidence_is_rejected(self):
+    def check_symlink_evidence_is_rejected(self):
         directory = self.trial / 'agent/pi'
         directory.mkdir(parents=True)
         (directory / 'linked').symlink_to(self.trial / 'result.json')
@@ -185,6 +186,9 @@ class CollectionChecks(unittest.TestCase):
             self.collect()
         self.assertFalse(self.destination.exists())
 
+
+    def test_all_checks(self):
+        run_checks(type(self))
 
 if __name__ == '__main__':
     unittest.main()

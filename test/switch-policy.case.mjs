@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import test from 'node:test';
+import { test } from "./_collect.mjs";
 import {readFileSync} from 'node:fs';
 import {validatePolicy} from '../src/routing/policy.ts';
 import {estimateCacheCall,CacheTracker,unknownCacheProfile} from '../src/routing/cache.ts';

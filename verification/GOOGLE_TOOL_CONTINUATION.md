@@ -66,7 +66,7 @@ normalization collisions. At the original repair, all 146 unit tests passed; cur
 recorded in offline-review.json.
 
 ```sh
-node --experimental-strip-types --test test/*.test.mjs
+node --experimental-strip-types --test test/consolidated.test.mjs
 python3 verification/google-tool-continuation-offline-check.py
 ```
 

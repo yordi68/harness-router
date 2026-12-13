@@ -4,6 +4,7 @@ os.environ["LITELLM_LOCAL_MODEL_COST_MAP"] = "true"
 
 import tempfile
 import unittest
+from eval.check_suite import run_checks
 from pathlib import Path
 from unittest.mock import AsyncMock
 
@@ -17,7 +18,7 @@ class AdapterChecks(unittest.IsolatedAsyncioTestCase):
         self.addCleanup(self.temp.cleanup)
         self.agent = RouterSmokePi(logs_dir=Path(self.temp.name), model_name=MODEL)
 
-    def test_version_and_turn_limit_are_pinned(self):
+    def check_version_and_turn_limit_are_pinned(self):
         self.assertEqual(self.agent.version(), "1.8.0")
         self.assertEqual(self.agent.options.max_turns, 3)
         self.assertIn("--thinking low", self.agent.build_cli_flags())
@@ -26,7 +27,7 @@ class AdapterChecks(unittest.IsolatedAsyncioTestCase):
             with self.assertRaises(ValueError):
                 RouterSmokePi(logs_dir=Path(self.temp.name), model_name=MODEL, **override)
 
-    async def test_inherited_run_uses_native_provider_and_turn_limit(self):
+    async def check_inherited_run_uses_native_provider_and_turn_limit(self):
         self.assertEqual(self.agent.model_connection.provider, "google")
         self.agent.exec_as_agent = AsyncMock()
         self.agent._write_max_turns_extension = AsyncMock(return_value="/tmp/max-turns.ts")
@@ -40,7 +41,7 @@ class AdapterChecks(unittest.IsolatedAsyncioTestCase):
         self.assertIn("--session-dir", command)
         self.assertIn("--model gemini-3.5-flash-lite", command)
 
-    async def test_configuration_uploads_only_router_files_and_disables_retries(self):
+    async def check_configuration_uploads_only_router_files_and_disables_retries(self):
         environment = AsyncMock()
         self.agent.exec_as_agent = AsyncMock()
         self.agent._upload_config_text = AsyncMock()
@@ -66,6 +67,9 @@ class AdapterChecks(unittest.IsolatedAsyncioTestCase):
         self.assertIn("chmod 600", commands[1])
         self.assertFalse(any("pi --print" in command for command in commands))
 
+
+    def test_all_checks(self):
+        run_checks(type(self))
 
 if __name__ == "__main__":
     unittest.main()

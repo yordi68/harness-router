@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import test from 'node:test';
+import { test } from "./_collect.mjs";
 import {googleToolContinuationAdapter, IMPORTED_TOOL_SIGNATURE} from '../src/providers/google-tool-continuation.ts';
 const target = {provider:'google',id:'gemini-3.1-flash-lite',api:'google-generative-ai'};
 const glm = (id='call|1', extra={}) => ({role:'assistant',provider:'cloudflare-workers-ai',model:'@cf/zai-org/glm-4.7-flash',api:'openai-completions',stopReason:'toolUse',content:[{type:'toolCall',id,name:'read',arguments:{path:'auth/note.txt'}}],...extra});

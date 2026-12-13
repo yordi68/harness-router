@@ -123,7 +123,7 @@ baseline rates, all-branch accounting, repeated exports, private file modes,
 explicit outcomes across reload, reopening on new work, and preflight errors.
 
 ```sh
-node --experimental-strip-types --test test/*.test.mjs
+node --experimental-strip-types --test test/consolidated.test.mjs
 python3 verification/offline-boundary-check.py --reporting-fixture
 python3 verification/offline-boundary-check.py --clef-fixture --reporting-fixture
 python3 verification/offline-boundary-check.py --switching-fixture --reporting-fixture

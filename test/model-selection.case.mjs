@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import test from "node:test";
+import { test } from "./_collect.mjs";
 import { allowedEfforts, selectPhysicalModel, validateRoutingSettings } from "../src/routing/model-selection.ts";
 import { validatePolicy } from "../src/routing/policy.ts";
 import { registerCloudflareCoding } from "../src/providers/cloudflare-coding.ts";

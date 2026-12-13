@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import test from "node:test";
+import { test } from "./_collect.mjs";
 import { recommendRoute } from "../src/routing/rules-engine.ts";
 
 test("step-up advice starts at the chosen threshold and remains above it", () => {

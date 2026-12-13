@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import test from "node:test";
+import { test } from "./_collect.mjs";
 import { CacheTracker, estimateCacheCall, loadCacheProfiles, modelKey, unknownCacheProfile } from "../src/routing/cache.ts";
 
 const model = { provider: "synthetic", id: "strong", contextWindow: 100000, maxTokens: 100, cost: { input: 5, output: 0 } };

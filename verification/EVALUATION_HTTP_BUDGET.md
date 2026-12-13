@@ -155,7 +155,7 @@ session and check status before continuing. Prior reservations, settled
 estimates, request counts and sensitive floors remain in force. Pinned A and
 B have no router command. Harbor jobs have no automatic restart or resume.
 
-All 21 tests in `test/evaluation-transport.test.mjs` pass, including a fresh
+All 21 tests in `test/evaluation-transport.case.mjs` pass, including a fresh
 Node process reading and resuming the same two on-disk ledgers. The separate
 `python3 verification/evaluation-quota-check.py` regression exercises Pi RPC
 and the command through the guarded launcher. That regression and updated

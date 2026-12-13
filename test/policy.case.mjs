@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import test from "node:test";
+import { test } from "./_collect.mjs";
 import { evaluatePolicy, sensitiveDirectory, validatePolicy } from "../src/routing/policy.ts";
 
 const policy = validatePolicy(JSON.parse(readFileSync(new URL("../config/policy.json", import.meta.url), "utf8")));
