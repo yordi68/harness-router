@@ -1,0 +1,11 @@
+services:
+  pi:
+    environment:
+      ROUTER_MODEL_POOL: openai-mini
+      ROUTER_ALLOW_OPENAI_API: ${ROUTER_ALLOW_OPENAI_API:?Set ROUTER_ALLOW_OPENAI_API=1 to enable paid OpenAI API requests}
+      ROUTER_REQUIRE_WORKSPACE_ACTION: ${ROUTER_REQUIRE_WORKSPACE_ACTION:-0}
+      ROUTER_TASK_ID: ${ROUTER_TASK_ID:-workspace-openai-mini}
+      PI_CODING_AGENT_SESSION_DIR: /budget-store/openai-mini-sessions
+      OPENAI_API_KEY: ${OPENAI_API_KEY:?Set OPENAI_API_KEY in .env}
+      CLOUDFLARE_ACCOUNT_ID: ""
+      CLOUDFLARE_API_TOKEN: ""

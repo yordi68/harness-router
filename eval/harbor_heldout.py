@@ -31,8 +31,8 @@ ALLOWED_OUTER_MODELS = {BEST_OUTER_MODEL, CHEAPEST_MODEL, STRONGEST_MODEL}
 class HeldoutOptions(PiOptions):
     version: Literal["1.8.0"] = "1.8.0"
     routing: bool = False
-    model_pool: Literal["google-openai"] | None = None
-    evaluation_purpose: Literal["development", "heldout"] | None = None
+    model_pool: Literal["google-openai", "openai-mini"] | None = None
+    evaluation_purpose: Literal["development", "heldout", "heldout-followup"] | None = None
     selection_id: str | None = None
 
 
@@ -44,25 +44,36 @@ class HeldoutPi(Pi):
     def __init__(self, *args, **kwargs):
         kwargs.setdefault("version", "1.8.0")
         super().__init__(*args, **kwargs)
-        self.alternate = self.options.model_pool == "google-openai"
-        if self.alternate and (self.options.evaluation_purpose not in ("development", "heldout")
+        self.alternate = self.options.model_pool is not None
+        openai_only = self.options.model_pool == "openai-mini"
+        if openai_only and self.options.evaluation_purpose not in ("development", "heldout-followup"):
+            raise ValueError("OpenAI mini uses separate development or Best-only follow-up plans.")
+        if self.options.evaluation_purpose == "heldout-followup" and (not self.alternate or not self.options.routing):
+            raise ValueError("Held-out follow-ups require an API model pool with routing enabled.")
+        if self.alternate and (self.options.evaluation_purpose not in ("development", "heldout", "heldout-followup")
                                or (self.options.evaluation_purpose == "heldout") != bool(self.options.selection_id)):
             raise ValueError("Google/OpenAI requires development evidence or a held-out freeze.")
-        allowed = {BEST_OUTER_MODEL, "openai/gpt-5.4-mini"} if self.alternate else ALLOWED_OUTER_MODELS
-        if self.model_name not in allowed or (self.alternate and self.options.routing and self.model_name != BEST_OUTER_MODEL):
+        outer_model = "openai/gpt-4o-mini" if openai_only else BEST_OUTER_MODEL
+        allowed = {outer_model, "openai/gpt-5.4-mini"} if self.alternate else ALLOWED_OUTER_MODELS
+        if self.model_name not in allowed or (self.alternate and self.options.routing and self.model_name != outer_model):
             raise ValueError(f"Unexpected held-out model: {self.model_name!r}.")
         if self._base_url or self.options.model_api or self.mcp_servers:
             raise ValueError("Held-out runs use native Pi providers without MCP.")
         provider, model = self._parse_model_name_for_connection(self.model_name)
         if provider == "cloudflare-workers-ai" and self.options.reasoning_effort not in (None, "off"):
             raise ValueError("Cloudflare GLM is restricted to unmanaged effort (off).")
-        if not self.options.routing and provider in ("google", "openai") and self.options.reasoning_effort is not None:
+        if openai_only and not self.options.routing:
+            required_effort = "off" if model == "gpt-4o-mini" else "low"
+            if self.options.reasoning_effort != required_effort:
+                raise ValueError("Unexpected effort for the pinned OpenAI mini comparison.")
+        if not openai_only and not self.options.routing and provider in ("google", "openai") and self.options.reasoning_effort is not None:
             raise ValueError("Pinned A must use the model's default effort.")
         if provider == "cloudflare-workers-ai" and self.options.reasoning_effort is None:
             self.options.reasoning_effort = "off"
         if self.options.selection_id is not None and not re.fullmatch(r"[a-f0-9]{64}", self.options.selection_id):
             raise ValueError("Invalid development selection ID.")
-        self.condition = "Best" if self.options.routing else "B" if provider == ("google" if self.alternate else "cloudflare-workers-ai") else "A"
+        economy = model == "gpt-4o-mini" if openai_only else provider == ("google" if self.alternate else "cloudflare-workers-ai")
+        self.condition = "Best" if self.options.routing else "B" if economy else "A"
         self._provider = provider
         self._model_id = model
 
@@ -122,7 +133,7 @@ class HeldoutPi(Pi):
         if not self.alternate and (self.options.routing or self._provider == "cloudflare-workers-ai"):
             isolated["ROUTER_CLOUDFLARE_CREDENTIALS"] = f"{CONFIG_DIR}/cloudflare.json"
         if self.alternate:
-            isolated["ROUTER_MODEL_POOL"] = "google-openai"
+            isolated["ROUTER_MODEL_POOL"] = self.options.model_pool
             isolated["ROUTER_ALLOW_OPENAI_API"] = "1"
         isolated["ROUTER_EVALUATION_PURPOSE"] = self.options.evaluation_purpose or "development"
         if self.options.selection_id is not None:
@@ -132,6 +143,8 @@ class HeldoutPi(Pi):
         isolated["ROUTER_EVAL_CONDITION"] = self.condition
         if self.options.routing:
             isolated["ROUTER_HARBOR_INITIAL_EFFORT"] = self._initial_effort()
+            if self.options.model_pool == "openai-mini":
+                isolated["ROUTER_REQUIRE_WORKSPACE_ACTION"] = "1"
         command = command.replace(". ~/.nvm/nvm.sh;", "", 1)
         command = command.replace("pi --print --mode json ", f"node {REMOTE}/eval/guarded-pi.mjs --print --mode json ", 1)
         return await super().exec_as_agent(
@@ -141,7 +154,7 @@ class HeldoutPi(Pi):
     def _initial_effort(self) -> str:
         routing = json.loads((ROOT / "config/request-routing.json").read_text())
         if self.alternate:
-            routing = json.loads((ROOT / "config/google-openai.json").read_text())["candidates"][0]
+            routing = json.loads((ROOT / f"config/{self.options.model_pool}.json").read_text())["candidates"][0]
         effort = routing.get("initialEffort")
         if effort not in routing.get("allowedEfforts", []):
             raise ValueError("The routing config's initial effort is not in its allowed list.")
@@ -200,10 +213,11 @@ class HeldoutPi(Pi):
                 await environment.upload_file(ROOT / "src/routing" / name, f"{REMOTE}/src/routing/{name}")
         snapshot_dir = self.logs_dir / "router-inputs"
         snapshot_dir.mkdir(parents=True, exist_ok=True)
-        policy = "transport-policy-google-openai.json" if self.alternate else "transport-policy.json"
+        policy = f"transport-policy-{self.options.model_pool}.json" if self.alternate else "transport-policy.json"
         if self.alternate:
             await environment.upload_file(ROOT / "eval" / policy, f"{REMOTE}/eval/{policy}")
-            shutil.copyfile(ROOT / "config/google-openai.json", snapshot_dir / "google-openai.json")
+            profile = f"{self.options.model_pool}.json"
+            shutil.copyfile(ROOT / "config" / profile, snapshot_dir / profile)
         shutil.copyfile(ROOT / "eval" / policy, snapshot_dir / "transport-policy.json")
         metadata = runtime_manifest(ROOT, condition=self.condition,
                                     purpose=self.options.evaluation_purpose or "development")

@@ -81,6 +81,26 @@ Pi's Gemini-to-GPT tool continuation passed both an
 [offline fixture](verification/google-openai-offline.json) and a
 [live two-request check](verification/google-openai-live/README.md).
 
+## OpenAI-only development profile
+
+The `openai-mini` profile starts on GPT-4o mini with effort off. Under Rules,
+three new test failures or three new tool failures trigger a switch to GPT-5.4
+mini at low effort. Sensitive paths require GPT-5.4 mini at medium or higher.
+The shared task ceiling is $1 estimated. Harbor development and Best-only
+follow-up plans for this profile enable the workspace completion check. A
+text-only ending before any tool call gets one reminder. A second such ending
+triggers a switch to GPT-5.4 mini under the same task budget.
+
+With `OPENAI_API_KEY` in the ignored `.env` file, launch the profile and use
+`/route on`. Set a fresh `ROUTER_TASK_ID` for each task.
+
+```sh
+ROUTER_ALLOW_OPENAI_API=1 docker compose -f compose.yaml -f compose.openai-mini.yaml run --rm pi
+```
+
+Set `ROUTER_REQUIRE_WORKSPACE_ACTION=1` when launching an interactive session
+dedicated to a task that requires editing the workspace.
+
 ## Original Cloudflare and Google profile
 
 The sections below describe the original configuration and earlier verification.

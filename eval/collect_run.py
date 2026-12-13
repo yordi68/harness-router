@@ -20,9 +20,21 @@ def expected_model(condition, purpose, model_pool):
     """Resolve the outer adapter identity from the recorded job, never the host env."""
     if model_pool is None:
         return "cloudflare-workers-ai/@cf/zai-org/glm-4.7-flash" if condition == "B" else "google/gemini-3.1-flash-lite"
-    if model_pool != "google-openai" or purpose not in ("development", "heldout"):
+    if model_pool == "openai-mini" and (purpose == "development" or purpose == "heldout-followup" and condition == "Best"):
+        return "openai/gpt-5.4-mini" if condition == "A" else "openai/gpt-4o-mini"
+    if model_pool != "google-openai" or purpose not in ("development", "heldout", "heldout-followup"):
         raise ValueError("Unsupported model pool for this evaluation purpose")
     return "openai/gpt-5.4-mini" if condition == "A" else "google/gemini-3.1-flash-lite"
+
+
+def expected_effort(condition, model_pool):
+    if model_pool == "openai-mini":
+        return {"A": "low", "B": "off", "Best": None}[condition]
+    return None
+
+
+def matches_task_name(name, task_id, purpose):
+    return name == f"swe-rebench/{task_id}" or purpose == "development" and name == f"router-dev/{task_id}"
 
 
 def read_json(path):
@@ -105,17 +117,17 @@ def latest_bundles(trial):
 
 def collect(trial, destination, *, condition, task_id, purpose, heldout=ROOT / "HELDOUT.md"):
     trial, destination = Path(trial), Path(destination)
-    if condition not in ("A", "B", "Best") or purpose not in ("development", "heldout"):
-        raise ValueError("Explicit A/B/Best condition and development/heldout purpose required")
+    if condition not in ("A", "B", "Best") or purpose not in ("development", "heldout", "heldout-followup"):
+        raise ValueError("Explicit evaluation condition and purpose required")
     if destination.exists():
         raise FileExistsError("Collection destination already exists; preserve prior evidence")
-    if purpose == "heldout":
+    if purpose in ("heldout", "heldout-followup"):
         official = {line.split(":", 1)[0] for line in Path(heldout).read_text().splitlines() if line.strip()}
         if task_id not in official:
             raise ValueError("Task is not in the unchanged official held-out list")
     reject_symlink(trial, trial / "result.json")
     result = read_json(trial / "result.json")
-    if result.get("task_name") != f"swe-rebench/{task_id}":
+    if not matches_task_name(result.get("task_name"), task_id, purpose):
         raise ValueError("Requested task does not match Harbor trial identity")
     if not result.get("finished_at"):
         raise ValueError("Trial is still incomplete; collection requires terminal evidence")
@@ -128,14 +140,16 @@ def collect(trial, destination, *, condition, task_id, purpose, heldout=ROOT / "
         r"[a-f0-9]{64}", str(kwargs.get("selection_id", "")),
     ):
         raise ValueError("Google/OpenAI held-out collection requires a development freeze")
-    if purpose == "heldout" or model_pool is not None:
+    if purpose == "heldout-followup" and (model_pool not in ("google-openai", "openai-mini") or condition != "Best" or kwargs.get("selection_id") is not None):
+        raise ValueError("Follow-up evidence requires an API model pool with routing without a formal selection")
+    if purpose in ("heldout", "heldout-followup") or model_pool is not None:
         expected = expected_model(condition, purpose, model_pool)
         if (config.get("import_path") != "eval.harbor_heldout:HeldoutPi"
                 or config.get("model_name") != expected
                 or kwargs.get("evaluation_purpose") != purpose
                 or kwargs.get("routing", False) is not (condition == "Best")
                 or kwargs.get("max_turns") is not None
-                or ((condition == "A" or model_pool is not None) and kwargs.get("reasoning_effort") is not None)):
+                or ((condition == "A" or model_pool is not None) and kwargs.get("reasoning_effort") != expected_effort(condition, model_pool))):
             raise ValueError("Evaluation condition does not match its pinned adapter configuration")
     recorded_purpose = kwargs.get("evaluation_purpose")
     if recorded_purpose is not None and recorded_purpose != purpose:

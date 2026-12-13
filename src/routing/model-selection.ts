@@ -58,7 +58,8 @@ export function selectPhysicalModel<M extends PricedModel>(
 ) {
   const policyDecision = evaluatePolicy(policy, advice, sensitive, current.config.tier, effort, signals);
   const requestedSwitch = policyDecision.advice.nextStep === "change_model";
-  const mandatory = sensitive || (signals.testFailuresInWindow ?? signals.testFailureStreak) >= policy.escalation.newFailuresBeforeStepUp ||
+  const mandatory = sensitive || policyDecision.rules.includes("workspace_action_escalation") ||
+    (signals.testFailuresInWindow ?? signals.testFailureStreak) >= policy.escalation.newFailuresBeforeStepUp ||
     (signals.toolFailuresInWindow ?? signals.toolFailureStreak) >= policy.escalation.newFailuresBeforeStepUp;
   const fullAllowance = (model: M) => { const usd = reservationPrice(model); return usd === undefined ? undefined : usd * reservationMultiplier; };
   const stayReservedUsd = fullAllowance(current.model);

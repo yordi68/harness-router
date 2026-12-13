@@ -129,26 +129,187 @@ Or use `/route engine rules` and `/route engine clef-flash`.
 
 ## 8. Policy order
 
-Read `evaluatePolicy` in `policy.ts`.
+Read `evaluatePolicy` in `policy.ts`. Policy makes the choice.
+Engine advice is only advice.
 
-1. Three new failures force a step up. The engine does not control this.
-2. An early step up needs engine advice. It also needs the lock to be off.
-   One step up sets the lock.
-3. A step down needs three clean turns. It also needs a fresh test pass.
-   It also needs no open failures. It lowers effort one step.
-   It stays on the same model. It never lowers the model.
-4. A sensitive floor comes last. A tool path with `payments` or `auth`
-   sets a marker. The marker stays for the task. The task needs the
-   higher tier. It needs at least medium effort. The floor can only raise.
-5. A step up wins over a step down.
+### 1. Failure escalation
 
-Bad text in the task goes only to the engine. The floor comes from a tool
-path. Bad text can ask for an early step up. It cannot lower a tier.
-It cannot skip the test rule. It cannot skip the money check.
+- **Three new test failures:** Not allowed to stay. The policy steps up.
+- **Three new tool failures:** Not allowed to stay. The policy steps up.
+- **Fewer than three new failures:** The policy does not force escalation.
+- **Failure in one window:** It does not count again after an effort increase.
+  The policy starts a new effort window.
 
-The pool today: GLM has one effort, `off`. Three failures send the task to
-Google at `low`. Google has `minimal` to `high`. Failures step up one
-effort at a time. At `high`, there is no stronger model. We stop.
+**Allowed:**
+
+- Raise effort by one supported step on the same model.
+- Move to a higher-tier model when the current model is already at maximum effort.
+
+**Not allowed:**
+
+- Let engine advice cancel repeated failures.
+- Lower effort while the failure threshold is active.
+- Lower the model tier.
+
+### 2. Early escalation
+
+- **Engine asks for an early step up:** Allowed only if early escalation is enabled.
+- **Early escalation lock is off:** The request can be allowed.
+- **Early escalation lock is on:** Not allowed to ask for another early step up.
+- **Mandatory failure threshold is reached:** The failure rule wins. It does not
+  need an early escalation lock.
+
+One step up sets `earlyEscalationAvailable` to false.
+Sensitive floors still apply after the lock.
+
+### 3. Effort decrease
+
+A decrease needs all of these:
+
+- Three consecutive successful turns.
+- A fresh passing recognized test.
+- No open test failures.
+- No open tool failures.
+
+**Allowed:**
+
+- **High → medium:** Allowed if all cooldown conditions pass.
+  Medium is the sensitive minimum only when sensitive work is active.
+- **Medium → minimal:** Allowed on the normal non-sensitive path if all
+  cooldown conditions pass.
+- **One step down:** Allowed only to the next lower supported effort.
+
+**Not allowed:**
+
+- **Medium → low during sensitive work:** Medium is the floor.
+  The effort stays at medium or returns to medium.
+- **High → low during sensitive work:** It cannot skip medium.
+- **Decrease when cooldown is not ready:** It stays at the current effort.
+- **Decrease at the model minimum:** It stays at the model minimum.
+- **Decrease by changing model:** A cooldown step never lowers the model tier.
+
+The cooldown step stays on the current model.
+It never lowers the model.
+
+### 4. Sensitive floor
+
+A tool path containing `payments` or `auth` sets the sensitive marker.
+The marker stays for the rest of the task.
+
+The sensitive floor requires:
+
+- The higher model tier.
+- At least medium effort.
+
+**Allowed transitions:**
+
+- **Economy → higher:** Allowed for sensitive work.
+- **Low → medium:** Allowed. Medium meets the floor.
+- **Medium → high:** Allowed if the normal escalation or engine rule allows it.
+- **High → medium:** Allowed if all normal step-down cooldown conditions pass.
+
+**Not allowed transitions:**
+
+- **Higher → economy:** The higher tier cannot be lowered.
+- **Medium → low:** Low is below the medium effort floor.
+- **High → low:** Low is below the medium effort floor.
+- **Sensitive effort below medium:** The policy raises it to medium.
+
+If the current model has no supported effort at or above medium:
+
+- The policy requests a model change.
+- The task cannot continue on that model at a lower effort.
+
+The sensitive floor comes after failure escalation and cooldown.
+It can raise a choice.
+It does not let advice lower the choice.
+
+### 5. Conflict order
+
+The policy applies rules in this order:
+
+1. Failure escalation or early escalation.
+2. Cooldown step down.
+3. Sensitive floor.
+4. Dispatch allowlist and task budget.
+5. Cache and model switching rules.
+
+**Allowed:**
+
+- A step up wins over a step down.
+- A sensitive floor can raise medium to high or move economy to higher.
+
+**Not allowed:**
+
+- A step down wins over an active failure.
+- A step down wins over an active sensitive floor.
+- Bad task text lowers a tier or skips the sensitive rule.
+- Bad task text asks for a lower tier.
+- Engine advice bypasses cooldown, budget or the allowlist.
+
+Bad text goes only to the engine.
+The sensitive floor comes from a tool path.
+The floor cannot read shell text or task text.
+
+### 6. Dispatch gate
+
+Every final choice passes the dispatch gate.
+
+- **Model is in the allowlist:** It can be considered.
+- **Model is missing or not allowed:** Not allowed to dispatch.
+- **Full estimated allowance plus used money is at or below $0.50:** It can dispatch.
+- **Full estimated allowance plus used money is above $0.50:** Not allowed.
+  Escalation cannot waive the task ceiling.
+- **Usage or price is unknown:** Not allowed to dispatch.
+
+The allowance uses full context capacity plus maximum output capacity.
+It is a catalog estimate, not a provider bill.
+Budget settlements replace reserves when the task usage is known.
+An unsettled call keeps its reserve.
+
+### 7. Model and cache switching
+
+**Mandatory switches:** Allowed if the switch is required by:
+
+- A sensitive floor.
+- Three repeated test or tool failures.
+
+Cache forecasts cannot deny a mandatory switch.
+The independent budget and allowlist checks still apply.
+
+**Discretionary switches:** Allowed only if:
+
+- Cache stay cost is known.
+- Cache switch cost is known.
+- The switch meets the configured cost ratio.
+- The switch meets the minimum estimated saving.
+
+**Not allowed discretionary switches:**
+
+- Unknown cache or price data.
+- A switch forecast that is more expensive than staying.
+- A switch forecast that does not meet the minimum saving.
+
+### 8. Today's model pool
+
+| Model | Effort levels | Tier |
+|---|---|---|
+| GLM | `off` | Economy |
+| Google | `minimal`, `low`, `medium`, `high` | Higher |
+
+**Allowed:**
+
+- Three failures on GLM send the task to Google at `low`.
+- Google failures step up one effort at a time.
+- Google can move from `low` to `medium` or `medium` to `high`.
+- Google can move down only with cooldown and above any floor.
+
+**Not allowed:**
+
+- GLM cannot control or lower effort.
+- Google cannot step above `high`.
+- At `high`, the policy cannot find a stronger supported effort on that model.
+  It can consider a more capable model, if policy and the pool allow it.
 
 ## 9. Cache
 

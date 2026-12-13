@@ -123,6 +123,46 @@ class EvaluationPlanChecks(unittest.TestCase):
                 run(self.destination,'Best',root=self.root)
         process.assert_not_called()
 
+    def test_followup_prepares_best_only_and_cannot_publish_as_a_formal_comparison(self):
+        from eval.outputs import publish
+        task = self.tasks/'official-task'
+        task.mkdir()
+        (task/'task.toml').write_text('fixture metadata')
+        prepare(self.root/'HELDOUT.md', self.tasks, self.destination, purpose='heldout-followup',
+                model_pool='google-openai', root=self.root)
+        plan = verify_plan(self.destination, root=self.root)
+        self.assertEqual(set(plan['jobConfigSha256']), {'Best'})
+        self.assertNotIn('selectionId', plan)
+        job = json.loads((self.destination/'Best.job.json').read_text())
+        self.assertEqual(job['agents'][0]['kwargs']['evaluation_purpose'], 'heldout-followup')
+        self.assertEqual(job['n_samples'], 1)
+        self.assertEqual(job['retry']['max_retries'], 0)
+        with patch('eval.run_evaluation.EXECUTION_PAUSED', False), patch('eval.run_evaluation.subprocess.run') as launch:
+            with self.assertRaises(ValueError):
+                run(self.destination, 'A', root=self.root)
+            launch.assert_not_called()
+        with self.assertRaisesRegex(ValueError, 'Publication requires held-out inputs'):
+            publish(self.destination, [], self.root/'would-be-bundle', root=self.root)
+
+    def test_openai_mini_plan_is_best_only_with_openai_credentials_and_spend_opt_in(self):
+        task = self.tasks/'official-task'
+        task.mkdir()
+        (task/'task.toml').write_text('fixture metadata')
+        prepare(self.root/'HELDOUT.md', self.tasks, self.destination, purpose='heldout-followup',
+                model_pool='openai-mini', root=self.root)
+        plan = verify_plan(self.destination, root=self.root)
+        self.assertEqual(set(plan['jobConfigSha256']), {'Best'})
+        job = json.loads((self.destination/'Best.job.json').read_text())
+        self.assertEqual(job['agents'][0]['model_name'], 'openai/gpt-4o-mini')
+        self.assertEqual(job['agents'][0]['kwargs']['model_pool'], 'openai-mini')
+        self.assertTrue(job['environment']['extra_docker_compose'][1].endswith(
+            'harbor-openai-mini-Best.compose.yaml'))
+        with patch.dict('os.environ', {'ROUTER_ALLOW_OPENAI_API': ''}):
+            with patch('eval.run_evaluation.subprocess.run') as launch:
+                with self.assertRaisesRegex(RuntimeError, 'explicit ROUTER_ALLOW_OPENAI_API'):
+                    run(self.destination, 'Best', root=self.root)
+                launch.assert_not_called()
+
     def test_execution_pause_is_checked_before_any_subprocess(self):
         with patch('eval.run_evaluation.EXECUTION_PAUSED',True), patch('eval.run_evaluation.subprocess.run') as subprocess_run:
             with self.assertRaisesRegex(RuntimeError,'remain paused'):

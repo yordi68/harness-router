@@ -233,6 +233,7 @@ export function evaluatePolicy(
   const testFailures = signals?.testFailuresInWindow ?? signals?.testFailureStreak ?? 0;
   const toolFailures = signals?.toolFailuresInWindow ?? signals?.toolFailureStreak ?? 0;
   const escalationRequired = testFailures >= threshold || toolFailures >= threshold;
+  const workspaceEscalation = currentTier === "economy" && signals?.noWorkspaceActionAfterReminder === true;
   const recentTests = signals?.recentFailedTests ?? 0;
   const recentWork = signals?.recentFailedWork ?? 0;
   const effortIndex = effort?.supported.indexOf(effort.current) ?? -1;
@@ -249,7 +250,10 @@ export function evaluatePolicy(
         ? `Effort already increased: require ${threshold} new failures before another escalation. Sensitive-work floors still apply.`
         : "Policy disables early escalation; the mandatory failure threshold has not been reached." };
   }
-  if (escalationRequired || earlyAllowed) {
+  if (workspaceEscalation) {
+    enforced = { action: "step_up", nextStep: "change_model",
+      reason: "The economy model ended twice without using a tool on a task that requires workspace action." };
+  } else if (escalationRequired || earlyAllowed) {
     const reason = escalationRequired
       ? `Policy requires escalation after ${threshold} new failures (tests: ${testFailures}, tools: ${toolFailures}).`
       : corroborated
@@ -266,14 +270,15 @@ export function evaluatePolicy(
     }
   }
   // Escalation wins over cooldown, including contradictory engine advice.
-  const cooldown = escalationRequired || earlyAllowed ? undefined : applyCooldown(policy, enforced, effort, signals);
+  const cooldown = workspaceEscalation || escalationRequired || earlyAllowed ? undefined : applyCooldown(policy, enforced, effort, signals);
   if (cooldown) enforced = cooldown.advice;
   const decision = applySensitiveFloor(policy, enforced, sensitivePathSeen, currentTier, effort);
   return {
     ...decision,
     // Preserve all fired rules, including cooldown followed by a sensitive floor.
-    rules: [...(escalationRequired ? ["failure_escalation"] : earlyRequested ? [earlyAllowed ? "early_escalation" : "early_escalation_disabled"] : []), ...(cooldown ? [cooldown.rule] : []), decision.rule],
-    rule: decision.rule === "default_floor" && (escalationRequired || earlyRequested)
+    rules: [...(workspaceEscalation ? ["workspace_action_escalation"] : escalationRequired ? ["failure_escalation"] : earlyRequested ? [earlyAllowed ? "early_escalation" : "early_escalation_disabled"] : []), ...(cooldown ? [cooldown.rule] : []), decision.rule],
+    rule: decision.rule === "default_floor" && workspaceEscalation ? "workspace_action_escalation"
+      : decision.rule === "default_floor" && (escalationRequired || earlyRequested)
       ? escalationRequired ? "failure_escalation" : earlyAllowed ? "early_escalation" : "early_escalation_disabled"
       : decision.rule === "default_floor" && cooldown ? cooldown.rule : decision.rule,
   };

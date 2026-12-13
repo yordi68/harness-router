@@ -6,7 +6,7 @@ import { loadCloudflareCredentials } from "./harbor-credentials.ts";
 // before Harbor's task prompt. Harbor keeps the prompt, tools, loop, timeout,
 // compaction and verifier; no max-turns extension is added here.
 export default function (pi: ExtensionAPI) {
-  if (process.env.ROUTER_MODEL_POOL !== "google-openai") loadCloudflareCredentials();
+  if (!process.env.ROUTER_MODEL_POOL || process.env.ROUTER_MODEL_POOL === "cloudflare-google") loadCloudflareCredentials();
   router(pi);
   pi.on("session_start", async (_event, ctx) => {
     const model = ctx.modelRegistry.find("routed-harness", "auto");
@@ -22,6 +22,7 @@ export default function (pi: ExtensionAPI) {
       selectedProvider: model.provider,
       selectedModel: model.id,
       initialEffort: effort ?? null,
+      ...(process.env.ROUTER_REQUIRE_WORKSPACE_ACTION === "1" ? { workspaceActionRequired: true } : {}),
     });
   });
 }

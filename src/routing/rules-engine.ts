@@ -11,6 +11,7 @@ export interface RunSignals {
   // Distinct observations from a bounded recent tool window.
   recentFailedTests?: number;
   recentFailedWork?: number;
+  noWorkspaceActionAfterReminder?: boolean;
 }
 
 export interface RouteAdvice {

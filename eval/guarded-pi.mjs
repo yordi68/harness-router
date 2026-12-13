@@ -9,11 +9,11 @@ import { evaluationTransportSymbol } from '../src/routing/evaluation-transport.t
 import { createTransportGuard } from './transport-guard.mjs';
 
 export function loadTransportPolicy(pool = process.env.ROUTER_MODEL_POOL) {
-  const alternate = pool === 'google-openai';
+  const alternate = pool === 'google-openai' || pool === 'openai-mini';
   if (pool && pool !== 'cloudflare-google' && !alternate) throw new Error('Unknown evaluation model pool.');
-  const name = alternate ? './transport-policy-google-openai.json' : './transport-policy.json';
+  const name = alternate ? `./transport-policy-${pool}.json` : './transport-policy.json';
   const policy = JSON.parse(readFileSync(new URL(name, import.meta.url), 'utf8'));
-  if ((policy.profile === 'google-openai') !== alternate) throw new Error('Transport profile does not match evaluation model pool.');
+  if (policy.profile !== (alternate ? pool : undefined)) throw new Error('Transport profile does not match evaluation model pool.');
   return policy;
 }
 
@@ -29,8 +29,8 @@ export async function runGuardedPi({transport, policy: testPolicy, args = proces
   const taskId = process.env.ROUTER_TASK_ID;
   if (!directory || !taskId) throw new Error('Evaluation requires durable task budget identity.');
   const policy = testPolicy ?? loadTransportPolicy();
-  if (!transport && policy.profile === 'google-openai' && process.env.ROUTER_ALLOW_OPENAI_API !== '1') {
-    throw new Error('Live Google/OpenAI evaluation requires ROUTER_ALLOW_OPENAI_API=1.');
+  if (!transport && policy.profile && process.env.ROUTER_ALLOW_OPENAI_API !== '1') {
+    throw new Error('Live OpenAI API evaluation requires ROUTER_ALLOW_OPENAI_API=1.');
   }
   const guard = createTransportGuard({directory, taskId, condition: process.env.ROUTER_EVAL_CONDITION,
     policy, selectionId: process.env.ROUTER_SELECTION_ID ?? null, purpose: process.env.ROUTER_EVALUATION_PURPOSE ?? 'development', evidenceKind: transport ? 'scripted-offline' : 'provider', auditPath: join(directory, 'http-events.jsonl'), fetchImpl: transport ?? globalThis.fetch});

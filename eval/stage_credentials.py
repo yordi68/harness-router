@@ -2,6 +2,7 @@
 import argparse
 from pathlib import Path
 import json
+import os
 import subprocess
 import re
 
@@ -9,21 +10,24 @@ ROOT = Path(__file__).resolve().parents[1]
 IMAGE = 'node:22.23.5-slim'
 VOLUMES = ['router-harness-google-credentials','router-harness-cloudflare-credentials']
 
-def stage_google_openai():
+def stage_api_pool(pool):
     fields = {}
     for line in (ROOT/'.env').read_text().splitlines():
         name, sep, value = line.partition('=')
         if sep and name.strip() in ('GEMINI_API_KEY', 'OPENAI_API_KEY'):
             fields[name.strip()] = value.strip().strip(chr(34)+chr(39))
-    google, openai = (fields.get(name, '') for name in ('GEMINI_API_KEY', 'OPENAI_API_KEY'))
-    if not re.fullmatch(r'[!-~]{16,}', google) or not re.fullmatch(r'sk-[A-Za-z0-9_-]+', openai):
-        raise SystemExit('Expected valid-looking GEMINI_API_KEY and OPENAI_API_KEY entries in .env.')
-    credentials = {
-        'A': {'openai': {'type': 'api_key', 'key': openai}},
-        'B': {'google': {'type': 'api_key', 'key': google}},
-    }
-    credentials['Best'] = {**credentials['A'], **credentials['B']}
-    names = {condition: 'router-google-openai-'+condition.lower() for condition in credentials}
+    openai = os.environ.get('OPENAI_API_KEY') or fields.get('OPENAI_API_KEY', '')
+    if not re.fullmatch(r'sk-[A-Za-z0-9_-]+', openai):
+        raise SystemExit('Expected a valid-looking OPENAI_API_KEY.')
+    paid = {'openai': {'type': 'api_key', 'key': openai}}
+    credentials = {'Best': paid}
+    if pool == 'google-openai':
+        google = fields.get('GEMINI_API_KEY', '')
+        if not re.fullmatch(r'[!-~]{16,}', google):
+            raise SystemExit('Expected a valid-looking GEMINI_API_KEY in .env.')
+        credentials.update(A=paid, B={'google': {'type': 'api_key', 'key': google}})
+        credentials['Best'] = {**credentials['A'], **credentials['B']}
+    names = {condition: f'router-{pool}-{condition.lower()}' for condition in credentials}
     existing = subprocess.check_output(['docker','volume','ls','--format','{{.Name}}'],text=True).splitlines()
     if any(name in existing for name in names.values()):
         raise SystemExit('An evaluation volume already exists. Inspect ownership before replacing it.')
@@ -44,7 +48,7 @@ def stage_google_openai():
         for name in created:
             subprocess.run(['docker','volume','rm',name],stdout=subprocess.DEVNULL)
         raise
-    print('Staged separate private credentials for Google/OpenAI A, B and Best.')
+    print(f'Staged private credentials for {pool}.')
 
 
 def stage():
@@ -90,8 +94,9 @@ def stage():
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--model-pool', choices=['google-openai'])
-    if parser.parse_args().model_pool == 'google-openai':
-        stage_google_openai()
+    parser.add_argument('--model-pool', choices=['google-openai', 'openai-mini'])
+    pool = parser.parse_args().model_pool
+    if pool:
+        stage_api_pool(pool)
     else:
         stage()

@@ -8,10 +8,10 @@ import statistics
 import re
 
 try:
-    from .collect_run import elapsed_ms, expected_model, latest_bundles, sha256, transport_ledger_summary, verifier_outcome
+    from .collect_run import elapsed_ms, expected_effort, expected_model, latest_bundles, matches_task_name, sha256, transport_ledger_summary, verifier_outcome
     from .provenance import canonical_digest
 except ImportError:
-    from collect_run import elapsed_ms, expected_model, latest_bundles, sha256, transport_ledger_summary, verifier_outcome
+    from collect_run import elapsed_ms, expected_effort, expected_model, latest_bundles, matches_task_name, sha256, transport_ledger_summary, verifier_outcome
     from provenance import canonical_digest
 
 
@@ -29,7 +29,9 @@ def json_lines(path):
 
 def correlate_coding_calls(admissions,assistants,model_pool=None):
     assigned={};unmatched=[]
-    if model_pool=='google-openai':
+    if model_pool=='openai-mini':
+        physical={('openai','gpt-5.4-mini'):'openai',('openai','gpt-4o-mini'):'openai-mini'}
+    elif model_pool=='google-openai':
         physical={('openai','gpt-5.4-mini'):'openai',('google','gemini-3.1-flash-lite'):'google'}
     else:
         physical={('cloudflare-workers-ai','@cf/zai-org/glm-4.7-flash'):'glm',('google','gemini-3.1-flash-lite'):'google'}
@@ -58,20 +60,20 @@ def derive(directory):
         return raw/relative
     result = json.loads(checked('result.json').read_text())
     task, condition, purpose = (manifest[key] for key in ('taskId','condition','purpose'))
-    if result.get('task_name') != 'swe-rebench/'+task or result.get('trial_name') != manifest.get('trialName'):
+    if not matches_task_name(result.get('task_name'), task, purpose) or result.get('trial_name') != manifest.get('trialName'):
         raise ValueError('Collected trial identity does not match its raw result')
-    if condition not in ('A','B','Best') or purpose not in ('development','heldout'):
+    if condition not in ('A','B','Best') or purpose not in ('development','heldout','heldout-followup'):
         raise ValueError('Unknown metric condition/purpose')
     config = (result.get('config') or {}).get('agent') or {}
     kwargs = config.get('kwargs') or {}
     if kwargs.get('evaluation_purpose') not in (None,purpose):
         raise ValueError('Run purpose changed after execution')
-    issues = []
+    issues = (['Best-only follow-up is outside the formal comparison'] if purpose=='heldout-followup' else [])
     model_pool=kwargs.get('model_pool')
     expected=expected_model(condition,purpose,model_pool)
-    alternate=model_pool=='google-openai'
-    transport_source='eval/transport-policy-google-openai.json' if alternate else 'eval/transport-policy.json'
-    if config.get('import_path')!='eval.harbor_heldout:HeldoutPi' or config.get('model_name')!=expected or kwargs.get('routing',False) is not (condition=='Best') or ((condition=='A' or alternate) and kwargs.get('reasoning_effort') is not None):
+    alternate=model_pool in ('google-openai','openai-mini')
+    transport_source=f'eval/transport-policy-{model_pool}.json' if alternate else 'eval/transport-policy.json'
+    if config.get('import_path')!='eval.harbor_heldout:HeldoutPi' or config.get('model_name')!=expected or kwargs.get('routing',False) is not (condition=='Best') or ((condition=='A' or alternate) and kwargs.get('reasoning_effort') != expected_effort(condition, model_pool)):
         issues.append('run is not the pinned evaluation configuration')
     if kwargs.get('evaluation_purpose') != purpose:
         issues.append('run purpose was not bound at execution')
@@ -83,7 +85,7 @@ def derive(directory):
         required={'src/index.ts','config/policy.json','config/request-routing.json','config/models.json',
                   'config/decision-engine.json',transport_source,'eval/harbor_heldout.py','eval/guarded-pi.mjs'}
         if alternate:
-            required.add('config/google-openai.json')
+            required.add(f'config/{model_pool}.json')
         maps=[runtime.get(key) for key in ('sourceSha256','comparableSha256')]
         if runtime.get('schemaVersion')!=1 or any(not isinstance(mapping,dict) or not required<=set(mapping) for mapping in maps) or set(maps[0])!=set(maps[1]) or any(not isinstance(value,str) or re.fullmatch('[a-f0-9]{64}',value) is None for mapping in maps for value in mapping.values()):
             raise ValueError('Runtime provenance is missing required source hashes')
@@ -115,6 +117,8 @@ def derive(directory):
         raise ValueError('HTTP metric event has no admitted request')
     allowed=({'A':{'openai'}, 'B':{'google'}, 'Best':{'google','openai'}} if alternate else
              {'A':{'google'}, 'B':{'glm'}, 'Best':{'glm','google','clef'}})[condition]
+    if model_pool=='openai-mini':
+        allowed={'A':{'openai'}, 'B':{'openai-mini'}, 'Best':{'openai', 'openai-mini'}}[condition]
     if any(event.get('model') not in allowed or not number(event.get('reservedUsd')) for event in admissions.values()):
         raise ValueError('HTTP admission violates the labelled pinned condition')
     if not admissions:
@@ -148,7 +152,7 @@ def derive(directory):
         if not profile or profile.get('version') not in ('1.1.0','1.2.0') or any(event.get('policyVersion')!=profile['version'] for event in starts):
             raise ValueError('Missing or inconsistent Google/OpenAI transport policy')
         for identity,event in admissions.items():
-            if event['model']!='openai':
+            if event['model'] not in ('openai','openai-mini'):
                 continue
             cap=event.get('maxOutputTokens')
             if not count(cap) or not 16<=cap<=16384 or valid_usages.get(identity,{}).get('output',0)>cap:
@@ -342,9 +346,11 @@ def aggregate(runs, *, purpose, task_ids, heldout=Path(__file__).resolve().paren
 def render(report):
     value=lambda item:'unknown' if item is None else f'{item:.6g}'
     matrix={(item['condition'],item['taskId']):item for item in report['runs']}
-    pinned=('A pins GPT-5.4 mini at default effort. B pins Gemini 3.1 Flash-Lite at default effort.'
-            if report['runs'][0].get('modelPool')=='google-openai' else
-            'A pins Gemini 3.1 Flash-Lite at default effort. B pins GLM-4.7-Flash.')
+    pool=report['runs'][0].get('modelPool')
+    pinned={
+        'google-openai': 'A pins GPT-5.4 mini at default effort. B pins Gemini 3.1 Flash-Lite at default effort.',
+        'openai-mini': 'A pins GPT-5.4 mini at low effort. B pins GPT-4o mini with effort off.',
+    }.get(pool, 'A pins Gemini 3.1 Flash-Lite at default effort. B pins GLM-4.7-Flash.')
     lines=['# '+('Held-out results' if report['purpose']=='heldout' else 'Development results'),'',
            pinned+' Best uses '+(report['bestEngine'] or 'unknown')+'.','',
            'Task order for outcomes and wall times: '+', '.join(report['taskIds'])+'.','',

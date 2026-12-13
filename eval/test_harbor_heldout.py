@@ -51,6 +51,28 @@ class HeldoutAdapterChecks(unittest.IsolatedAsyncioTestCase):
             self.assertEqual((self.logs/'router-inputs/transport-policy.json').read_bytes(),
                              (ROOT/'eval'/policy).read_bytes())
 
+    async def test_openai_mini_followup_captures_the_executed_profile(self):
+        agent = HeldoutPi(logs_dir=self.logs, model_name='openai/gpt-4o-mini', routing=True,
+                          model_pool='openai-mini', evaluation_purpose='heldout-followup')
+        self.assertEqual(agent._initial_effort(), 'off')
+        self.assertEqual(agent.condition, 'Best')
+        environment = AsyncMock()
+        agent._detect_version = AsyncMock(return_value='1.8.0')
+        agent.exec_as_agent = AsyncMock()
+        await agent.configure(environment)
+        environment.upload_dir.assert_any_await(ROOT/'config', f'{REMOTE}/config')
+        policy = 'transport-policy-openai-mini.json'
+        environment.upload_file.assert_any_await(ROOT/'eval'/policy, f'{REMOTE}/eval/{policy}')
+        self.assertEqual((self.logs/'router-inputs/openai-mini.json').read_bytes(),
+                         (ROOT/'config/openai-mini.json').read_bytes())
+
+    async def test_openai_mini_followup_enables_workspace_completion_check(self):
+        agent = HeldoutPi(logs_dir=self.logs, model_name='openai/gpt-4o-mini', routing=True,
+                          model_pool='openai-mini', evaluation_purpose='heldout-followup')
+        with patch.object(Pi, 'exec_as_agent', new_callable=AsyncMock) as inherited:
+            await agent.exec_as_agent(AsyncMock(), 'pi --print --mode json ')
+            self.assertEqual(inherited.await_args.kwargs['env']['ROUTER_REQUIRE_WORKSPACE_ACTION'], '1')
+
     def test_best_selects_the_router_and_keeps_task_timeout(self):
         agent = HeldoutPi(logs_dir=self.logs, model_name=BEST_OUTER_MODEL, routing=True)
         self.assertEqual(agent.version(), "1.8.0")

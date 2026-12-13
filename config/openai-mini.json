@@ -1,0 +1,44 @@
+{
+  "policyVersion": "0.16.0",
+  "earlyEvidenceToolWindow": 8,
+  "allowedModels": [
+    { "provider": "openai", "id": "gpt-4o-mini" },
+    { "provider": "openai", "id": "gpt-5.4-mini" }
+  ],
+  "candidates": [
+    {
+      "provider": "openai",
+      "model": "gpt-4o-mini",
+      "tier": "economy",
+      "initialEffort": "off",
+      "allowedEfforts": ["off"]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.4-mini",
+      "tier": "higher",
+      "initialEffort": "low",
+      "allowedEfforts": ["low", "medium", "high"]
+    }
+  ],
+  "models": [
+    {
+      "provider": "openai",
+      "id": "gpt-4o-mini",
+      "cacheSupport": "supported",
+      "cacheReadUsdPerMillionTokensForOurAccess": 0.075,
+      "cacheWriteUsdPerMillionTokensForOurAccess": 0.15,
+      "cacheAccessBasis": "Pi 1.8.0 catalog cached input and ordinary input for a fresh prefix. Estimates only."
+    },
+    {
+      "provider": "openai",
+      "id": "gpt-5.4-mini",
+      "cacheSupport": "supported",
+      "cacheReadUsdPerMillionTokensForOurAccess": 0.075,
+      "cacheWriteUsdPerMillionTokensForOurAccess": 0.75,
+      "cacheAccessBasis": "Pi 1.8.0 catalog cached input and ordinary input for a fresh prefix. Estimates only."
+    }
+  ],
+  "openaiMaxOutputTokens": 16384,
+  "maxEstimatedUsdPerTask": 1
+}

@@ -20,10 +20,10 @@ const post = body => ({method:'POST',body});
 const sse = rows => new Response(rows.map(row=>'data: '+JSON.stringify(row)+'\n\n').join('')+'data: [DONE]\n\n',{headers:{'content-type':'text/event-stream'}});
 const glmSuccess = () => sse([{choices:[{finish_reason:'stop'}],usage:{prompt_tokens:100,completion_tokens:20}}]);
 const googleSuccess = () => sse([{candidates:[{finishReason:'STOP',content:{parts:[{text:'fixture'}]}}],usageMetadata:{promptTokenCount:100,candidatesTokenCount:20,thoughtsTokenCount:10}}]);
-function fixture(t, condition='B', fetchImpl=async()=>glmSuccess(), policy=profile) {
+function fixture(t, condition='B', fetchImpl=async()=>glmSuccess(), policy=profile, purpose='development') {
   const directory=mkdtempSync(join(tmpdir(),'router-eval-http-'));
   t.after(()=>rmSync(directory,{recursive:true,force:true}));
-  const options={directory,taskId:'fixture',condition,policy,fetchImpl,auditPath:join(directory,'audit.jsonl'),accountId:()=>account};
+  const options={directory,taskId:'fixture',condition,policy,purpose,fetchImpl,auditPath:join(directory,'audit.jsonl'),accountId:()=>account};
   return {guard:createTransportGuard(options),options,
     events:()=>readFileSync(options.auditPath,'utf8').trim().split('\n').map(JSON.parse)};
 }
@@ -42,6 +42,23 @@ const openaiEstimate = (200*0.75+100*0.075+20*4.5)/1e6;
 
 const googleOpenAIFixture = (t, condition='A', fetchImpl=async()=>responsesSse(responsesCompleted), policy=googleOpenAI) =>
   fixture(t,condition,fetchImpl,policy);
+
+test('OpenAI-only follow-up admits both models at distinct rates and excludes Gemini', async t => {
+  const policy = loadTransportPolicy('openai-mini');
+  const {guard, events} = fixture(t, 'Best', async request => {
+    assert.equal((await request.json()).max_output_tokens, 16384);
+    return responsesSse(responsesCompleted);
+  }, policy, 'heldout-followup');
+  const economy = postJSON({...openaiBody, model:'gpt-4o-mini'});
+  economy.headers.authorization = 'Bearer sk-synthetic';
+  await (await guard.fetch(openai, economy)).text();
+  await (await guard.fetch(openai, postJSON(openaiBody))).text();
+  await assert.rejects(guard.fetch(googleUrl, post(googleBody)), {code:'provider_or_model_not_allowed'});
+  const admissions = events().filter(event => event.kind === 'http_admitted');
+  assert.deepEqual(admissions.map(event => [event.model, event.reservedUsd]),
+    [['openai-mini', (128000 * 0.15 + 16384 * 0.6) / 1e6], ['openai', openaiAllowance]]);
+  assert.equal(guard.snapshot().usedUsd, (200 * 0.15 + 100 * 0.075 + 20 * 0.6) / 1e6 + openaiEstimate);
+});
 
 test('evaluation gate preserves request and response bytes, settles only explicit usage', async t => {
   const response=glmSuccess();const expected=await response.clone().text();

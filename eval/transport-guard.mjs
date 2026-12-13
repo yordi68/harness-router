@@ -5,20 +5,25 @@ import { retryAfterTime } from '../src/routing/session-state.ts';
 import { SharedBudget, SharedBudgetError } from '../src/routing/shared-budget.ts';
 
 const integer = value => Number.isSafeInteger(value) && value >= 0;
-const openaiModel = 'gpt-5.4-mini';
+const openaiModels = new Map([['gpt-5.4-mini', 'openai'], ['gpt-4o-mini', 'openai-mini']]);
+const openaiPricing = [400000, 16384, 0.75, 4.5, 0.075];
 const reservation = (model, outputLimit = model.maxOutputTokens) =>
   (model.contextWindow * model.inputUsdPerMillion + outputLimit * model.outputUsdPerMillion) / 1e6;
 export function validateTransportPolicy(policy) {
-  const alternate = policy?.profile === 'google-openai';
+  const openaiOnly = policy?.profile === 'openai-mini';
+  const alternate = openaiOnly || policy?.profile === 'google-openai';
   const revised = alternate && policy.version === '1.2.0';
-  if (!policy || (!alternate && policy.profile !== undefined) || (alternate ? !['1.1.0','1.2.0'].includes(policy.version) : policy.version !== '1.0.0') ||
+  if (!policy || (!alternate && policy.profile !== undefined) || (openaiOnly ? !revised : alternate ? !['1.1.0','1.2.0'].includes(policy.version) : policy.version !== '1.0.0') ||
       (alternate ? !(typeof policy.estimatedTaskLimitUsd === 'number' && policy.estimatedTaskLimitUsd > 0 && policy.estimatedTaskLimitUsd <= (revised ? 1 : 0.5)) : policy.estimatedTaskLimitUsd !== 0.5) ||
       !Number.isSafeInteger(policy.maxHttpRequests) || policy.maxHttpRequests < 1 || policy.maxHttpRequests > 200 ||
       !Number.isSafeInteger(policy.maxRequestBytes) || policy.maxRequestBytes < 1 || policy.maxRequestBytes > 4194304 ||
       !Number.isSafeInteger(policy.maxUsageEventBytes) || policy.maxUsageEventBytes < 1 || policy.maxUsageEventBytes > 262144) throw new Error('Invalid evaluation transport policy.');
-  const expected = {
+  const expected = openaiOnly ? {
+    'openai-mini': [128000, 16384, 0.15, 0.6, 0.075],
+    openai: openaiPricing,
+  } : {
     google: [1048576, 65536, 0.25, 1.5, revised ? 0.025 : undefined],
-    ...(alternate ? {openai: [400000, 16384, 0.75, 4.5, 0.075]} : {glm: [131072, 131072, 0.0605, 0.4], clef: [24576, 0, 0.038, 0]}),
+    ...(alternate ? {openai: openaiPricing} : {glm: [131072, 131072, 0.0605, 0.4], clef: [24576, 0, 0.038, 0]}),
   };
   if (Object.keys(policy.models ?? {}).length !== Object.keys(expected).length) throw new Error('Unexpected evaluation transport model set.');
   for (const [key, values] of Object.entries(expected)) {
@@ -32,15 +37,16 @@ export function validateTransportPolicy(policy) {
 // the router ledger, which accounts for the same work at a different boundary.
 export function createTransportGuard({directory, taskId, condition, policy, purpose = 'development', evidenceKind = 'scripted-offline', selectionId = null, fetchImpl = globalThis.fetch, auditPath, accountId = () => process.env.CLOUDFLARE_ACCOUNT_ID}) {
   validateTransportPolicy(policy);
-  const alternate = policy.profile === 'google-openai';
+  const openaiOnly = policy.profile === 'openai-mini';
+  const alternate = openaiOnly || policy.profile === 'google-openai';
   const revised = alternate && policy.version === '1.2.0';
   const googleModel = 'gemini-3.1-flash-lite';
   const googleMethods = new Set(['streamGenerateContent', 'generateContent'].map(method =>
     `/v1beta/models/${googleModel}:${method}`));
   const allowed = new Set(condition === 'Best' ? Object.keys(policy.models) :
-    [condition === 'A' ? (alternate ? 'openai' : 'google') : (alternate ? 'google' : 'glm')]);
+    [condition === 'A' ? (alternate ? 'openai' : 'google') : (openaiOnly ? 'openai-mini' : alternate ? 'google' : 'glm')]);
   if (selectionId !== null && !/^[a-f0-9]{64}$/.test(selectionId)) throw new Error('Invalid transport selection identity.');
-  if (!['development', 'heldout'].includes(purpose) || !['scripted-offline', 'provider'].includes(evidenceKind) || !['A', 'B', 'Best'].includes(condition) || typeof fetchImpl !== 'function' || !auditPath) throw new Error('Evaluation transport identity is missing.');
+  if (!['development', 'heldout', 'heldout-followup'].includes(purpose) || (purpose === 'heldout-followup' && (!alternate || condition !== 'Best' || selectionId !== null)) || (openaiOnly && purpose === 'heldout') || !['scripted-offline', 'provider'].includes(evidenceKind) || !['A', 'B', 'Best'].includes(condition) || typeof fetchImpl !== 'function' || !auditPath) throw new Error('Evaluation transport identity is missing.');
   const ledger = new SharedBudget(directory, taskId + ':transport', policy.estimatedTaskLimitUsd, policy.maxHttpRequests);
   const sessionId = randomUUID();
   const audit = data => {
@@ -87,8 +93,9 @@ export function createTransportGuard({directory, taskId, condition, policy, purp
     if (url.hostname === 'generativelanguage.googleapis.com' && googleMethods.has(url.pathname)) key = 'google';
     if (cloudflarePath && url.hostname === 'api.cloudflare.com' &&
         url.pathname === cloudflarePath + 'run/@cf/cloudflare/clef-flash' && body.model === 'clef-flash') key = 'clef';
-    if (url.hostname === 'api.openai.com' && url.pathname === '/v1/responses' && !url.search && body.model === openaiModel) key = 'openai';
+    if (url.hostname === 'api.openai.com' && url.pathname === '/v1/responses' && !url.search) key = openaiModels.get(body.model);
     if (!allowed.has(key)) return denied('provider_or_model_not_allowed');
+    const usesOpenAI = key === 'openai' || key === 'openai-mini';
     // Only text prices are established. Never guess prices for image/audio data.
     const containsNonText = value => value && typeof value === 'object' &&
       (['input_image', 'input_file', 'input_audio'].includes(value.type) ||
@@ -99,9 +106,9 @@ export function createTransportGuard({directory, taskId, condition, policy, purp
     )) return denied('unsupported_google_pricing');
     const model = policy.models[key];
     let cap = key === 'glm' ? body.max_tokens ?? body.max_completion_tokens : key === 'google' ? body.generationConfig?.maxOutputTokens :
-      key === 'openai' ? body.max_output_tokens : 0;
+      usesOpenAI ? body.max_output_tokens : 0;
     let clamped = false;
-    if (key === 'openai') {
+    if (usesOpenAI) {
       // ChatGPT sign-in omits max_output_tokens. Only use an explicitly
       // enabled OpenAI API key, for which the wire limit is supported.
       if (!/^Bearer sk-[^\s,]+$/.test(request.headers.get('authorization') ?? '')) return denied('openai_api_key_required');
@@ -118,7 +125,7 @@ export function createTransportGuard({directory, taskId, condition, policy, purp
         clamped = true;
       }
     }
-    const minimum = key === 'openai' ? 16 : key === 'clef' ? 0 : 1;
+    const minimum = usesOpenAI ? 16 : key === 'clef' ? 0 : 1;
     if (cap !== undefined && (!integer(cap) || cap < minimum || cap > model.maxOutputTokens)) return denied('output_capacity_not_allowed');
     const allowance = reservation(model, revised ? cap : undefined);
     const id = randomUUID();
@@ -126,7 +133,7 @@ export function createTransportGuard({directory, taskId, condition, policy, purp
     catch (error) { return denied(error instanceof SharedBudgetError ? error.code : 'ledger_error'); }
     const startedAtMs = Date.now();
     audit({kind: 'http_admitted', requestId: id, model: key, reservedUsd: allowance,
-      ...(key === 'openai' ? {maxOutputTokens: cap, outputClamped: clamped} : revised ? {maxOutputTokens: cap ?? model.maxOutputTokens} : {})});
+      ...(usesOpenAI ? {maxOutputTokens: cap, outputClamped: clamped} : revised ? {maxOutputTokens: cap ?? model.maxOutputTokens} : {})});
     let timingFinished = false;
     const endTiming = (reason, status = null) => {
       if (timingFinished) return;
@@ -142,7 +149,8 @@ export function createTransportGuard({directory, taskId, condition, policy, purp
     }
     audit({kind: 'http_status', requestId: id, status: response.status});
     if (response.status === 429) {
-      const pause=ledger.pauseForQuota(key === 'google' || key === 'openai' ? key : 'cloudflare-workers-ai', key,
+      const pause=ledger.pauseForQuota(usesOpenAI ? 'openai' : key === 'google' ? 'google' : 'cloudflare-workers-ai',
+        openaiOnly && usesOpenAI ? body.model : key,
         retryAfterTime(Object.fromEntries(response.headers),Date.now()));
       audit({kind: 'http_quota_paused', requestId: id, pause});
     }
@@ -162,7 +170,7 @@ export function createTransportGuard({directory, taskId, condition, policy, purp
         if (!integer(u.prompt_tokens) || !integer(u.completion_tokens) ||
             (u.prompt_tokens_details?.cached_tokens !== undefined && !integer(u.prompt_tokens_details.cached_tokens))) { invalid = true; return; }
         next = {input: u.prompt_tokens, output: u.completion_tokens, cache: u.prompt_tokens_details?.cached_tokens ?? 0, cacheReported: u.prompt_tokens_details?.cached_tokens !== undefined};
-      } else if (key === 'openai') {
+      } else if (usesOpenAI) {
         // Responses reports cumulative final usage. Reasoning tokens are
         // already in output_tokens, and cached tokens are a subset of input.
         if (['response.failed', 'response.incomplete', 'error'].includes(data.type)) { invalid = true; return; }
@@ -183,7 +191,7 @@ export function createTransportGuard({directory, taskId, condition, policy, purp
         next = {input: u.input_tokens, output: u.output_tokens, cache: 0, cacheReported: false};
         terminal = data.success === true;
       }
-      if (key !== 'openai' && (data.candidates?.some(c => typeof c.finishReason === 'string') || data.choices?.some(c => c.finish_reason !== null && c.finish_reason !== undefined))) terminal = true;
+      if (!usesOpenAI && (data.candidates?.some(c => typeof c.finishReason === 'string') || data.choices?.some(c => c.finish_reason !== null && c.finish_reason !== undefined))) terminal = true;
       if (key === 'google' && terminal && data.usageMetadata) protocolComplete = true;
       if (next) {
         if (next.input > model.contextWindow || next.output > model.maxOutputTokens || next.cache > next.input) invalid = true;
@@ -265,7 +273,7 @@ export function createTransportGuard({directory, taskId, condition, policy, purp
     if (!Array.isArray(nextCalls) || nextCalls.length < 1 || nextCalls.length > 2) return reject('invalid_resume_calls');
     const keys=nextCalls.map(call => {
       if (call?.provider==='google' && call.id===googleModel && allowed.has('google')) return 'google';
-      if (call?.provider==='openai' && call.id===openaiModel && allowed.has('openai')) return 'openai';
+      if (call?.provider==='openai' && allowed.has(openaiModels.get(call.id))) return openaiModels.get(call.id);
       if (call?.provider==='cloudflare-workers-ai' && call.id==='@cf/zai-org/glm-4.7-flash' && allowed.has('glm')) return 'glm';
       if (call?.provider==='cloudflare-workers-ai' && call.id==='@cf/cloudflare/clef-flash' && allowed.has('clef')) return 'clef';
       return null;

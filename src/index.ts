@@ -29,6 +29,8 @@ export default function (pi: ExtensionAPI) {
   const pool = loadModelPool(process.env.ROUTER_MODEL_POOL, file =>
     JSON.parse(readFileSync(new URL(`../config/${file}`, import.meta.url), "utf8")), process.env.ROUTER_ALLOW_OPENAI_API);
   const { policy, reporting, routing, cacheProfiles, openaiMaxOutputTokens } = pool;
+  const requireWorkspaceAction = pool.name === "openai-mini" && process.env.ROUTER_REQUIRE_WORKSPACE_ACTION === "1";
+  const workspaceEndEntry = "routed-harness-workspace-action";
   function codingModel(ctx: ExtensionContext, config: CodingChoice) {
     const model = ctx.modelRegistry.find(config.provider, config.model);
     return model && boundedModel(model, openaiMaxOutputTokens);
@@ -37,7 +39,7 @@ export default function (pi: ExtensionAPI) {
   const engineSettings = validateEngineSettings(JSON.parse(
     readFileSync(new URL("../config/decision-engine.json", import.meta.url), "utf8"),
   ));
-  if (!useCloudflare && engineSettings.selected === "clef-flash") throw new Error("The Google/OpenAI pool requires a local decision engine.");
+  if (!useCloudflare && engineSettings.selected === "clef-flash") throw new Error("This model pool requires a local decision engine.");
   function evidenceKind(ctx: ExtensionContext): "development" | "scripted-offline" {
     const metadata = ctx.sessionManager.getEntries().find((e) => e.type === "custom" && e.customType === "routed-harness-task-metadata");
     const saved = metadata?.type === "custom" ? (metadata.data as { evidenceKind?: unknown })?.evidenceKind : undefined;
@@ -102,7 +104,7 @@ export default function (pi: ExtensionAPI) {
   pi.on("before_provider_request", (event) => {
     const adapted = adaptGoogleToolHistory?.(event.payload);
     const payload = (adapted ?? event.payload) as any;
-    if (openaiMaxOutputTokens && payload?.model === "gpt-5.4-mini") {
+    if (openaiMaxOutputTokens && routing.candidates.some(c => c.provider === "openai" && c.model === payload?.model)) {
       return capResponsesPayload(payload, childId ? policy.subtasks.maxOutputTokens : openaiMaxOutputTokens);
     }
     if (!childId) return adapted;
@@ -306,12 +308,16 @@ export default function (pi: ExtensionAPI) {
         const model = codingModel(ctx, currentConfig);
         if (!model) throw new Error("Current physical model is not in Pi's catalog.");
         const { getSupportedThinkingLevels } = await import("@earendil-works/pi-ai/compat");
-        const current = protectedChoice?.effort ?? (request.state && request.state.selectedEffort === request.thinkingLevel
+        const current = pool.name === "openai-mini" && currentConfig.tier === "economy" ? currentConfig.initialEffort
+          : protectedChoice?.effort ?? (request.state && request.state.selectedEffort === request.thinkingLevel
           ? request.state.effort
           : request.state ? request.thinkingLevel : request.previous?.thinkingLevel ?? currentConfig.initialEffort);
         const input = request.reason === "direct"
           ? { toolFailureStreak: 0, testFailureStreak: 0, successfulTurns: 0 }
-          : signals();
+          : { ...signals(), ...(requireWorkspaceAction && !childId && completedToolCalls === 0 &&
+              ctx.sessionManager.getEntries().some(entry => entry.type === "custom" &&
+                entry.customType === workspaceEndEntry && (entry.data as { action?: string })?.action === "escalate")
+            ? { noWorkspaceActionAfterReminder: true } : {}) };
         const available = ctx.modelRegistry.getAvailable();
         const candidates = routing.candidates.flatMap((config) => {
           const physical = codingModel(ctx, config);
@@ -512,6 +518,26 @@ export default function (pi: ExtensionAPI) {
     if (latestTaskOutcome(ctx.sessionManager.getEntries()).status !== "unknown") {
       pi.appendEntry("routed-harness-outcome", { status: "unknown", source: "agent_work_resumed", atMs: Date.now() });
     }
+  });
+
+  pi.on("agent_before_settle", (event, ctx) => {
+    if (!requireWorkspaceAction || childId || completedToolCalls !== 0 || event.outcome !== "completed" ||
+        event.continue || ctx.signal?.aborted ||
+        ctx.model?.provider !== "routed-harness" || ctx.model.id !== "auto" ||
+        lastBoundaryDecision?.config.tier !== "economy") return;
+    const lastMessage = event.context.contextMessages.at(-1);
+    if (lastMessage?.role !== "assistant" || lastMessage.stopReason !== "stop" ||
+        lastMessage.model !== lastBoundaryDecision.config.model) return;
+    const previous = ctx.sessionManager.getEntries().findLast(entry =>
+      entry.type === "custom" && entry.customType === workspaceEndEntry);
+    const checkpoint = previous?.type === "custom" ? previous.data as { decisionId: string; action: string } : undefined;
+    if (checkpoint?.action === "escalate" || checkpoint?.decisionId === lastBoundaryDecision.id) return;
+    const action = checkpoint ? "escalate" : "remind";
+    return { continue: true, entries: [
+      { type: "custom", customType: workspaceEndEntry, data: { action, decisionId: lastBoundaryDecision.id } },
+      { type: "custom_message", customType: workspaceEndEntry, display: true,
+        content: "This task requires a change in the workspace. Use the available tools to inspect the files, make the requested change, and run relevant tests before giving your final response." },
+    ] };
   });
 
   pi.on("agent_settled", (_event, ctx) => {

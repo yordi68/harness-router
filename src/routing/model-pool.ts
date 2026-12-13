@@ -4,7 +4,7 @@ import { validateRoutingSettings } from "./model-selection.ts";
 import { validatePolicy } from "./policy.ts";
 import { validateReportingSettings } from "./reporting.ts";
 
-// Only these two profiles are accepted. A misspelling must not silently send
+// Only named profiles are accepted. A misspelling must not silently send
 // task data to the default providers. Never use an environment value as a path.
 export function loadModelPool(name: string | undefined, read: (file: string) => unknown, allowOpenAI?: string) {
   const base = validatePolicy(read("policy.json"));
@@ -14,9 +14,10 @@ export function loadModelPool(name: string | undefined, read: (file: string) => 
     routing: validateRoutingSettings(read("request-routing.json")),
     cacheProfiles: loadCacheProfiles(read("models.json")), openaiMaxOutputTokens: undefined,
   };
-  if (name !== "google-openai") throw new Error("Unknown ROUTER_MODEL_POOL.");
-  if (allowOpenAI !== "1") throw new Error("The Google/OpenAI pool requires explicit ROUTER_ALLOW_OPENAI_API=1.");
-  const profile = read("google-openai.json") as {
+  if (name !== "google-openai" && name !== "openai-mini") throw new Error("Unknown ROUTER_MODEL_POOL.");
+  if (allowOpenAI !== "1") throw new Error("This model pool requires explicit ROUTER_ALLOW_OPENAI_API=1.");
+  const openaiOnly = name === "openai-mini";
+  const profile = read(openaiOnly ? "openai-mini.json" : "google-openai.json") as {
     policyVersion: string; earlyEvidenceToolWindow: number; maxEstimatedUsdPerTask: number; allowedModels: unknown; candidates: unknown[]; openaiMaxOutputTokens: number;
   };
   const policy = validatePolicy({ ...base, version: profile.policyVersion,
@@ -25,12 +26,15 @@ export function loadModelPool(name: string | undefined, read: (file: string) => 
     allowedModels: profile.allowedModels, allowedDecisionModels: [] });
   const routing = validateRoutingSettings({ ...profile.candidates[0] as object, candidates: profile.candidates });
   const [economy, higher] = routing.candidates;
-  if (routing.candidates.length !== 2 || economy.provider !== "google" || economy.model !== "gemini-3.1-flash-lite" ||
+  if (routing.candidates.length !== 2 ||
+      economy.provider !== (openaiOnly ? "openai" : "google") ||
+      economy.model !== (openaiOnly ? "gpt-4o-mini" : "gemini-3.1-flash-lite") ||
+      (openaiOnly && (economy.initialEffort !== "off" || economy.allowedEfforts?.length !== 1)) ||
       economy.tier !== "economy" || higher.provider !== "openai" || higher.model !== "gpt-5.4-mini" ||
       higher.tier !== "higher" || profile.openaiMaxOutputTokens !== 16384 || profile.maxEstimatedUsdPerTask !== 1 ||
       policy.allowedModels.length !== 2 || !routing.candidates.every(c =>
         policy.allowedModels.some(m => m.provider === c.provider && m.id === c.model))) {
-    throw new Error("Inconsistent Google/OpenAI pool or allowlist.");
+    throw new Error("Inconsistent model pool or allowlist.");
   }
   return {
     name, policy, routing, cacheProfiles: loadCacheProfiles(profile), openaiMaxOutputTokens: profile.openaiMaxOutputTokens,
@@ -42,7 +46,7 @@ export function loadModelPool(name: string | undefined, read: (file: string) => 
 // mutate the shared registry. The account-login path ignores output caps.
 export function boundedModel<M extends PricedModel & { api: string }>(model: M, limit?: number): M {
   if (!limit || model.provider !== "openai") return model;
-  if (model.api !== "openai-responses" || model.id !== "gpt-5.4-mini") {
+  if (model.api !== "openai-responses" || !["gpt-4o-mini", "gpt-5.4-mini"].includes(model.id)) {
     throw new Error("Output cap requires the configured OpenAI Responses model.");
   }
   return { ...model, maxTokens: Math.min(model.maxTokens, limit) };

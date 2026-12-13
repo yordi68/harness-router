@@ -6,16 +6,17 @@ image build, provider request or Harbor process is started.
 import argparse
 import json
 from pathlib import Path
+import tomllib
 import shutil
 import tempfile
 
 try:
-    from .collect_run import collect, latest_bundles, sha256, verifier_outcome
+    from .collect_run import collect, latest_bundles, matches_task_name, sha256, verifier_outcome
     from .metrics import aggregate, derive, render
     from .provenance import canonical_digest, runtime_manifest
     from .select_engine import verify_selection
 except ImportError:
-    from collect_run import collect, latest_bundles, sha256, verifier_outcome
+    from collect_run import collect, latest_bundles, matches_task_name, sha256, verifier_outcome
     from metrics import aggregate, derive, render
     from provenance import canonical_digest, runtime_manifest
     from select_engine import verify_selection
@@ -71,8 +72,12 @@ def copy_file(source,target):
 def agent_matches(result,job,task,task_path):
     expected=job['agents'][0]
     actual=(result.get('config') or {}).get('agent') or {}
-    if result.get('task_name')!='swe-rebench/'+task or not result.get('finished_at'):
+    name = result.get('task_name')
+    purpose = (expected.get('kwargs') or {}).get('evaluation_purpose')
+    if not matches_task_name(name, task, purpose) or not result.get('finished_at'):
         raise ValueError('Trial is incomplete or does not match the planned task')
+    if name.startswith('router-dev/') and tomllib.loads((Path(task_path)/'task.toml').read_text()).get('task',{}).get('name') != name:
+        raise ValueError('Development task name differs from its frozen declaration')
     if actual.get('name') not in (None,expected.get('name')) or any(actual.get(key)!=expected.get(key) for key in ('import_path','model_name','kwargs')):
         raise ValueError('Executed agent configuration differs from the frozen plan')
     if any(actual.get(key) for key in ('base_url','model_api_key_name','model_api_format','skip_model_parsing','mcp_servers','skills')):
@@ -95,8 +100,8 @@ def collection_destination(directory,destination,purpose,root):
     directory,destination,root=(Path(path).resolve() for path in (directory,destination,root))
     if destination.exists():raise FileExistsError('Preserve the existing collection')
     if destination.is_relative_to(directory/'snapshot'):raise ValueError('Collection cannot change the runtime snapshot')
-    if purpose=='development' and any(destination.is_relative_to(root/name) for name in ('runs','traces')):
-        raise ValueError('Development collection must stay outside held-out runs/traces')
+    if purpose in ('development','heldout-followup') and any(destination.is_relative_to(root/name) for name in ('runs','traces')):
+        raise ValueError('Development or follow-up collection must stay outside held-out runs/traces')
     return destination
 
 
@@ -124,7 +129,7 @@ def collect_plan(directory,destination,*,conditions=CONDITIONS,root=ROOT):
             if not child.is_dir() or not (child/'result.json').is_file():continue
             trial=load(child/'result.json')
             name=trial.get('task_name','')
-            task=name.removeprefix('swe-rebench/')
+            task=name.rsplit('/', 1)[-1]
             if task not in plan['taskIds'] or task in trials:raise ValueError('Job has extra or duplicate task trials')
             position=plan['taskIds'].index(task)
             agent_matches(trial,job,task,plan['taskPaths'][position])

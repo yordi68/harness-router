@@ -49,18 +49,23 @@ def source_files(root):
 
 def prepare(task_list, task_root, destination, *, purpose, engine=None, selection=None, root=ROOT, model_pool=None, estimated_task_limit=None):
     root, task_list, task_root, destination = (Path(path).resolve() for path in (root, task_list, task_root, destination))
-    alternate = model_pool == 'google-openai'
+    alternate = model_pool in ('google-openai', 'openai-mini')
+    followup = purpose == 'heldout-followup'
+    if followup and (not alternate or selection is not None):
+        raise ValueError('A Best-only follow-up requires an API model pool and no formal selection')
+    if model_pool == 'openai-mini' and purpose == 'heldout':
+        raise ValueError('OpenAI mini uses separate development or Best-only follow-up plans')
     if model_pool is not None and (not alternate or engine not in (None, 'rules', 'failure-evidence')):
-        raise ValueError('Google/OpenAI requires Rules or failure-evidence')
+        raise ValueError('API model pools require Rules or failure-evidence')
     if estimated_task_limit is not None and (
         not alternate or not 0 < estimated_task_limit <= 1
     ):
-        raise ValueError('A custom estimate ceiling must be in (0, 1.00] with Google/OpenAI')
-    if purpose not in ('development', 'heldout') or engine not in (None, 'rules', 'clef-flash', 'failure-evidence'):
+        raise ValueError('A custom estimate ceiling must be in (0, 1.00] with an API model pool')
+    if purpose not in ('development', 'heldout', 'heldout-followup') or engine not in (None, 'rules', 'clef-flash', 'failure-evidence'):
         raise ValueError('Invalid evaluation purpose or engine')
     if destination.exists():
         raise FileExistsError('Plan destination exists; preserve the prior snapshot')
-    if purpose == 'heldout' and task_list.read_bytes() != (root / 'HELDOUT.md').read_bytes():
+    if purpose in ('heldout', 'heldout-followup') and task_list.read_bytes() != (root / 'HELDOUT.md').read_bytes():
         raise ValueError('Held-out plans must preserve the official list byte for byte')
     selection_record = None
     if selection is not None:
@@ -108,25 +113,33 @@ def prepare(task_list, task_root, destination, *, purpose, engine=None, selectio
             raise ValueError('Snapshot has no supported engine')
         shutil.copyfile(task_list, pending / 'TASKS.md')
         if estimated_task_limit is not None:
-            transport_policy = snapshot/'eval/transport-policy-google-openai.json'
+            transport_policy = snapshot / f'eval/transport-policy-{model_pool}.json'
             settings = json.loads(transport_policy.read_text())
             settings['estimatedTaskLimitUsd'] = estimated_task_limit
             transport_policy.write_text(json.dumps(settings, indent=2)+'\n')
         runtime_hashes = {str(path.relative_to(snapshot)): digest(path) for path in sorted(snapshot.rglob('*')) if path.is_file()}
         jobs = {}
         models = {'A':'openai/gpt-5.4-mini','B':MODELS['A'],'Best':MODELS['Best']} if alternate else MODELS
+        if model_pool == 'openai-mini':
+            models = {'A': 'openai/gpt-5.4-mini', 'B': 'openai/gpt-4o-mini', 'Best': 'openai/gpt-4o-mini'}
+        if followup:
+            models = {'Best': models['Best']}
         for condition, model in models.items():
             kwargs = {'version': '1.8.0', 'evaluation_purpose': purpose}
             if selection_record is not None:kwargs['selection_id']=selection_record['selectionId']
             if alternate:
                 kwargs['model_pool'] = model_pool
+                if model_pool == 'openai-mini' and condition != 'Best':
+                    kwargs['reasoning_effort'] = 'low' if condition == 'A' else 'off'
             elif condition == 'B':
                 kwargs['reasoning_effort'] = 'off'
             if condition == 'Best':
                 kwargs['routing'] = True
             overlays = [str(destination / 'snapshot/eval/harbor-runtime.compose.yaml')]
-            if alternate:
-                overlays.append(str(destination / f'snapshot/eval/harbor-google-openai-{condition}.compose.yaml'))
+            if model_pool == 'openai-mini':
+                overlays.append(str(destination / 'snapshot/eval/harbor-openai-mini-Best.compose.yaml'))
+            elif alternate:
+                overlays.append(str(destination / f'snapshot/eval/harbor-{model_pool}-{condition}.compose.yaml'))
             elif condition != 'B':
                 overlays.append(str(destination / 'snapshot/eval/harbor-google-credentials.compose.yaml'))
             if not alternate and condition != 'A':
@@ -142,11 +155,13 @@ def prepare(task_list, task_root, destination, *, purpose, engine=None, selectio
         manifest = {'schemaVersion': 1, 'purpose': purpose, 'taskIds': ids, 'taskListSha256': digest(task_list),
                     'engine': selected, 'piVersion': '1.8.0', 'harborVersion': '0.28.0',
                     'snapshotSha256': runtime_hashes, 'jobNames': jobs,
-                    'jobConfigSha256': {condition: digest(pending/f'{condition}.job.json') for condition in MODELS},
+                    'jobConfigSha256': {condition: digest(pending/f'{condition}.job.json') for condition in models},
                     'taskPaths': [str(path) for path in paths],
                     'taskTreeSha256': {str(path): tree_digest(path) for path in paths},
                     'selectionStatus': 'development comparison still required before held-out execution',
                     'executionPaused': EXECUTION_PAUSED}
+        if followup:
+            manifest['selectionStatus'] = 'Best-only follow-up on previously evaluated IDs'
         if alternate:
             manifest['modelPool'] = model_pool
         if selection_record is not None:
@@ -177,8 +192,18 @@ def verify_plan(directory, *, root=ROOT):
     for condition, expected in plan['jobConfigSha256'].items():
         if digest(directory/f'{condition}.job.json') != expected:
             raise ValueError('Prepared Harbor configuration changed')
-    if plan['purpose']=='heldout' and (directory/'TASKS.md').read_bytes()!=(Path(root)/'HELDOUT.md').read_bytes():
+    if plan['purpose'] in ('heldout','heldout-followup') and (directory/'TASKS.md').read_bytes()!=(Path(root)/'HELDOUT.md').read_bytes():
         raise ValueError('Prepared held-out list differs from the official list')
+    if plan['purpose'] == 'heldout-followup':
+        if plan.get('modelPool') not in ('google-openai', 'openai-mini') or set(plan['jobConfigSha256']) != {'Best'} or plan.get('selectionId') or plan.get('selectionSha256'):
+            raise ValueError('Invalid Best-only follow-up plan')
+        job = json.loads((directory/'Best.job.json').read_text())
+        settings = job['agents'][0]['kwargs']
+        if (settings.get('evaluation_purpose') != 'heldout-followup' or settings.get('routing') is not True
+                or settings.get('model_pool') != plan['modelPool']
+                or job['n_samples'] != 1 or job['n_concurrent_trials'] != 1 or job['retry']['max_retries'] != 0
+                or [task['path'] for task in job['tasks']] != plan['taskPaths']):
+            raise ValueError('Follow-up job must run each original task once with the router')
     if plan.get('selectionSha256'):
         if digest(directory/'selection.json')!=plan['selectionSha256']:
             raise ValueError('Prepared engine selection changed')
@@ -201,12 +226,12 @@ def run(directory, condition, *, harbor=ROOT/'eval/.venv/bin/harbor', root=ROOT,
         raise RuntimeError('Harbor and live inference remain paused by the user; preparation and verification are available offline.')
     directory = Path(directory).resolve()
     plan = verify_plan(directory,root=root)
-    if condition not in MODELS:
+    if condition not in plan['jobConfigSha256']:
         raise ValueError('Choose A, B or Best')
     if plan['purpose'] == 'heldout' and not plan.get('selectionSha256'):
         raise RuntimeError('Held-out execution additionally requires a completed development comparison and engine selection record.')
     job=json.loads((directory/f'{condition}.job.json').read_text())
-    if job['agents'][0]['kwargs'].get('model_pool') == 'google-openai' and os.environ.get('ROUTER_ALLOW_OPENAI_API') != '1':
+    if job['agents'][0]['kwargs'].get('model_pool') in ('google-openai', 'openai-mini') and os.environ.get('ROUTER_ALLOW_OPENAI_API') != '1':
         raise RuntimeError('API development runs require explicit ROUTER_ALLOW_OPENAI_API=1')
     if (Path(job['jobs_dir'])/job['job_name']).exists():raise FileExistsError('Job already exists; inspect or collect it instead of restarting')
     output=None
@@ -243,9 +268,9 @@ def main():
     prep.add_argument('--task-list', type=Path, required=True)
     prep.add_argument('--task-root', type=Path, required=True)
     prep.add_argument('--output', type=Path, required=True)
-    prep.add_argument('--purpose', choices=['development','heldout'], required=True)
+    prep.add_argument('--purpose', choices=['development','heldout','heldout-followup'], required=True)
     prep.add_argument('--estimated-task-limit',type=float)
-    prep.add_argument('--model-pool',choices=['google-openai'])
+    prep.add_argument('--model-pool',choices=['google-openai', 'openai-mini'])
     prep.add_argument('--engine', choices=['rules','clef-flash','failure-evidence'])
     prep.add_argument('--selection',type=Path,help='Verified development engine-selection record for held-out freezing')
     check = commands.add_parser('verify')

@@ -1,0 +1,11 @@
+services:
+  main:
+    volumes:
+      - type: volume
+        source: router-openai-mini-keys
+        target: /run/router-credentials
+        read_only: true
+volumes:
+  router-openai-mini-keys:
+    external: true
+    name: router-openai-mini-best
