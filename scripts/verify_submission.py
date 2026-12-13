@@ -31,7 +31,10 @@ def source(name, meta, publication):
         return dormant if dormant.is_file() else ROOT / name.removeprefix('frozen-runtime/')
     if name.startswith('inputs/') or name == 'BUNDLE_README.md':
         return meta / name
-    if name == 'RESULTS.md' or name.startswith(('runs/', 'traces/')):
+    if name == 'RESULTS.md':
+        archived = meta / name
+        return archived if archived.is_file() else publication / name
+    if name.startswith(('runs/', 'traces/')):
         return publication / name
     return ROOT / name
 

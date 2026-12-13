@@ -4,7 +4,8 @@ Pi 1.8.0 routes ordinary work to Gemini and escalates to GPT-5.4 mini in
 the Google/OpenAI profile. The frozen $1 comparison used policy 0.14.0 and returned 3/5 for
 pinned GPT, 1/5 for pinned Gemini and 1/5 for Rules. See [results](RESULTS.md),
 [limits](KNOWN_GAPS.md), [failure analysis](FAILURES.md) and
-[interview examples](verification/INTERVIEW.md). Verify both published
+[interview examples](verification/INTERVIEW.md). Later Best reruns are listed
+separately in RESULTS.md and do not change the graded result. Verify both published
 matrices and the interim forecasts with `python3 scripts/verify_submission.py`.
 
 ## Offline submission check
