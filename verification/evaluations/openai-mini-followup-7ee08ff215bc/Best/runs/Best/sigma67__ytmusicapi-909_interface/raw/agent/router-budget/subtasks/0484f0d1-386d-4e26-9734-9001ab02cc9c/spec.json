@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "objective": "Analyze how get_playlist pagination works for vote-sorted playlists and identify the minimal code change needed so limit>100 can fetch more than 100 tracks. Focus on current implementation and tests.",
+  "acceptanceCriteria": [
+    "Explain why vote-sorted playlists stop at 100 tracks",
+    "Identify the relevant function(s) and likely fix location",
+    "Recommend a minimal patch consistent with existing patterns"
+  ],
+  "files": [
+    "ytmusicapi/mixins/playlists.py",
+    "ytmusicapi/continuations.py",
+    "ytmusicapi/parsers/playlists.py",
+    "tests/mixins/test_playlists.py"
+  ],
+  "facts": [
+    "Current get_playlist in mixins/playlists.py already calls get_continuations_2025(content_data, limit, request_func_continuations, parse_func) after parsing initial tracks.",
+    "Current file was briefly corrupted and now compiles logically, but no tests have been run for the bug-specific behavior.",
+    "User reports playlist metadata trackCount is correct but tracks capped at 100 for vote-sorted playlists."
+  ]
+}

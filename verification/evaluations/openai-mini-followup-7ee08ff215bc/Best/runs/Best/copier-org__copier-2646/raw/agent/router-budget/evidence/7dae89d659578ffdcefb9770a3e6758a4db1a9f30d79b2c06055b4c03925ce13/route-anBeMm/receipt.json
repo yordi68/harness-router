@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "taskId": "01a26e48-82e0-703c-b650-997d1ba166ea",
+  "generatedAtMs": 1797147604302,
+  "evidenceKind": "development",
+  "scope": "all branches of one Pi session; routed requests only",
+  "outcome": {
+    "status": "unknown",
+    "source": "not_reported",
+    "atMs": null
+  },
+  "decisions": {
+    "total": 43,
+    "dispatched": 43,
+    "dispatchCountBasis": "unblocked routing choices; not verified HTTP requests",
+    "blocked": 0,
+    "committedModelSwitches": 1,
+    "successfulModelSwitches": 1
+  },
+  "modelMix": [
+    {
+      "provider": "openai",
+      "id": "gpt-4o-mini",
+      "requests": 22,
+      "successfulResponses": 22,
+      "errorResponses": 0,
+      "abortedResponses": 0,
+      "missingOrAmbiguousResponses": 0,
+      "efforts": {
+        "off": 22
+      },
+      "input": 7514,
+      "output": 1729,
+      "cacheRead": 93056,
+      "cacheWrite": 0,
+      "settledEstimatedUsd": 0.0091437,
+      "retainedAllowanceUsd": 0
+    },
+    {
+      "provider": "openai",
+      "id": "gpt-5.4-mini",
+      "requests": 21,
+      "successfulResponses": 21,
+      "errorResponses": 0,
+      "abortedResponses": 0,
+      "missingOrAmbiguousResponses": 0,
+      "efforts": {
+        "low": 9,
+        "medium": 12
+      },
+      "input": 47855,
+      "output": 3897,
+      "cacheRead": 214528,
+      "cacheWrite": 0,
+      "settledEstimatedUsd": 0.06951735,
+      "retainedAllowanceUsd": 0
+    }
+  ],
+  "decisionModelMix": [],
+  "accounting": {
+    "basis": "published/catalog estimates; not a verified bill",
+    "ledgerValid": true,
+    "routedLedgerReconciled": true,
+    "settledEstimatedUsd": 0.07866105000000001,
+    "knownSettledSubtotalUsd": 0.07866105000000001,
+    "codingSettledEstimatedUsd": 0.07866105000000001,
+    "hostedDecisionSettledEstimatedUsd": 0,
+    "retainedAllowanceUsd": 0,
+    "knownRetainedSubtotalUsd": 0,
+    "retainedCalls": 0,
+    "ledgerTotalUsd": 0.07866105000000001
+  },
+  "usage": {
+    "input": 55369,
+    "cacheRead": 307584,
+    "cacheWrite": 0,
+    "output": 5626,
+    "missingOrUntrustedCalls": 0,
+    "totalsValid": true,
+    "cacheHitRate": 0.8474485677208895,
+    "basis": "successful Pi-normalized usage; zero fields may mean provider omission"
+  },
+  "latencyTarget": {
+    "targetMs": 30000,
+    "observedCalls": 43,
+    "metCalls": 43,
+    "missedCalls": 0,
+    "unknownCalls": 0,
+    "basis": "routing start to correlated message_end; record-only target, not a deadline or SLA"
+  },
+  "timing": {
+    "medianCallLatencyMs": 2418,
+    "measuredCalls": 43,
+    "missingCalls": 0,
+    "latencyBasis": "routing choice to correlated message_end; includes provider preparation and compaction",
+    "sessionWallClockMs": 1026706,
+    "wallClockBasis": "first recorded routing attempt to reported outcome or snapshot; includes idle/wait time"
+  },
+  "pinnedBaseline": {
+    "model": {
+      "provider": "openai",
+      "id": "gpt-5.4-mini"
+    },
+    "estimatedUsd": 0.29753175,
+    "knownSubtotalEstimatedUsd": 0.29753175,
+    "missingCalls": 0,
+    "basis": "same successful observed token counts at the pinned model's recorded catalog rates; all input at base input price; estimate only",
+    "limitations": "not a pinned-model run; ignores changed behavior, reasoning length, cache reuse and task success"
+  },
+  "coverage": {
+    "assistantMessagesInSession": 43,
+    "correlatedResponseRecords": 43,
+    "possiblyUntrackedAssistantMessages": 0,
+    "configurationRecords": 1,
+    "hostedCallsMissingParent": 0,
+    "orphanEngineRecords": 0,
+    "note": "physical selection (/route off) bypasses routed accounting; direct calls may retain uncorrelated allowances"
+  },
+  "sharedBudget": {
+    "taskId": "copier-org__copier-2646__phWepGV",
+    "limitUsd": 1,
+    "usedUsd": 0.07866105000000001,
+    "retainedUsd": 0,
+    "sensitiveFloor": false,
+    "pause": null,
+    "basis": "all participating sessions; published/catalog estimates, not a bill"
+  }
+}

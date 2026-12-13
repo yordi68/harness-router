@@ -1,0 +1,132 @@
+[
+  {
+    "source": "agent/router-budget/evidence/85435bd051633b9a1336da5811bd334490669b7dd18ecfc0eb4fc471d9b9daad/route-xgWcOz/receipt.json",
+    "receipt": {
+      "schemaVersion": 1,
+      "taskId": "01a26e59-4e80-75cb-a370-c6cf13d5147b",
+      "generatedAtMs": 1797147753524,
+      "evidenceKind": "development",
+      "scope": "all branches of one Pi session; routed requests only",
+      "outcome": {
+        "status": "unknown",
+        "source": "not_reported",
+        "atMs": null
+      },
+      "decisions": {
+        "total": 24,
+        "dispatched": 24,
+        "dispatchCountBasis": "unblocked routing choices; not verified HTTP requests",
+        "blocked": 0,
+        "committedModelSwitches": 1,
+        "successfulModelSwitches": 1
+      },
+      "modelMix": [
+        {
+          "provider": "openai",
+          "id": "gpt-4o-mini",
+          "requests": 4,
+          "successfulResponses": 4,
+          "errorResponses": 0,
+          "abortedResponses": 0,
+          "missingOrAmbiguousResponses": 0,
+          "efforts": {
+            "off": 4
+          },
+          "input": 3345,
+          "output": 734,
+          "cacheRead": 7296,
+          "cacheWrite": 0,
+          "settledEstimatedUsd": 0.00148935,
+          "retainedAllowanceUsd": 0
+        },
+        {
+          "provider": "openai",
+          "id": "gpt-5.4-mini",
+          "requests": 20,
+          "successfulResponses": 20,
+          "errorResponses": 0,
+          "abortedResponses": 0,
+          "missingOrAmbiguousResponses": 0,
+          "efforts": {
+            "low": 20
+          },
+          "input": 15864,
+          "output": 1927,
+          "cacheRead": 138880,
+          "cacheWrite": 0,
+          "settledEstimatedUsd": 0.030985500000000006,
+          "retainedAllowanceUsd": 0
+        }
+      ],
+      "decisionModelMix": [],
+      "accounting": {
+        "basis": "published/catalog estimates; not a verified bill",
+        "ledgerValid": true,
+        "routedLedgerReconciled": true,
+        "settledEstimatedUsd": 0.032474850000000006,
+        "knownSettledSubtotalUsd": 0.032474850000000006,
+        "codingSettledEstimatedUsd": 0.032474850000000006,
+        "hostedDecisionSettledEstimatedUsd": 0,
+        "retainedAllowanceUsd": 0,
+        "knownRetainedSubtotalUsd": 0,
+        "retainedCalls": 0,
+        "ledgerTotalUsd": 0.032474850000000006
+      },
+      "usage": {
+        "input": 19209,
+        "cacheRead": 146176,
+        "cacheWrite": 0,
+        "output": 2661,
+        "missingOrUntrustedCalls": 0,
+        "totalsValid": true,
+        "cacheHitRate": 0.8838528282492366,
+        "basis": "successful Pi-normalized usage; zero fields may mean provider omission"
+      },
+      "latencyTarget": {
+        "targetMs": 30000,
+        "observedCalls": 24,
+        "metCalls": 24,
+        "missedCalls": 0,
+        "unknownCalls": 0,
+        "basis": "routing start to correlated message_end; record-only target, not a deadline or SLA"
+      },
+      "timing": {
+        "medianCallLatencyMs": 2583.5,
+        "measuredCalls": 24,
+        "missingCalls": 0,
+        "latencyBasis": "routing choice to correlated message_end; includes provider preparation and compaction",
+        "sessionWallClockMs": 75237,
+        "wallClockBasis": "first recorded routing attempt to reported outcome or snapshot; includes idle/wait time"
+      },
+      "pinnedBaseline": {
+        "model": {
+          "provider": "openai",
+          "id": "gpt-5.4-mini"
+        },
+        "estimatedUsd": 0.13601325,
+        "knownSubtotalEstimatedUsd": 0.13601325,
+        "missingCalls": 0,
+        "basis": "same successful observed token counts at the pinned model's recorded catalog rates; all input at base input price; estimate only",
+        "limitations": "not a pinned-model run; ignores changed behavior, reasoning length, cache reuse and task success"
+      },
+      "coverage": {
+        "assistantMessagesInSession": 24,
+        "correlatedResponseRecords": 24,
+        "possiblyUntrackedAssistantMessages": 0,
+        "configurationRecords": 1,
+        "hostedCallsMissingParent": 0,
+        "orphanEngineRecords": 0,
+        "note": "physical selection (/route off) bypasses routed accounting; direct calls may retain uncorrelated allowances"
+      },
+      "sharedBudget": {
+        "taskId": "olofk__fusesoc-776_interface__Nhno3ko",
+        "limitUsd": 1,
+        "usedUsd": 0.032474850000000006,
+        "retainedUsd": 0,
+        "sensitiveFloor": false,
+        "pause": null,
+        "basis": "all participating sessions; published/catalog estimates, not a bill"
+      }
+    }
+  }
+]

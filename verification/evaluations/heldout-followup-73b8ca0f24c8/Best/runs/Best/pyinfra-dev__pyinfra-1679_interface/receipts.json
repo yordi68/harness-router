@@ -1,0 +1,115 @@
+[
+  {
+    "source": "agent/router-budget/evidence/107c8b315fc4133c5b62f572cf0a13f25944526316dc1bf98f9e49e2d523dc8b/route-iEZhlJ/receipt.json",
+    "receipt": {
+      "schemaVersion": 1,
+      "taskId": "01a26e01-c9d3-7599-a020-ff27d4806312",
+      "generatedAtMs": 1797142197857,
+      "evidenceKind": "development",
+      "scope": "all branches of one Pi session; routed requests only",
+      "outcome": {
+        "status": "unknown",
+        "source": "not_reported",
+        "atMs": null
+      },
+      "decisions": {
+        "total": 46,
+        "dispatched": 46,
+        "dispatchCountBasis": "unblocked routing choices; not verified HTTP requests",
+        "blocked": 0,
+        "committedModelSwitches": 0,
+        "successfulModelSwitches": 0
+      },
+      "modelMix": [
+        {
+          "provider": "google",
+          "id": "gemini-3.1-flash-lite",
+          "requests": 46,
+          "successfulResponses": 46,
+          "errorResponses": 0,
+          "abortedResponses": 0,
+          "missingOrAmbiguousResponses": 0,
+          "efforts": {
+            "minimal": 17,
+            "low": 29
+          },
+          "input": 177010,
+          "output": 3284,
+          "cacheRead": 266518,
+          "cacheWrite": 0,
+          "settledEstimatedUsd": 0.05584145000000001,
+          "retainedAllowanceUsd": 0
+        }
+      ],
+      "decisionModelMix": [],
+      "accounting": {
+        "basis": "published/catalog estimates; not a verified bill",
+        "ledgerValid": true,
+        "routedLedgerReconciled": true,
+        "settledEstimatedUsd": 0.05584145000000001,
+        "knownSettledSubtotalUsd": 0.05584145000000001,
+        "codingSettledEstimatedUsd": 0.05584145000000001,
+        "hostedDecisionSettledEstimatedUsd": 0,
+        "retainedAllowanceUsd": 0,
+        "knownRetainedSubtotalUsd": 0,
+        "retainedCalls": 0,
+        "ledgerTotalUsd": 0.05584145000000001
+      },
+      "usage": {
+        "input": 177010,
+        "cacheRead": 266518,
+        "cacheWrite": 0,
+        "output": 3284,
+        "missingOrUntrustedCalls": 0,
+        "totalsValid": true,
+        "cacheHitRate": 0.6009045652134701,
+        "basis": "successful Pi-normalized usage; zero fields may mean provider omission"
+      },
+      "latencyTarget": {
+        "targetMs": 30000,
+        "observedCalls": 46,
+        "metCalls": 46,
+        "missedCalls": 0,
+        "unknownCalls": 0,
+        "basis": "routing start to correlated message_end; record-only target, not a deadline or SLA"
+      },
+      "timing": {
+        "medianCallLatencyMs": 2987,
+        "measuredCalls": 46,
+        "missingCalls": 0,
+        "latencyBasis": "routing choice to correlated message_end; includes provider preparation and compaction",
+        "sessionWallClockMs": 254861,
+        "wallClockBasis": "first recorded routing attempt to reported outcome or snapshot; includes idle/wait time"
+      },
+      "pinnedBaseline": {
+        "model": {
+          "provider": "openai",
+          "id": "gpt-5.4-mini"
+        },
+        "estimatedUsd": 0.34742399999999996,
+        "knownSubtotalEstimatedUsd": 0.34742399999999996,
+        "missingCalls": 0,
+        "basis": "same successful observed token counts at the pinned model's recorded catalog rates; all input at base input price; estimate only",
+        "limitations": "not a pinned-model run; ignores changed behavior, reasoning length, cache reuse and task success"
+      },
+      "coverage": {
+        "assistantMessagesInSession": 46,
+        "correlatedResponseRecords": 46,
+        "possiblyUntrackedAssistantMessages": 0,
+        "configurationRecords": 1,
+        "hostedCallsMissingParent": 0,
+        "orphanEngineRecords": 0,
+        "note": "physical selection (/route off) bypasses routed accounting; direct calls may retain uncorrelated allowances"
+      },
+      "sharedBudget": {
+        "taskId": "pyinfra-dev__pyinfra-1679_interf__LEw3Cnd",
+        "limitUsd": 1,
+        "usedUsd": 0.05584145000000001,
+        "retainedUsd": 0,
+        "sensitiveFloor": false,
+        "pause": null,
+        "basis": "all participating sessions; published/catalog estimates, not a bill"
+      }
+    }
+  }
+]

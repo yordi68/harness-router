@@ -1,0 +1,63 @@
+{
+  "policyVersion": "0.15.0",
+  "earlyEvidenceToolWindow": 8,
+  "allowedModels": [
+    {
+      "provider": "google",
+      "id": "gemini-3.1-flash-lite"
+    },
+    {
+      "provider": "openai",
+      "id": "gpt-5.4-mini"
+    }
+  ],
+  "candidates": [
+    {
+      "provider": "google",
+      "model": "gemini-3.1-flash-lite",
+      "tier": "economy",
+      "initialEffort": "minimal",
+      "allowedEfforts": [
+        "minimal",
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.4-mini",
+      "tier": "higher",
+      "initialEffort": "low",
+      "allowedEfforts": [
+        "low",
+        "medium",
+        "high"
+      ]
+    }
+  ],
+  "models": [
+    {
+      "provider": "google",
+      "id": "gemini-3.1-flash-lite",
+      "cacheSupport": "supported",
+      "cacheAccessBasis": "Published Gemini Standard text cached-read rate used for estimates. Account charges and cache retention are unverified.",
+      "cacheReadUsdPerMillionTokensForOurAccess": 0.025,
+      "sources": [
+        "https://aistudio.google.com/docs/pricing#gemini-3.1-flash-lite"
+      ]
+    },
+    {
+      "provider": "openai",
+      "id": "gpt-5.4-mini",
+      "cacheSupport": "supported",
+      "cacheReadUsdPerMillionTokensForOurAccess": 0.075,
+      "cacheWriteUsdPerMillionTokensForOurAccess": 0.75,
+      "cacheLifetimeSeconds": null,
+      "effortChangesPreserveCache": null,
+      "cacheAccessBasis": "Pi 1.8.0 catalog cached input and ordinary input for a fresh prefix. No additional cache write premium assumed. Estimates only."
+    }
+  ],
+  "openaiMaxOutputTokens": 16384,
+  "maxEstimatedUsdPerTask": 1
+}

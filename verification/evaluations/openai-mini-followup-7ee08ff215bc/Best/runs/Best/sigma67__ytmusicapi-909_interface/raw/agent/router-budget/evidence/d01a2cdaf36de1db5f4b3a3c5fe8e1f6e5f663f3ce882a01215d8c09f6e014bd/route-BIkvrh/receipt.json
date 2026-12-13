@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "taskId": "01a26e5d-595c-73d4-a969-11bd02c7e2fd",
+  "generatedAtMs": 1797147953093,
+  "evidenceKind": "development",
+  "scope": "all branches of one Pi session; routed requests only",
+  "outcome": {
+    "status": "unknown",
+    "source": "not_reported",
+    "atMs": null
+  },
+  "decisions": {
+    "total": 2,
+    "dispatched": 2,
+    "dispatchCountBasis": "unblocked routing choices; not verified HTTP requests",
+    "blocked": 0,
+    "committedModelSwitches": 0,
+    "successfulModelSwitches": 0
+  },
+  "modelMix": [
+    {
+      "provider": "openai",
+      "id": "gpt-4o-mini",
+      "requests": 2,
+      "successfulResponses": 2,
+      "errorResponses": 0,
+      "abortedResponses": 0,
+      "missingOrAmbiguousResponses": 0,
+      "efforts": {
+        "off": 2
+      },
+      "input": 12246,
+      "output": 660,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "settledEstimatedUsd": 0.0022328999999999995,
+      "retainedAllowanceUsd": 0
+    }
+  ],
+  "decisionModelMix": [],
+  "accounting": {
+    "basis": "published/catalog estimates; not a verified bill",
+    "ledgerValid": true,
+    "routedLedgerReconciled": true,
+    "settledEstimatedUsd": 0.0022328999999999995,
+    "knownSettledSubtotalUsd": 0.0022328999999999995,
+    "codingSettledEstimatedUsd": 0.0022328999999999995,
+    "hostedDecisionSettledEstimatedUsd": 0,
+    "retainedAllowanceUsd": 0,
+    "knownRetainedSubtotalUsd": 0,
+    "retainedCalls": 0,
+    "ledgerTotalUsd": 0.0022328999999999995
+  },
+  "usage": {
+    "input": 12246,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "output": 660,
+    "missingOrUntrustedCalls": 0,
+    "totalsValid": true,
+    "cacheHitRate": 0,
+    "basis": "successful Pi-normalized usage; zero fields may mean provider omission"
+  },
+  "latencyTarget": {
+    "targetMs": 30000,
+    "observedCalls": 2,
+    "metCalls": 2,
+    "missedCalls": 0,
+    "unknownCalls": 0,
+    "basis": "routing start to correlated message_end; record-only target, not a deadline or SLA"
+  },
+  "timing": {
+    "medianCallLatencyMs": 5727,
+    "measuredCalls": 2,
+    "missingCalls": 0,
+    "latencyBasis": "routing choice to correlated message_end; includes provider preparation and compaction",
+    "sessionWallClockMs": 11564,
+    "wallClockBasis": "first recorded routing attempt to reported outcome or snapshot; includes idle/wait time"
+  },
+  "pinnedBaseline": {
+    "model": {
+      "provider": "openai",
+      "id": "gpt-5.4-mini"
+    },
+    "estimatedUsd": 0.0121545,
+    "knownSubtotalEstimatedUsd": 0.0121545,
+    "missingCalls": 0,
+    "basis": "same successful observed token counts at the pinned model's recorded catalog rates; all input at base input price; estimate only",
+    "limitations": "not a pinned-model run; ignores changed behavior, reasoning length, cache reuse and task success"
+  },
+  "coverage": {
+    "assistantMessagesInSession": 2,
+    "correlatedResponseRecords": 2,
+    "possiblyUntrackedAssistantMessages": 0,
+    "configurationRecords": 1,
+    "hostedCallsMissingParent": 0,
+    "orphanEngineRecords": 0,
+    "note": "physical selection (/route off) bypasses routed accounting; direct calls may retain uncorrelated allowances"
+  },
+  "sharedBudget": {
+    "taskId": "sigma67__ytmusicapi-909_interfac__39ZWcz6",
+    "limitUsd": 1,
+    "usedUsd": 0.042106799999999986,
+    "retainedUsd": 0,
+    "sensitiveFloor": false,
+    "pause": null,
+    "basis": "all participating sessions; published/catalog estimates, not a bill"
+  }
+}

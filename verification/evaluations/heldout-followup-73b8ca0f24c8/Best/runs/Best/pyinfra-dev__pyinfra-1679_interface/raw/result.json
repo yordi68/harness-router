@@ -1,0 +1,143 @@
+{
+    "schema_version": 1,
+    "id": "36a77a13-660a-4490-ad8b-fc8b961d5ac7",
+    "task_name": "swe-rebench/pyinfra-dev__pyinfra-1679_interface",
+    "trial_name": "pyinfra-dev__pyinfra-1679_interf__LEw3Cnd",
+    "trial_uri": "file:///Users/yordanosyirgu/Documents/new-code/router_harness/.cache/evaluation/google-openai-early-followup-01/jobs/evaluation-best-1ad41097f5/pyinfra-dev__pyinfra-1679_interf__LEw3Cnd",
+    "task_id": {
+        "path": "/Users/yordanosyirgu/Documents/new-code/router_harness/.cache/harbor-heldout/pyinfra-dev__pyinfra-1679_interface"
+    },
+    "source": null,
+    "task_checksum": "2a4a48d37133860ecbd3d6c907d526b0f308b73a72bfee561407ba170ecf6241",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "/Users/yordanosyirgu/Documents/new-code/router_harness/.cache/harbor-heldout/pyinfra-dev__pyinfra-1679_interface",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "pyinfra-dev__pyinfra-1679_interf__LEw3Cnd",
+        "trials_dir": "/Users/yordanosyirgu/Documents/new-code/router_harness/.cache/evaluation/google-openai-early-followup-01/jobs/evaluation-best-1ad41097f5",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": null,
+            "import_path": "eval.harbor_heldout:HeldoutPi",
+            "model_name": "google/gemini-3.1-flash-lite",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "version": "1.8.0",
+                "evaluation_purpose": "heldout-followup",
+                "model_pool": "google-openai",
+                "routing": true
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [
+                "/Users/yordanosyirgu/Documents/new-code/router_harness/.cache/evaluation/google-openai-early-followup-01/snapshot/eval/harbor-runtime.compose.yaml",
+                "/Users/yordanosyirgu/Documents/new-code/router_harness/.cache/evaluation/google-openai-early-followup-01/snapshot/eval/harbor-google-openai-Best.compose.yaml"
+            ],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "797f2f48-8a94-4023-8b06-82e4f01f20b3",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "pi",
+        "version": "1.8.0",
+        "model_info": {
+            "name": "auto",
+            "provider": "routed-harness"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 443528,
+        "n_cache_tokens": 266518,
+        "n_output_tokens": 3284,
+        "cost_usd": 0.05584145,
+        "model_usage": {
+            "routed-harness/auto": {
+                "n_input_tokens": 443528,
+                "n_cache_tokens": 266518,
+                "n_output_tokens": 3284,
+                "cost_usd": 0.055841449999999994
+            }
+        },
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-13T06:04:24.036193Z",
+    "finished_at": "2026-12-13T06:10:14.204875Z",
+    "environment_setup": {
+        "started_at": "2026-12-13T06:04:24.043538Z",
+        "finished_at": "2026-12-13T06:05:32.434304Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-13T06:05:32.435031Z",
+        "finished_at": "2026-12-13T06:05:37.298436Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-13T06:05:37.299884Z",
+        "finished_at": "2026-12-13T06:09:58.554346Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-13T06:09:59.456036Z",
+        "finished_at": "2026-12-13T06:10:03.369464Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

@@ -1,0 +1,10 @@
+{
+  "testCommands": [
+    "npm test",
+    "pytest",
+    "python -m pytest",
+    "python3 -m pytest",
+    "python -m unittest",
+    "python3 -m unittest"
+  ]
+}

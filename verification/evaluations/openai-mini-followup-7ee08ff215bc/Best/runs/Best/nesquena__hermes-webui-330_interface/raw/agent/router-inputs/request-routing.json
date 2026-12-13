@@ -1,0 +1,33 @@
+{
+  "provider": "cloudflare-workers-ai",
+  "model": "@cf/zai-org/glm-4.7-flash",
+  "tier": "economy",
+  "tierStatus": "provisional-until-tuning",
+  "initialEffort": "off",
+  "allowedEfforts": [
+    "off"
+  ],
+  "candidates": [
+    {
+      "provider": "cloudflare-workers-ai",
+      "model": "@cf/zai-org/glm-4.7-flash",
+      "tier": "economy",
+      "initialEffort": "off",
+      "allowedEfforts": [
+        "off"
+      ]
+    },
+    {
+      "provider": "google",
+      "model": "gemini-3.1-flash-lite",
+      "tier": "higher",
+      "initialEffort": "low",
+      "allowedEfforts": [
+        "minimal",
+        "low",
+        "medium",
+        "high"
+      ]
+    }
+  ]
+}
